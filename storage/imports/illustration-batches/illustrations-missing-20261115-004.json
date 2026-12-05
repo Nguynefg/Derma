@@ -1,0 +1,44 @@
+[
+  {
+    "disease_id": "876",
+    "name": "Roseola infantum",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph or a diagnostic diagram. Same premium sculpted-paper and gentle 3D style, warm white and pale lavender background, violet #7450b8 accents, muted coral anatomy. Calm respectful composition, crop-safe margins, no text, labels, numbers, logos, watermark, panel grid, gore or treatment instructions. A calm fully diapered infant resting in a caregiver's arms, wrapped in a light blanket with a limited upper chest area and upper arm visible. These exposed areas show a fine faint scattered pink rash. No distress, no thermometer reading, no severe lesions. Soft abstract educational pediatric illustration, no genitalia or nudity beyond a small chest and arms.",
+    "reference": "https://medlineplus.gov/ency/article/000968.htm",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-bc0c13f1-a0c4-47f6-84f8-a576c5b5eced.png"
+  },
+  {
+    "disease_id": "887",
+    "name": "Erythema infectiosum",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph or a diagnostic diagram. Same premium sculpted-paper and gentle 3D style, warm white and pale lavender background, violet #7450b8 accents, muted coral anatomy. Calm respectful composition, crop-safe margins, no text, labels, numbers, logos, watermark, panel grid, gore or treatment instructions. A dignified friendly school-age child wearing a lavender shirt, shown head and shoulders, with gently bright red cheeks and a relatively pale area around the mouth. A small portion of one forearm shows a delicate lacy pink rash. No violence, no literal slap or handprint, no distress. Conceptual educational portrait, not a photograph.",
+    "reference": "https://www.cdc.gov/parvovirus-b19/about/",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-c71661b6-f27a-432a-9cca-03e532315528.png"
+  },
+  {
+    "disease_id": "8544",
+    "name": "Diffuse inflammatory erythemas",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph or a diagnostic diagram. Same premium sculpted-paper and gentle 3D style, warm white and pale lavender background, violet #7450b8 accents, muted coral anatomy. Calm respectful composition, crop-safe margins, no text, labels, numbers, logos, watermark, panel grid, gore or treatment instructions. A softly sculpted adult forearm extending diagonally across the composition with a broad diffuse pink-red area fading gradually into normal surrounding skin. No distinct rings, scales, blisters or wounds, no specific cause symbol. Neutral general educational concept of diffuse skin redness, not a diagnosis.",
+    "reference": "https://dermnetnz.org/topics/erythema",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-59002529-da2c-484d-979f-094cbc2058ed.png"
+  },
+  {
+    "disease_id": "8419",
+    "name": "Erythema marginatum rheumaticum",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph or a diagnostic diagram. Same premium sculpted-paper and gentle 3D style, warm white and pale lavender background, violet #7450b8 accents, muted coral anatomy. Calm respectful composition, crop-safe margins, no text, labels, numbers, logos, watermark, panel grid, gore or treatment instructions. An adult upper torso partly covered by a plain garment, with a few delicate pale pink circular and serpiginous outlines over a limited flank area and upper arm, centers relatively clear. A small understated heart silhouette in the background alludes to the rheumatic-fever context without depicting damaged heart anatomy. No facial rash, no wounds, no diagnostic certainty.",
+    "reference": "https://dermnetnz.org/topics/rheumatic-fever",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-10ba0f62-9448-46dd-ad9e-f9aa4ec9b438.png"
+  },
+  {
+    "disease_id": "16133",
+    "name": "Otitic barotrauma",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph or a diagnostic diagram. Same premium sculpted-paper and gentle 3D style, warm white and pale lavender background, violet #7450b8 accents, muted coral anatomy. Calm respectful composition, crop-safe margins, no text, labels, numbers, logos, watermark, panel grid, gore or treatment instructions. A clean side-profile adult head with a simple ear cutaway focusing on ear canal, eardrum and middle-ear space. Soft opposing curved pressure arrows without text flank the eardrum; a small unbranded airplane silhouette sits far in the background. Intact eardrum, no perforation, blood or instruments, broad educational concept of pressure imbalance.",
+    "reference": "https://www.merckmanuals.com/professional/injuries-poisoning/injury-during-diving-or-work-in-compressed-air/ear-and-sinus-barotrauma",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-5368375a-a99e-4884-af67-b4c3913e0ed7.png"
+  },
+  {
+    "disease_id": "16134",
+    "name": "Sinus barotrauma",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph or a diagnostic diagram. Same premium sculpted-paper and gentle 3D style, warm white and pale lavender background, violet #7450b8 accents, muted coral anatomy. Calm respectful composition, crop-safe margins, no text, labels, numbers, logos, watermark, panel grid, gore or treatment instructions. A simple translucent frontal adult face silhouette with paired frontal and cheek sinus spaces softly highlighted in coral. Gentle curved inward pressure shapes surround the face, with a small soft diving mask icon in a distant corner. Sinus pressure-change concept, not a precise radiology scan. No ear cutaway, no bleeding or damaged tissue.",
+    "reference": "https://www.merckmanuals.com/professional/injuries-poisoning/injury-during-diving-or-work-in-compressed-air/ear-and-sinus-barotrauma",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-5aea0184-4874-4ee3-a9b4-f946cce4feea.png"
+  }
+]

@@ -113,15 +113,10 @@ def search(
     db: Session = Depends(get_db),
 ):
     query = base_query()
-    for token in q.strip().lower().split():
-        query = query.where(
-            or_(
-                func.lower(Disease.name).contains(token, autoescape=True),
-                func.lower(Disease.summary).contains(token, autoescape=True),
-                func.lower(cast(Disease.aliases, Text)).contains(token, autoescape=True),
-                func.lower(cast(Disease.aliases, Text)).contains(normalize(token), autoescape=True),
-            )
-        )
+    if q.strip():
+        from app.modules.library.search_index import snapshot, matching_ids, source_code_ids
+        index = snapshot(db)
+        query = query.where(matching_ids(db, index.search(q) | source_code_ids(db, q, index.links)))
     if chapter:
         query = query.where(source_filter("chapter_no", chapter))
     if kind:

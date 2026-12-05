@@ -29,6 +29,7 @@ from app.modules.library.icd_translation import apply_translated_titles
 from app.modules.library.documents import seed_documents
 from app.core.middleware import BoundedBody, PublicCompression, safeguards
 import app.modules.auth.routes as auth
+import app.modules.auth.google as google_auth
 import app.modules.library.routes as library
 import app.modules.history.routes as history
 import app.modules.images.routes as images
@@ -100,7 +101,7 @@ async def invalid_request(_request, error):
 app.add_middleware(BoundedBody)
 app.add_middleware(PublicCompression)
 app.middleware("http")(safeguards)
-for module in (auth, profile, library, symptoms, history, images, knowledge, admin, icd):
+for module in (auth, google_auth, profile, library, symptoms, history, images, knowledge, admin, icd):
     app.include_router(module.router)
 
 
@@ -122,3 +123,21 @@ def index():
     if not (FRONTEND / "index.html").exists():
         raise HTTPException(503, "Frontend chưa build. Chạy npm run build trong thư mục frontend.")
     return FileResponse(FRONTEND / "index.html")
+
+
+# Đường dẫn của các trang giao diện (khớp frontend/src/shared/utils/routes.ts).
+# Trả index.html để F5 hoặc mở link trực tiếp không bị 404; đường dẫn khác vẫn 404.
+FRONTEND_ROUTES = {
+    "thu-vien", "tro-ly", "trieu-chung", "hinh-anh", "lich-su", "nguon", "tai-khoan", "quan-tri",
+}
+
+
+@app.get("/{route}", include_in_schema=False)
+def frontend_page(route: str):
+    if route.strip("/") not in FRONTEND_ROUTES:
+        # Vẫn trả mã 404, nhưng kèm giao diện để người dùng thấy thông báo và quay về trang chủ
+        # thay vì một dòng JSON.
+        if not (FRONTEND / "index.html").exists():
+            raise HTTPException(404, "Không tìm thấy trang.")
+        return FileResponse(FRONTEND / "index.html", status_code=404)
+    return index()

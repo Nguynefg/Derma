@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   ArrowDown,
@@ -24,14 +24,16 @@ export function SymptomPage({
   user,
   auth,
   toast,
+  initialChosen = [],
 }: {
+  initialChosen?: string[];
   symptoms: Symptom[];
   open: (d: Disease) => void;
   user: User | null;
   auth: () => void;
   toast: (s: string) => void;
 }) {
-  const [chosen, setChosen] = useState<string[]>([]),
+  const [chosen, setChosen] = useState<string[]>(initialChosen),
     [items, setItems] = useState<Disease[] | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
@@ -85,6 +87,20 @@ export function SymptomPage({
       setBusy(false);
     }
   };
+  // Mở từ trang chủ với dấu hiệu chọn sẵn: tìm ngay và cuộn tới phần kết quả.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (autoRan.current || !initialChosen.length) return;
+    autoRan.current = true;
+    void submit().then(() => {
+      window.setTimeout(() => {
+        const target =
+          document.querySelector('.results-section') || document.getElementById('symptom-explorer');
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       <section className="symptom-studio-hero">
@@ -231,7 +247,7 @@ export function SymptomPage({
               <Sparkles size={15} /> GÓC TRA CỨU CỦA BẠN
             </span>
             <div className="symptom-selection-number">
-              {String(chosen.length).padStart(2, '0')}
+              {chosen.length}
               <small>dấu hiệu đã chọn</small>
             </div>
           </div>

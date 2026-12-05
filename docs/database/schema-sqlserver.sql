@@ -1,4 +1,5 @@
 -- Generated from SQLAlchemy models. Initial schema, not a migration.
+-- Google sign-in adds tblgoogle_identities; existing installations add it on startup.
 
 
 CREATE TABLE tbldiseases (
@@ -205,6 +206,17 @@ CREATE TABLE tbldocument_versions (
 	UNIQUE (legacy_id), 
 	FOREIGN KEY(document_id) REFERENCES tblmedical_documents (document_id) ON DELETE CASCADE, 
 	FOREIGN KEY(editor_id) REFERENCES tblusers (user_id)
+)
+
+;
+
+
+CREATE TABLE tblgoogle_identities (
+	subject NVARCHAR(255) NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	PRIMARY KEY (subject), 
+	UNIQUE (user_id), 
+	FOREIGN KEY(user_id) REFERENCES tblusers (user_id) ON DELETE CASCADE
 )
 
 ;

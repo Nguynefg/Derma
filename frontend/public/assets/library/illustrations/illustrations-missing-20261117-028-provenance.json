@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "153",
+    "name": "Mononucleosis due to cytomegalovirus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A calm adult clinical assessment scene with a softly enlarged lymph-node teaching model and a separate abstract enveloped-virus motif under an observation lens. No exact viral morphology, pregnancy, severe illness, transmission act or treatment.",
+    "reference": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html",
+    "source_filename": "exec-44f73e11-9831-4d22-a3c3-f80ba194de15.png",
+    "source_sha256": "a510b5801cc24db0ffe28cb338dd953f1dbc608d98639678d2701e30989ef6fd",
+    "asset": "disease-153.webp"
+  },
+  {
+    "disease_id": "152",
+    "name": "Mononucleosis due to Epstein-Barr virus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A stylized adult neck and lymph-node teaching silhouette beside a magnified immune-cell motif and abstract enveloped viral sphere. No exact microscopy, malignancy, kissing scene, cause inferred from appearance or treatment. Distinct clean educational still life.",
+    "reference": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html",
+    "source_filename": "exec-7bb437c9-daad-4a28-9bb3-d002fb8e5de7.png",
+    "source_sha256": "60a748bc56bc9f44956afa08936293a7f3c3aff1ba03b1527ce2d1a7af0edd0a",
+    "asset": "disease-152.webp"
+  },
+  {
+    "disease_id": "154",
+    "name": "Other specified infectious mononucleosis",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A clinician studying a lymph-node and immune-cell teaching model on an ivory tabletop, a small abstract viral motif in background. No particular pathogen, cancer, severe disease, laboratory procedure or treatment. Wide calm composition.",
+    "reference": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html",
+    "source_filename": "exec-5c96979d-ca17-4615-8556-aa390cd18a49.png",
+    "source_sha256": "eef59a65807da5ba37809ae965c4b2f319ff3d2fef785a4901561b3fffacaf97",
+    "asset": "disease-154.webp"
+  },
+  {
+    "disease_id": "155",
+    "name": "Infectious mononucleosis, unspecified",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A fully clothed adult appearing mildly tired during a supportive consultation, a small lymph-node teaching model and blank assessment clipboard on desk. No specific pathogen, diagnosis from appearance, transmission, cancer or treatment.",
+    "reference": "https://www.cdc.gov/epstein-barr/about/mononucleosis.html",
+    "source_filename": "exec-a819a49c-93ee-43f8-a060-6b8127f13326.png",
+    "source_sha256": "ed979680f3a1e349889c7cfc3b296248eaa89eb2d9e28138804b4cd4720ed885",
+    "asset": "disease-155.webp"
+  },
+  {
+    "disease_id": "516",
+    "name": "Cutaneous diphtheria",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. An adult forearm teaching model with a small restrained skin patch and a separate magnified skin-layer inset beside an abstract short rod-shaped bacterial motif. No open ulcer, bleeding, severe tissue damage, exact microscopy or treatment. Conceptual skin assessment.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-56d2a6c3-2f80-47b6-832d-6d34f9ca7b56.png",
+    "source_sha256": "985af259216bf1029cd823f82c3c3bfa4fd3dd21b137659fb3f65a1eb718becd",
+    "asset": "disease-516.webp"
+  },
+  {
+    "disease_id": "510",
+    "name": "Pharyngeal or tonsillar diphtheria",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A simplified adult mouth-and-throat teaching model with a subtle pale gray-white coating at the tonsillar region, observation lens nearby. No choking, severe airway obstruction, blood, membrane removal or treatment. Calm non-graphic educational anatomy.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-fd000fb8-0d47-4079-bcce-e362550ac6c2.png",
+    "source_sha256": "505d2f1f63cf6af34e8f066cd6acbf7f3d58ea8ebe9ee2e4a691ac063843ae7c",
+    "asset": "disease-510.webp"
+  },
+  {
+    "disease_id": "512",
+    "name": "Other specified pharyngeal or tonsillar diphtheria",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A clinician studying a simple adult pharynx and tonsil teaching model on a stand, soft pale coating suggested only, a small abstract bacterial motif in background. No exact subtype, severe lesion, invasive procedure or treatment.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-2f42a51a-d664-4582-88b3-2fba7cadeb4f.png",
+    "source_sha256": "90b79309dccb5112c92dfd2f49e7776bf7e1df3ae6f30185a851114cc4c2df0f",
+    "asset": "disease-512.webp"
+  },
+  {
+    "disease_id": "513",
+    "name": "Pharyngeal or tonsillar diphtheria, unspecified",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A neutral adult patient at a calm throat examination with a clinician, a separate pharynx teaching model on the desk. No diagnosed membrane pattern, distress, instrument insertion, lesion removal or treatment. Distinct supportive consultation.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-cb431062-a060-444d-82aa-38b9702484dc.png",
+    "source_sha256": "8729f346bbaf0b1cfaaf7b4102df2c8750dd03015c727d228f2e729533a8ca7d",
+    "asset": "disease-513.webp"
+  },
+  {
+    "disease_id": "514",
+    "name": "Nasal diphtheria",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A simplified adult nasal cavity teaching model in clean side cross-section, a subtle pale mucosal coating and observation lens focus on the nasal passage. No bleeding, severe obstruction, exact bacterial morphology or treatment. Non-graphic educational scene.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-7245d673-3424-4ab6-8fa1-73d874a00a3f.png",
+    "source_sha256": "17321deb67ffe846de558f33be2adac34303ec054fe1d137a55dec40c422e192",
+    "asset": "disease-514.webp"
+  },
+  {
+    "disease_id": "515",
+    "name": "Laryngeal diphtheria",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A freestanding adult larynx and upper trachea teaching model with a small observation lens and a faint pale mucosal coating. No choking patient, severe obstruction, invasive airway procedure, membrane removal or treatment.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-d1993cc6-abc6-4cdf-a4ff-99058be5664e.png",
+    "source_sha256": "4a90a77b2f96f98543d90cb261fd052539923d91b5d235f37efd97fcc6e55dd6",
+    "asset": "disease-515.webp"
+  },
+  {
+    "disease_id": "517",
+    "name": "Other specified diphtheria",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A clinical educational still life with a smooth upper airway and skin teaching model beside an abstract short rod-shaped bacterial motif and observation lens. No specific disease site, subtype, severe lesion, laboratory handling or treatment.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-3dc498bd-5d19-4216-9383-e81b23a8bdea.png",
+    "source_sha256": "8ebccc540b2a3ed51894e03dd43e9bfc7febccce045aa2773104f975502a0a3f",
+    "asset": "disease-517.webp"
+  },
+  {
+    "disease_id": "518",
+    "name": "Diphtheria, unspecified",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, letters, numbers, watermark, logo, gore, diagnostic certainty, treatment or pathogen-handling instructions. Not a clinical photograph. Microbe forms must be abstract conceptual motifs, not claimed microscopy. A clinician discussing a neutral upper-airway teaching model with a fully clothed adult patient, abstract bacterial motif on a plain wall. No diagnostic claim, specific site, distress, invasive procedure, laboratory handling or treatment.",
+    "reference": "https://www.cdc.gov/diphtheria/hcp/clinical-signs/index.html",
+    "source_filename": "exec-33eabb7e-f7eb-41a8-b169-dd9842156b56.png",
+    "source_sha256": "e34506718a736e1d45a2b86a56f36cd691f23dfc92c721d364a4107462bf4065",
+    "asset": "disease-518.webp"
+  }
+]

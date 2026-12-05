@@ -127,7 +127,11 @@ export function ImageArchive({
                 <img src={record.image_url} alt="Ảnh đã lưu để đối chiếu" loading="lazy" />
               </button>
               <span className={'state-badge ' + (record.is_reference ? '' : 'draft')}>
-                {record.is_reference ? record.disease_name : 'Chưa rõ · Chờ gắn nhãn'}
+                {record.is_reference
+                  ? record.disease_name
+                  : record.disease_name
+                    ? `Gợi ý: ${record.disease_name} · Chờ duyệt`
+                    : 'Chưa rõ · Chờ gắn nhãn'}
               </span>
               <small>{record.image_type === 'clinical' ? 'Ảnh thông thường' : 'Ảnh soi da'}</small>
               {admin && (

@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "6865",
+    "name": "Thoracic aortic dissection, ascending aorta dissection and propagation beyond arch with perforation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A clinician observing an adult thoracic aorta teaching model from heart through arch to descending segment, a separate neutral layered vessel wall cross-section on desk. Broad vascular assessment, no exact perforation hole, external blood leakage, dramatic rupture or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-2a1def97-f7e7-4647-9cf6-e4a630a55018.png",
+    "source_sha256": "80d418b85bcf16f8660a8b283573a25c01022beb302103688239249cffd21326",
+    "asset": "disease-6865.webp"
+  },
+  {
+    "disease_id": "6866",
+    "name": "Thoracic aortic dissection, ascending aorta dissection and propagation beyond arch with rupture",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. An ivory clinical display with an adult heart-and-thoracic-aorta model and a magnifying lens over the vessel wall layers, a blank assessment clipboard beside it. No blood, dramatic rupture, patient distress or procedural detail. Conceptual assessment only.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-c98ea00f-192e-4dc4-8b4e-bc91322055b0.png",
+    "source_sha256": "c0152ee7d5d690e739704b6887ac94522242f8b1af03b8350fc09d1fc68dfe3a",
+    "asset": "disease-6866.webp"
+  },
+  {
+    "disease_id": "6867",
+    "name": "Thoracic aortic dissection, ascending aorta dissection and propagation beyond arch, without mention of perforation or rupture",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A clean adult aorta teaching cutaway with a smooth internal flap passing from ascending segment across arch into descending segment, outer wall intact. Magnifying lens beside model, no hemorrhage, perforation, rupture, aneurysm sac or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-70410721-4321-406c-b44e-41b60bb56f5a.png",
+    "source_sha256": "ec5ffe30512f021f5757a613417cde0ca3e021a52c058234f54c76a4608cd53c",
+    "asset": "disease-6867.webp"
+  },
+  {
+    "disease_id": "6872",
+    "name": "Descending aorta dissection and distal propagation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A simplified adult thoracic and upper abdominal aorta teaching model, an internal layered flap confined to descending segment and extending distally, arch and ascending segment appear intact. No external bleeding, rupture, exact extent measurement or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-ad6215a9-e516-4237-bd9d-55baa8714f32.png",
+    "source_sha256": "38f233adebb442a9329b4d05fd3802ce21353a194019ee409b5eb80c4a984f0b",
+    "asset": "disease-6872.webp"
+  },
+  {
+    "disease_id": "6875",
+    "name": "Other specified descending aorta dissection and distal propagation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A clinician examining a descending aorta teaching model on an ivory stand, a separate arterial wall-layer inset under an observation lens. Broad descending vascular assessment, no particular additional subtype, blood leakage, aneurysm or procedure.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-cf8ecf81-d41c-4243-a708-75c8f3604f00.png",
+    "source_sha256": "1918cbb78161ab81b8d0576cfe46a21759c5b885161b98abe1ba2b8891241275",
+    "asset": "disease-6875.webp"
+  },
+  {
+    "disease_id": "6873",
+    "name": "Descending aorta dissection and distal propagation with perforation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A simplified descending thoracic-to-abdominal aorta teaching model beside a neutral vessel wall cross-section and magnifying lens. Non-graphic clinical assessment, do not depict an exact perforation hole, spurting blood, external injury or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-bee2c3f4-c48b-45c5-8ce5-1033d4591946.png",
+    "source_sha256": "e659a246823b061a0e3857ef90de28357074d6297ab5c3aa4d511b96ff99d22f",
+    "asset": "disease-6873.webp"
+  },
+  {
+    "disease_id": "6874",
+    "name": "Descending aorta dissection and distal propagation with rupture",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. An adult descending aorta anatomical model on a lavender clinical table, clinician and blank observation clipboard nearby, layered vessel wall model in foreground. No literal rupture, blood leakage, emergency scene or treatment. Broad conceptual assessment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-9b617f76-3c12-41e1-a59e-467d3668fd38.png",
+    "source_sha256": "226a6086f1cf163d9fb1a15fdc8f37f82d5eaa6ab99d24170baa7d98d72a25e9",
+    "asset": "disease-6874.webp"
+  },
+  {
+    "disease_id": "6876",
+    "name": "Descending aorta dissection and distal propagation, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A simple descending aorta teaching model within a faint torso outline, observation lens focuses on its layered wall. No exact subtype, extensive lesion map, rupture, external bleeding or treatment. Distinct spare side-lit composition.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-afabc838-b723-458a-b832-98acf6342282.png",
+    "source_sha256": "8ca345366b4b056a705e6d8e217f2f95e4747687fe53a40131fb7c45477a3ab1",
+    "asset": "disease-6876.webp"
+  },
+  {
+    "disease_id": "5058",
+    "name": "Dissection of cerebral arteries",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A sculpted adult brain teaching model with a separate enlarged cerebral artery wall cutaway showing a small inner-layer separation. No clot, infarct, hemorrhage, exact arterial territory or treatment. Clean non-graphic neurovascular educational still life.",
+    "reference": "",
+    "source_filename": "exec-30e939d0-680d-4016-a4ec-43ba4fbd18b4.png",
+    "source_sha256": "0c71554aaba2b0c032755a41451b3e76b75cbf6cfa75874901a17692e6bc19fd",
+    "asset": "disease-5058.webp"
+  },
+  {
+    "disease_id": "6523",
+    "name": "Coronary artery dissection",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A sculpted adult heart teaching model with an enlarged coronary artery wall segment showing an inner-layer flap beside it, observation lens highlights vessel layers. No atherosclerotic plaque, clot, ruptured heart, external bleeding or treatment.",
+    "reference": "",
+    "source_filename": "exec-91788bd3-cd48-46c9-9954-33e20996eddf.png",
+    "source_sha256": "4dd2405911744f2b9a6aa6e05d65d7bfa73777e18cd2adaf123df40eb7f992a1",
+    "asset": "disease-6523.webp"
+  },
+  {
+    "disease_id": "11486",
+    "name": "Slow feeding of newborn",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A fully wrapped newborn held safely by a clothed caregiver during a calm pediatric feeding consultation, clinician listening and a plain feeding bottle resting unused on a separate table. No exposed breast, forced feeding, exact volume, diagnosis or feeding instruction.",
+    "reference": "",
+    "source_filename": "exec-21f802a6-fe22-48eb-8140-70a7488f95ee.png",
+    "source_sha256": "2c94bf20094754eb4015464a49dcbf4cd0b55463887be97a5a19d4f178c072f3",
+    "asset": "disease-11486.webp"
+  },
+  {
+    "disease_id": "11487",
+    "name": "Underfeeding of newborn",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted-paper gentle 3D editorial style. Warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and safe margins. No words, alphabet letters, numerals, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A fully clothed caregiver holding a peacefully wrapped newborn while speaking with a pediatric clinician, plain feeding bottle and blank growth-assessment clipboard nearby. No emaciation, distress, blame, measured formula amount, forced feeding or treatment instruction.",
+    "reference": "",
+    "source_filename": "exec-29e100ed-2d83-4caa-82cb-c365ff3e7221.png",
+    "source_sha256": "b688dc6aa3d5b3d4a22e0dd2d8d9f7deed0f4d4b6ec7e5b4f48ed02d353d1c1b",
+    "asset": "disease-11487.webp"
+  }
+]

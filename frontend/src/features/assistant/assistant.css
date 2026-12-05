@@ -89,7 +89,7 @@
   margin-bottom: 18px;
   background: linear-gradient(140deg, var(--purple-soft), var(--surface));
   color: var(--purple);
-  box-shadow: 0 10px 30px #7c38c915;
+  box-shadow: 0 10px 30px #38c9b315;
   border: 1px solid var(--border);
   transform: rotate(-7deg);
 }
@@ -138,7 +138,7 @@
 .assistant-suggestions button:hover {
   transform: translateY(-3px);
   border-color: var(--purple);
-  box-shadow: 0 8px 22px #7c38c90b;
+  box-shadow: 0 8px 22px #38c9b30b;
 }
 .assistant-suggestions svg {
   display: block;
@@ -305,14 +305,14 @@
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 24px;
-  box-shadow: 0 6px 28px #31104408;
+  box-shadow: 0 6px 28px #10443c08;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
 }
 .assistant-input-box:focus-within {
   border-color: var(--purple);
-  box-shadow: 0 0 0 3px #7c38c90d;
+  box-shadow: 0 0 0 3px #38c9b30d;
 }
 .assistant-input-box textarea {
   display: block;

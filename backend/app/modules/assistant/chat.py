@@ -13,6 +13,6 @@ def generate_answer(question: str, passages: list[dict], history=None, image_con
         return "Bạn có thể tiếp tục tra cứu bất cứ khi nào cần."
     if not passages:
         return "Chưa tìm thấy đoạn tài liệu phù hợp trong thư viện. Bạn hãy nêu tên bệnh hoặc dấu hiệu cụ thể hơn."
-    excerpts = [f"{p['disease_name']} [{i}]\n{p['content']}"
+    excerpts = [f"**{p['disease_name']}** [{i}]\n{p['content']}"
                 for i, p in enumerate(passages[:4], start=1)]
     return "Thông tin trích từ tài liệu trong thư viện:\n\n" + "\n\n".join(excerpts)

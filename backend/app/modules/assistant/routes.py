@@ -1,7 +1,7 @@
 """Knowledge HTTP endpoints."""
 
 import re
-from fastapi import APIRouter, Depends, Request, HTTPException
+from fastapi import APIRouter, Depends, Request, HTTPException, File, Form, UploadFile
 from app.modules.library.identifiers import find_record
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -9,7 +9,8 @@ from app.database.connection import get_db, Disease, DiseaseSymptom, MedicalDocu
 from app.database.models import DocumentVersion
 from app.core.security import rate_limit
 from app.modules.library.documents import serialize_document
-from app.modules.assistant.knowledge import extract_symptoms, retrieve
+import unicodedata
+from app.modules.assistant.knowledge import extract_symptoms, retrieve, has_accents
 from app.core.schemas import QuestionInput, ChatInput
 from app.modules.library.catalog import normalize
 from app.modules.assistant.chat import generate_answer
@@ -50,9 +51,12 @@ def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_d
         ).where(Disease.published == True)))
 
         def named_topics(value):
-            value = normalize(value)
+            # Gõ có dấu thì so có dấu (nấm da ≠ nám da); gõ không dấu thì so không dấu.
+            accented = has_accents(value)
+            fold = (lambda text: unicodedata.normalize("NFC", text).lower()) if accented else normalize
+            value = fold(value)
             return [t.id for t in published if any(
-                re.search(r"(?<!\w)" + re.escape(normalize(name)) + r"(?!\w)", value)
+                re.search(r"(?<!\w)" + re.escape(fold(name)) + r"(?!\w)", value)
                 for name in [t.name, t.english_name] if len(name) > 2
             )]
 
@@ -71,23 +75,20 @@ def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_d
                 if topic and topic.published and supports_photo(topic):
                     image_topics.append(topic.id)
         focus = current or image_topics or prior
-        medical = bool(focus or extract_symptoms(body.question)["symptoms"] or re.search(
-            r"\b(?:benh|suc khoe|trieu chung|bac si|dau|sot|thuoc|chan doan|dieu tri|"
-            r"dinh duong|y te|phong ngua|kham|ket qua anh)\b", normalize(body.question)
-        ))
         if body.image_context and followup_message(body.question) and not current and not image_topics and not body.allow_external_ai:
             return {"status": "insufficient_evidence", "passages": [],
                     "method": "image-context-unavailable",
                     "message": "Kết quả ảnh chưa có chủ đề bệnh lý được xác nhận trong thư viện.",
                     "reply": "Ảnh này chưa có kết quả đủ cơ sở để giải thích theo một bệnh cụ thể. Bạn có thể mô tả điều đang lo lắng; tôi sẽ giúp tìm hiểu thêm và gợi ý khi nào nên đi khám."}
-        if medical:
-            names = [t.name for t in published if t.id in focus]
-            query = " ".join(names + [body.question])[:300]
-            evidence = retrieve_answer(QuestionInput(question=query), request, db,
-                                       focus_ids=focus, allow_personal=True)
-            result.update(passages=evidence["passages"])
-            if evidence["passages"]:
-                result.update(status="supported", message="Có bài viết tham khảo trong thư viện.")
+        # Mọi câu không phải lời chào đều được tra trong thư viện; knowledge.retrieve có
+        # điều kiện chấp nhận chặt nên câu ngoài phạm vi không nhận đoạn trích lạc đề.
+        names = [t.name for t in published if t.id in focus]
+        query = " ".join(names + [body.question])[:300]
+        evidence = retrieve_answer(QuestionInput(question=query), request, db,
+                                   focus_ids=focus, allow_personal=True)
+        result.update(passages=evidence["passages"])
+        if evidence["passages"]:
+            result.update(status="supported", message="Có bài viết tham khảo trong thư viện.")
     result["reply"] = generate_answer(body.question, result["passages"], history, image_context)
     result["method"] = "bm25-extractive-v1"
     if not social and not result["passages"]:
@@ -99,6 +100,46 @@ def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_d
             except HTTPException as error:
                 result['fallback'] = {'status': 'unavailable', 'message': str(error.detail)}
     return result
+
+
+@router.post("/api/v1/chat/image")
+def chat_image(
+    request: Request,
+    file: UploadFile = File(...),
+    question: str = Form("Hãy mô tả ảnh này và những điểm cần lưu ý.", max_length=4000),
+    allow_external_ai: bool = Form(False),
+    db: Session = Depends(get_db),
+):
+    """Reuse image validation/inference; never save attachments or assign diagnostic labels."""
+    from app.modules.images.routes import analyze_image
+    rate_limit(request, "chat", 10)
+    question = question.strip() or "Hãy mô tả ảnh này và những điểm cần lưu ý."
+    result = analyze_image(request=request, file=file, image_type="clinical", crop=None,
+                           analysis_mode="ai", save_image=False, observations=None,
+                           allow_external_ai=allow_external_ai, question=question, db=db)
+    external = result.get("external_result") or {}
+    observation = external.get("reply") or result.get("observations") or result["message"]
+    ids = list(dict.fromkeys(str(item['disease_id']) for item in
+                            [*(result.get('candidates') or []), *(result.get('related_articles') or [])]))[:3]
+    context = {"observations": str(result.get('observations') or (result.get('group') or {}).get('name') or '')[:2000],
+               "explanation": observation[:3000], "disease_ids": ids,
+               "external": bool(external)}
+    passages = []
+    reply = observation
+    if ids and not external:
+        answer = chat_question(ChatInput(question=question, image_context=context, allow_external_ai=False), request, db)
+        passages = answer['passages']
+        if passages:
+            reply = observation + '\n\n' + answer['reply']
+    if external.get('source_reply'):
+        reply += '\n\n' + external['source_reply']
+    if result.get('fallback', {}).get('status') == 'unavailable':
+        reply += '\n\nHiện chưa thể hoàn tất phân tích bổ sung. Bạn có thể thử lại sau.'
+    return {"status": "supported" if passages else "insufficient_evidence", "method": "image-chat-v1",
+            "reply": reply, "message": "Thông tin tham khảo từ ảnh, chưa xác nhận chẩn đoán.",
+            "passages": passages, "image_context": context, "stored": False,
+            "external_sources": external.get('external_sources', []),
+            "search_suggestions_html": external.get('search_suggestions_html', '')}
 
 
 @router.post("/api/v1/nlp/parse")
@@ -168,11 +209,14 @@ def retrieve_answer(body, request, db, *, focus_ids=None, allow_personal=False):
                 "usage_note": doc.usage_note,
                 "disease_id": doc.disease_id,
                 "disease_name": disease.name,
+                "english_name": disease.english_name,
+                "aliases": disease.aliases or [],
                 "symptom_ids": symptoms_by_disease.get(disease.id, []),
             }
         )
     found = retrieve(body.question, corpus)
-    passages = [{k: v for k, v in entry.items() if k != "symptom_ids"} for entry in found]
+    passages = [{k: v for k, v in entry.items() if k not in {"symptom_ids", "aliases", "english_name"}}
+                for entry in found]
     return {
         "status": "supported" if passages else "insufficient_evidence",
         "method": "bm25-extractive-v1",

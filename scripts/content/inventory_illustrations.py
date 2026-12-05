@@ -37,10 +37,11 @@ def main():
         source = 'live_database'
     normalize = lambda value: ' '.join((value or '').lower().strip().split())
     covers = json.loads((ROOT / 'frontend/src/shared/data/diseaseCovers.json').read_text(encoding='utf-8'))
-    by_name = {normalize(name): cover for cover in covers for name in cover['names']}
+    by_id = {str(value): cover for cover in covers for value in cover.get('diseaseIds', [])}
+    by_name = {normalize(name): cover for cover in covers if not cover.get('diseaseIds') for name in cover['names']}
     counts = {}
     for row in rows:
-        cover = by_name.get(normalize(row['english_name'])) or by_name.get(normalize(row['name']))
+        cover = by_id.get(str(row['disease_id'])) or by_name.get(normalize(row['english_name'])) or by_name.get(normalize(row['name']))
         status = 'pending_new'
         if cover:
             status = 'completed' if cover['src'].startswith('/assets/library/illustrations/') else 'pending_replace'

@@ -3,6 +3,8 @@ import { ArrowRight, Eye, EyeOff, LockKeyhole, Sparkles } from 'lucide-react';
 import { api, setCsrf } from '../../../shared/api/api';
 import type { User } from '../../../shared/types/index';
 import { Modal } from '../../../shared/components/Modal';
+import { GoogleSignIn } from './GoogleSignIn';
+import './AuthModal.css';
 
 export function AuthModal({
   onClose,
@@ -63,8 +65,10 @@ export function AuthModal({
         </span>
       </div>
       <p className="muted">
-        Đăng nhập để lưu những điều bạn muốn tìm hiểu. Lịch sử luôn do bạn lựa chọn.
+        Bạn có thể tra cứu, hỏi đáp và phân tích ảnh mà không cần tài khoản. Đăng nhập khi muốn lưu
+        bài, lịch sử hoặc ảnh riêng.
       </p>
+      <GoogleSignIn onSuccess={onSuccess} onError={setError} />
       <form onSubmit={submit} className="auth-form">
         {error && (
           <div
@@ -148,6 +152,9 @@ export function AuthModal({
         }}
       >
         {register ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}
+      </button>
+      <button className="button secondary full auth-guest" onClick={onClose}>
+        Tiếp tục không đăng nhập
       </button>
     </Modal>
   );

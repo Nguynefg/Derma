@@ -479,11 +479,39 @@
 }
 
 /* Clearly explain abstentions without presenting an empty diagnosis result. */
-.image-inconclusive { border-left: 4px solid #8761bb; padding: clamp(20px, 3vw, 30px); }
-.image-inconclusive-heading { display: flex; align-items: center; gap: 14px; }
-.image-inconclusive-heading > svg { flex-shrink: 0; color: #7650a8; }
-.image-inconclusive h3 { margin: 6px 0 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; }
-.image-inconclusive p, .image-inconclusive li { line-height: 1.75; }
-.image-inconclusive-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.image-inconclusive-actions .button { min-height: 44px; }
-@media (max-width: 540px) { .image-inconclusive-actions .button { width: 100%; } }
+.image-inconclusive {
+  border-left: 4px solid #61bbad;
+  padding: clamp(20px, 3vw, 30px);
+}
+.image-inconclusive-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.image-inconclusive-heading > svg {
+  flex-shrink: 0;
+  color: #50a89b;
+}
+.image-inconclusive h3 {
+  margin: 6px 0 0;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.45;
+}
+.image-inconclusive p,
+.image-inconclusive li {
+  line-height: 1.75;
+}
+.image-inconclusive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.image-inconclusive-actions .button {
+  min-height: 44px;
+}
+@media (max-width: 540px) {
+  .image-inconclusive-actions .button {
+    width: 100%;
+  }
+}

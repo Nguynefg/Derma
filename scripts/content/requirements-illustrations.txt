@@ -1,0 +1,4 @@
+# Offline illustration utility only; not a website runtime dependency.
+openai
+pillow
+python-dotenv

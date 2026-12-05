@@ -224,7 +224,9 @@ export function AdminPage({
   );
   return (
     <>
-      <header className="admin-compact-heading"><h1>Quản lý nội dung</h1></header>
+      <header className="admin-compact-heading">
+        <h1>Quản lý nội dung</h1>
+      </header>
       {user?.role !== 'admin' ? (
         <div className="empty">
           <LockKeyhole size={35} />
@@ -280,7 +282,7 @@ export function AdminPage({
               <option value="">Mọi trạng thái</option>
               <option value="published">Đã xuất bản</option>
               <option value="draft">Bản nháp</option>
-              <option value="pending">Chưa biên soạn</option>
+              <option value="pending">Chờ duyệt / chưa biên soạn</option>
             </select>
             <select
               aria-label="Lọc nhóm bài"
@@ -325,9 +327,11 @@ export function AdminPage({
                         <span className={'state-badge ' + (!d.published ? 'draft' : '')}>
                           {d.review_status === 'pending'
                             ? 'Chưa biên soạn'
-                            : d.published
-                              ? 'Đã xuất bản'
-                              : 'Bản nháp'}
+                            : d.review_status === 'ai_proposed'
+                              ? 'AI đề xuất · Chờ duyệt'
+                              : d.published
+                                ? 'Đã xuất bản'
+                                : 'Bản nháp'}
                         </span>
                       </td>
                       <td>v{d.version}</td>

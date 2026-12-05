@@ -4,6 +4,10 @@ Website hỗ trợ tra cứu thông tin bệnh lý bằng tiếng Việt theo t�
 
 ## Chức năng chính
 
+Khách có thể tìm bệnh, tra cứu triệu chứng, hỏi đáp và phân tích ảnh không lưu mà không cần tài khoản.
+Chỉ yêu cầu đăng nhập khi lưu bài, lịch sử hoặc ảnh riêng; quản trị cần quyền admin.
+Đăng nhập bằng Google được bật sau khi cấu hình OAuth Client ID; xem [hướng dẫn](docs/google-sign-in.md).
+
 | Chức năng | Mô tả |
 |---|---|
 | **Thư viện bệnh lý** | Tìm kiếm theo tên tiếng Việt, tên tiếng Anh hoặc từ khóa; lọc theo chuyên khoa, nhóm chủ đề và dấu hiệu; phân trang và sắp xếp kết quả. |
@@ -14,13 +18,22 @@ Website hỗ trợ tra cứu thông tin bệnh lý bằng tiếng Việt theo t�
 
 ## Phân loại ảnh da liễu và hỏi đáp tài liệu
 
-### Phân loại ảnh bằng ResNet-18
+### Phân loại ảnh da liễu
 
-Dự án đã có mã nguồn chuẩn bị dữ liệu, huấn luyện, đánh giá và đóng gói mô hình ResNet-18 bằng PyTorch và Torchvision. Backend có nhánh hỗ trợ nạp mô hình và chạy suy luận trên máy chủ.
+Mô hình phân loại ảnh vào **23 nhóm** bệnh da (mỗi nhóm gồm nhiều bệnh), huấn luyện bằng PyTorch trên bộ ảnh DermNet.
+Luồng trên giao diện: người dùng tải ảnh và chọn vùng cần xem → backend kiểm tra và tiền xử lý ảnh → mô hình chấm điểm
+23 nhóm → hệ thống đối chiếu nhóm với bài viết trong SQL Server. Khi điểm chưa đủ ngưỡng tin cậy, hệ thống trả
+**Chưa đủ tin cậy** và vẫn hiện 3 nhóm có điểm cao nhất để tham khảo.
 
-Luồng mặc định trên giao diện: người dùng tải ảnh và chọn vùng cần xem → backend kiểm tra và tiền xử lý ảnh → ResNet-18 phân loại nhóm ảnh → hệ thống đối chiếu nhãn với bài viết trong SQL Server. Khi chưa đủ cơ sở, hệ thống cần trả trạng thái **Chưa xác định**.
+| Phiên bản | Kiến trúc | Đúng nhóm trên tập test | Đúng khi mô hình đủ tin cậy | Vị trí |
+|---|---|---|---|---|
+| v1 | ResNet-18 (chỉ học lớp cuối) | 34,6% | 64,2% | `backend/models/archive/folder-groups-v1/` |
+| v2 | ResNet-18 (học toàn bộ mạng) | 61,4% | 92,4% | `backend/models/archive/folder-groups-v2/` |
+| **v3 (đang dùng)** | ConvNeXt-Tiny (học toàn bộ mạng, EMA) | **71,2%** | **95,3%** | `backend/models/active/` |
 
-Mô hình phân loại theo **nhóm**. Giao diện gửi ảnh tới nhánh cục bộ. Cần cài model card và trọng số hợp lệ; nếu chưa có, hệ thống trả chưa xác định. Ngưỡng điểm không bảo đảm nhận ra mọi ảnh ngoài tập huấn luyện.
+Chi tiết chỉ số và cách đổi mô hình: [backend/models/README.md](backend/models/README.md).
+Cách huấn luyện lại: [research/README.md](research/README.md). Ngưỡng điểm không bảo đảm nhận ra mọi ảnh ngoài
+tập huấn luyện; kết quả chỉ để tham khảo.
 
 ### Hỏi đáp dựa trên tài liệu
 
@@ -43,12 +56,12 @@ Dữ liệu phân loại cung cấp tên và thông tin phân nhóm. Mức độ
 | Cơ sở dữ liệu | Microsoft SQL Server |
 | Kết nối và truy vấn dữ liệu | SQLAlchemy, pyodbc |
 | Kiểm tra và tiền xử lý ảnh | Pillow |
-| Huấn luyện và chạy mô hình ảnh | PyTorch, Torchvision, ResNet-18 |
+| Huấn luyện và chạy mô hình ảnh | PyTorch, Torchvision (ResNet-18, ConvNeXt-Tiny) |
 | Kiểm thử backend | pytest |
 
 ## Kiến trúc hệ thống
 
-Giao diện React gửi yêu cầu đến FastAPI. Backend sử dụng SQL Server để tra cứu bệnh lý, triệu chứng, tài liệu và quản lý tài khoản. Nhánh phân loại ảnh chạy ResNet-18 trên máy chủ và dùng dữ liệu thư viện để liên kết nhãn với bài viết phù hợp.
+Giao diện React gửi yêu cầu đến FastAPI. Backend sử dụng SQL Server để tra cứu bệnh lý, triệu chứng, tài liệu và quản lý tài khoản. Nhánh phân loại ảnh chạy mô hình CNN (hiện là ConvNeXt-Tiny) trên máy chủ và dùng dữ liệu thư viện để liên kết nhãn với bài viết phù hợp.
 
 ## Cấu trúc dự án
 
@@ -56,10 +69,10 @@ Giao diện React gửi yêu cầu đến FastAPI. Backend sử dụng SQL Serve
 |---|---|
 | `frontend/src/` | Mã nguồn giao diện và các trang theo chức năng |
 | `backend/app/` | API, nghiệp vụ, xác thực và truy cập cơ sở dữ liệu |
-| `backend/models/` | Vị trí lưu mô hình ảnh đã đóng gói |
+| `backend/models/` | Mô hình ảnh: `active/` là bản web đang dùng, `archive/` là bản cũ (xem README trong thư mục) |
 | `backend/requirements/` | Danh sách thư viện Python |
 | `backend/tests/` | Kiểm thử tự động |
-| `research/` | Chuẩn bị dữ liệu, huấn luyện và đánh giá mô hình |
+| `research/` | Chuẩn bị dữ liệu, huấn luyện, đánh giá và đóng gói mô hình ảnh (xem README trong thư mục) |
 | `scripts/` | Công cụ khởi động và xử lý dữ liệu |
 | `docs/` | Tài liệu kiến trúc, cơ sở dữ liệu và sơ đồ |
 
@@ -77,6 +90,33 @@ Giao diện React gửi yêu cầu đến FastAPI. Backend sử dụng SQL Serve
 Truy cập [http://127.0.0.1:8000](http://127.0.0.1:8000). Giữ terminal mở khi sử dụng website; nhấn `Ctrl + C` để dừng máy chủ.
 
 Thông tin đăng nhập cơ sở dữ liệu, ảnh riêng, dữ liệu huấn luyện và trọng số không có trong repository cần được quản lý riêng.
+
+Không có `backend/database.local.json` và `DATABASE_URL` thì backend dùng SQLite tại `backend/data/derma.db`, phù hợp để thử nhanh.
+
+Tạo tài khoản quản trị (chạy trong thư mục `backend`):
+
+```powershell
+..\.venv\Scripts\python.exe -m app.admin
+```
+
+## Chạy bằng Docker
+
+`compose.yaml` dùng **PostgreSQL** thay cho SQL Server để chạy nhanh trên mọi máy. Đặt `POSTGRES_PASSWORD` trong `.env`, sau đó:
+
+```bash
+docker compose up --build
+```
+
+## Kiểm thử
+
+Kiểm thử backend dùng SQLite tạm, không cần SQL Server:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements\dev.txt
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
+```
+
+GitHub Actions chạy cùng bộ kiểm thử và build giao diện mỗi lần push hoặc tạo pull request vào `main`.
 
 ## Kế hoạch thực hiện
 

@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "10720",
+    "name": "Cardiac complications of anaesthesia during labour or delivery",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. A clothed adult pregnant patient in a calm assessment room, a separate sculpted heart within an observation lens and anesthesia breathing circuit resting on a tray. No lesion, exact arrhythmia, delivery action or distressed fetus.",
+    "reference": "",
+    "source_filename": "exec-73aa8567-d26a-417a-a264-3e43283b2d8a.png",
+    "source_sha256": "6bd142a3f2901a25818adb65e916ae9c6997cfc2f587ea45615124aceff32503",
+    "asset": "disease-10720.webp"
+  },
+  {
+    "disease_id": "10524",
+    "name": "Cardiac complications of anaesthesia during pregnancy",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. A soft ivory pregnant adult torso silhouette behind a large coral heart teaching model, a lavender anesthesia mask and simple unlabelled monitoring wave alongside. No specific cardiac injury or failure, distinctive diagonal still life.",
+    "reference": "",
+    "source_filename": "exec-49417561-7154-47e6-8017-0a4bf661207e.png",
+    "source_sha256": "a814a6f89abe3d08655fce2ea5d1f228cd572831be4426e672ab8302790e4034",
+    "asset": "disease-10524.webp"
+  },
+  {
+    "disease_id": "10797",
+    "name": "Cardiac complications of anaesthesia during the puerperium",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. An adult postpartum mother fully clothed, a clinician observing a cardiac monitor with abstract non-numeric waves, small separate heart model in foreground and a folded blanket. No pregnancy belly, no acute emergency or specific complication.",
+    "reference": "",
+    "source_filename": "exec-f026663e-6cd2-41c6-a0d8-48a2f118d577.png",
+    "source_sha256": "6ee678290f55b732d7475b1d791a540ba3744a3d5d96af435d5f3c44e2f14d61",
+    "asset": "disease-10797.webp"
+  },
+  {
+    "disease_id": "7048",
+    "name": "Postprocedural right atrial complication",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. A simplified adult heart teaching model viewed from the front, a magnifying lens focuses on the anatomical RIGHT atrium located on viewer LEFT, with a soft coral outline. No clot, tear, rupture or specific failure. Clean unlabelled anatomical concept.",
+    "reference": "",
+    "source_filename": "exec-4cdb8824-3847-4f7c-bcca-2d5f4008f0ee.png",
+    "source_sha256": "1de65677c760cf2d041cd1ff9acd34462c97b4cd92a37dcb7287f828cdfddce8",
+    "asset": "disease-7048.webp"
+  },
+  {
+    "disease_id": "7051",
+    "name": "Postprocedural left atrial complication",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. An adult heart teaching model in a slightly rotated posterior teaching view, observation lens focuses on the LEFT atrial region with pulmonary vein connections indicated simply. No specific lesion or diagnosed complication, distinct clean educational composition.",
+    "reference": "",
+    "source_filename": "exec-2a897be9-c68d-43be-801e-4ab3b06147c1.png",
+    "source_sha256": "06c53d505c05d4b94cefe8e8fe5eb2f75f19653e7fe7dc2f0b008889bbcda874",
+    "asset": "disease-7051.webp"
+  },
+  {
+    "disease_id": "10480",
+    "name": "Other specified venous complications in pregnancy",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. A fully clothed pregnant adult seated beside an enlarged simplified venous branching model of the lower leg, soft coral observation halo only. No clot, exact vein lesion or treatment, calm clinical assessment. Wide balanced composition.",
+    "reference": "",
+    "source_filename": "exec-8af54e55-2c21-490f-b9e7-b6f8d5d13bce.png",
+    "source_sha256": "e01ca4840200853c5eae676c53bc8d0e9a247f00bc3f8b0727376352362d1a32",
+    "asset": "disease-10480.webp"
+  },
+  {
+    "disease_id": "10786",
+    "name": "Other specified venous complications in the puerperium",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. An adult postpartum mother seated comfortably in loose clothing, one lower leg visible beside a magnifying lens containing a simple venous network. No clot, diagnosis, open wound or alarm; supportive postnatal consultation.",
+    "reference": "",
+    "source_filename": "exec-e2f67a8c-212e-4c6f-a3dc-1f0b4334330b.png",
+    "source_sha256": "e5fc2d6c27401bbf09774f19ca214e0f970f0ad19ed8aa861e42b8228d45324e",
+    "asset": "disease-10786.webp"
+  },
+  {
+    "disease_id": "10473",
+    "name": "Venous complications in pregnancy",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. A stylized pregnant adult silhouette behind a close-up sculpted lower-leg vein network, a gentle observation lens and small clinical clipboard without writing. No specific complication or thrombosis, no treatment instruction. Pale lavender horizontal scene.",
+    "reference": "",
+    "source_filename": "exec-58f7e36e-2ec0-47e5-88be-b4e6035f7059.png",
+    "source_sha256": "1e66b1102f27e727ed04ac41c69b062bea259eacf265f3de27b0e58160f962c2",
+    "asset": "disease-10473.webp"
+  },
+  {
+    "disease_id": "10481",
+    "name": "Venous complications in pregnancy, unspecified",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. A simple adult maternity consultation focused on a clothed pregnant woman and a separate three-dimensional venous tube model under a magnifying lens. No assumed clot or named complication. Distinct overhead tabletop and patient-in-background composition.",
+    "reference": "",
+    "source_filename": "exec-37911aed-80c5-4130-8c9e-8f6c29b4a601.png",
+    "source_sha256": "5a4d5a0db6d393c92b1d10a67c28192c0a22319db8d7766fb6bea29457a75b04",
+    "asset": "disease-10481.webp"
+  },
+  {
+    "disease_id": "10781",
+    "name": "Venous complications in the puerperium",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. An adult mother resting after childbirth in a lavender chair, a separate translucent calf model with a few simple blue-violet veins in foreground. Skin intact, no exact lesion, no pregnancy belly, no invasive procedure. Dignified clean style.",
+    "reference": "",
+    "source_filename": "exec-06c94d81-7ccb-4a4e-9122-9a0f7e761cf5.png",
+    "source_sha256": "0bdccad8a45503ec0018f80d777f7059a962e494067f558fbb30800b2adb76f2",
+    "asset": "disease-10781.webp"
+  },
+  {
+    "disease_id": "10787",
+    "name": "Venous complications in the puerperium, unspecified",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. Close view of an adult postpartum patient's relaxed lower legs in neutral clinical setting, a clinician's observation lens nearby and faint venous branching motif behind. No visible diagnosed abnormality or clot, no treatment demonstration, minimal composition.",
+    "reference": "",
+    "source_filename": "exec-15f0e7da-5590-426c-b462-bd4fffcd008d.png",
+    "source_sha256": "bba3288950c71d7e21eb628c7c698915d0dedacc4082e28e678865f12231cb8e",
+    "asset": "disease-10787.webp"
+  },
+  {
+    "disease_id": "16089",
+    "name": "Pacemaker or implantable cardioverter defibrillator lead complication",
+    "prompt": "Create ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory and pale lavender, violet #7450b8 accents and restrained coral anatomy, soft clear lighting and generous margins. No text, letters, numerals, logos, watermark, gore, treatment instructions or diagnostic assertions. Not a clinical photograph. Broad or unspecified topics must not invent a specific complication. An isolated implantable cardiac device lead with a rounded electrode tip in the foreground, an observation lens enlarges the lead connector, a small heart silhouette in background. No sparks, rupture or invented type of failure, no exact manufacturer. Broad lead assessment concept.",
+    "reference": "",
+    "source_filename": "exec-1ab493ef-d180-479c-b9b6-67f104ee9b25.png",
+    "source_sha256": "aabfc1e196ad3b1c241f8237e4584c5fe04a32e5d091b5107907465b8e2b7bf8",
+    "asset": "disease-16089.webp"
+  }
+]

@@ -63,7 +63,7 @@ def main():
                'live_sql_modified': False, 'clinical_validation': False,
                'verification_report': str(output / 'verification.json')}
     (folders[0] / 'combined-summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), 'utf-8')
-    labels = {'summary': 'Tóm tắt', 'details': 'Tổng quan', 'risk_factors': 'Nguyên nhân và yếu tố liên quan', 'prevention': 'Phòng ngừa và chăm sóc'}
+    labels = {'summary': 'Tóm tắt', 'details': 'Tổng quan', 'risk_factors': 'Nguyên nhân và yếu tố liên quan', 'prevention': 'Phòng ngừa và cham sóc'}
     lines = ['# Nội dung bổ sung tổng hợp', '',
              f"{len(combined)} mục, {len(after)} trường đã chuẩn bị. Tăng {len(after - before)} trường so với gói trước. Chưa xác nhận ghi vào SQL Server; chưa thẩm định lâm sàng.", '',
              'Nguồn: MedlinePlus, National Library of Medicine; NCI Thesaurus, National Cancer Institute. Phần NCI được chuyển ngữ theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), không phải nguyên văn do NCI công bố.', '']

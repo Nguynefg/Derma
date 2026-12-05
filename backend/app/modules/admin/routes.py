@@ -57,7 +57,7 @@ def accounts(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
 def edit_account(
     user_id: int, body: AccountEdit, db: Session = Depends(get_db), admin: User = Depends(get_admin)
 ):
-    row = db.get(User, user_id)
+    row = find_record(db, User, str(user_id))
     if not row:
         raise HTTPException(404, "Không tìm thấy tài khoản.")
     if not body.name.strip():
@@ -115,7 +115,8 @@ def admin_library(
         query = query.where(~Disease.id.in_([v["id"] for v in links.values()]))
     total_all = db.scalar(select(func.count()).select_from(query.subquery()))
     if status == "pending":
-        query = query.where(imported, MedicalDocument.id.is_(None))
+        query = query.where(or_(and_(imported, MedicalDocument.id.is_(None)),
+                                Disease.review_status == 'ai_proposed'))
     elif status:
         published = status == "published"
         query = query.where(
@@ -361,7 +362,8 @@ def admin_documents_page(
 def document_versions(
     document_id: str, db: Session = Depends(get_db), admin: User = Depends(get_admin)
 ):
-    if not find_record(db, MedicalDocument, document_id):
+    document = find_record(db, MedicalDocument, document_id)
+    if not document:
         raise HTTPException(404, "Không tìm thấy tài liệu.")
     return [
         {
@@ -379,7 +381,7 @@ def document_versions(
         }
         for v in db.scalars(
             select(DocumentVersion)
-            .where(DocumentVersion.document_id == document_id)
+            .where(DocumentVersion.document_id == document.id)
             .order_by(DocumentVersion.version.desc())
         )
     ]

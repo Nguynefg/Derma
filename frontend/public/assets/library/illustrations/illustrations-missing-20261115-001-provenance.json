@@ -1,0 +1,56 @@
+[
+  {
+    "disease_id": "10127",
+    "name": "Aminoaciduria",
+    "prompt": "Create ONE landscape 16:9 educational health-library card illustration. Cohesive premium soft sculpted-paper / gentle 3D editorial style: pale lavender and warm white background, violet #7450b8 accents, muted coral anatomy, subtle shadows. Generous crop-safe margins, clear one-topic composition. No text, labels, numbers, brand, logo, watermark, panel grid or clinical photograph. Conceptual educational artwork, not diagnostic evidence, no gore. A stylized kidney cutaway on the left with a simple curved renal tubule extending toward a small clear urine sample vessel. Several abstract bead-like amino-acid symbols drift into the vessel. Concept of amino acids in urine, not a precise molecule or assay. No protein clumps, no lab values, no severity claims.",
+    "reference": "https://medlineplus.gov/ency/article/003366.htm",
+    "source_filename": "exec-38101b30-ace6-45ec-8546-fb5852c82570.png",
+    "source_sha256": "1e942da8f463e1173dac2a6c12bb534f3a79da76f3f39ef8ae3aa8f74e77110e",
+    "asset": "disease-10127.webp"
+  },
+  {
+    "disease_id": "3416",
+    "name": "Argininosuccinic aciduria",
+    "prompt": "Create ONE landscape 16:9 educational health-library card illustration. Cohesive premium soft sculpted-paper / gentle 3D editorial style: pale lavender and warm white background, violet #7450b8 accents, muted coral anatomy, subtle shadows. Generous crop-safe margins, clear one-topic composition. No text, labels, numbers, brand, logo, watermark, panel grid or clinical photograph. Conceptual educational artwork, not diagnostic evidence, no gore. A sculpted coral liver in the center with a subtle incomplete circular chain of unlabelled metabolic nodes beside it and a small DNA ribbon in the background. Concept of an inherited urea-cycle metabolic disorder. Do not depict an exact molecular pathway, do not use the kidney as the dominant organ, no patient or symptom severity claim.",
+    "reference": "https://medlineplus.gov/genetics/condition/argininosuccinic-aciduria/",
+    "source_filename": "exec-cd4f9e77-a806-4eab-a27b-c8c9b72d6529.png",
+    "source_sha256": "9ef78868695d1ed8b5468d5a9d78caf17007419d09e8793fe15f022dc73e8088",
+    "asset": "disease-3416.webp"
+  },
+  {
+    "disease_id": "3401",
+    "name": "Urocanic aciduria",
+    "prompt": "Create ONE landscape 16:9 educational health-library card illustration. Cohesive premium soft sculpted-paper / gentle 3D editorial style: pale lavender and warm white background, violet #7450b8 accents, muted coral anatomy, subtle shadows. Generous crop-safe margins, clear one-topic composition. No text, labels, numbers, brand, logo, watermark, panel grid or clinical photograph. Conceptual educational artwork, not diagnostic evidence, no gore. A translucent small laboratory urine vessel on the left and a flowing arc of abstract small metabolite beads on the right; a subtle DNA ribbon rises behind the arc. Concept of an inherited metabolic condition detected through urinary metabolites. No exact chemical structures, no labelled pathway, no brain damage imagery, not a diagnostic diagram.",
+    "reference": "https://www.uniprot.org/diseases/DI-02405",
+    "source_filename": "exec-7f2bbac4-aaa1-435f-bba2-f07ee52448e2.png",
+    "source_sha256": "411547caa195537210d59b5a8bd787f3f1b43f97287c2424eb876801985de39e",
+    "asset": "disease-3401.webp"
+  },
+  {
+    "disease_id": "7422",
+    "name": "Wandering rash of the mouth",
+    "prompt": "Create ONE landscape 16:9 educational health-library card illustration. Cohesive premium soft sculpted-paper / gentle 3D editorial style: pale lavender and warm white background, violet #7450b8 accents, muted coral anatomy, subtle shadows. Generous crop-safe margins, clear one-topic composition. No text, labels, numbers, brand, logo, watermark, panel grid or clinical photograph. Conceptual educational artwork, not diagnostic evidence, no gore. A clean non-graphic conceptual close view of an adult mouth with tongue extended. The upper tongue surface has a few smooth irregular map-like red areas with delicate pale winding borders. Simple anatomical illustration, no dental instruments, no fungal coating, no blood or ulcers. Soft sculpted-paper style, not a photo.",
+    "reference": "https://www.ncbi.nlm.nih.gov/medgen/6619",
+    "source_filename": "exec-57b3b11d-0e8c-42bb-896a-299a1c1ec323.png",
+    "source_sha256": "03a1f7d92fcb1f3082e0e8c874411db7c9f475072792c9fd1543fad401953ce1",
+    "asset": "disease-7422.webp"
+  },
+  {
+    "disease_id": "86",
+    "name": "Morbilliform drug reaction",
+    "prompt": "Create ONE landscape 16:9 educational health-library card illustration. Cohesive premium soft sculpted-paper / gentle 3D editorial style: pale lavender and warm white background, violet #7450b8 accents, muted coral anatomy, subtle shadows. Generous crop-safe margins, clear one-topic composition. No text, labels, numbers, brand, logo, watermark, panel grid or clinical photograph. Conceptual educational artwork, not diagnostic evidence, no gore. A dignified stylized adult torso with a neutral simple garment exposing a limited upper arm and neck area. Numerous small pink-red macules and tiny papules form a scattered fine rash. An unbranded medicine blister sits separately in the corner as a possible trigger symbol. No target lesions, no blisters, no severe skin peeling, not a clinical diagnostic photo.",
+    "reference": "https://dermnetnz.org/topics/morbilliform-drug-reaction",
+    "source_filename": "exec-0a4e70d0-d5b5-40d1-a222-f7a7fc7a411c.png",
+    "source_sha256": "218cb977c0a9f2deb2b88a563bded8ee3fb759f22fbf2041ecb6c16ed1945495",
+    "asset": "disease-86.webp"
+  },
+  {
+    "disease_id": "8981",
+    "name": "Traumatic purpura",
+    "prompt": "Create ONE landscape 16:9 educational health-library card illustration. Cohesive premium soft sculpted-paper / gentle 3D editorial style: pale lavender and warm white background, violet #7450b8 accents, muted coral anatomy, subtle shadows. Generous crop-safe margins, clear one-topic composition. No text, labels, numbers, brand, logo, watermark, panel grid or clinical photograph. Conceptual educational artwork, not diagnostic evidence, no gore. A clean conceptual adult shin and lower leg with a localized irregular purple bruise over intact skin; a small rounded furniture corner appears nearby to suggest minor impact. No open wound, no blood outside skin, no fracture, no injury severity claim. Distinct simple composition, soft lavender background.",
+    "reference": "https://medlineplus.gov/bruises.html",
+    "source_filename": "exec-6ce8810b-ce22-4eb6-bfe6-19def6addbd9.png",
+    "source_sha256": "7fa820d81a6c24d30d7f27ef8f683c19f6bb63642b6692ceff71c567331ba7d1",
+    "asset": "disease-8981.webp"
+  }
+]

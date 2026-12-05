@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "9800",
+    "name": "Leukoplakia of vagina",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Fully clothed adult woman speaking privately to a gynecologist at a consultation desk, blank folder, no examination, no intimate anatomy or nudity.",
+    "reference": "",
+    "source_filename": "exec-2e6ee9fc-7200-45b0-8e82-a612eee33885.png",
+    "source_sha256": "90bc506922ae1d0d71470142322462e899b434271530baa3e398c622bf9ea45b",
+    "asset": "disease-9800.webp"
+  },
+  {
+    "disease_id": "5359",
+    "name": "Spastic cerebral palsy, unspecified",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Fully clothed child and caregiver listening to a rehabilitation clinician beside a supportive chair. No implied exact severity. Overhead three-quarter view.",
+    "reference": "",
+    "source_filename": "exec-ed104cdd-01b3-4c6e-9033-421c21afa5e2.png",
+    "source_sha256": "ecca472f13e8e3a49eac288d85d97850ce0a52ed2627fb9ee7952bfee44db917",
+    "asset": "disease-5359.webp"
+  },
+  {
+    "disease_id": "5363",
+    "name": "Other specified cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Inclusive pediatric neurological consultation, fully clothed child seated with parent near a small brain teaching model. No claimed exact subtype. Wide balanced scene.",
+    "reference": "",
+    "source_filename": "exec-b7d2e38d-2a31-49c0-af4b-4308fb90bd51.png",
+    "source_sha256": "c8e120d213e1edbad3adcfa65360cf6e5256cbda8d0037d5b473650978b3c698",
+    "asset": "disease-5363.webp"
+  },
+  {
+    "disease_id": "5352",
+    "name": "Spastic cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Respectful fully clothed child seated in supportive chair talking to therapist and caregiver, clinician demonstrating a relaxed hand gesture, no forced manipulation.",
+    "reference": "",
+    "source_filename": "exec-9eb3c56e-39b0-4869-9189-d9cb831a2b1c.png",
+    "source_sha256": "9d23d1a6ef4c4050870e836ad63e83d779fee8c7b6dd421ffae7d2343386dcec",
+    "asset": "disease-5352.webp"
+  },
+  {
+    "disease_id": "5358",
+    "name": "Other specified spastic cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Fully clothed adolescent and caregiver discussing a rehabilitation plan with a clinician in a bright accessible room. No inferred severity or specific movement diagnosis. Distinct side angle.",
+    "reference": "",
+    "source_filename": "exec-21016a78-2637-4500-8a06-34655b7224f5.png",
+    "source_sha256": "0e37eec9b969a520f45c2624face44ba6ec1677aedf8c2f0c65f80c0d6653c60",
+    "asset": "disease-5358.webp"
+  },
+  {
+    "disease_id": "5356",
+    "name": "Spastic diplegic cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Fully clothed child comfortably using a supportive walking frame with caregiver and physiotherapist nearby, stationary assessment, no forced exercise, no distress.",
+    "reference": "",
+    "source_filename": "exec-3c629cbc-2201-4545-8c5f-2bd53335272f.png",
+    "source_sha256": "d09dfb68b9542f14a5e5d4783fe7de5e7918e17f371c24f8c622017210db70fb",
+    "asset": "disease-5356.webp"
+  },
+  {
+    "disease_id": "5355",
+    "name": "Spastic quadriplegic cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Dignified fully clothed child comfortably seated in supportive wheelchair with head support, caregiver and therapist conversing at eye level, no procedures or distress.",
+    "reference": "",
+    "source_filename": "exec-1706441e-14df-455d-a675-0e652c41e8fb.png",
+    "source_sha256": "b28ad90bfdeec1183a1bb81501040fee6215adac71cfa2bc28aaa9ba5b9a32d7",
+    "asset": "disease-5355.webp"
+  },
+  {
+    "disease_id": "5360",
+    "name": "Dyskinetic cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Fully clothed child and parent at a rehabilitation consultation, clinician holding a plain movement-assessment clipboard. No stigmatizing exaggerated movements. Soft asymmetric composition.",
+    "reference": "",
+    "source_filename": "exec-ccb39780-5dc2-4d71-9309-3cb6417fc7b7.png",
+    "source_sha256": "e30fca2993a8b2b6ea28be7ef445be3261dc67de040a7c621a3d2e63043e78b2",
+    "asset": "disease-5360.webp"
+  },
+  {
+    "disease_id": "5361",
+    "name": "Ataxic cerebral palsy",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Respectful pediatric coordination assessment, fully clothed child seated at a table reaching toward a large soft ball, caregiver and therapist nearby. No fall or forced exercise.",
+    "reference": "",
+    "source_filename": "exec-cdeb9e73-52e9-4a8d-af2f-ac01e95c35d6.png",
+    "source_sha256": "4dac58a58c8b7acfa74b8de06ef57690684aae0c94af537a9d6b405335e51a7a",
+    "asset": "disease-5361.webp"
+  },
+  {
+    "disease_id": "5364",
+    "name": "Cerebral palsy, unspecified",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. General pediatric neurological care scene, fully clothed child with caregiver and clinician, a simple brain teaching model on desk. No exact subtype or severity implied.",
+    "reference": "",
+    "source_filename": "exec-507d7424-94cb-46cf-9345-06985848dacc.png",
+    "source_sha256": "5bc08ccc94953f2fa81a1086d75134a29d54a030fba857534be1efaebca1610a",
+    "asset": "disease-5364.webp"
+  },
+  {
+    "disease_id": "6208",
+    "name": "Aniseikonia",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. Conceptual optometry illustration: two separate eye teaching models project differently sized versions of the same simple coral circle onto separate translucent panels. No writing or exact diagnostic numbers. Clear optical scale mismatch concept.",
+    "reference": "",
+    "source_filename": "exec-e6105816-81d9-4ada-a0ab-57da32f3883a.png",
+    "source_sha256": "ebe36d4850b02d1f3cda8fc09baa4d031cbea4bb1c31996c5c237c68004de7f0",
+    "asset": "disease-6208.webp"
+  },
+  {
+    "disease_id": "5419",
+    "name": "Congenital agenesis of arachnoid villi",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration, premium sculpted paper gentle 3D editorial, ivory pale lavender, violet #7450b8 and muted coral, soft light, safe margins. No text, letters, numbers, logo, watermark, gore, clinical photograph or treatment instructions. General conceptual neurology teaching still life: stylized brain and meningeal layers with fluid-like translucent blue ribbons, observation lens, no specific claimed malformed anatomy or procedure.",
+    "reference": "",
+    "source_filename": "exec-6108bced-369e-47a6-8893-9d8c7e505f30.png",
+    "source_sha256": "adcd9d8bc3ce9172da91faf0396c8861ff61ec3a670d61261f326ba68d0981b6",
+    "asset": "disease-5419.webp"
+  }
+]

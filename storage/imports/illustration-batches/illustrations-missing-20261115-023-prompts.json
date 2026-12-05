@@ -1,0 +1,74 @@
+[
+  {
+    "disease_id": "12359",
+    "name": "Split foot",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A non-graphic congenital foot anatomical teaching model on an ivory pedestal, a central cleft in the forefoot represented simply, clinician's observation lens nearby. No traumatic amputation, wound, blood, exact digit count or named syndrome. Calm orthopedic education.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12323",
+    "name": "Talipes equinovarus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A small congenital clubfoot teaching model on a clinical stand, foot gently turned inward and downward relative to lower leg, an observation lens focuses on alignment. No actual infant, manipulation, severe twisting, casting or treatment instruction.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12335",
+    "name": "Congenital pes cavus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A foot teaching model in side profile with an elevated medial arch, small separate sole contact contour below it and an observation lens. No actual child, exact diagnostic angle, extreme deformation, surgery or treatment.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12332",
+    "name": "Talipes calcaneovalgus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A clinician studying a small heel and ankle anatomical teaching model under an observation lamp. Conceptual congenital heel-position assessment, no full limb, exact angle diagram, actual child, severe deformity or correction procedure.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12324",
+    "name": "Talipes calcaneovarus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A freestanding ankle and heel teaching model on an ivory table with a close observation lens focused on the heel and blank assessment clipboard. Broad congenital heel-alignment assessment, no full-limb direction diagram, severe phenotype, actual infant or treatment.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12331",
+    "name": "Metatarsus valgus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A foot teaching model viewed from above, observation lens focuses on the metatarsal region and a soft coral contour marks the forefoot. Conceptual forefoot alignment assessment without an exact angle diagram, no actual child, fracture or treatment.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12325",
+    "name": "Metatarsus varus",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A small foot teaching model seen from an oblique overhead angle, a translucent metatarsal overlay and observation lamp highlight the forefoot. Broad alignment assessment, no exact directional diagram, actual infant, severe deformity or correction.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12349",
+    "name": "Split hand",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A non-graphic congenital hand anatomical teaching model on an ivory pedestal with a simplified central cleft, a clinician observing nearby. No traumatic amputation, blood, wound, exact finger count or named syndrome, dignified orthopedic educational still life.",
+    "reference": ""
+  },
+  {
+    "disease_id": "16129",
+    "name": "Immersion hand or foot",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. An adult foot and relaxed hand teaching model beside a folded towel and shallow plain basin, skin intact with subtle pale wrinkled surface texture, a small cool lavender observation halo. No open injury, frostbite necrosis, severe swelling, treatment or exact cause claim.",
+    "reference": ""
+  },
+  {
+    "disease_id": "10138",
+    "name": "Contracted urinary bladder",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A simplified adult urinary bladder teaching model smaller and compact beneath two smooth ureter tubes, a magnifying lens focuses on the bladder wall contour. No tumor, obstruction, exact cause, surgery or diagnostic measurement. Internal anatomy model only, no external genitals.",
+    "reference": ""
+  },
+  {
+    "disease_id": "12101",
+    "name": "Megacystis-megaureter",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A simplified adult urinary tract teaching model with an enlarged rounded bladder and broader ureter tubes, small kidney silhouettes above, an observation lens beside it. No exact measurement, fetus, cause, obstruction, treatment or diagnosis claim. Internal anatomy only.",
+    "reference": ""
+  },
+  {
+    "disease_id": "10232",
+    "name": "Overactive bladder",
+    "prompt": "ONE distinct 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomical teaching models, soft light and safe margins. No writing, numerals, letters, watermark, logo, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Dignified non-stigmatizing depiction, no actual malformed child. A simple adult bladder teaching model within a faint pelvic silhouette, gentle curved pulse-like lines around its muscle wall suggest activity, a clinical observation lens nearby. No leakage depiction, humiliation, medication, dose, exact cause or treatment. Internal nonsexual anatomy only.",
+    "reference": ""
+  }
+]

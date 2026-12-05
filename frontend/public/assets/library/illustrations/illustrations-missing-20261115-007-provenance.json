@@ -1,0 +1,111 @@
+[
+  {
+    "disease_id": "10833",
+    "name": "Complications predominantly related to the puerperium, unspecified",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. Fully clothed adult mother resting in a chair after childbirth, a closed bassinet and nurse assessment clipboard beside her, subtle soft coral circular highlight around the maternal torso suggests follow-up. No specific illness, no baby in distress, no bleeding, no pregnancy belly.",
+    "reference": "",
+    "source_filename": "exec-d195b61a-77ac-4f5e-b8ee-16e48daf837b.png",
+    "source_sha256": "510ae9123c9a783564566f2b96a5c5f2fbafb8a5924552a38202a15b8606e379",
+    "asset": "disease-10833.webp"
+  },
+  {
+    "disease_id": "3135",
+    "name": "Other specified acute complications of diabetes mellitus",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. A glucose meter without numbers, a blood drop in a glass-like observation lens and a faint adult torso silhouette with pancreas highlighted. A restrained coral halo suggests acute assessment, no invented subtype, no insulin treatment demonstration or claimed emergency threshold.",
+    "reference": "",
+    "source_filename": "illustration-3135.png",
+    "source_sha256": "2facac9fa992d234c56480901fac8b99bedd755db682726a008866577e6c0cf6",
+    "asset": "disease-3135.webp"
+  },
+  {
+    "disease_id": "377",
+    "name": "Complications of leprosy",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. A clinical educational illustration of an adult hand and forearm with an enlarged simplified superficial nerve running beside it, small neutral skin patches, no deformity, ulcer or fingers missing. Observation lens connects nerve and skin concepts without specifying a complication or stigma.",
+    "reference": "",
+    "source_filename": "exec-85c9c70c-0478-4d6c-ad64-9d1b9accfd70.png",
+    "source_sha256": "59e66f386debc4a52e5a9df79c97b78e3f3ca8c6229d5e8c09b5a5f2738aea9f",
+    "asset": "disease-377.webp"
+  },
+  {
+    "disease_id": "16106",
+    "name": "Complications of other reattached body part",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. An abstract adult reconstructive-surgery assessment: a smooth sculpted tissue flap model with a healed pale seam and small surrounding blood vessel shapes under magnification, no open surgery, detached parts, gore or diagnosis. Broad anatomical topic, not a specific reattached organ.",
+    "reference": "",
+    "source_filename": "illustration-16106.png",
+    "source_sha256": "ef703b9be658937a9384a6c0ec134d2d08dd3c1694bec81a58d040cca06a76a4",
+    "asset": "disease-16106.webp"
+  },
+  {
+    "disease_id": "16105",
+    "name": "Complications of reattached lower extremity",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. An adult lower leg and foot in a neutral clinical teaching pose, a thin healed seam across the calf and a circular inset of simple blood vessels beside it. Soft coral observation halo around the seam, no open wound, gore, amputation scene or named complication.",
+    "reference": "",
+    "source_filename": "illustration-16105.png",
+    "source_sha256": "89602f573a6b4a83e9cd719577323e1b6a287d3145e364fd74aad692c87740e6",
+    "asset": "disease-16105.webp"
+  },
+  {
+    "disease_id": "16104",
+    "name": "Complications of reattached upper extremity",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. An adult forearm and relaxed open hand supported on an ivory cushion, a thin healed seam near wrist and a magnifying lens with simple nerve and vessel shapes. No open wound, severed limb, gore or specific diagnosed complication. Distinct diagonal viewpoint.",
+    "reference": "",
+    "source_filename": "illustration-16104.png",
+    "source_sha256": "406e62e6d23482beef7208663e04a8e66cf72319ea99d30745598bfd677b8756",
+    "asset": "disease-16104.webp"
+  },
+  {
+    "disease_id": "10717",
+    "name": "Complications of anaesthesia during labour or delivery",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. Fully clothed adult pregnant patient's side profile resting in a maternity chair, a neutral anesthesia mask and monitoring screen placed separately in foreground. Calm clinician assessment, no mask forced on face, no specific adverse event or actual delivery.",
+    "reference": "",
+    "source_filename": "exec-a9c8e97b-4f32-4792-a0d7-db535b52ceca.png",
+    "source_sha256": "6f2a9836022d2b08c8f8ec8034a09435c1e62b6a83e54fd4f8b2a7dad8839c3e",
+    "asset": "disease-10717.webp"
+  },
+  {
+    "disease_id": "10522",
+    "name": "Complications of anaesthesia during pregnancy",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. A clothed adult pregnant torso silhouette with a translucent lavender medical monitoring shield, a simple anesthetic breathing circuit and observation lens alongside it. No fetal abnormality, no invasive procedure, no specific complication. Minimal conceptual still life.",
+    "reference": "",
+    "source_filename": "illustration-10522.png",
+    "source_sha256": "850787d67e0e8ccb73f9ffd8f1f47efa97f4eb4e01ee54abc397172ec73703c6",
+    "asset": "disease-10522.webp"
+  },
+  {
+    "disease_id": "10535",
+    "name": "Complications of anaesthesia during pregnancy, unspecified",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. A reassuring maternity consultation scene: adult pregnant patient in a loose ivory gown speaking to an anesthetist, small unlabelled monitoring device in background. No specific pathology, no procedure, no drug or dose labels, no distress. Oblique spacious composition.",
+    "reference": "",
+    "source_filename": "illustration-10535.png",
+    "source_sha256": "277c62dd26556e3268e6db0b77550f0d7699229626dbdd895631387dc070d2d1",
+    "asset": "disease-10535.webp"
+  },
+  {
+    "disease_id": "10795",
+    "name": "Complications of anaesthesia during the puerperium",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. An adult postpartum patient fully covered by a blanket seated in a recovery chair, clinician checking a neutral monitoring device, anesthesia equipment softly blurred in foreground. No pregnant abdomen, specific complication, invasive procedure or visible baby.",
+    "reference": "",
+    "source_filename": "illustration-10795.png",
+    "source_sha256": "d402d025f56505c7ba522d6a03d0654f4ae2b267cc777521166ade4e4d947366",
+    "asset": "disease-10795.webp"
+  },
+  {
+    "disease_id": "10808",
+    "name": "Complications of anaesthesia during the puerperium, unspecified",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. Conceptual adult postpartum recovery scene from above: relaxed adult hand on blanket, a soft lavender blood-pressure cuff nearby and anesthesia mask resting separately on a tray. No numbers, no diagnosis, no treatment demonstration or distress. Spacious calm design.",
+    "reference": "",
+    "source_filename": "exec-b7267e90-e89c-4d87-a33c-c11e1ee65e3d.png",
+    "source_sha256": "aab5b933a2c3159862b425623d0a39cbda1768264d24125d62ac14352ee20ded",
+    "asset": "disease-10808.webp"
+  },
+  {
+    "disease_id": "12850",
+    "name": "Number anomalies of chromosome Y, unspecified",
+    "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. A conceptual genetics composition focused on several SMALL short chromosome forms with unequal short arms, beside one larger comparison chromosome, under a clinical microscope lens. A separate small coral chromosome is offset, suggesting number variation. Do not arrange a karyotype or show an exact syndrome. Avoid alphabet-letter-shaped X figures as the focal subject. No words.",
+    "reference": "https://www.genome.gov/about-genomics/fact-sheets/Chromosome-Abnormalities-Fact-Sheet",
+    "source_filename": "exec-92d65e28-bf43-4c85-9f78-32a44a3ba762.png",
+    "source_sha256": "cc7d5e226a92ad24affe596ba00e4495065bef4add6753311168633e405b8229",
+    "asset": "disease-12850-v2.webp",
+    "replaced_after_visual_review": true
+  }
+]

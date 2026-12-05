@@ -1,42 +1,88 @@
 import { useState } from 'react';
-import { ImageOff } from 'lucide-react';
-import covers from '../data/diseaseCovers.json';
+import covers from '../data/diseaseCoverIndex.json';
+import credits from '../data/diseasePhotoCredits.json';
 
 const normalize = (value: string) => value.trim().toLocaleLowerCase('en').replace(/\s+/g, ' ');
-const coverByName = new Map(
-  covers.flatMap((cover) => cover.names.map((name) => [normalize(name), cover] as const)),
+const overrides: Record<string, string> = covers.overrides;
+const coverById = new Map(
+  covers.diseaseIds.map((id) => [
+    id,
+    {
+      src: overrides[id] ?? `/assets/library/illustrations/disease-${id}.webp`,
+    },
+  ]),
 );
-export function findDiseaseCover(englishName?: string, name?: string) {
-  return (englishName ? coverByName.get(normalize(englishName)) : undefined)
-    ?? (name ? coverByName.get(normalize(name)) : undefined);
+const coverByName = new Map(
+  covers.legacy.flatMap((cover) => cover.names.map((name) => [normalize(name), cover] as const)),
+);
+export function findDiseaseCover(englishName?: string, name?: string, diseaseId?: string) {
+  return (
+    (diseaseId ? coverById.get(String(diseaseId)) : undefined) ??
+    (englishName ? coverByName.get(normalize(englishName)) : undefined) ??
+    (name ? coverByName.get(normalize(name)) : undefined)
+  );
 }
 
-export function DiseaseCover({ name, englishName }: { name: string; englishName?: string }) {
-  const cover = findDiseaseCover(englishName, name);
+export function DiseaseCover({
+  name,
+  englishName,
+  diseaseId,
+}: {
+  name: string;
+  englishName?: string;
+  diseaseId?: string;
+}) {
+  const cover = findDiseaseCover(englishName, name, diseaseId);
   const [failedSource, setFailedSource] = useState('');
-  if (!cover || failedSource === cover.src)
-    return (
-      <div
-        className="disease-cover-placeholder"
-        role="img"
-        aria-label={`${name}: chưa có ảnh riêng`}
-      >
-        <ImageOff size={30} aria-hidden="true" />
-        <span>Chưa có ảnh riêng</span>
-        <small>{name}</small>
-      </div>
-    );
+  // Shared specialty artwork is navigation decoration, never a disease-specific image.
+  if (!cover || cover.src.includes('/illustrations/groups/') || failedSource === cover.src)
+    return null;
+  const illustration = cover.src.startsWith('/assets/library/illustrations/');
+  const credit = illustration
+    ? undefined
+    : credits.find((item) =>
+        item.names.some(
+          (value) =>
+            normalize(value) === normalize(englishName || '') ||
+            normalize(value) === normalize(name),
+        ),
+      );
   return (
-    <div className="disease-cover">
+    <figure className="disease-cover disease-detail-figure">
       <img
         src={cover.src}
-        alt={cover.src.startsWith('/assets/library/illustrations/') ? `${name} — minh họa` : name}
+        alt={illustration ? `${name} — minh họa khái niệm` : name}
         loading="lazy"
         decoding="async"
         width={960}
         height={540}
         onError={() => setFailedSource(cover.src)}
       />
-    </div>
+      <figcaption>
+        <span>
+          {illustration
+            ? 'Minh họa khái niệm bằng AI, không phải ảnh lâm sàng.'
+            : `Ảnh tham khảo: ${name}.`}
+        </span>
+        {credit && (
+          <span>
+            {credit.creator}
+            {' · '}
+            <a href={credit.sourceUrl} target="_blank" rel="noreferrer">
+              Nguồn ảnh
+            </a>
+            {credit.license && (
+              <>
+                {' '}
+                ·{' '}
+                <a href={credit.licenseUrl || credit.sourceUrl} target="_blank" rel="noreferrer">
+                  {credit.license}
+                </a>
+              </>
+            )}
+          </span>
+        )}
+      </figcaption>
+    </figure>
   );
 }

@@ -1,4 +1,3 @@
-import { DiseaseCover } from '../../../shared/components/DiseaseCover';
 import { ArrowRight, ArrowUpRight, BookOpen, Check, FileText } from 'lucide-react';
 import type { Disease } from '../../../shared/types/index';
 
@@ -13,7 +12,6 @@ export function TopicCard({
 }) {
   return (
     <article className={'disease-card topic-tone-' + (index % 3)}>
-      <DiseaseCover name={disease.name} englishName={disease.english_name} />
       <div className="topic-card-top">
         <span className={'topic-icon topic-color-' + (index % 3)}>
           <BookOpen size={23} />
@@ -26,7 +24,11 @@ export function TopicCard({
         <ArrowUpRight className="topic-card-arrow" size={20} />
       </div>
       <div className="card-body">
-        <h3><button className="topic-name-button" onClick={open}>{disease.name}</button></h3>
+        <h3>
+          <button className="topic-name-button" onClick={open}>
+            {disease.name}
+          </button>
+        </h3>
         <span className="english-name">{disease.english_name}</span>
         <p>{disease.summary}</p>
         {disease.matched_symptoms ? (
@@ -48,4 +50,3 @@ export function TopicCard({
     </article>
   );
 }
-

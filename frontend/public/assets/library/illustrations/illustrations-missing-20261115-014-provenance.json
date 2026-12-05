@@ -1,0 +1,101 @@
+[
+  {
+    "disease_id": "7553",
+    "name": "Developmental or acquired deformities or conditions of gingiva",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. An adult dental teaching model of teeth and gingiva, a soft coral contour highlights gum shape and an observation lens beside it. No bleeding, ulcer, infection or particular deformity, no instrument touching tissue. Distinct oblique dental tabletop.",
+    "reference": "",
+    "source_filename": "exec-85d14f7f-f458-482f-8917-51afbfff0d93.png",
+    "source_sha256": "b9aa0525235bae5c9492ebd0799824ba34367177e304fb7fc09bb3df5ce46bc0",
+    "asset": "disease-7553.webp"
+  },
+  {
+    "disease_id": "12296",
+    "name": "Cubitus valgus",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. An adult arm teaching model in front view with palm forward, forearm gently angles away from body midline relative to upper arm; small elbow joint inset and unlabelled alignment guide. Mild excessive carrying angle concept, no severe distortion or treatment.",
+    "reference": "https://medlineplus.gov/ency/article/002316.htm",
+    "source_filename": "exec-d1b2108a-4068-4d19-908b-85b9b75381f4.png",
+    "source_sha256": "76de05ebed8033f017d617cd583c57fb42890204873525e6612bf3c0f85600d5",
+    "asset": "disease-12296.webp"
+  },
+  {
+    "disease_id": "5712",
+    "name": "Combined bony and soft tissue deformity of orbit",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. A non-graphic adult eye socket teaching model showing orbital bone ring and smooth surrounding soft tissue layers, observation lens bridges both components. Broad combined anatomy assessment, no exact lesion, disfigurement, trauma or diagnosis.",
+    "reference": "",
+    "source_filename": "exec-d7b6077d-a308-4ceb-b85f-b32ddd97d8c7.png",
+    "source_sha256": "0fe391835b05a2a5732a51b5d6a204ad31191cf46b9c071ec9a7da9006dfdac0",
+    "asset": "disease-5712.webp"
+  },
+  {
+    "disease_id": "12293",
+    "name": "Madelung deformity",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. An adult forearm and wrist teaching model on an ivory support, an observation lens highlights distal radius, ulna and wrist alignment, subtle abnormal distal radial contour and wrist angulation. No severe bending, fracture or treatment; anatomical concept of wrist assessment.",
+    "reference": "https://www.childrenshospital.org/sites/default/files/media_migration/0f25631c-f653-4480-8d7c-f1ce505ee119.pdf",
+    "source_filename": "exec-a4f2b9f0-7a5c-4ff0-a8f1-d1cb54620bf9.png",
+    "source_sha256": "70f7f5c4be55231b3cb4fd4b1355363f58dd4fdcabab515def42c673cc2831bd",
+    "asset": "disease-12293.webp"
+  },
+  {
+    "disease_id": "5703",
+    "name": "Soft tissue deformity of orbit",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. A stylized adult eye and surrounding eyelid soft tissue in a clean layered teaching model, magnifying lens focuses on the smooth periorbital tissue contours. No bone fracture, dramatic facial distortion, specific cause or invasive procedure.",
+    "reference": "",
+    "source_filename": "exec-f2e1a6fa-79ce-4b10-9f81-7a7ecec0cbda.png",
+    "source_sha256": "c7e70c8c577f7c0d34dbc939b85787819c6819017920d52fe004a652c0f8841e",
+    "asset": "disease-5703.webp"
+  },
+  {
+    "disease_id": "5710",
+    "name": "Other specified soft tissue deformity of orbit",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. A simple adult orbital soft-tissue model viewed obliquely on a clinical display stand, smooth lavender and coral layers around a neutral eyeball, unlabelled observation lens. No particular lesion, tumor, trauma or subtype.",
+    "reference": "",
+    "source_filename": "exec-4d42dfc1-50fd-4703-8280-356e29cf7e45.png",
+    "source_sha256": "3d09b96db4e8d6a13d3eda196a955593cdcc01a0624fe987cc20ce9f55b7f67a",
+    "asset": "disease-5710.webp"
+  },
+  {
+    "disease_id": "5711",
+    "name": "Soft tissue deformity of orbit, unspecified",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. An adult patient undergoing a calm external eye examination, a small separate layered eyelid and orbital tissue teaching model in foreground. No specific diagnosed deformity, lesion, surgery or treatment. Dignified portrait crop.",
+    "reference": "",
+    "source_filename": "exec-4d883cb6-2eba-4f59-bebc-ac7d0698ddeb.png",
+    "source_sha256": "2aad5c27759d74d7de1f19f854609a4c94987c800d0ad360e04ba939da902ea2",
+    "asset": "disease-5711.webp"
+  },
+  {
+    "disease_id": "8862",
+    "name": "Acquired deformities of the nail plate",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. A close view of an adult fingertip with a slightly irregular curved nail plate and a magnifying lens showing subtle longitudinal surface ridges. No fungal diagnosis, bleeding, inflammation or dramatic damage, intact finger, neutral clinical teaching style.",
+    "reference": "",
+    "source_filename": "exec-f00b0ceb-0e6a-4541-8026-cfe4165b1642.png",
+    "source_sha256": "27246d79d0249b3ad11dd2a737fcebe8abd9548888774df24ae8d6313582cb98",
+    "asset": "disease-8862.webp"
+  },
+  {
+    "disease_id": "8873",
+    "name": "Acquired deformities of the nail plate, unspecified",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. A relaxed adult hand resting on lavender fabric, observation lens focuses on one nail plate and its contour without a specific abnormal pattern. Broad nail assessment concept, no cause, infection, broken nail or treatment product.",
+    "reference": "",
+    "source_filename": "exec-b9a11216-94d4-440c-8229-0a0ee4067056.png",
+    "source_sha256": "bd5880b40de0b75affd722957ad978ebcfded93ad84d580e5c3ed4d32bd2e8bd",
+    "asset": "disease-8873.webp"
+  },
+  {
+    "disease_id": "9378",
+    "name": "Acquired deformities of limbs, unspecified",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. A clinician studying simple adult arm and leg teaching models on an ivory tabletop under an observation lamp. Broad limb alignment assessment, no specific abnormality, missing limb, fracture or named subtype. Calm spacious composition.",
+    "reference": "",
+    "source_filename": "exec-bceb0e8b-23f5-4cbd-900f-7632cde48ed6.png",
+    "source_sha256": "1f56d4cba30833405b84fcc8943aa21619bda7acb5b08f89ddd3a380ceb1d9d5",
+    "asset": "disease-9378.webp"
+  },
+  {
+    "disease_id": "9361",
+    "name": "Acquired deformities of fingers or toes",
+    "prompt": "ONE distinct landscape 16:9 conceptual educational health-library illustration. Sculpted-paper / gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, safe margins, calm lighting. No words, numbers, letters, watermark, logo, gore or treatment instruction. Not a clinical photo or diagnostic evidence. Broad unspecified categories must show assessment without inventing a named subtype. Adult hand and foot anatomical teaching models side by side, a circular observation lens highlights finger and toe joints with mild contour variation. No specific cause, extra or missing digits, severe distortion or treatment technique.",
+    "reference": "",
+    "source_filename": "exec-7d1eb001-401e-4d17-bd17-aa370cec797e.png",
+    "source_sha256": "50bfb66757e60153d643eb2004f38edaeb48cb515ae8bc7c121cccc4bd40942f",
+    "asset": "disease-9361.webp"
+  }
+]

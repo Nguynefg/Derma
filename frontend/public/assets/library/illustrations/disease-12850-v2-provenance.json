@@ -1,0 +1,9 @@
+{
+  "disease_id": "12850",
+  "name": "Number anomalies of chromosome Y, unspecified",
+  "prompt": "Create ONE unique 16:9 landscape conceptual medical-library illustration. Consistent premium sculpted-paper / gentle 3D editorial look, warm ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomy, soft shadow, generous safe margins. No text, numbers, lettering, watermark, logo, gore, diagnosis, treatment instructions or chart labels. Not a clinical photo. Broad unspecified categories must not invent a specific complication. Conceptual genetics composition focused on small short chromosome forms with unequal short arms; separate coral form suggests number variation. No full karyotype or specific syndrome.",
+  "source_filename": "exec-92d65e28-bf43-4c85-9f78-32a44a3ba762.png",
+  "source_sha256": "cc7d5e226a92ad24affe596ba00e4495065bef4add6753311168633e405b8229",
+  "asset": "disease-12850-v2.webp",
+  "reference": "https://www.genome.gov/about-genomics/fact-sheets/Chromosome-Abnormalities-Fact-Sheet"
+}

@@ -1,10 +1,10 @@
 import type { ChatTurn, ImageChatContext } from '../features/assistant/components/AssistantChat';
-import { SkinIllustration } from '../features/library/components/SkinIllustration';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { DiseaseCover } from '../shared/components/DiseaseCover';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
+  ArrowRight,
   BookOpen,
   Bookmark,
-  CircleCheck,
   ChevronRight,
   CircleHelp,
   ExternalLink,
@@ -23,7 +23,9 @@ import {
   X,
 } from 'lucide-react';
 import { api, setCsrf } from '../shared/api/api';
+import { buildUrl, PAGE_PATHS, parseLocation } from '../shared/utils/routes';
 import type { Disease, Symptom, User, Page, SearchResult } from '../shared/types/index';
+import { Toast } from '../shared/components/Toast';
 import { Modal } from '../shared/components/Modal';
 import { ThemeToggle, LoadingSkeleton } from '../shared/components/Visuals';
 import { ReadingGuide, BackToTop } from '../shared/components/Decor';
@@ -65,17 +67,23 @@ const pageNames: Record<Page, string> = {
   admin: 'Quản trị nội dung',
   profile: 'Tài khoản cá nhân',
 };
+// Menu chính (thanh trên cùng). Trang chủ: bấm logo; Lịch sử, Nguồn: chân trang và menu "Thêm".
 const navItems = [
-  { id: 'home', label: 'Tổng quan', icon: Layers3 },
-  { id: 'library', label: 'Thư viện bệnh lý', icon: BookOpen },
+  { id: 'library', label: 'Thư viện', icon: BookOpen },
+  { id: 'symptoms', label: 'Triệu chứng', icon: Stethoscope },
   { id: 'questions', label: 'Trợ lý AI', icon: Sparkles },
-  { id: 'symptoms', label: 'Tra cứu triệu chứng', icon: Stethoscope },
-  { id: 'images', label: 'Kiểm tra hình ảnh', icon: ScanLine },
-  { id: 'history', label: 'Lịch sử tra cứu', icon: History },
+  { id: 'images', label: 'Kiểm tra ảnh', icon: ScanLine },
+] as const;
+// Thanh điều hướng dưới đáy trên điện thoại.
+const tabItems = [
+  { id: 'home', label: 'Trang chủ', icon: Layers3 },
+  { id: 'library', label: 'Thư viện', icon: BookOpen },
+  { id: 'questions', label: 'Trợ lý', icon: Sparkles },
+  { id: 'images', label: 'Ảnh da', icon: ScanLine },
 ] as const;
 
 export function App() {
-  const [page, setPage] = useState<Page>('home');
+  const [page, setPage] = useState<Page>(() => parseLocation().page);
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
   const [imageContext, setImageContext] = useState<ImageChatContext | null>(null);
   const [mobile, setMobile] = useState(false);
@@ -130,19 +138,27 @@ export function App() {
   };
   const isAdmin = user?.role === 'admin';
   const needsLibrary = ['library', 'symptoms', 'sources', 'admin'].includes(page);
+  // Chờ biết người dùng là ai rồi mới chặn trang quản trị, để F5 ở /quan-tri không bị đẩy về trang chủ.
+  const [authChecked, setAuthChecked] = useState(false);
   useEffect(() => {
-    if (!isAdmin && page === 'admin') setPage('home');
-  }, [isAdmin, page]);
+    if (authChecked && !isAdmin && page === 'admin') setPage('home');
+  }, [authChecked, isAdmin, page]);
   const [authOpen, setAuthOpen] = useState(false);
   const [selected, setSelected] = useState<Disease | null>(null);
   const [toast, setToast] = useState('');
+  // Mở một đường dẫn không có trong trang web: báo cho người dùng rồi hiện trang chủ.
+  useEffect(() => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (!Object.values(PAGE_PATHS).includes(path))
+      setToast('Không tìm thấy trang bạn mở, đã đưa bạn về trang chủ.');
+  }, []);
   const [initialQuery, setInitialQuery] = useState('');
   const [initialSpecialty, setInitialSpecialty] = useState('');
+  // Dấu hiệu chọn sẵn từ trang chủ; xóa khi rời trang Triệu chứng để lần sau mở trang trống.
+  const [initialSymptoms, setInitialSymptoms] = useState<string[]>([]);
   useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(''), 5000);
-    return () => clearTimeout(t);
-  }, [toast]);
+    if (page !== 'symptoms') setInitialSymptoms([]);
+  }, [page]);
   const load = async () => {
     setLoading(true);
     setLoadError('');
@@ -166,7 +182,13 @@ export function App() {
         setUser(r.user);
         setCsrf(r.csrf);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setAuthChecked(true));
+    const initial = parseLocation().diseaseId;
+    if (initial) {
+      pendingDisease.current = initial;
+      void showDisease(initial);
+    }
   }, []);
   const go = (p: Page) => {
     if (p === 'admin' && !isAdmin) return;
@@ -197,13 +219,49 @@ export function App() {
       setToast((e as Error).message);
     }
   };
+  // Bài đang được tải từ URL (mở link trực tiếp, F5 hoặc Back): tạm dừng ghi URL cho tới khi tải xong.
+  const pendingDisease = useRef<string | null>(null);
   const showDisease = async (id: string) => {
     try {
       setSelected(await api<Disease>('/diseases/' + id));
     } catch (e) {
       setToast((e as Error).message);
+      if (pendingDisease.current === id) setSelected(null);
+    } finally {
+      if (pendingDisease.current === id) pendingDisease.current = null;
     }
   };
+
+  // Đồng bộ trang và bài đang mở với URL: F5 giữ nguyên chỗ đang xem, nút Back/Forward hoạt động,
+  // và có thể chia sẻ liên kết tới một bài (?bai=<id>).
+  const firstSync = useRef(true);
+  useEffect(() => {
+    document.title = (selected ? selected.name : pageNames[page]) + ' · Derma';
+    if (pendingDisease.current) return;
+    const url = buildUrl({ page, diseaseId: selected ? String(selected.id) : null });
+    const current = window.location.pathname + window.location.search;
+    if (url !== current) {
+      // Lần đầu chỉ chuẩn hóa địa chỉ (vd. đường dẫn lạ), không tạo thêm mục lịch sử.
+      window.history[firstSync.current ? 'replaceState' : 'pushState'](null, '', url);
+    }
+    firstSync.current = false;
+  }, [page, selected]);
+  useEffect(() => {
+    const restore = () => {
+      const route = parseLocation();
+      setPage(route.page);
+      setMobile(false);
+      if (!route.diseaseId) {
+        pendingDisease.current = null;
+        setSelected(null);
+      } else if (String(selected?.id) !== route.diseaseId) {
+        pendingDisease.current = route.diseaseId;
+        void showDisease(route.diseaseId);
+      }
+    };
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [selected]);
 
   useEffect(() => {
     if (!mobile) return;
@@ -218,6 +276,12 @@ export function App() {
       document.removeEventListener('keydown', close);
     };
   }, [mobile]);
+  const footerSpecialties = (() => {
+    const map = new Map<string, number>();
+    for (const d of all) if (d.specialty) map.set(d.specialty, (map.get(d.specialty) || 0) + 1);
+    return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  })();
+
   return (
     <div className="app-shell">
       <a className="visually-hidden skip-link" href="#main-content">
@@ -265,14 +329,6 @@ export function App() {
                 <span>{n.label}</span>
               </button>
             ))}
-            <button
-              className={page === 'sources' ? 'active' : ''}
-              onClick={() => go('sources')}
-              aria-label="Nguồn tham khảo"
-            >
-              <ShieldCheck size={19} aria-hidden="true" />
-              <span>Nguồn tham khảo</span>
-            </button>
           </nav>
           <div className="header-actions">
             <ThemeToggle />
@@ -339,6 +395,10 @@ export function App() {
               </button>
             </div>
             <nav className="drawer-nav" aria-label="Điều hướng di động">
+              <button onClick={() => go('home')} className={page === 'home' ? 'active' : ''}>
+                <Layers3 size={21} />
+                Trang chủ
+              </button>
               {navItems.map((n) => (
                 <button
                   key={n.id}
@@ -352,7 +412,11 @@ export function App() {
                   {n.label}
                 </button>
               ))}
-              <button onClick={() => go('sources')}>
+              <button onClick={() => go('history')} className={page === 'history' ? 'active' : ''}>
+                <History size={21} />
+                Lịch sử tra cứu
+              </button>
+              <button onClick={() => go('sources')} className={page === 'sources' ? 'active' : ''}>
                 <ShieldCheck size={21} />
                 Nguồn tham khảo
               </button>
@@ -403,9 +467,18 @@ export function App() {
               {page === 'home' && (
                 <HomePage
                   diseases={all}
-                  browse={(specialty) => { setInitialQuery(''); setInitialSpecialty(specialty); go('library'); }}
+                  symptomCount={symptoms.length}
+                  browse={(specialty) => {
+                    setInitialQuery('');
+                    setInitialSpecialty(specialty);
+                    go('library');
+                  }}
                   search={search}
                   navigate={go}
+                  findSymptoms={(ids) => {
+                    setInitialSymptoms(ids);
+                    go('symptoms');
+                  }}
                   open={setSelected}
                   loading={loading}
                   loadError={loadError}
@@ -426,7 +499,9 @@ export function App() {
               )}
               {page === 'symptoms' && (
                 <SymptomPage
+                  key={initialSymptoms.join(',')}
                   symptoms={symptoms}
+                  initialChosen={initialSymptoms}
                   open={setSelected}
                   user={user}
                   auth={() => setAuthOpen(true)}
@@ -491,7 +566,49 @@ export function App() {
         </div>
       </main>
       <BackToTop />
-      <footer className="site-footer">
+      <nav className="mobile-tabbar" aria-label="Điều hướng nhanh">
+        {tabItems.map((n) => (
+          <button
+            key={n.id}
+            className={page === n.id ? 'active' : ''}
+            aria-current={page === n.id ? 'page' : undefined}
+            onClick={() => {
+              if (n.id === 'library') setInitialQuery('');
+              go(n.id);
+            }}
+          >
+            <n.icon size={22} aria-hidden="true" />
+            <span>{n.label}</span>
+          </button>
+        ))}
+        <button
+          onClick={() => setMobile(true)}
+          aria-expanded={mobile}
+          aria-controls="mobile-navigation"
+        >
+          <Menu size={22} aria-hidden="true" />
+          <span>Thêm</span>
+        </button>
+      </nav>
+      <footer className="site-footer derma-footer">
+        <div className="footer-cta">
+          <div>
+            <p className="footer-kicker">Còn thắc mắc?</p>
+            <h2>
+              Hỏi Derma bất cứ điều gì
+              <br />
+              <em>về sức khỏe.</em>
+            </h2>
+          </div>
+          <div className="footer-cta-actions">
+            <button className="footer-cta-main" onClick={() => go('questions')}>
+              Hỏi trợ lý AI <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <button className="footer-cta-ghost" onClick={() => search('')}>
+              Mở thư viện
+            </button>
+          </div>
+        </div>
         <div className="footer-inner">
           <div className="footer-intro">
             <button className="footer-brand" onClick={() => go('home')}>
@@ -501,6 +618,11 @@ export function App() {
               Thư viện sức khỏe có nguồn tham khảo, giúp bạn tìm hiểu bệnh lý theo chuyên khoa và
               dấu hiệu.
             </p>
+            <ul className="footer-trust">
+              <li>Dẫn nguồn từng đoạn</li>
+              <li>Không thay thế bác sĩ</li>
+              <li>Ảnh chỉ lưu khi đăng nhập</li>
+            </ul>
           </div>
           <div className="footer-links">
             <h3>Khám phá</h3>
@@ -508,6 +630,21 @@ export function App() {
             <button onClick={() => go('symptoms')}>Tra cứu triệu chứng</button>
             <button onClick={() => go('questions')}>Trợ lý AI</button>
             <button onClick={() => go('images')}>Kiểm tra hình ảnh</button>
+          </div>
+          <div className="footer-links">
+            <h3>Chuyên khoa</h3>
+            {footerSpecialties.map(([name, count]) => (
+              <button
+                key={name}
+                onClick={() => {
+                  setInitialQuery('');
+                  setInitialSpecialty(name);
+                  go('library');
+                }}
+              >
+                {name} <small>{count}</small>
+              </button>
+            ))}
           </div>
           <div className="footer-links">
             <h3>Thông tin & tài khoản</h3>
@@ -518,7 +655,7 @@ export function App() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>Derma · Bản nghiên cứu v0.2</span>
+          <span>Derma · Bản nghiên cứu v0.3</span>
           <span>Thông tin hỗ trợ tra cứu, không thay thế bác sĩ.</span>
         </div>
       </footer>
@@ -545,7 +682,11 @@ export function App() {
                 ? 'Đã lưu · Bỏ lưu'
                 : 'Lưu bài viết'}
           </button>
-          <SkinIllustration disease={selected} />
+          <DiseaseCover
+            name={selected.name}
+            englishName={selected.english_name}
+            diseaseId={selected.id}
+          />
           {selected.icd && (
             <section className="detail-section">
               <h3>Thông tin phân loại</h3>
@@ -564,93 +705,112 @@ export function App() {
           <div className="catalog-reading-layout">
             <nav className="catalog-reading-toc" aria-label="Mục lục bài viết">
               <strong>TRONG BÀI VIẾT</strong>
-              {[['overview', 'Tổng quan'], ['symptoms', 'Dấu hiệu'], ['risk', 'Yếu tố liên quan'], ['care', 'Phòng ngừa & chăm sóc'], ['sources', 'Nguồn tham khảo'], ['related', 'Bài liên quan']].map(([id, label]) => (
-                <button key={id} onClick={() => document.getElementById('article-' + id)?.scrollIntoView({block: 'start', behavior: 'instant'})}>{label}</button>
+              {[
+                ['overview', 'Tổng quan'],
+                ['symptoms', 'Dấu hiệu'],
+                ['risk', 'Yếu tố liên quan'],
+                ['care', 'Phòng ngừa & chăm sóc'],
+                ['sources', 'Nguồn tham khảo'],
+                ['related', 'Bài liên quan'],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() =>
+                    document
+                      .getElementById('article-' + id)
+                      ?.scrollIntoView({ block: 'start', behavior: 'instant' })
+                  }
+                >
+                  {label}
+                </button>
               ))}
             </nav>
             <article className="catalog-reading-body">
-          <p className="detail-summary">{selected.summary}</p>
-          <ReadingGuide />
-          <div className="inline-note">
-            <Info size={18} />
-            <span>Bản tóm tắt tham khảo, chưa thẩm định lâm sàng. Không dùng để tự chẩn đoán.</span>
-          </div>
-          <div className="detail-section" id="article-overview">
-            <h3>Tổng quan</h3>
-            <p>{selected.details}</p>
-          </div>
-          <div className="detail-section" id="article-symptoms">
-            <h3>Dấu hiệu được đề cập</h3>
-            <div className="chips">
-              {selected.symptoms.map((s) => (
-                <span key={s.id} className="chip">
-                  {s.name}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="detail-section" id="article-risk">
-            <h3>Yếu tố liên quan</h3>
-            <p>{selected.risk_factors}</p>
-          </div>
-          <div className="detail-section" id="article-care">
-            <h3>Phòng ngừa & chăm sóc</h3>
-            <p>{selected.prevention}</p>
-          </div>
-          <div className="detail-section sources-box" id="article-sources">
-            <h3>
-              <ShieldCheck size={18} />
-              Nguồn tham khảo
-            </h3>
-            {selected.references.map((r) => (
-              <a key={r.id} href={r.url} target="_blank" rel="noreferrer">
+              <p className="detail-summary">{selected.summary}</p>
+              <ReadingGuide />
+              <div className="inline-note">
+                <Info size={18} />
                 <span>
-                  <strong>{r.title}</strong>
-                  <small>
-                    {r.publisher} · Truy cập {r.accessed_at}
-                  </small>
+                  Bản tóm tắt tham khảo, chưa thẩm định lâm sàng. Không dùng để tự chẩn đoán.
                 </span>
-                <ExternalLink size={17} />
-              </a>
-            ))}
-            {selected.icd && (
-              <a href={selected.icd.source_url} target="_blank" rel="noreferrer">
-                <span>
-                  <strong>{selected.icd.title}</strong>
-                  <small>World Health Organization · Tài liệu nguồn</small>
-                </span>
-                <ExternalLink size={17} />
-              </a>
-            )}
-          </div>
-          <div className="detail-section" id="article-related">
-            <h3>Bài viết liên quan</h3>
-            <div className="related-topics">
-              {all
-                .filter((d) => d.id !== selected.id)
-                .map((d) => ({
-                  d,
-                  score:
-                    (d.category === selected.category ? 3 : 0) +
-                    d.symptoms.filter((s) => selected.symptoms.some((t) => t.id === s.id)).length,
-                }))
-                .filter((x) => x.score > 0)
-                .sort((a, b) => b.score - a.score)
-                .slice(0, 3)
-                .map(({ d }) => (
-                  <button key={d.id} onClick={() => setSelected(d)}>
-                    {d.name}
-                    <small>{d.category}</small>
-                  </button>
+              </div>
+              <div className="detail-section" id="article-overview">
+                <h3>Tổng quan</h3>
+                <p>{selected.details}</p>
+              </div>
+              <div className="detail-section" id="article-symptoms">
+                <h3>Dấu hiệu được đề cập</h3>
+                <div className="chips">
+                  {selected.symptoms.map((s) => (
+                    <span key={s.id} className="chip">
+                      {s.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="detail-section" id="article-risk">
+                <h3>Yếu tố liên quan</h3>
+                <p>{selected.risk_factors}</p>
+              </div>
+              <div className="detail-section" id="article-care">
+                <h3>Phòng ngừa & chăm sóc</h3>
+                <p>{selected.prevention}</p>
+              </div>
+              <div className="detail-section sources-box" id="article-sources">
+                <h3>
+                  <ShieldCheck size={18} />
+                  Nguồn tham khảo
+                </h3>
+                {selected.references.map((r) => (
+                  <a key={r.id} href={r.url} target="_blank" rel="noreferrer">
+                    <span>
+                      <strong>{r.title}</strong>
+                      <small>
+                        {r.publisher} · Truy cập {r.accessed_at}
+                      </small>
+                    </span>
+                    <ExternalLink size={17} />
+                  </a>
                 ))}
-            </div>
-          </div>
-          <small className="muted">
-            Phiên bản nội dung {selected.version} ·{' '}
-            {selected.review_status === 'editor_reviewed'
-              ? 'Đã được biên tập'
-              : 'Tóm tắt từ tài liệu nguồn'}
-          </small>
+                {selected.icd && (
+                  <a href={selected.icd.source_url} target="_blank" rel="noreferrer">
+                    <span>
+                      <strong>{selected.icd.title}</strong>
+                      <small>World Health Organization · Tài liệu nguồn</small>
+                    </span>
+                    <ExternalLink size={17} />
+                  </a>
+                )}
+              </div>
+              <div className="detail-section" id="article-related">
+                <h3>Bài viết liên quan</h3>
+                <div className="related-topics">
+                  {all
+                    .filter((d) => d.id !== selected.id)
+                    .map((d) => ({
+                      d,
+                      score:
+                        (d.category === selected.category ? 3 : 0) +
+                        d.symptoms.filter((s) => selected.symptoms.some((t) => t.id === s.id))
+                          .length,
+                    }))
+                    .filter((x) => x.score > 0)
+                    .sort((a, b) => b.score - a.score)
+                    .slice(0, 3)
+                    .map(({ d }) => (
+                      <button key={d.id} onClick={() => setSelected(d)}>
+                        {d.name}
+                        <small>{d.category}</small>
+                      </button>
+                    ))}
+                </div>
+              </div>
+              <small className="muted">
+                Phiên bản nội dung {selected.version} ·{' '}
+                {selected.review_status === 'editor_reviewed'
+                  ? 'Đã được biên tập'
+                  : 'Tóm tắt từ tài liệu nguồn'}
+              </small>
             </article>
           </div>
         </Modal>
@@ -661,27 +821,19 @@ export function App() {
           onSuccess={(u) => {
             setUser(u);
             setAuthOpen(false);
-            setToast('Đã đăng nhập. Bạn có thể chủ động lưu kết quả tra cứu.');
+            setSelected(null);
+            go('home');
+            setToast('Đăng nhập thành công.');
           }}
         />
       )}
       {toast && (
-        <div className="toast toast-refined" role="status" aria-live="polite" aria-atomic="true">
-          <span className="toast-icon" aria-hidden="true">
-            {toast.startsWith('Đã đăng nhập.') ? <CircleCheck size={24} /> : <Info size={24} />}
-          </span>
-          <div className="toast-content">
-            <strong>{toast.startsWith('Đã đăng nhập.') ? 'Đăng nhập thành công' : 'Thông báo'}</strong>
-            <p>{toast.replace(/^Đã đăng nhập\.\s*/, '')}</p>
-          </div>
-          <div className="toast-footer" aria-hidden="true">
-            <small>Tự đóng sau 5 giây</small>
-            <span className="toast-progress-track"><span className="toast-countdown" /></span>
-          </div>
-          <button aria-label="Đóng thông báo" onClick={() => setToast('')}>
-            <X size={18} />
-          </button>
-        </div>
+        <Toast
+          key={toast}
+          message={toast}
+          onClose={() => setToast('')}
+          onHistory={() => go('history')}
+        />
       )}
     </div>
   );

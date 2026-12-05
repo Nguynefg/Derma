@@ -2,6 +2,15 @@ export let csrf = '';
 export function setCsrf(value: string) {
   csrf = value;
 }
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers);
   if (options.body && !(options.body instanceof FormData))
@@ -44,9 +53,13 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
           const key = String(item.loc?.[1] || '');
           const label = fields[key] || 'Thông tin nhập';
           if (item.type === 'string_too_short')
-            return item.ctx?.min_length != null ? `${label}: nhập ít nhất ${item.ctx.min_length} ký tự.` : `${label}: nội dung quá ngắn.`;
+            return item.ctx?.min_length != null
+              ? `${label}: nhập ít nhất ${item.ctx.min_length} ký tự.`
+              : `${label}: nội dung quá ngắn.`;
           if (item.type === 'string_too_long')
-            return item.ctx?.max_length != null ? `${label}: tối đa ${item.ctx.max_length} ký tự.` : `${label}: nội dung quá dài.`;
+            return item.ctx?.max_length != null
+              ? `${label}: tối đa ${item.ctx.max_length} ký tự.`
+              : `${label}: nội dung quá dài.`;
           if (item.type === 'missing') return `${label}: vui lòng nhập thông tin.`;
           if (item.msg?.startsWith('Value error, ')) return `${label}: ${item.msg.slice(13)}`;
           return `${label}: giá trị chưa hợp lệ.`;
@@ -54,7 +67,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
       );
       throw new Error(errors.join(' '));
     }
-    throw new Error(
+    throw new ApiError(
       typeof data.detail === 'string'
         ? data.detail
         : res.status >= 500
@@ -62,6 +75,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
           : res.status === 401
             ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
             : 'Thông tin chưa hợp lệ. Vui lòng kiểm tra lại.',
+      res.status,
     );
   }
   if (res.status === 204) return undefined as T;

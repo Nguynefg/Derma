@@ -1,0 +1,20 @@
+{
+  "source": "saved_inventory_20261115_not_live_SQL",
+  "records": 15439,
+  "shared_covers_added": 14848,
+  "groups": {
+    "heart": 523,
+    "lungs": 359,
+    "kidney": 242,
+    "brain": 317,
+    "eye": 226,
+    "bone": 453,
+    "skin": 429,
+    "blood": 224,
+    "digestive": 489,
+    "dental": 74,
+    "ear": 118,
+    "health": 11394
+  },
+  "training_data_changed": false
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "disease_id": "11506",
+    "name": "Complications of intrauterine procedures, not elsewhere classified, unspecified",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. An adult clinician in lavender scrubs examining a small freestanding uterus teaching model under a soft observation lamp. Clinical educational still life, no patient, procedure, pregnancy complication or fetus.",
+    "reference": "",
+    "source_filename": "exec-ad4b5d24-7660-4f2f-9b34-d893c75430f6.png",
+    "source_sha256": "c06f072b74ac61d60882c0db0302614e40fcf912f567c81c9f07875d472f4fa3",
+    "asset": "disease-11506.webp"
+  },
+  {
+    "disease_id": "9909",
+    "name": "Complications of attempted embryo transfer or medically assisted insemination",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A conceptual fertility-clinic still life: covered petri dish with a few tiny rounded cell forms, neutral embryology pipette resting on a stand, faint simplified uterus silhouette behind an observation lens. No implantation success or failure claims, no procedural action.",
+    "reference": "",
+    "source_filename": "exec-eecc5197-2357-40a9-a249-cc9032978066.png",
+    "source_sha256": "244e3ce687c3f02f10f92aebf319af6de9dad3cc67e5d825be364e4885b2e271",
+    "asset": "disease-9909.webp"
+  },
+  {
+    "disease_id": "10731",
+    "name": "Other specified complications of anaesthesia during labour or delivery",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. Adult pregnant woman fully clothed seated with anesthetist in maternity consultation, breathing circuit and mask resting separately on side table. Side-lit view, no adverse event or delivery shown.",
+    "reference": "",
+    "source_filename": "exec-fa553d89-d9d9-4f97-b506-5d3ca136b090.png",
+    "source_sha256": "6c43ee32c23db76be3eeb055321e31efafe12961b316fc2cba0a4ddb1689de7d",
+    "asset": "disease-10731.webp"
+  },
+  {
+    "disease_id": "10732",
+    "name": "Complications of anaesthesia during labour or delivery, unspecified",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A simple anesthesia workstation and monitor with non-numeric wave shapes in foreground, a clothed adult pregnant patient resting in background under a blanket. Broad assessment context only, no specific illness.",
+    "reference": "",
+    "source_filename": "exec-075aed15-a973-4959-b534-ddca87d86c2f.png",
+    "source_sha256": "3698b9b0a346f2e8335d8a8821b2ceab567d0bb3cc150ecc14e51c5a909a5dac",
+    "asset": "disease-10732.webp"
+  },
+  {
+    "disease_id": "6515",
+    "name": "Other specified current complications following acute myocardial infarction",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A sculpted adult heart with a subtle coral highlighted region and a nearby non-numeric cardiac monitoring trace, translucent observation lens focuses on the heart. No ruptured tissue or specific post-infarction complication.",
+    "reference": "",
+    "source_filename": "exec-765cba77-5161-42c2-ba51-d9e2369f1c35.png",
+    "source_sha256": "4d681b96a917ffb6ee4c0181fc637da9da16321a0e16aa45f8e825064b361ced",
+    "asset": "disease-6515.webp"
+  },
+  {
+    "disease_id": "10523",
+    "name": "Pulmonary complications of anaesthesia during pregnancy",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A fully clothed adult pregnant torso silhouette with a separate enlarged pair of lungs, a neutral anesthesia mask and gentle observation halo. No specific pulmonary diagnosis, no distressed fetus, no invasive treatment.",
+    "reference": "",
+    "source_filename": "exec-836e3ca2-e7cd-4f9d-9267-c08f24091a04.png",
+    "source_sha256": "393e98f7c9cf7dcbcd63a37d8a538c30f62bd0ff069cdb6511c0acaaf6e3d869",
+    "asset": "disease-10523.webp"
+  },
+  {
+    "disease_id": "10721",
+    "name": "Central nervous system complications of anaesthesia during labour or delivery",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. Conceptual ivory adult pregnant silhouette behind a magnified lavender brain and short spinal cord, small anesthesia mask at lower corner. Focus on maternal nervous-system assessment, no lesion, fetus injury, medication or specific neurologic diagnosis.",
+    "reference": "",
+    "source_filename": "exec-e307d532-e2c3-4757-9668-9e396a1bde4e.png",
+    "source_sha256": "8f5935099d42f3a57550480d61e5f85c88610c8255c56f80c9ca4ddd2293bf51",
+    "asset": "disease-10721.webp"
+  },
+  {
+    "disease_id": "10525",
+    "name": "Central nervous system complications of anaesthesia during pregnancy",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. An abstract maternity clinical still life with a sculpted brain, gently branching nerves and a clothed pregnant torso profile in the distance. Unlabelled clinical observation lens, no specific injury, no birth scene. Horizontal balanced composition.",
+    "reference": "",
+    "source_filename": "exec-d07a3ef8-d9c2-4c86-9e9f-703599b4bc73.png",
+    "source_sha256": "c059fa82123809611a7865360f6db25875014b28a4a2994c9e6ea54f2f23393d",
+    "asset": "disease-10525.webp"
+  },
+  {
+    "disease_id": "10798",
+    "name": "Central nervous system complications of anaesthesia during the puerperium",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A clothed adult postpartum mother at a calm check-up, small sculpted brain and spinal cord inside a separate conceptual observation lens beside her. No pregnant belly, specific lesion, fear or actual procedure.",
+    "reference": "",
+    "source_filename": "exec-159ef25a-d56a-4814-87a2-6207c18c7a0e.png",
+    "source_sha256": "a1e91bf482a4c00747ec433a5dc1af37f5686e33f11492c000f95dc48bf80ec7",
+    "asset": "disease-10798.webp"
+  }
+]

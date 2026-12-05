@@ -9,9 +9,13 @@ def find_record(db, model, value):
         return None
     text = str(value)
     if text.isascii() and text.isdecimal():
-        record = db.get(model, int(text))
+        digits = text.lstrip('0') or '0'
+        number = int(digits) if len(digits) <= 10 else 0
+        record = db.get(model, number) if 0 < number <= 2147483647 else None
         if record is not None or model is not Disease:
             return record
+        if len(text) > 80:
+            return None
         return db.scalar(select(Disease).where(cast(Disease.aliases,Text).contains('"merged-id:'+text+'"',autoescape=True)))
     field = getattr(model, "slug", None)
     if field is None:

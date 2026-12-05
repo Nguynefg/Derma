@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "120",
+    "name": "Obesity",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A fully clothed adult with a larger body sitting comfortably with a clinician in a welcoming health consultation room, a small neutral body-composition teaching model nearby. Dignified calm scene, no food stereotype, weighing scale number, dieting or body criticism.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-b0dc37e3-cab2-40d2-bdb0-eb248dc41a45.png",
+    "source_sha256": "20f8c6639a7bb2e1c87f2a587da0290b8643c60b71b3f460e49238e8aa15e9a4",
+    "asset": "disease-120.webp"
+  },
+  {
+    "disease_id": "3356",
+    "name": "Obesity due to energy imbalance",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A clinical educational tabletop with balanced abstract energy-flow shapes, a neutral body-composition model and an adult discussing health with a clinician in background. No literal calorie numbers, blame, junk-food stereotype, restrictive dieting or exercise prescription.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-508e2a86-8ca9-498a-86d7-dde8b4d2f6ae.png",
+    "source_sha256": "7579fed883e1c474f82ce398e91709a72d0d47a723c8c553a50c86f991c482f7",
+    "asset": "disease-3356.webp"
+  },
+  {
+    "disease_id": "3359",
+    "name": "Drug-induced obesity",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A fully clothed larger-bodied adult reviewing a plain closed medicine container with a clinician, body-composition teaching model nearby. No identifiable medication, label, pill consumption, dose, recommendation to stop treatment or blame.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-1f81e635-be58-4b04-b3a7-0b28ab5ba5fe.png",
+    "source_sha256": "3e93554995c0fe51e66b24271f209a8de22a72b6a95c68134f76796c13003882",
+    "asset": "disease-3359.webp"
+  },
+  {
+    "disease_id": "3360",
+    "name": "Other specified obesity",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A respectful larger-bodied adult at a supportive medical consultation, clinician listening with a blank clipboard and a small general health model on desk. No specific assumed cause, shame, food stereotype or treatment. Distinct oblique room view.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-94d20aab-106d-4825-a45d-6a111bb6278f.png",
+    "source_sha256": "258c2f73a040065e3eb90b7a6b0ebdb2c99c3d3a948ef7dfb9a85dc6cdc64711",
+    "asset": "disease-3360.webp"
+  },
+  {
+    "disease_id": "3358",
+    "name": "Obesity in adults",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. Two fully clothed adults of varied larger body shapes talking with a clinician in a comfortable consultation space, neutral health-assessment equipment in background. No BMI numbers, food stereotype, body shaming, diet plan or diagnosis from appearance.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-9f356dc1-9d19-49cc-ae2e-8a8d8ee773a4.png",
+    "source_sha256": "f1ebfe7b0d180ba579827c18a09d5fc7a1b45ff39a66e9d69bc68bb6e4b094c9",
+    "asset": "disease-3358.webp"
+  },
+  {
+    "disease_id": "3357",
+    "name": "Obesity in children or adolescents",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A fully clothed adolescent with a larger body and a supportive caregiver speaking with a pediatric clinician at a normal consultation table. Dignified friendly expressions, no exposed body, scale, measurements, shame, dieting, junk-food stereotype or before-after comparison.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-4a3acf0e-fa39-4bd0-a560-deec03ddb2ee.png",
+    "source_sha256": "0b45b9647acc710d4ec6095247a782711ef1209a7fa58c45deaea6a61394270b",
+    "asset": "disease-3357.webp"
+  },
+  {
+    "disease_id": "3361",
+    "name": "Obesity, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A calm clinical still life: neutral human body-composition teaching model, stethoscope and blank assessment clipboard on an ivory table, welcoming consultation room behind. No particular cause, diagnosis threshold, weight numbers, diet or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes",
+    "source_filename": "exec-2900bff5-5434-4f46-8f33-cc5b01f8aead.png",
+    "source_sha256": "a096140a729fa601f53f950e3be61b52030da52cbed4467b89c42dff910b6f40",
+    "asset": "disease-3361.webp"
+  },
+  {
+    "disease_id": "6868",
+    "name": "Ascending aorta dissection not beyond arch",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A simplified adult heart and aortic arch teaching model, a magnifying lens highlights an internal wall-layer separation LIMITED to the ascending aorta below the arch. Outer wall intact, no external bleeding, diffuse aneurysm, rupture or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-cf20db67-22fe-4b08-a7b7-e8e4c737e223.png",
+    "source_sha256": "3375a515a68290935d3b45aec76f454a160b98346543a2eb0d9018f93c2c6cc2",
+    "asset": "disease-6868.webp"
+  },
+  {
+    "disease_id": "6869",
+    "name": "Ascending aorta dissection not beyond arch with perforation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A non-graphic clinical teaching still life of the adult ascending aorta with a separate magnified layered arterial wall model and observation lens. Focus on medical assessment, do not depict spurting blood, a dramatic rupture, precise perforation site or treatment. Ascending segment softly highlighted.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-168dd5d8-2675-4d22-bf7c-ad697ac2e670.png",
+    "source_sha256": "7bdb0cef553c37b2789ad6f2a06fcb39209c358e23d1bbe6d0e0ec393975d831",
+    "asset": "disease-6869.webp"
+  },
+  {
+    "disease_id": "6870",
+    "name": "Ascending aorta dissection not beyond arch with rupture",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A clinician studying an adult heart-and-ascending-aorta teaching model beside an enlarged neutral layered vessel wall cross-section. Ascending region softly emphasized, no gore, blood leakage, patient emergency, exact rupture morphology or treatment. Conceptual assessment only.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-b725bfad-5f38-48ff-bd9f-62dda2a1adc4.png",
+    "source_sha256": "01d5bc1cbf1bf1c4f63dec8821e6026fef0341f0b910fbf667182a1054a495a5",
+    "asset": "disease-6870.webp"
+  },
+  {
+    "disease_id": "6871",
+    "name": "Ascending aorta dissection not beyond arch, without mention of perforation or rupture",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A sculpted heart and aortic arch model with observation lens focused on a small internal layered flap in the ascending segment, arch and outer wall intact. No external bleeding, perforation, rupture, operation or diagnostic numbers.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-9b1be91e-b777-4b78-a80a-afd786f21448.png",
+    "source_sha256": "462d490ca821619bbadf888e3c4819977070f8aa58e4b3690604d4ba5235fb17",
+    "asset": "disease-6871.webp"
+  },
+  {
+    "disease_id": "6864",
+    "name": "Thoracic aortic dissection, ascending aorta dissection and propagation beyond arch",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, soft light and crop-safe margins. No words, numerals, letters, logos, watermark, gore, diagnosis or treatment instructions. Not clinical photography. Respectful non-stigmatizing people, no shaming or before-and-after body comparison. A simplified adult aorta teaching model from heart through arch to proximal descending segment, a subtle inner-wall flap extends along ascending aorta across arch into proximal descending segment. Outer wall intact, no blood leakage, rupture, aneurysm sac or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/aortic-aneurysm/treatment",
+    "source_filename": "exec-94574e60-afc0-41c9-862b-fac67c7445a4.png",
+    "source_sha256": "5f98b372ea38973e2c9d815dd6306fad832ae9f90556e9218cf5c21609425c29",
+    "asset": "disease-6864.webp"
+  }
+]

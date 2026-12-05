@@ -42,7 +42,9 @@ export function DocumentManager({
     setLoading(true);
     setError('');
     try {
-      const response = await api<{items: Doc[]; total: number}>(`/admin/documents-page?page=${page}&page_size=${pageSize}`);
+      const response = await api<{ items: Doc[]; total: number }>(
+        `/admin/documents-page?page=${page}&page_size=${pageSize}`,
+      );
       if (id !== requestId.current) return;
       setDocs(response.items);
       setTotal(response.total);
@@ -56,7 +58,9 @@ export function DocumentManager({
   }, [page]);
   useEffect(() => {
     void load();
-    return () => { requestId.current += 1; };
+    return () => {
+      requestId.current += 1;
+    };
   }, [load]);
   const edit = (doc?: Doc) => {
     setError('');
@@ -220,39 +224,66 @@ export function DocumentManager({
               </tr>
             </thead>
             <tbody>
-              {loading ? <tr><td colSpan={4}>Đang tải tài liệu…</td></tr> : error ? <tr><td colSpan={4}><button className="button secondary" onClick={() => void load()}>Thử lại</button></td></tr> : docs.length === 0 ? <tr><td colSpan={4}>Chưa có tài liệu.</td></tr> : docs.map((d) => (
-                <tr key={d.id}>
-                  <td>
-                    <strong>{d.title}</strong>
-                    <small>{d.publisher}</small>
-                  </td>
-                  <td>
-                    <span className={'state-badge ' + (!d.published ? 'draft' : '')}>
-                      {d.published ? 'Đã xuất bản' : 'Bản nháp'}
-                    </span>
-                  </td>
-                  <td>v{d.version}</td>
-                  <td>
-                    <div className="document-actions">
-                      <button className="text-button" onClick={() => edit(d)}>
-                        Sửa
-                      </button>
-                      <button className="text-button" onClick={() => showVersions(d.id)}>
-                        Phiên bản
-                      </button>
-                    </div>
+              {loading ? (
+                <tr>
+                  <td colSpan={4}>Đang tải tài liệu…</td>
+                </tr>
+              ) : error ? (
+                <tr>
+                  <td colSpan={4}>
+                    <button className="button secondary" onClick={() => void load()}>
+                      Thử lại
+                    </button>
                   </td>
                 </tr>
-              ))}
+              ) : docs.length === 0 ? (
+                <tr>
+                  <td colSpan={4}>Chưa có tài liệu.</td>
+                </tr>
+              ) : (
+                docs.map((d) => (
+                  <tr key={d.id}>
+                    <td>
+                      <strong>{d.title}</strong>
+                      <small>{d.publisher}</small>
+                    </td>
+                    <td>
+                      <span className={'state-badge ' + (!d.published ? 'draft' : '')}>
+                        {d.published ? 'Đã xuất bản' : 'Bản nháp'}
+                      </span>
+                    </td>
+                    <td>v{d.version}</td>
+                    <td>
+                      <div className="document-actions">
+                        <button className="text-button" onClick={() => edit(d)}>
+                          Sửa
+                        </button>
+                        <button className="text-button" onClick={() => showVersions(d.id)}>
+                          Phiên bản
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
       )}
       {!editing && total > pageSize && (
         <nav className="pagination" aria-label="Phân trang kho tài liệu">
-          <button disabled={loading || currentPage === 1} onClick={() => setPage(currentPage - 1)}>Trước</button>
-          <span>Trang {currentPage} / {totalPages}</span>
-          <button disabled={loading || currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Sau</button>
+          <button disabled={loading || currentPage === 1} onClick={() => setPage(currentPage - 1)}>
+            Trước
+          </button>
+          <span>
+            Trang {currentPage} / {totalPages}
+          </span>
+          <button
+            disabled={loading || currentPage === totalPages}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Sau
+          </button>
         </nav>
       )}
       {historyId && (

@@ -1,4 +1,4 @@
-from app.modules.library.library_source import source_filter, preload_sources
+from app.modules.library.library_source import source_filter, preload_sources, SOURCE_PREFIX
 """Library HTTP endpoints."""
 
 import re
@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import Literal
 from app.modules.library.identifiers import find_record
 from sqlalchemy import select, func, cast, or_, and_, false, case
-from app.database.models import Text, MedicalDocument
+from app.database.models import Text, MedicalDocument, DocumentVersion
 from sqlalchemy.orm import Session, load_only
 from app.database.connection import get_db, Disease, Symptom, DiseaseSymptom
 from app.core.schemas import SymptomSearch
@@ -17,6 +17,7 @@ from app.modules.library.icd_links import article_icd_links
 from app.modules.library.library_editorial import editorials, PREFIX
 from app.modules.library.library_order import alphabetical
 from app.modules.library.library_pagination import article_page
+from app.modules.library.search_index import snapshot, matching_ids, source_code_ids
 
 router = APIRouter()
 
@@ -48,62 +49,38 @@ def combined_library(
 ):
     is_icd = Disease.review_status == "icd_classification"
     is_article = and_(Disease.published == True, Disease.review_status != "icd_classification")
-    links = article_icd_links(db)
+    index = snapshot(db)
+    links = index.links
     linked_ids = [value["id"] for value in links.values()]
     query = select(Disease).where(or_(is_icd, is_article))
     if linked_ids:
-        query = query.where(~Disease.id.in_(linked_ids))
+        query = query.where(~matching_ids(db, linked_ids))
     if content_type == "article":
         query = query.where(is_article)
     if content_type == "icd":
         query = query.where(or_(is_icd, Disease.id.in_(list(links))))
     if q.strip():
-        tokens = re.findall(r"\w+", normalize(q))
-        articles = db.scalars(select(Disease).options(load_only(
-            Disease.id, Disease.name, Disease.english_name, Disease.summary, Disease.aliases
-        )).where(is_article)).all()
-        matching = []
-        for article in articles:
-            words = set(re.findall(r"\w+", normalize(" ".join([
-                article.name, article.english_name, article.summary, *article.aliases
-            ]))))
-            if tokens and all(token in words for token in tokens):
-                matching.append(article.id)
-        icd_match = is_icd
-        for token in q.lower().split():
-            # ASCII keywords already equal their normalized form. Avoid applying
-            # LOWER/LIKE to the same large JSON column twice per row and token.
-            aliases = func.lower(cast(Disease.aliases, Text))
-            alias_terms = dict.fromkeys([token, normalize(token)])
-            icd_match = and_(
-                icd_match,
-                or_(
-                    func.lower(Disease.name).contains(token, autoescape=True),
-                    func.lower(Disease.summary).contains(token, autoescape=True),
-                    *(aliases.contains(term, autoescape=True) for term in alias_terms),
-                ),
-            )
-        # Only linked IDs are needed for merge propagation; never materialize
-        # every matching imported ID or send them back as thousands of parameters.
-        matching_icd_ids = set(db.scalars(select(Disease.id).where(
-            icd_match, Disease.id.in_(linked_ids)
-        ))) if linked_ids else set()
-        edited_query = select(MedicalDocument.disease_id).where(
-            MedicalDocument.slug.startswith(PREFIX), MedicalDocument.published == True
-        )
-        for token in q.lower().split():
-            edited_query = edited_query.where(
-                func.lower(MedicalDocument.title).contains(token, autoescape=True)
-            )
-        matching.extend(aid for aid, link in links.items() if link["id"] in matching_icd_ids)
-        query = query.where(or_(Disease.id.in_(matching), Disease.id.in_(edited_query), icd_match))
+        def search_column(column):
+            value = func.lower(column)
+            return value.collate("Latin1_General_100_CI_AI") if db.bind.dialect.name == "mssql" else value
+
+        code = re.fullmatch(r"BL\s*0*(\d+)", q.strip(), re.I)
+        name_match = matching_ids(db, index.search(q))
+        if not code:
+            name_match = or_(name_match, matching_ids(db, source_code_ids(db, q, links)))
+        if code:
+            record = find_record(db, Disease, code.group(1))
+            target = record.id if record else -1
+            # A linked source is hidden in the list; route its code to the visible article.
+            target = next((aid for aid, link in links.items() if link['id'] == target), target)
+            name_match = Disease.id == target
+        query = query.where(name_match)
     if specialty:
         article_match = (
             Disease.category.in_(DERMATOLOGY_CATEGORIES)
             if specialty == "Da liễu"
             else Disease.category == specialty
         )
-        icd_categories = ["ICD-11 " + c for c in ICD_SPECIALTIES.get(specialty, [])]
         icd_match = or_(false(), *[source_filter("chapter_no", c) for c in ICD_SPECIALTIES.get(specialty, [])])
         if specialty == "Khác":
             article_match = ~Disease.category.in_(DERMATOLOGY_CATEGORIES | GENERAL_SPECIALTIES)
@@ -149,6 +126,14 @@ def combined_library(
     ordering = (
         [Disease.updated_at.desc(), Disease.id] if sort == "updated" else [*alphabetical(db, Disease.name), Disease.id]
     )
+    if q.strip() and sort == "name":
+        # Exact names first, then prefixes, before ordinary alphabetical results.
+        phrase = " ".join(q.lower().split())
+        ordering = [case(
+            (or_(search_column(Disease.name) == phrase, search_column(Disease.english_name) == phrase), 0),
+            (or_(search_column(Disease.name).startswith(phrase, autoescape=True), search_column(Disease.english_name).startswith(phrase, autoescape=True)), 1),
+            else_=2,
+        ), *ordering]
     rows = article_page(db, query, ordering, page, page_size)
     items = []
     preload_sources(db, rows)

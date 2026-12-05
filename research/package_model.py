@@ -20,6 +20,7 @@ def main(args):
         confusion_matrix,
     )
     from model_policy import choose_policy, policy_statistics
+    from architectures import INPUT_SIZES, SUPPORTED, build_model
 
     torch.set_num_threads(4)
 
@@ -59,9 +60,12 @@ def main(args):
     if (
         checkpoint.get("labels") != labels
         or checkpoint.get("manifest_sha256") != manifest_hash
-        or checkpoint.get("architecture") != "resnet18"
+        or checkpoint.get("architecture") not in SUPPORTED
+        or checkpoint.get("input_size", 224) not in INPUT_SIZES
     ):
         raise ValueError("Checkpoint and dataset do not match")
+    architecture = checkpoint["architecture"]
+    input_size = int(checkpoint.get("input_size", 224))
     mapping = json.loads(Path(args.mapping).read_text(encoding="utf-8"))
     if set(mapping) != set(labels):
         raise ValueError("Mapping must contain every original label, with no extra labels")
@@ -86,13 +90,14 @@ def main(args):
     (output / "evaluation-started.txt").write_text(
         "Evaluation of this package has started. Preserve this directory.\n", encoding="utf-8"
     )
-    model = models.resnet18(weights=None)
-    model.fc = torch.nn.Linear(model.fc.in_features, len(labels))
+    model = build_model(architecture, len(labels))
     model.load_state_dict(checkpoint["state_dict"], strict=True)
-    model.eval()
+    # Đánh giá trên GPU nếu có (mô hình lớn chạy CPU rất chậm); kết quả số học như nhau.
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model.to(device).eval()
     transform = transforms.Compose(
         [
-            transforms.Resize((224, 224)),
+            transforms.Resize((input_size, input_size)),
             transforms.ToTensor(),
             transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
@@ -103,14 +108,14 @@ def main(args):
             Images(frame[frame.split == part], labels, transform),
             batch_size=32,
             shuffle=False,
-            num_workers=0,
+            num_workers=2 if device.type == "cuda" else 0,
         )
 
     def predictions(part):
         logits, targets = [], []
         with torch.inference_mode():
             for images, y in loader(part):
-                logits.extend(model(images).tolist())
+                logits.extend(model(images.to(device)).float().cpu().tolist())
                 targets.extend(y.tolist())
         return logits, targets
 
@@ -146,7 +151,8 @@ def main(args):
         "group_unit": groups[0],
         "patient_grouping_available": groups[0] == "patient_id",
         "held_out_groups": int(frame[frame.split == "test"][groups[0]].nunique()),
-        "preprocessing": "resize224-imagenet-v1",
+        "preprocessing": f"resize{input_size}-imagenet-v1",
+        "architecture": architecture,
         "validation_policy": policy,
         "policy_selected_on": "validation",
         "validation_selective_metrics": validation,
@@ -158,9 +164,9 @@ def main(args):
     shutil.copyfile(checkpoint_path, output / "best.pt")
     card = {
         "version": args.version,
-        "architecture": "resnet18",
+        "architecture": architecture,
         "image_type": args.image_type,
-        "input_size": 224,
+        "input_size": input_size,
         "checkpoint": "best.pt",
         "checkpoint_sha256": checkpoint_hash,
         "dataset_manifest_sha256": manifest_hash,

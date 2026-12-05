@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "7748",
+    "name": "Other specified acquired anatomical alterations of the duodenum",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A simplified adult C-shaped duodenum anatomical teaching model on an ivory stand, a separate smooth wall cross-section and an observation lens focus on shape. No ulcer, tumor, obstruction or named operation. Distinct side-lit composition.",
+    "reference": "",
+    "source_filename": "exec-345e4c7f-5b65-458a-aadf-702b2debd642.png",
+    "source_sha256": "474e30124b212c6d75b361339d2acafa28085a170b8c099a71888544942fa504",
+    "asset": "disease-7748.webp"
+  },
+  {
+    "disease_id": "7749",
+    "name": "Acquired anatomical alterations of the duodenum, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A clinician studying an adult duodenum teaching model connected to stomach outlet, observation lamp and blank clipboard on the desk. Broad anatomical assessment, no specific lesion or procedure.",
+    "reference": "",
+    "source_filename": "exec-d521e8ea-617a-4c04-a43c-f75e19320c1d.png",
+    "source_sha256": "9f74421bca607668a71da7688b34548945d157436e58d7285364fdd534bafe38",
+    "asset": "disease-7749.webp"
+  },
+  {
+    "disease_id": "7940",
+    "name": "Acquired anatomical alterations of large intestine, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A freestanding adult colon teaching model with an observation lens highlighting a smooth segment, faint abdominal silhouette behind. No lesion, obstruction, tumor or exact anatomical diagnosis, clear calm educational display.",
+    "reference": "",
+    "source_filename": "exec-9189a552-8514-4e7c-beaa-3afd182a68b1.png",
+    "source_sha256": "2e2c20d767dc074ffacfb33f6111a06709bde413ed7a4b30b8ff4944598efd24",
+    "asset": "disease-7940.webp"
+  },
+  {
+    "disease_id": "8009",
+    "name": "Other specified acquired anatomical alterations of the anal canal",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A freestanding simplified ADULT lower-rectum and anal-canal anatomical teaching model in sectional view on an ivory clinical stand. Only internal tissue model, no actual person, external genitals or exposed body. Smooth neutral wall layers under an observation lens, no specific lesion, blood, surgery or sexual context.",
+    "reference": "",
+    "source_filename": "exec-eca415e7-e38e-44ef-b55c-6918a8d9804d.png",
+    "source_sha256": "3a1274fca0e10f442a4efece8c632bd4213c6d84ca77b9b1df41a6d132a88081",
+    "asset": "disease-8009.webp"
+  },
+  {
+    "disease_id": "8010",
+    "name": "Acquired anatomical alterations of the anal canal, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A clinical tabletop with a small simplified ADULT rectum and anal-canal teaching model, clinician studying it with a neutral observation lens and blank clipboard. Internal anatomical model only, no person or external body, no sexual context, procedure, disease subtype or injury.",
+    "reference": "",
+    "source_filename": "exec-23f35e06-a689-4628-be6b-33de9ee30ebe.png",
+    "source_sha256": "94b68c7085d922214b29e08befd7fbf1b7814a465a36152869223cbf22778304",
+    "asset": "disease-8010.webp"
+  },
+  {
+    "disease_id": "7295",
+    "name": "Acute pulmonary manifestations due to radiation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. An adult lung teaching model with a soft limited coral inflammation halo and a subtle clinical radiotherapy machine silhouette far in background. Conceptual lung assessment after radiation exposure, no dose, cancer mass, burns, alarm or treatment advice.",
+    "reference": "https://www.radiologyinfo.org/en/info/lung-cancer-therapy",
+    "source_filename": "exec-f0494198-7e09-4d71-8d21-89eb6bee3937.png",
+    "source_sha256": "dc355bffa269bf1848cc3fdb85df59031194883d4b9514ff591d7ff712e090ac",
+    "asset": "disease-7295.webp"
+  },
+  {
+    "disease_id": "7296",
+    "name": "Chronic or other pulmonary manifestations due to radiation",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A sculpted lung teaching model beside an observation lens showing subtle denser tissue texture, a neutral radiotherapy equipment silhouette in the distant background. Broad chronic lung change concept, no exact fibrosis pattern, diagnosis, dose or cancer lesion.",
+    "reference": "https://www.radiologyinfo.org/en/info/lung-cancer-therapy",
+    "source_filename": "exec-08957dac-426a-463c-91c2-eabcb26ec0a5.png",
+    "source_sha256": "14211db709296ea254336a02d276c97ad4a6587c746d6e204e8ff9067ab4bdbe",
+    "asset": "disease-7296.webp"
+  },
+  {
+    "disease_id": "3819",
+    "name": "Symptomatic manifestations of primary psychotic disorders",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A respectful fully clothed adult sitting with a mental-health professional in a calm consultation room, a subtle abstract brain-and-thought motif on the wall. No scary hallucinations, violence, restraint, split face or stigmatizing imagery. Broad supportive assessment, not a diagnostic depiction.",
+    "reference": "",
+    "source_filename": "exec-c64ee7c2-cca0-4980-977f-7e81ada53a05.png",
+    "source_sha256": "c8b111022382f0560c4b296966d3aae0426962022f1ac5f9cc603bcba88ae7d4",
+    "asset": "disease-3819.webp"
+  },
+  {
+    "disease_id": "3897",
+    "name": "Symptomatic and course presentations for mood episodes in mood disorders",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A respectful adult in a supportive conversation with a clinician, a soft abstract ribbon moves through light and shaded lavender tones behind them to suggest changing mood over time. No emotion stereotype, mania caricature, timeline numbers, diagnosis or medication.",
+    "reference": "",
+    "source_filename": "exec-7f11f167-dac4-46a1-a240-4546f39dc7db.png",
+    "source_sha256": "118536ff18ea0788ae6b6845da872d9a0fd771a057888978be98af5bf754bcdb",
+    "asset": "disease-3897.webp"
+  },
+  {
+    "disease_id": "7627",
+    "name": "Barrett epithelium",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A simplified lower esophagus entering stomach teaching model, a circular magnified epithelial lining shows a gentle transition from layered flat cells to taller columnar cells. No cancer, severe inflammation, dysplasia grade or treatment. Clean conceptual tissue illustration.",
+    "reference": "https://www.niddk.nih.gov/health-information/digestive-diseases/barretts-esophagus/definition-facts",
+    "source_filename": "exec-474db466-9061-466c-9a88-400db2016e14.png",
+    "source_sha256": "7bc61f2a31364628d5c5db62b8257ef48b86da6b4cabc3bf754dd2eb14cc85b1",
+    "asset": "disease-7627.webp"
+  },
+  {
+    "disease_id": "7626",
+    "name": "Columnar metaplastic epithelium of the oesophagus",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A sculpted esophageal wall cross-section with a magnifying lens showing an orderly layer of tall columnar epithelial cells beside a muted layered squamous lining. Concept of epithelial-type change only, no tumor, dysplasia, ulcer or exact subtype. Distinct close-up tissue composition.",
+    "reference": "https://www.ncbi.nlm.nih.gov/medgen/2551",
+    "source_filename": "exec-e1c98fe9-9ca1-4bdb-b63b-e3eb0be739f1.png",
+    "source_sha256": "a6783c39f01bcc6268a91b257a6390712fca15d9fcfc31340a2b5f1d9eaa9b59",
+    "asset": "disease-7626.webp"
+  },
+  {
+    "disease_id": "7630",
+    "name": "Other specified columnar metaplastic epithelium of the oesophagus",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, warm ivory pale lavender with violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No writing, words, letters, numerals, logo, watermark, gore or treatment instruction. Not a clinical photograph or diagnostic evidence. Broad categories must not invent a specific subtype or cause. A simple adult esophagus teaching model on a stand beside an enlarged orderly columnar epithelial cell sheet and a clinical observation lens. No specific subtype, cancer, dysplasia or intervention. Calm wider educational still life.",
+    "reference": "https://www.ncbi.nlm.nih.gov/medgen/2551",
+    "source_filename": "exec-9982e187-b89e-4c2f-b22f-892cc793cde9.png",
+    "source_sha256": "8101c330f1ba0645ecb7a990deb769cccd0c96ff70f3973f90bd18182d636d25",
+    "asset": "disease-7630.webp"
+  }
+]

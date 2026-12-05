@@ -8,15 +8,9 @@ if errorlevel 1 goto node_error
 
 if exist ".venv\Scripts\python.exe" goto environment_ready
 where python.exe >nul 2>nul
-if errorlevel 1 goto bundled_python
+if errorlevel 1 goto python_error
 set "DERMA_PYTHON=python.exe"
-goto python_ready
 
-:bundled_python
-set "DERMA_PYTHON=%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-if not exist "%DERMA_PYTHON%" goto python_error
-
-:python_ready
 "%DERMA_PYTHON%" -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)"
 if errorlevel 1 goto python_error
 if /i "%~1"=="--check" goto check_ok
@@ -27,29 +21,32 @@ if errorlevel 1 goto environment_error
 :environment_ready
 set "DERMA_PYTHON=%CD%\.venv\Scripts\python.exe"
 if /i "%~1"=="--check" goto check_ok
-echo Installing backend dependencies...
+set "DERMA_START_LOG=%TEMP%\derma-start-%RANDOM%-%RANDOM%.log"
+echo [1/3] Preparing backend dependencies...
 set "DERMA_REQUIREMENTS=backend\requirements\base.txt"
 if exist "backend\database.local.json" set "DERMA_REQUIREMENTS=backend\requirements\sqlserver.txt"
 if defined DERMA_DATABASE_CONFIG set "DERMA_REQUIREMENTS=backend\requirements\sqlserver.txt"
 if defined DATABASE_URL set "DERMA_REQUIREMENTS=backend\requirements\sqlserver.txt"
-"%DERMA_PYTHON%" -m pip install --disable-pip-version-check --no-cache-dir -r "%DERMA_REQUIREMENTS%"
+"%DERMA_PYTHON%" -m pip install --disable-pip-version-check --no-cache-dir -r "%DERMA_REQUIREMENTS%" >"%DERMA_START_LOG%" 2>&1
 if errorlevel 1 goto backend_error
 
 set "DERMA_IMAGE_RUNTIME=0"
 if exist "backend\models\active\model-card.json" set "DERMA_IMAGE_RUNTIME=1"
 if defined DERMA_IMAGE_MODEL_CARD set "DERMA_IMAGE_RUNTIME=1"
 if "%DERMA_IMAGE_RUNTIME%"=="0" goto image_runtime_ready
-"%DERMA_PYTHON%" -m pip install --disable-pip-version-check --no-cache-dir -r backend\requirements\image.txt
+"%DERMA_PYTHON%" -m pip install --disable-pip-version-check --no-cache-dir -r backend\requirements\image.txt >"%DERMA_START_LOG%" 2>&1
 if errorlevel 1 goto backend_error
 :image_runtime_ready
 
 pushd frontend
-echo Installing frontend dependencies...
-call npm.cmd ci --cache "%CD%\.npm-cache" --no-audit --no-fund
+echo [2/3] Preparing frontend dependencies...
+call npm.cmd ci --cache "%CD%\.npm-cache" --no-audit --no-fund >"%DERMA_START_LOG%" 2>&1
 if errorlevel 1 goto frontend_error
-call npm.cmd run build
+echo [3/3] Building website...
+call npm.cmd run build >"%DERMA_START_LOG%" 2>&1
 if errorlevel 1 goto frontend_error
 popd
+del /q "%DERMA_START_LOG%" >nul 2>nul
 
 set "ALLOWED_ORIGINS=http://127.0.0.1:8000,http://localhost:8000"
 cd backend
@@ -75,9 +72,13 @@ exit /b 1
 echo ERROR: Could not create the Python environment.
 exit /b 1
 :backend_error
-echo ERROR: Backend installation failed. See the error above.
+echo ERROR: Backend installation failed.
+type "%DERMA_START_LOG%"
+echo Full log: %DERMA_START_LOG%
 exit /b 1
 :frontend_error
 popd
-echo ERROR: Frontend installation or build failed. See the error above.
+echo ERROR: Frontend installation or build failed.
+type "%DERMA_START_LOG%"
+echo Full log: %DERMA_START_LOG%
 exit /b 1

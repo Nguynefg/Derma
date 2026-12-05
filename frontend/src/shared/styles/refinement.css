@@ -2,28 +2,28 @@
 :root {
   --canvas: #f8f9fc;
   --surface: #ffffff;
-  --surface-soft: #f2f0f8;
+  --surface-soft: #f0f8f7;
   --ink: #242438;
   --muted: #737386;
-  --purple: #7450b8;
-  --purple-hover: #593a96;
-  --purple-soft: #eee8f8;
+  --purple: #50b8a8;
+  --purple-hover: #3a9688;
+  --purple-soft: #e8f8f6;
   --border: #e7e7ef;
   --shadow: 0 12px 40px #24243806;
   --mint: #e9f4ef;
   --mint-ink: #36715e;
   --scene: #edf3f0;
-  --hero-wash: #f0edf9;
+  --hero-wash: #edf9f7;
 }
 :root[data-theme='dark'] {
   --canvas: #161820;
   --surface: #20232e;
   --surface-soft: #292b39;
-  --ink: #efedf7;
+  --ink: #edf7f5;
   --muted: #b0afc1;
   --border: #353847;
-  --purple: #ba9aed;
-  --purple-hover: #d2b7fc;
+  --purple: #9aede1;
+  --purple-hover: #baf9f0;
   --purple-soft: #373047;
   --mint: #253e35;
   --mint-ink: #a4d6bd;
@@ -42,7 +42,7 @@
 }
 .brand-icon {
   border-radius: 14px;
-  box-shadow: 0 5px 15px #7450b820;
+  box-shadow: 0 5px 15px #50b8a820;
 }
 .brand-word strong {
   font-size: 28px;
@@ -78,7 +78,7 @@ main:not(.home-main) {
   min-height: 44px;
 }
 .button.primary {
-  box-shadow: 0 6px 14px #7450b81a;
+  box-shadow: 0 6px 14px #50b8a81a;
 }
 .panel,
 .modal {
@@ -118,15 +118,15 @@ main:not(.home-main) {
   grid-template-columns: 1.13fr 1fr;
   gap: 26px;
   align-items: center;
-  border: 1px solid #4a355f;
+  border: 1px solid #355f59;
   border-radius: 34px;
   color: #fff;
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 90% 10%, #65517d65, transparent 60%),
-    radial-gradient(ellipse at 0 100%, #2d2e5260, transparent 55%), #261b38;
-  box-shadow: 0 22px 55px #2d1d4312;
+    radial-gradient(ellipse at 90% 10%, #517d7665, transparent 60%),
+    radial-gradient(ellipse at 0 100%, #2d2e5260, transparent 55%), #1b3834;
+  box-shadow: 0 22px 55px #1d433d12;
 }
 .discover-copy {
   padding: 12px 0 24px;
@@ -161,7 +161,7 @@ main:not(.home-main) {
 }
 .discover-copy > p {
   max-width: 460px;
-  color: #d0c6df;
+  color: #c6dfdb;
   font-size: 14px;
   line-height: 1.95;
 }
@@ -174,7 +174,7 @@ main:not(.home-main) {
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--surface);
-  box-shadow: 0 8px 30px #302c4710;
+  box-shadow: 0 8px 30px #2c474310;
 }
 .discover-search > svg {
   color: var(--muted);
@@ -217,7 +217,7 @@ main:not(.home-main) {
   gap: 8px;
   margin-top: 15px;
   font-size: 14px;
-  color: #d0c6df;
+  color: #c6dfdb;
 }
 .discover-suggestions button {
   display: flex;
@@ -225,7 +225,7 @@ main:not(.home-main) {
   gap: 6px;
   padding: 5px 8px;
   border-radius: 7px;
-  color: #e0d6ef;
+  color: #d6efeb;
   background: #ffffff08;
   border: 1px solid #ffffff22;
 }
@@ -240,7 +240,7 @@ main:not(.home-main) {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 27px;
-  color: #d0c6df;
+  color: #c6dfdb;
   font-size: 14px;
 }
 .discover-trust svg {
@@ -254,13 +254,6 @@ main:not(.home-main) {
 }
 .discover-visual {
   min-width: 0;
-}
-.knowledge-scene {
-  position: relative;
-  height: 355px;
-  background: transparent;
-  border-radius: 24px;
-  overflow: visible;
 }
 .knowledge-note {
   position: absolute;
@@ -367,8 +360,8 @@ main:not(.home-main) {
   margin: 0 auto;
   padding: 35px 40px;
   border-radius: 24px;
-  background: #29243c;
-  color: #f4efff;
+  background: #243c38;
+  color: #f0fefc;
 }
 .journey-banner h2 {
   font-size: 27px;
@@ -378,7 +371,7 @@ main:not(.home-main) {
   font-size: 14px;
 }
 .journey-banner .section-kicker {
-  color: #cbb7ec;
+  color: #b7ece4;
 }
 .journey-art {
   transform: scale(0.75);
@@ -407,7 +400,7 @@ main:not(.home-main) {
   box-shadow: none;
 }
 .quick-card:hover {
-  box-shadow: 0 16px 40px #302c470c;
+  box-shadow: 0 16px 40px #2c47430c;
   transform: translateY(-5px);
 }
 .quick-card h3 {
@@ -673,10 +666,6 @@ main:not(.home-main) {
     gap: 15px;
     align-items: center;
   }
-  .knowledge-scene {
-    height: 240px;
-    border-radius: 70px 24px 24px 24px;
-  }
   .knowledge-book {
     transform: rotate(-9deg) scale(0.76);
     top: 0;
@@ -761,9 +750,6 @@ main:not(.home-main) {
   }
   .discover-visual {
     display: block;
-  }
-  .knowledge-scene {
-    height: 220px;
   }
   .knowledge-note {
     left: 20px;
@@ -866,13 +852,6 @@ main:not(.home-main) {
 }
 
 /* Expressive discovery blocks: three genuinely different visual identities. */
-.knowledge-sculpture {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  animation: sculpture-arrive 0.8s var(--ease) both;
-}
 .sculpture-tag {
   position: absolute;
   display: grid;
@@ -884,7 +863,7 @@ main:not(.home-main) {
   background: #ffffff0c;
   backdrop-filter: blur(10px);
   color: #d4ecb4;
-  box-shadow: 0 10px 30px #0e07142b;
+  box-shadow: 0 10px 30px #0714122b;
 }
 .tag-pulse {
   left: 28px;
@@ -895,7 +874,7 @@ main:not(.home-main) {
   right: 20px;
   bottom: 95px;
   transform: rotate(12deg);
-  color: #ddc2f5;
+  color: #c2f5ed;
 }
 .discover-paths > button {
   background: #ffffff08;
@@ -904,7 +883,7 @@ main:not(.home-main) {
 }
 .discover-paths > button small,
 .discover-paths button > svg {
-  color: #c5b7d6;
+  color: #b7d6d1;
 }
 .discover-paths > button:hover {
   background: #ffffff12;
@@ -915,8 +894,8 @@ main:not(.home-main) {
   color: #d4ecb4;
 }
 .discover-paths .path-symbol.lilac {
-  background: #d9c0f519;
-  color: #ddc2f5;
+  background: #c0f5ed19;
+  color: #c2f5ed;
 }
 .knowledge-note {
   background: var(--surface);
@@ -967,7 +946,7 @@ main:not(.home-main) {
 }
 .mosaic-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 22px 45px #2e23451a;
+  box-shadow: 0 22px 45px #2345401a;
 }
 .mosaic-topline {
   display: flex;
@@ -1009,12 +988,12 @@ main:not(.home-main) {
   font-weight: 600;
 }
 .mosaic-assistant {
-  background: radial-gradient(ellipse at 90% 0, #a882d745, transparent 70%), #eee6f8;
-  color: #49325e;
-  border-color: #e3d5f1;
+  background: radial-gradient(ellipse at 90% 0, #82d7ca45, transparent 70%), #e6f8f5;
+  color: #325e57;
+  border-color: #d5f1ed;
 }
 .mosaic-assistant .mosaic-cta {
-  border-color: #49325e22;
+  border-color: #325e5722;
 }
 .mosaic-images {
   background: #e7efdf;
@@ -1040,18 +1019,18 @@ main:not(.home-main) {
   height: 102px;
   margin: 24px 0 27px 25px;
   color: #fff;
-  background: radial-gradient(circle at 30% 20%, #cbb5ec, #9872c9 45%, #5b3683);
-  border: 1px solid #d7c1ef;
+  background: radial-gradient(circle at 30% 20%, #b5ece4, #72c9bc 45%, #368377);
+  border: 1px solid #c1efe8;
   border-radius: 50%;
   box-shadow:
-    inset -10px -12px 20px #3b1d5e44,
+    inset -10px -12px 20px #1d5e5444,
     inset 10px 10px 15px #fff4,
-    0 14px 30px #7450b82b;
+    0 14px 30px #50b8a82b;
 }
 .mosaic-orb i {
   position: absolute;
   inset: -12px -28px;
-  border: 1px solid #946eb24d;
+  border: 1px solid #6eb2a84d;
   border-radius: 50%;
   transform: rotate(-30deg);
 }
@@ -1128,9 +1107,9 @@ main:not(.home-main) {
   bottom: 21px;
 }
 :root[data-theme='dark'] .mosaic-assistant {
-  background: radial-gradient(ellipse at 90% 0, #a882d725, transparent 70%), #32283e;
-  color: #eadbf9;
-  border-color: #4c3a60;
+  background: radial-gradient(ellipse at 90% 0, #82d7ca25, transparent 70%), #283e3b;
+  color: #dbf9f4;
+  border-color: #3a605a;
 }
 :root[data-theme='dark'] .mosaic-images {
   background: #293b2d;
@@ -1183,9 +1162,6 @@ main:not(.home-main) {
   .discover-copy h1 {
     font-size: 45px;
   }
-  .knowledge-scene {
-    height: 320px;
-  }
   .knowledge-note {
     left: 0;
     padding: 10px;
@@ -1211,9 +1187,6 @@ main:not(.home-main) {
   }
   .discover-visual {
     grid-template-columns: 1.15fr 1fr;
-  }
-  .knowledge-scene {
-    height: 250px;
   }
   .knowledge-note {
     left: 10px;
@@ -1275,11 +1248,6 @@ main:not(.home-main) {
   .discover-visual {
     display: block;
   }
-  .knowledge-scene {
-    height: 265px;
-    max-width: 350px;
-    margin: auto;
-  }
   .knowledge-note {
     left: 0;
     bottom: 0;
@@ -1335,11 +1303,10 @@ main:not(.home-main) {
     min-height: 350px;
   }
   .discover-trust {
-    color: #d0c6df;
+    color: #c6dfdb;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .knowledge-sculpture,
   .mosaic-card:hover .mosaic-orb {
     animation: none;
   }
@@ -1481,12 +1448,6 @@ select {
 @media (max-width: 800px) {
   .discover-visual {
     grid-template-columns: 1fr;
-  }
-  .knowledge-scene {
-    max-width: 460px;
-    width: 100%;
-    margin: auto;
-    height: 300px;
   }
   .discover-paths {
     grid-template-columns: 1fr 1fr;
@@ -1843,11 +1804,6 @@ select {
   .discover-suggestions {
     margin-top: 12px;
     font-size: 13px;
-  }
-  .knowledge-scene {
-    height: 260px;
-    max-width: 430px;
-    margin: 0 auto;
   }
   .knowledge-note {
     left: 8px;

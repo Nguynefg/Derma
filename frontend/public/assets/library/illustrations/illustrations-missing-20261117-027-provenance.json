@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "11488",
+    "name": "Overfeeding of newborn",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A fully wrapped newborn safely held by a clothed caregiver in a calm pediatric consultation, a plain feeding bottle rests unused on a table and clinician listens. No forced feeding, visible vomiting, distress, blame, marked volume, formula recipe or feeding instructions.",
+    "reference": "",
+    "source_filename": "exec-62d0f72b-422f-4734-a298-f0e0d42bc40a.png",
+    "source_sha256": "d8ebe6f180286c588a18cf1e85fc8ff2b75b8c1c192ae1979889cca000165381",
+    "asset": "disease-11488.webp"
+  },
+  {
+    "disease_id": "15944",
+    "name": "Trichobezoar",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A simplified adult stomach teaching model in cutaway, a compact dark woven-fiber ball rests inside the lumen, a neutral observation lens beside it. No hair-eating act, extraction procedure, gore, obstruction claim or treatment. Clean conceptual educational still life.",
+    "reference": "",
+    "source_filename": "exec-958a706a-cb4f-45d0-91a5-c835e6ea9338.png",
+    "source_sha256": "973e185eecd2841c8aa5cdaf9872c3ace58b89a61ab873877d88b31eea0c967e",
+    "asset": "disease-15944.webp"
+  },
+  {
+    "disease_id": "3062",
+    "name": "Iodine-deficiency-related diffuse goitre",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A butterfly-shaped adult thyroid teaching model uniformly enlarged around a simple trachea, a few abstract trace-element beads nearby and an observation lens. No nodules, tumor, hormone levels, iodine supplement, dose or treatment advice.",
+    "reference": "https://www.thyroid.org/goiter/",
+    "source_filename": "exec-5a17bf36-47b3-4214-bc3d-601a4f123eca.png",
+    "source_sha256": "d47990d946d6b18b37361eceafd82210a7538d9af4adc84fc3514ebacc17ec18",
+    "asset": "disease-3062.webp"
+  },
+  {
+    "disease_id": "3072",
+    "name": "Nontoxic goitre",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A smooth enlarged adult thyroid teaching model on an ivory stand beside a faint neck silhouette and observation lens. No hormone overactivity symbols, cancer, specific cause, medication or treatment. Distinct frontal teaching composition.",
+    "reference": "https://www.thyroid.org/goiter/",
+    "source_filename": "exec-bc833b68-97c8-47fc-8d85-7117ab04b577.png",
+    "source_sha256": "87b427433b6bda39e53ead3904694ce3d0e7ac051a08c69fecdfa7cdd87d16e8",
+    "asset": "disease-3072.webp"
+  },
+  {
+    "disease_id": "3076",
+    "name": "Nontoxic goitre, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A clinician studying a simple thyroid and trachea teaching model under an observation lamp, blank assessment clipboard on desk. No specific nodule pattern, hormone status numbers, cause, cancer or treatment. Calm wider clinical scene.",
+    "reference": "https://www.thyroid.org/goiter/",
+    "source_filename": "exec-faab9671-16d1-4c9f-bd04-4206766aad66.png",
+    "source_sha256": "620c9c94221954edf7a56be45979ba09e0a51f90899b778e89c90ded0ed838fe",
+    "asset": "disease-3076.webp"
+  },
+  {
+    "disease_id": "3073",
+    "name": "Nontoxic diffuse goitre",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A uniformly enlarged smooth butterfly-shaped thyroid model with both lobes gently emphasized by a soft coral contour, magnifying lens and neutral neck profile behind. No nodules, tumor, exact measurements, hormone levels or treatment.",
+    "reference": "https://www.thyroid.org/goiter/",
+    "source_filename": "exec-d82f6308-c07b-4565-8bc3-7d7a0775b65c.png",
+    "source_sha256": "f428ba0480936c881786f715e447274adf4adf09f40a664e81fc4ba0c5055c36",
+    "asset": "disease-3073.webp"
+  },
+  {
+    "disease_id": "3063",
+    "name": "Iodine-deficiency-related multinodular goitre",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. An adult thyroid teaching model enlarged with several rounded internal nodular contours, a neutral observation lens and a few abstract trace-element beads nearby. No cancer, exact nodule count, hormone levels, supplement or dose recommendation.",
+    "reference": "https://www.thyroid.org/goiter/",
+    "source_filename": "exec-37975816-82b6-438e-a796-bf7cbdc2dec7.png",
+    "source_sha256": "ad297c78b3f5b69f5c05883a4aed52d5476cd0a8da10abd255569d1f74a75882",
+    "asset": "disease-3063.webp"
+  },
+  {
+    "disease_id": "3075",
+    "name": "Nontoxic multinodular goitre",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A simplified thyroid teaching model with multiple smooth nodular forms and an observation lens, clinician and plain assessment clipboard in background. No cancer, hyperthyroid symbols, specific cause, biopsy, medication or treatment.",
+    "reference": "https://www.thyroid.org/goiter/",
+    "source_filename": "exec-1b787e2d-b61f-480a-ac01-fa9404de9856.png",
+    "source_sha256": "d4774c2ef210efac874da9a7cc7e0de83ad8c14ad0037666d2014a7f6614423d",
+    "asset": "disease-3075.webp"
+  },
+  {
+    "disease_id": "11040",
+    "name": "Cephalohaematoma due to birth injury",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A calm pediatric teaching still life: a small newborn head anatomical model with a subtle localized scalp swelling, separate simplified scalp-and-skull layer inset shows a small muted coral collection beneath periosteal layer. No actual injured baby, open wound, flowing blood, brain injury or procedure.",
+    "reference": "",
+    "source_filename": "exec-e8295e80-18ad-4ff9-b4fa-d7897cf6cf71.png",
+    "source_sha256": "013c6406201b05b86d6b0f8bef4ee325de617ec60d3b5257ee6beb4da367d673",
+    "asset": "disease-11040.webp"
+  },
+  {
+    "disease_id": "11041",
+    "name": "Chignon due to birth injury",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A small newborn head teaching model on an ivory stand with a subtle superficial rounded scalp swelling, pediatric clinician observing nearby. No actual injured baby, vacuum extraction action, device touching head, bleeding, brain injury or treatment instructions.",
+    "reference": "",
+    "source_filename": "exec-e03c5485-4e6a-4a23-9dc3-25af9bf08705.png",
+    "source_sha256": "f52055f0c1abd90a83aac1ed13f3c240a15e0a08fb77cca9bfc8f7f5ef2551d9",
+    "asset": "disease-11041.webp"
+  },
+  {
+    "disease_id": "8791",
+    "name": "Premature canities",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A respectful close portrait crop of a young adult with several silver-gray strands mixed naturally into dark hair near the temples, small abstract hair-follicle teaching inset alongside. No exact age, cause, shame, hair dye or treatment product.",
+    "reference": "",
+    "source_filename": "exec-927cf661-9caa-420f-819d-ef12805199f4.png",
+    "source_sha256": "2f0e3d9d4bf92cb5638f1eb41bc6c0fa3c607fc1d3ee868cb0e7509c252808d7",
+    "asset": "disease-8791.webp"
+  },
+  {
+    "disease_id": "5630",
+    "name": "Vitiligo of eyelid or periocular area",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Premium sculpted-paper gentle 3D editorial style, warm ivory pale lavender, violet #7450b8 accents, restrained coral anatomy, calm lighting and safe margins. No words, alphabet letters, numbers, watermark, logo, gore, diagnostic certainty or treatment instructions. Not a clinical photograph. A dignified adult face crop around the eyes with a few clearly demarcated pale depigmented patches on periocular skin, a small neutral observation lens beside the portrait. Intact smooth skin, no redness, sores, contagion symbols, exact diagnosis claim or treatment.",
+    "reference": "https://www.aad.org/public/diseases/a-z/vitiligo-symptoms",
+    "source_filename": "exec-327eeac7-571d-4182-b4f3-034312c8f9c3.png",
+    "source_sha256": "52bfca6e4651f7cfc24d508f87cdf492dd8bae32ee0581cf001cab7cd927e381",
+    "asset": "disease-5630.webp"
+  }
+]

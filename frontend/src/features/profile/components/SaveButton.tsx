@@ -31,7 +31,12 @@ export function SaveButton({
     try {
       await api('/history', {
         method: 'POST',
-        body: JSON.stringify({ consent: true, mode, query: query.slice(0, 300), result_ids: Array.from(new Set(items.map((d) => d.id))).slice(0, 30) }),
+        body: JSON.stringify({
+          consent: true,
+          mode,
+          query: query.slice(0, 300),
+          result_ids: Array.from(new Set(items.map((d) => d.id))).slice(0, 30),
+        }),
       });
       setSaved(true);
       toast('Đã lưu vào lịch sử của bạn. Bạn có thể xóa bất cứ lúc nào.');

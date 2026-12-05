@@ -1,4 +1,3 @@
-
 type ArtworkEntry = {
   id: string;
   title: string;

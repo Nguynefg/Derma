@@ -43,6 +43,12 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class GoogleIdentity(Base):
+    __tablename__ = "tblgoogle_identities"
+    subject: Mapped[str] = mapped_column(String(255), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("tblusers.user_id", ondelete="CASCADE"), unique=True)
+
+
 class LoginSession(Base):
     __tablename__ = "tblsessions"
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)

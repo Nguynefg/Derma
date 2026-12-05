@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   MessageCircle,
+  Paperclip,
   Plus,
   RotateCcw,
   Sparkles,
@@ -15,6 +16,7 @@ import {
 import { api } from '../../../shared/api/api';
 import type { Answer } from '../../../shared/types/documents';
 import { WebSources } from '../../../shared/components/WebSources';
+import { askImage } from '../imageChat';
 
 export type ImageChatContext = {
   observations: string;
@@ -25,6 +27,8 @@ export type ImageChatContext = {
 export type ChatTurn = {
   role: 'user' | 'assistant';
   content: string;
+  image?: { url: string; name: string; file?: File };
+  image_context?: ImageChatContext;
   passages?: Answer['passages'];
   external_sources?: Answer['external_sources'];
   search_suggestions_html?: string;
@@ -45,9 +49,13 @@ function citation(part: string, key: number, sources: Answer['external_sources']
 }
 function inline(text: string, sources: Answer['external_sources']): ReactNode {
   return text
-    .split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\(https:\/\/[^\s)]+\))/g)
+    .split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\(https:\/\/[^\s)]+\)|\[\d{1,2}\])/g)
     .map((part, i) =>
-      part.startsWith('**') && part.endsWith('**') ? (
+      /^\[\d{1,2}\]$/.test(part) ? (
+        <sup key={i} className="cite-mark">
+          {part.slice(1, -1)}
+        </sup>
+      ) : part.startsWith('**') && part.endsWith('**') ? (
         <strong key={i}>{part.slice(2, -2)}</strong>
       ) : part.startsWith('`') && part.endsWith('`') ? (
         <code key={i}>{part.slice(1, -1)}</code>
@@ -129,20 +137,29 @@ export function AssistantChat({
   open: (id: string) => void;
 }) {
   const [input, setInput] = useState('');
-  const [allowExternal, setAllowExternal] = useState(false);
-  useEffect(() => {
-    setAllowExternal(Boolean(context?.external));
-  }, [context?.external]);
+  const [attachment, setAttachment] = useState<{ file: File; url: string } | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const reader = useRef<FileReader | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState<number | null>(null);
   const request = useRef<AbortController | null>(null);
-  const retry = useRef<{ question: string; history: ChatTurn[] } | null>(null);
+  const retry = useRef<{
+    question: string;
+    history: ChatTurn[];
+    attachment: typeof attachment;
+  } | null>(null);
   const thread = useRef<HTMLDivElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const follow = useRef(true);
-  useEffect(() => () => request.current?.abort(), []);
+  useEffect(
+    () => () => {
+      request.current?.abort();
+      reader.current?.abort();
+    },
+    [],
+  );
   useEffect(() => {
     if (follow.current && thread.current)
       thread.current.scrollTop = turns.length || busy ? thread.current.scrollHeight : 0;
@@ -173,37 +190,76 @@ export function AssistantChat({
     setTurns([]);
     clearContext();
     setInput('');
+    reader.current?.abort();
+    setAttachment(null);
     setBusy(false);
     setError('');
     setNotice('');
     textarea.current?.focus();
   }
-  async function send(value = input, history = turns) {
-    const question = value.trim();
+  function chooseImage(file?: File) {
+    if (busy) return;
+    reader.current?.abort();
+    setError('');
+    if (!file) {
+      setAttachment(null);
+      return;
+    }
+    if (
+      !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
+      file.size > 5 * 1024 * 1024
+    ) {
+      setError('Chọn ảnh JPG, PNG hoặc WebP, tối đa 5 MB.');
+      return;
+    }
+    const next = new FileReader();
+    reader.current = next;
+    next.onload = () => {
+      if (reader.current === next) setAttachment({ file, url: String(next.result) });
+    };
+    next.onerror = () => {
+      if (reader.current === next) setError('Không đọc được ảnh. Hãy chọn ảnh khác.');
+    };
+    next.readAsDataURL(file);
+  }
+  async function send(value = input, history = turns, image = attachment) {
+    const question = value.trim() || (image ? 'Hãy mô tả ảnh này và những điểm cần lưu ý.' : '');
     if (request.current || !question || question.length > 4000) return;
     const controller = new AbortController();
     request.current = controller;
-    retry.current = { question, history };
+    retry.current = { question, history, attachment: image };
     follow.current = true;
     setBusy(true);
     setError('');
     setNotice('');
     setInput('');
-    const pending: ChatTurn[] = [...history, { role: 'user', content: question }];
+    setAttachment(null);
+    const pending: ChatTurn[] = [
+      ...history,
+      {
+        role: 'user',
+        content: question,
+        image: image ? { url: image.url, name: image.file.name, file: image.file } : undefined,
+      },
+    ];
     setTurns(pending);
     try {
-      const answer = await api<Answer>('/chat', {
-        method: 'POST',
-        signal: controller.signal,
-        body: JSON.stringify({
-          question,
-          history: history
-            .slice(-12)
-            .map(({ role, content }) => ({ role, content: content.slice(0, 4000) })),
-          image_context: context,
-          allow_external_ai: allowExternal,
-        }),
-      });
+      const imageContext =
+        [...history].reverse().find((turn) => turn.image_context)?.image_context || context;
+      const answer = image
+        ? await askImage(image.file, question, controller.signal)
+        : await api<Answer & { image_context?: ImageChatContext }>('/chat', {
+            method: 'POST',
+            signal: controller.signal,
+            body: JSON.stringify({
+              question,
+              history: history
+                .slice(-12)
+                .map(({ role, content }) => ({ role, content: content.slice(0, 4000) })),
+              image_context: imageContext,
+              allow_external_ai: true,
+            }),
+          });
       if (controller.signal.aborted || request.current !== controller) return;
       setTurns([
         ...pending,
@@ -215,6 +271,7 @@ export function AssistantChat({
           passages: answer.passages,
           external_sources: answer.external_sources,
           search_suggestions_html: answer.search_suggestions_html,
+          image_context: answer.image_context,
         },
       ]);
       retry.current = null;
@@ -248,12 +305,12 @@ export function AssistantChat({
           </span>
           <div>
             <strong>Derma AI</strong>
-            <small>Cùng bạn tìm hiểu mỗi ngày</small>
+            <small>Hỏi đáp sức khỏe có nguồn tham khảo</small>
           </div>
         </div>
-        <button className="assistant-new" onClick={reset}>
+        <button className="assistant-new" onClick={reset} aria-label="Hội thoại mới">
           <Plus size={17} />
-          <span>Cuộc trò chuyện mới</span>
+          <span>Hội thoại mới</span>
         </button>
       </header>
       {context && (
@@ -289,11 +346,11 @@ export function AssistantChat({
             <div className="assistant-orb">
               <Sparkles size={35} strokeWidth={1.5} />
             </div>
-            <span className="assistant-eyebrow">MỘT CÂU HỎI, NHIỀU ĐIỀU SÁNG TỎ</span>
+            <span className="assistant-eyebrow">TRỢ LÝ SỨC KHỎE</span>
             <h1>
-              Hôm nay bạn muốn <span>tìm hiểu điều gì?</span>
+              Bạn muốn <span>tìm hiểu điều gì?</span>
             </h1>
-            <p>Tìm câu trả lời trong tài liệu sức khỏe, kèm nguồn để bạn đọc thêm.</p>
+            <p>Hỏi về bệnh lý, dấu hiệu hoặc cách chăm sóc sức khỏe.</p>
             <div className="assistant-suggestions">
               {(context
                 ? [
@@ -316,22 +373,39 @@ export function AssistantChat({
           </div>
         )}
         {turns.map((turn, index) => (
-          <article className={'assistant-turn ' + turn.role} key={index}>
+          <article
+            className={'assistant-turn ' + turn.role}
+            key={index}
+            aria-label={turn.role === 'user' ? 'Tin nhắn của bạn' : 'Câu trả lời của Derma AI'}
+          >
             {turn.role === 'assistant' && (
               <div className="assistant-avatar" aria-label="Derma AI">
                 <Sparkles size={18} />
               </div>
             )}
             <div className="assistant-turn-body">
+              <div className="assistant-message-label">
+                <strong>{turn.role === 'user' ? 'Bạn' : 'Derma AI'}</strong>
+                {turn.role === 'assistant' && <span>Thông tin tham khảo</span>}
+              </div>
               {turn.role === 'user' ? (
-                <p className="assistant-user-text">{turn.content}</p>
+                <>
+                  {turn.image && (
+                    <img
+                      className="assistant-message-image"
+                      src={turn.image.url}
+                      alt={`Ảnh đính kèm: ${turn.image.name}`}
+                    />
+                  )}
+                  <p className="assistant-user-text">{turn.content}</p>
+                </>
               ) : (
                 <Reply text={turn.content} sources={turn.external_sources} />
               )}
               {!!turn.passages?.length && (
                 <div className="assistant-references">
                   <span>
-                    <BookOpen size={14} /> Bài viết liên quan
+                    <BookOpen size={14} /> Đọc thêm trong thư viện
                   </span>
                   <div>
                     {turn.passages.map((p, i) => (
@@ -341,7 +415,7 @@ export function AssistantChat({
                     ))}
                   </div>
                   <details>
-                    <summary>Xem nguồn tham khảo</summary>
+                    <summary>Nguồn tham khảo ({turn.passages.length})</summary>
                     {turn.passages.map((p) => (
                       <a key={p.document_id} href={p.source_url} target="_blank" rel="noreferrer">
                         {p.publisher} · {p.title}
@@ -365,7 +439,20 @@ export function AssistantChat({
                   {index === turns.length - 1 && index > 0 && turns[index - 1].role === 'user' && (
                     <button
                       disabled={busy}
-                      onClick={() => void send(turns[index - 1].content, turns.slice(0, index - 1))}
+                      onClick={() => {
+                        const previousImage = turns[index - 1].image;
+                        if (previousImage && !previousImage.file) {
+                          setNotice('Đính kèm lại ảnh để phân tích lại.');
+                          return;
+                        }
+                        void send(
+                          turns[index - 1].content,
+                          turns.slice(0, index - 1),
+                          previousImage?.file
+                            ? { file: previousImage.file, url: previousImage.url }
+                            : null,
+                        );
+                      }}
                     >
                       <RotateCcw size={15} /> Trả lời lại
                     </button>
@@ -389,7 +476,12 @@ export function AssistantChat({
             <p>{error}</p>
             <button
               onClick={() => {
-                if (retry.current) void send(retry.current.question, retry.current.history);
+                if (retry.current)
+                  void send(
+                    retry.current.question,
+                    retry.current.history,
+                    retry.current.attachment,
+                  );
               }}
             >
               <RotateCcw size={15} /> Thử lại
@@ -398,17 +490,6 @@ export function AssistantChat({
         )}
       </div>
       <footer className="assistant-input-area">
-        <label className="external-ai-consent">
-          <input
-            type="checkbox"
-            checked={allowExternal}
-            onChange={(e) => setAllowExternal(e.target.checked)}
-          />
-          <span>
-            Dùng AI trực tuyến khi thư viện chưa có tài liệu. Câu hỏi, các lượt trao đổi gửi kèm và
-            ngữ cảnh ảnh sẽ được gửi tới nhà cung cấp AI đã cấu hình.
-          </span>
-        </label>
         <form
           className="assistant-input-box"
           onSubmit={(e) => {
@@ -416,6 +497,34 @@ export function AssistantChat({
             void send();
           }}
         >
+          <input
+            type="file"
+            ref={fileInput}
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+            aria-label="Chọn ảnh để hỏi trợ lý"
+            onChange={(e) => {
+              chooseImage(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
+          {attachment && (
+            <div className="assistant-attachment">
+              <img src={attachment.url} alt="Ảnh sắp gửi" />
+              <div>
+                <strong>{attachment.file.name}</strong>
+                <small>{Math.ceil(attachment.file.size / 1024)} KB</small>
+              </div>
+              <button
+                type="button"
+                aria-label="Bỏ ảnh đính kèm"
+                disabled={busy}
+                onClick={() => chooseImage()}
+              >
+                <X size={17} />
+              </button>
+            </div>
+          )}
           <textarea
             ref={textarea}
             aria-label="Tin nhắn cho trợ lý"
@@ -432,9 +541,21 @@ export function AssistantChat({
             }}
           />
           <div className="assistant-input-bottom">
-            <span>
-              <Sparkles size={14} /> Trợ lý AI <small>· {input.length}/4000</small>
-            </span>
+            <div className="assistant-composer-tools">
+              <button
+                type="button"
+                className="assistant-attach"
+                aria-label="Đính kèm ảnh"
+                title="Thêm ảnh JPG, PNG, WebP (tối đa 5 MB)"
+                disabled={busy}
+                onClick={() => fileInput.current?.click()}
+              >
+                <Paperclip size={19} />
+              </button>
+              <span>
+                <small>{input.length}/4000</small>
+              </span>
+            </div>
             {busy ? (
               <button
                 type="button"
@@ -448,7 +569,7 @@ export function AssistantChat({
               <button
                 type="submit"
                 className="assistant-send"
-                disabled={!input.trim()}
+                disabled={!input.trim() && !attachment}
                 aria-label="Gửi tin nhắn"
               >
                 <ArrowUp size={21} />
@@ -461,8 +582,8 @@ export function AssistantChat({
             AI có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng; thông tin sức khỏe không thay thế
             việc khám bệnh.
           </span>
-          <small>
-            Hội thoại chỉ giữ trong phiên này · Nguồn thư viện và nguồn web được hiển thị riêng
+          <small className="assistant-upload-notice">
+            Ảnh không tự lưu. Khi cần, nội dung được gửi tới dịch vụ AI để hỗ trợ trả lời.
           </small>
         </div>
         {notice && (

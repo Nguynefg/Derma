@@ -11,7 +11,7 @@ from app.modules.library.icd_translation import translated_title
 
 def article_icd_links(db):
     articles = db.scalars(
-        select(Disease).options(load_only(Disease.id, Disease.name, Disease.english_name, Disease.aliases, Disease.details)).where(
+        select(Disease).options(load_only(Disease.id, Disease.name, Disease.english_name, Disease.aliases)).where(
             Disease.published == True, Disease.review_status != "icd_classification"
         )
     ).all()

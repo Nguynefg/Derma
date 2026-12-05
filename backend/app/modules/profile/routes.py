@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from app.database.models import Bookmark, Disease
 from app.modules.library.catalog import serialize_disease, preload_disease_relations
 from app.modules.library.icd_links import article_icd_links
+from app.modules.library.identifiers import find_record
 
 router = APIRouter()
 
@@ -77,7 +78,7 @@ def bookmarks(db: Session = Depends(get_db), user: User = Depends(get_user)):
 
 @router.put("/api/v1/bookmarks/{disease_id}", status_code=204)
 def save_bookmark(disease_id: int, db: Session = Depends(get_db), user: User = Depends(get_user)):
-    disease = db.get(Disease, disease_id)
+    disease = find_record(db, Disease, str(disease_id))
     if not disease or not disease.published:
         raise HTTPException(404, "Không tìm thấy bài viết.")
     if not db.get(Bookmark, (user.id, disease_id)):
@@ -92,6 +93,8 @@ def save_bookmark(disease_id: int, db: Session = Depends(get_db), user: User = D
 
 @router.delete("/api/v1/bookmarks/{disease_id}", status_code=204)
 def remove_bookmark(disease_id: int, db: Session = Depends(get_db), user: User = Depends(get_user)):
+    if not 0 < disease_id <= 2147483647:
+        raise HTTPException(404, "Không tìm thấy bài viết.")
     db.execute(
         delete(Bookmark).where(Bookmark.user_id == user.id, Bookmark.disease_id == disease_id)
     )

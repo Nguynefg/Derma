@@ -1,0 +1,29 @@
+[
+  {
+    "disease_id": "6225",
+    "name": "Complications with glaucoma drainage devices",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. An anatomically simplified adult eye in clean cross-section, a small glaucoma drainage tube and plate near the sclera, circular magnifying lens highlights implant placement. No detached retina, bleeding or claimed particular device failure.",
+    "reference": "",
+    "source_filename": "disease-6225.png",
+    "source_sha256": "5f495352451a80d181a226868b1eb2083bde2d8e50956a839563a2fd8cf6e442",
+    "asset": "disease-6225.webp"
+  },
+  {
+    "disease_id": "11505",
+    "name": "Other specified complications of intrauterine procedures, not elsewhere classified",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A freestanding simplified nonsexual adult uterus anatomical teaching model beside a neutral surgical instrument tray and observation lens. No invasive action shown, no fetus injury or specific complication. Three-quarter view.",
+    "reference": "",
+    "source_filename": "disease-11505.png",
+    "source_sha256": "4c390303d340fcd64889b8837968db313111b9f31bae12c22d109f7a7f43fee2",
+    "asset": "disease-11505.webp"
+  },
+  {
+    "disease_id": "11499",
+    "name": "Complications of intrauterine procedures, not elsewhere classified",
+    "prompt": "Create one unique landscape 16:9 conceptual educational health-library illustration. Sculpted paper / gentle 3D editorial style, ivory and pale lavender background, violet #7450b8 accents, restrained coral anatomical elements, calm soft lighting and crop-safe margins. No text, letters, numbers, logo, watermark, gore or diagnosis. Not a clinical photograph. For broad complications show medical assessment rather than inventing a subtype. A translucent stylized adult pelvic uterus model in an ivory clinical display stand, a thin procedural catheter resting separately on a lavender tray and a soft coral assessment halo. No person, no genital external anatomy, no insertion scene, no claimed complication.",
+    "reference": "",
+    "source_filename": "disease-11499.png",
+    "source_sha256": "e18fc32ac7a945fc80b2a89c0f135a0e71db0fd51fdc62dcd9414fbd820efa66",
+    "asset": "disease-11499.webp"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "6009",
+    "name": "Other specified eyeball deformity",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. An adult eye globe teaching model with transparent external contour layers on an ivory pedestal, a large observation lens focuses on subtle globe shape variation. No rupture, severe distortion, tumor or specific cause. Distinct rear-oblique view.",
+    "reference": "",
+    "source_filename": "exec-3c821be0-0b8b-4135-bd64-b67eb4c0c729.png",
+    "source_sha256": "3c7dce4eaeaec196758c565272227c9cd4cfdbfd6e76f482305c14ec2ef6ac06",
+    "asset": "disease-6009.webp"
+  },
+  {
+    "disease_id": "6010",
+    "name": "Eyeball deformity, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A clinician studying a neutral eye globe teaching model beside a slit lamp and blank observation clipboard. No actual patient diagnosis, particular lesion, invasive procedure or treatment. Wide calm clinical tabletop.",
+    "reference": "",
+    "source_filename": "exec-02e742cd-612e-47d2-bddf-6aa9dda6e291.png",
+    "source_sha256": "0486f1d42e9f860f3abe7cd0e475c8453fbe4c5276c2585b2ded6dbfa265e91f",
+    "asset": "disease-6010.webp"
+  },
+  {
+    "disease_id": "5634",
+    "name": "Tear Trough Deformity",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A respectful close portrait crop of an adult face around the eyes and upper cheeks, subtle hollow groove below the inner lower eyelid toward the cheek, observation lens highlights the contour. No bruise, dark dramatic aging, injectable filler or beauty treatment, neutral educational anatomy.",
+    "reference": "https://eyewiki.aao.org/Tear_Trough_Deformity",
+    "source_filename": "exec-8fe39119-76bd-475a-bacf-0df0bce0b3f6.png",
+    "source_sha256": "0c7262cdeeaccd3d414a374e5c18e5cd9e8f33cb69ed8d83079bcbc53a126438",
+    "asset": "disease-5634.webp"
+  },
+  {
+    "disease_id": "5635",
+    "name": "Sunken Sulcus Deformity",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A neutral adult eye-area teaching portrait with a subtly hollow upper eyelid sulcus above the lid crease, a smooth layered periorbital tissue inset beside it. No severe disfigurement, diagnostic claim, surgery or cosmetic treatment. Dignified gentle lighting.",
+    "reference": "",
+    "source_filename": "exec-6073955c-30cb-474d-a31d-2e8d5196c56f.png",
+    "source_sha256": "e7111a0e14b03ad509aca957952d8713daac57832a16e571feb087ccf693b6ba",
+    "asset": "disease-5635.webp"
+  },
+  {
+    "disease_id": "7747",
+    "name": "Deformity of duodenum, acquired",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A simple stomach and C-shaped duodenum teaching model, observation lens focuses on duodenal contour with a mild nonspecific variation. No named lesion, obstruction, bleeding, tumor or procedure. Clean oblique ivory display.",
+    "reference": "",
+    "source_filename": "exec-f847adb3-50ed-4744-ad1b-525c1cd2716e.png",
+    "source_sha256": "85c054852a4650bc85b01929036a2f1a6a0fef18e6433542ca5aaebae443e70d",
+    "asset": "disease-7747.webp"
+  },
+  {
+    "disease_id": "9368",
+    "name": "Valgus deformity, not elsewhere classified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. An adult lower-limb alignment teaching model on an ivory stand, a clinician examining a joint with an observation lens. Broad valgus assessment concept, no full-body deformity, specific joint subtype, exact angle or treatment guide. Spare clinical scene.",
+    "reference": "",
+    "source_filename": "exec-62ea29e7-dc3f-417d-bdc6-f72d2d21d2c1.png",
+    "source_sha256": "9ae5256055b90cf84a0626af2d3396ce93b3208eb5b5c4902bff264f95c20ec4",
+    "asset": "disease-9368.webp"
+  },
+  {
+    "disease_id": "9369",
+    "name": "Varus deformity, not elsewhere classified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A clinical tabletop with an isolated lower-limb joint teaching model, a neutral axis reference shape and a magnifying lens. Broad varus alignment assessment, no exact subtype, full-body angle diagram or treatment. Distinct overhead composition.",
+    "reference": "",
+    "source_filename": "exec-b88ad62f-6205-4f8e-b7b9-306b5347ff6e.png",
+    "source_sha256": "f0e3923d562965042aeb5bd78499b08e523d7ec6623f4a56bfb50cd5bb88409f",
+    "asset": "disease-9369.webp"
+  },
+  {
+    "disease_id": "12219",
+    "name": "Deformation of scapula",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A back-view upper torso teaching model with one enlarged shoulder blade beside it, subtle contour variation highlighted with a soft coral observation halo. No fracture, severe winging, named syndrome, pain or correction technique.",
+    "reference": "",
+    "source_filename": "exec-164c056d-5725-42e0-94b3-b9865907eaa9.png",
+    "source_sha256": "c8daf8db0e744ebf52d1919a65907f602281d990b3ea9502784452887251e63c",
+    "asset": "disease-12219.webp"
+  },
+  {
+    "disease_id": "5696",
+    "name": "Bony deformity of orbit",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A smooth adult skull orbital bone teaching model, one eye socket rim softly outlined in coral and a magnifying lens focuses on bone contour. No fractured bone, trauma, missing eye or exact subtype. Non-graphic clinical educational still life.",
+    "reference": "",
+    "source_filename": "exec-59905e12-640c-479c-8dd4-f0f0534d7ec7.png",
+    "source_sha256": "9ba509ded921ec57c137f3c28b4e2c32cc781340a863998080d60b6e247e437d",
+    "asset": "disease-5696.webp"
+  },
+  {
+    "disease_id": "5701",
+    "name": "Other specified bony deformity of orbit",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A partial adult orbital rim bone teaching model on an ivory pedestal, observation lamp and a small neutral eye globe beside it. Broad orbital bone assessment without a named deformity, fracture or surgery. Distinct three-quarter view.",
+    "reference": "",
+    "source_filename": "exec-b20b9a95-abf9-44c0-bc41-2eed4a39f34f.png",
+    "source_sha256": "6732bbd601051c5e5223631a45d0119a4884a800c2b10db46286b0f07e4245fc",
+    "asset": "disease-5701.webp"
+  },
+  {
+    "disease_id": "5702",
+    "name": "Bony deformity of orbit, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A clinician studying a simplified adult orbital bone ring anatomical model with a magnifying lens on a lavender tabletop. No patient disfigurement, specific lesion, trauma or invasive procedure. Calm unlabelled teaching scene.",
+    "reference": "",
+    "source_filename": "exec-ce5309c4-3e02-4876-95bd-6e5860973453.png",
+    "source_sha256": "c071700deaa02689ba4dd37c73f57c5768fde914835c07f6c5ba9c235c11b970",
+    "asset": "disease-5702.webp"
+  },
+  {
+    "disease_id": "8121",
+    "name": "Partial nodular transformation of liver",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration in sculpted paper and gentle 3D editorial style, warm ivory pale lavender background, violet #7450b8 accents, restrained coral anatomy, calm light and safe margins. No words, letters, numerals, logos, watermark, gore, diagnostic certainty or treatment instruction. Not a clinical photo. Broad or unspecified topics show clinical assessment without inventing an exact subtype. A sculpted liver teaching model with a limited cluster of rounded nodular contour forms on one region, surrounding liver surface smooth, observation lens highlights that region. Conceptual focal nodularity, do not depict diffuse cirrhosis, cancer, bleeding or a claimed cause. No labels.",
+    "reference": "",
+    "source_filename": "exec-e3efcf6a-39b6-455b-96c1-2f1efd06ff24.png",
+    "source_sha256": "06e59a0e914dbb854a9c2fe39b17489c8b1d9e9a3e11349f72e2de042328d721",
+    "asset": "disease-8121.webp"
+  }
+]

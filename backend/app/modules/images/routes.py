@@ -17,6 +17,8 @@ from app.modules.images.image_catalog import catalog_coverage, match_model_resul
 from app.modules.images.image_store import store_image, reference_result, image_path
 from app.modules.images.image_gemini import analyze_with_gemini
 from app.modules.assistant.external import external_answer
+from app.modules.images.disease_proposals import save_disease_proposal
+from app.modules.images.image_scope import verify_skin_scope, quality_block
 from app.modules.images.vision_labels import ObservationContext, LABELS, SITES, photo_scope
 from app.database.models import Symptom
 from app.modules.library.specialties import supports_photo
@@ -100,6 +102,7 @@ def analyze_image(
     save_image: bool = Form(False),
     observations: str | None = Form(None),
     allow_external_ai: bool = Form(False),
+    question: str = Form("", max_length=4000),
     db: Session = Depends(get_db),
 ):
     rate_limit(request, "image", 10)
@@ -127,9 +130,38 @@ def analyze_image(
                 raise HTTPException(422, "Vùng chọn không hợp lệ hoặc vượt ra ngoài ảnh.")
         image, metadata, transparency = decode_image(file.file.read(5 * 1024 * 1024 + 1), region)
         quality = inspect_quality(image, transparency)
-        if analysis_mode == "gemini":
-            if allow_external_ai is not True:
-                raise HTTPException(403, "Cần đồng ý gửi ảnh tới Gemini trước khi phân tích trực tuyến.")
+        def stopped(status, message):
+            return {'file_valid': True, **metadata, 'image_type': image_type,
+                    'analysis_mode': analysis_mode, 'stored': False, 'image_record_id': None,
+                    'metadata_removed': True, 'quality': quality, 'status': status,
+                    'message': message, 'candidates': [], 'scope_checked': status == 'out_of_scope'}
+
+        if quality_block(quality, transparency):
+            return stopped('quality_review_required', 'Ảnh chưa đủ rõ. Hãy chụp gần hơn, đủ sáng và lấy nét vùng da cần xem.')
+        if analysis_mode == 'gemini' and allow_external_ai is not True:
+            raise HTTPException(403, "Cần đồng ý gửi ảnh tới Gemini trước khi phân tích trực tuyến.")
+        result = None
+        if analysis_mode == 'ai':
+            # Bước 1: ảnh đã có trong CSDL (ảnh mẫu được quản trị viên xác nhận).
+            known = reference_result(image, image_type, db)
+            if known['status'] == 'research_result':
+                result = known
+        if result is None and analysis_mode in {'ai', 'gemini'} and allow_external_ai is True:
+            # Chỉ gửi ảnh ra ngoài khi người dùng cho phép.
+            try:
+                rate_limit(request, 'image-scope', 5)
+                scope = verify_skin_scope(image)
+            except HTTPException:
+                if analysis_mode == 'gemini':
+                    return stopped('scope_unverified', 'Tạm thời chưa xác minh được ảnh có phù hợp để phân tích. Vui lòng thử lại sau hoặc tra cứu bằng triệu chứng.')
+                scope = None  # Gemini lỗi: vẫn chạy mô hình cục bộ.
+            if scope and scope.scope == 'not_skin':
+                return stopped('out_of_scope', 'Ảnh không phù hợp. Hãy gửi ảnh chụp rõ vùng da bạn muốn kiểm tra.')
+            if scope and scope.scope == 'uncertain':
+                return stopped('quality_review_required', 'Chưa thấy rõ vùng da cần kiểm tra. Hãy chụp gần hơn, đủ sáng và giữ ảnh rõ nét.')
+        if result is not None:
+            pass
+        elif analysis_mode == "gemini":
             rate_limit(request, "image-gemini", 5)
             result = (
                 analyze_with_gemini(image, db, context)
@@ -139,6 +171,7 @@ def analyze_image(
         elif analysis_mode == "reference":
             result = reference_result(image, image_type, db)
         else:
+            # Bước 2: mô hình cục bộ, chạy được cả khi không có Gemini.
             result = analyze_with_model(image, image_type, quality, db)
             result["method"] = "resnet18-image-v1"
             if result["status"] == "model_unavailable":
@@ -148,20 +181,27 @@ def analyze_image(
                     "Chưa rõ: mô hình AI chưa sẵn sàng. Ảnh không được chẩn đoán bằng cách tìm ảnh trùng. Cần huấn luyện và cài mô hình trước khi nhận diện ảnh mới."
                 )
         result = match_model_result(result, db)
-        missing_article = result['status'] == 'catalog_mismatch' or (
-            result['status'] == 'group_result' and not result.get('related_articles')
+        # Bước 3: CSDL chưa có kết quả dùng được thì chuyển sang Gemini (nếu được phép).
+        found = result['status'] == 'research_result' or (
+            result['status'] == 'group_result' and bool(result.get('related_articles'))
         )
-        uncertain = result['status'] == 'insufficient_confidence'
-        if analysis_mode == 'ai' and (missing_article or uncertain):
-            reason = 'insufficient_confidence' if uncertain else 'missing_article'
+        if analysis_mode == 'ai' and not found:
+            if result['status'] == 'insufficient_confidence':
+                reason = 'insufficient_confidence'
+            elif result['status'] in {'catalog_mismatch', 'group_result'}:
+                reason = 'missing_article'
+            else:
+                reason = 'model_unavailable'
+            uncertain = reason != 'missing_article'
             result['fallback'] = {'status': 'consent_required', 'reason': reason}
             if allow_external_ai is True:
                 local = result
                 try:
                     rate_limit(request, 'image-gemini', 5)
                     external = external_answer(
-                        ('Tham khảo ảnh da và tìm nguồn đọc thêm. Mô hình cục bộ chưa đủ độ tin cậy; chưa thể kết luận thư viện có bài tương ứng hay không.'
-                         if uncertain else 'Tham khảo ảnh da và tìm nguồn đọc thêm; thư viện chưa có bài liên quan đến nhóm kết quả.'),
+                        (question.strip() if isinstance(question, str) and question.strip() else
+                         ('Tham khảo ảnh da và tìm nguồn đọc thêm. Mô hình cục bộ chưa đủ độ tin cậy; chưa thể kết luận thư viện có bài tương ứng hay không.'
+                          if uncertain else 'Tham khảo ảnh da và tìm nguồn đọc thêm; thư viện chưa có bài liên quan đến nhóm kết quả.')),
                         image_context={'group': local.get('group'), 'local_status': local['status'],
                                        'notice': 'Không có chẩn đoán được xác nhận. Không ép ảnh vào một bệnh.'},
                         image=image,
@@ -173,7 +213,19 @@ def analyze_image(
                                   'model': getattr(error, 'upstream_model', None),
                                   'upstream_status': getattr(error, 'upstream_status', None),
                                   'error_kind': getattr(error, 'error_kind', None)}}
+        # Bước 4: lưu ảnh (chỉ tài khoản đã đăng nhập) và gắn nhãn gợi ý theo chủ đề Gemini nêu.
         record = store_image(image, image_type, user, db) if user else None
+        if (result.get('external_result') or result).get('proposed_disease'):
+            from sqlalchemy.exc import SQLAlchemyError
+            try:
+                result['disease_proposal'] = save_disease_proposal(
+                    result, db, record, create=record is not None
+                )
+            except SQLAlchemyError:
+                db.rollback()
+                import logging
+                logging.getLogger(__name__).exception('Could not persist unpublished AI topic')
+                result['disease_proposal'] = {'status': 'not_saved'}
         return {
             "file_valid": True,
             **metadata,
@@ -200,6 +252,7 @@ def record_json(record, db):
         "is_reference": record.is_reference,
         "disease_id": record.disease_id,
         "disease_name": disease.name if disease else None,
+        "label_status": 'confirmed' if record.is_reference else ('suggested' if disease else 'unlabeled'),
         "image_url": "/api/v1/images/records/" + str(record.id) + "/file",
     }
 

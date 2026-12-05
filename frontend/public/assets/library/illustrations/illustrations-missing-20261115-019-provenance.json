@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "7631",
+    "name": "Columnar metaplastic epithelium of the oesophagus, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. An adult esophagus teaching model on a clinical desk beside an enlarged orderly tall-cell epithelial sheet and an observation lens. Broad epithelial assessment, no cancer, dysplasia grade, ulcer, subtype or treatment.",
+    "reference": "https://www.ncbi.nlm.nih.gov/medgen/2551",
+    "source_filename": "exec-eae911c9-6580-43cd-b06b-14a71e063f83.png",
+    "source_sha256": "2df0a81125effa33bb13ee15f02779914aa4d732ade16bb0e014753ac2aa1ce2",
+    "asset": "disease-7631.webp"
+  },
+  {
+    "disease_id": "6736",
+    "name": "Right bundle branch block",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A sculpted adult heart on an ivory stand with an abstract branching electrical-signal motif beside it, a clinical observation lens focuses on the heart. Do not label right or left or draw a precise branch location; conceptual conduction assessment, no lesion or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-a22f3a62-ee48-4666-b103-4650615adb5f.png",
+    "source_sha256": "d89a4a904c2f6251eef9719d26f6f96229ebc54645100939ad44382e44700605",
+    "asset": "disease-6736.webp"
+  },
+  {
+    "disease_id": "6737",
+    "name": "Left bundle branch block",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. An adult cardiac teaching model beside a resting stethoscope and a translucent observation lens, a soft abstract electric pulse ribbon in background. Distinct oblique composition, no precise branch map or diagnostic waveform.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-3bc32f0c-a647-4b72-981c-263b34b25ba3.png",
+    "source_sha256": "0dcab074bd15f8d32b28e20098acf61b658e7b25eb03ee36e5f41045ffbf592d",
+    "asset": "disease-6737.webp"
+  },
+  {
+    "disease_id": "6740",
+    "name": "Left bundle branch block, fascicle unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A cardiologist studying a heart teaching model under an examination lamp, a small abstract branching motif on an unlabelled display. No specific fascicle, diagnostic tracing, lesion or cause. Calm wide educational scene.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-e54510ee-9892-49b2-a975-c851229ec72f.png",
+    "source_sha256": "4a31269d33ada9d44f65378b81965ce147cd2fbf8c5aa8f004f57532db712d17",
+    "asset": "disease-6740.webp"
+  },
+  {
+    "disease_id": "6732",
+    "name": "Complete atrioventricular block",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A stylized heart teaching model with upper and lower chambers separated visually by a faint translucent observation band, two independent abstract pulse dots beside it suggest conduction assessment without rhythm tracing or timing. No rupture, blocked artery or treatment device.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-60c0636b-b919-4e24-b592-fe681dd75b30.png",
+    "source_sha256": "0362449259f8b38e090fbc580114f89c54e6ed5d5de67cf7e67d40e7e893b459",
+    "asset": "disease-6732.webp"
+  },
+  {
+    "disease_id": "6733",
+    "name": "Congenital complete atrioventricular block",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A pediatric cardiology consultation: fully clothed caregiver holding a fully wrapped infant, clinician and small heart teaching model on the desk. No baby distress, actual exposed anatomy, ECG pattern, genetic cause or treatment implication.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-5216475b-9ce8-4e8e-8002-2f3cb80dc63b.png",
+    "source_sha256": "fe52ee83846b9aeacabdfc087047925c99ab554d0a45d5379d4cda4b6f52ea55",
+    "asset": "disease-6733.webp"
+  },
+  {
+    "disease_id": "6734",
+    "name": "Acquired complete atrioventricular block",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A respectful adult patient at a calm cardiology consultation, clinician observing a neutral cardiac display and a sculpted heart model on the desk. No acute emergency, specific cause, diagnostic ECG rhythm or pacemaker treatment demonstration.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-06756e8d-5366-44c6-859b-76ce9f6ecb4e.png",
+    "source_sha256": "abbd18726c7a8d86b39b76df88b25a159708969e8a9055d198eb28fae545cdcf",
+    "asset": "disease-6734.webp"
+  },
+  {
+    "disease_id": "6735",
+    "name": "Complete atrioventricular block, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. An isolated adult heart teaching model with an observation lens and a plain clinical assessment clipboard, two soft abstract signal rings in background. No diagnostic waveform, exact mechanism, cause, device or treatment. Distinct overhead still life.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-66d25e2e-aff6-4970-ac33-9eb2e0706b0e.png",
+    "source_sha256": "cc31a4bef9a454d1732bbcc97d2dd8da523d4b894809699e0bc6693ddfd25ae0",
+    "asset": "disease-6735.webp"
+  },
+  {
+    "disease_id": "6728",
+    "name": "Atrioventricular block, second degree",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A heart anatomical teaching model beside an abstract series of small light pulses, some softly fading to suggest intermittent signal assessment. No literal ECG, numerical ratio, named subtype, artery blockage or treatment device. Calm conceptual image.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-9d80b265-62ee-4ab8-af21-cbc15758a656.png",
+    "source_sha256": "0015ec15cafa78ee14b71cb19a155413d9193488727b72d83945337df8644317",
+    "asset": "disease-6728.webp"
+  },
+  {
+    "disease_id": "6730",
+    "name": "Other specified atrioventricular block, second degree",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A clinician looking at a small heart teaching model and a neutral signal observation display with abstract dots only. No diagnostic tracing, ratio, Mobitz subtype, particular lesion or cause. Distinct side-lit consultation still life.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-99c30aff-9f23-4d02-b6ad-0900bf954392.png",
+    "source_sha256": "ba8f19b22361edfd302a09ab366a69266ba22a9e4f41551c956a19966e686b5d",
+    "asset": "disease-6730.webp"
+  },
+  {
+    "disease_id": "6729",
+    "name": "High-grade second degree atrioventricular block",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A close sculpted heart model within a translucent clinical observation dome, sparse abstract signal dots around its upper and lower parts and a magnifying lens. Do not show an exact rhythm, pulse ratio, artery occlusion, emergency or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-eb2045e8-b17d-4f34-a1f5-86fac884c726.png",
+    "source_sha256": "97d6e8240d57ed84e27d04d6d71bc39ee49aabf71712a0e9dd494c519d62240e",
+    "asset": "disease-6729.webp"
+  },
+  {
+    "disease_id": "6731",
+    "name": "Atrioventricular block, second degree, unspecified",
+    "prompt": "ONE unique 16:9 landscape conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial style, ivory pale lavender with violet #7450b8 accents and restrained coral anatomy. Calm light, generous margins. No words, letters, numerals, logo, watermark, gore or treatment instructions. Not a clinical photograph or diagnostic evidence. Do not draw a diagnostic ECG rhythm, precise conduction pathway or claim a cause; show the broad assessment context. A cardiology assessment tabletop with a heart model, small stethoscope and unlabelled observation lens, soft separated pulse shapes in background. No exact ECG pattern, numerical grade, named subtype or treatment, distinctive spare composition.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-088a7664-cdd5-48e2-bf03-dca389955cb4.png",
+    "source_sha256": "1b3c3966f12e5d5bc5a920c45222e9d3746226a0416accccbb8a84de1f9553d1",
+    "asset": "disease-6731.webp"
+  }
+]

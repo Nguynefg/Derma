@@ -12,6 +12,8 @@ import '../shared/styles/refinement.css';
 import '../shared/styles/botanical.css';
 import '../shared/styles/workspace.css';
 import '../shared/styles/catalog.css';
+import '../features/assistant/studio.css';
+import '../shared/styles/derma2.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

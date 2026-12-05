@@ -1,0 +1,56 @@
+[
+  {
+    "disease_id": "11438",
+    "name": "Neonatal toxic erythema",
+    "prompt": "Create one landscape 16:9 conceptual educational illustration for a Vietnamese health-library card. Premium sculpted paper / gentle 3D editorial style, warm-white pale lavender background, violet #7450b8 accents and restrained coral anatomy. Large clear single focal subject, generous safe margins. No text, numbers, lettering, logo, watermark, grid, gore or clinical photograph. Not diagnostic evidence. A peacefully sleeping newborn wrapped securely in an ivory blanket, diaper and lower body fully concealed. Only face and one upper arm visible. On the upper arm a few small pale central papules with pink-red halos, understated and non-graphic. A small circular magnified skin detail beside the arm, no microbes or poison symbols.",
+    "reference": "https://dermnetnz.org/topics/toxic-erythema-of-the-newborn",
+    "source_filename": "exec-45bfc983-42ef-4d18-8c38-7776a5eecc88.png",
+    "source_sha256": "69e416650d735267dda8a7004b5292cb3fd599966acdf5a66bd956420caa9b46",
+    "asset": "disease-11438.webp"
+  },
+  {
+    "disease_id": "2594",
+    "name": "Beta thalassaemia",
+    "prompt": "Create one landscape 16:9 conceptual educational illustration for a Vietnamese health-library card. Premium sculpted paper / gentle 3D editorial style, warm-white pale lavender background, violet #7450b8 accents and restrained coral anatomy. Large clear single focal subject, generous safe margins. No text, numbers, lettering, logo, watermark, grid, gore or clinical photograph. Not diagnostic evidence. A soft translucent blood vessel curves diagonally through the composition with several red blood cells, some smaller and paler than others. A single enlarged conceptual hemoglobin protein made of four connected rounded subunits beside a subtle DNA ribbon suggests inherited hemoglobin variation. No exact molecular claim or labelled mutation, no syringe or treatment.",
+    "reference": "https://medlineplus.gov/genetics/condition/beta-thalassemia/",
+    "source_filename": "exec-f9de630f-6778-4127-b137-48578a926e22.png",
+    "source_sha256": "8276b10e7523bee0edc5f8399dc1688748c7cd0c71115e45c21ec5423b7a65c0",
+    "asset": "disease-2594.webp"
+  },
+  {
+    "disease_id": "12845",
+    "name": "Structural anomalies of chromosome X, excluding Turner syndrome",
+    "prompt": "Create one landscape 16:9 conceptual educational illustration for a Vietnamese health-library card. Premium sculpted paper / gentle 3D editorial style, warm-white pale lavender background, violet #7450b8 accents and restrained coral anatomy. Large clear single focal subject, generous safe margins. No text, numbers, lettering, logo, watermark, grid, gore or clinical photograph. Not diagnostic evidence. A large stylized X-shaped chromosome made of folded lavender bands, one arm showing a gently rearranged coral segment, a separate small curved fragment nearby and a faint magnifying lens. Conceptual structural change only, no missing whole chromosome, no patient depiction or specific syndrome. Horizontal calm composition.",
+    "reference": "https://www.genome.gov/about-genomics/fact-sheets/Chromosome-Abnormalities-Fact-Sheet",
+    "source_filename": "exec-7d51152a-a3da-428a-b858-ba5126344278.png",
+    "source_sha256": "b579d57aa3f4b7be7fe3ea9d7ad205348353216b74c4b979b29b5cf5973da43e",
+    "asset": "disease-12845.webp"
+  },
+  {
+    "disease_id": "12860",
+    "name": "Sex chromosome anomalies, unspecified",
+    "prompt": "Create one landscape 16:9 conceptual educational illustration for a Vietnamese health-library card. Premium sculpted paper / gentle 3D editorial style, warm-white pale lavender background, violet #7450b8 accents and restrained coral anatomy. Large clear single focal subject, generous safe margins. No text, numbers, lettering, logo, watermark, grid, gore or clinical photograph. Not diagnostic evidence. An abstract translucent cell nucleus holding several softly sculpted chromosome forms, one large X-shaped form and one smaller chromosome form highlighted in violet and coral. A soft observation lens floats over the nucleus. Do not specify chromosome count or a particular syndrome, no gender stereotypes, no letters.",
+    "reference": "https://www.genome.gov/about-genomics/fact-sheets/Chromosome-Abnormalities-Fact-Sheet",
+    "source_filename": "exec-1efd2f59-84dc-4148-842c-dfc7a83d7677.png",
+    "source_sha256": "26e40ecf2cd34f2972375695131f41c4cff679ba4d1b1f0319f03f61f9db4053",
+    "asset": "disease-12860.webp"
+  },
+  {
+    "disease_id": "12862",
+    "name": "Chromosomal anomalies, excluding gene mutations, unspecified",
+    "prompt": "Create one landscape 16:9 conceptual educational illustration for a Vietnamese health-library card. Premium sculpted paper / gentle 3D editorial style, warm-white pale lavender background, violet #7450b8 accents and restrained coral anatomy. Large clear single focal subject, generous safe margins. No text, numbers, lettering, logo, watermark, grid, gore or clinical photograph. Not diagnostic evidence. A refined translucent circular cell nucleus with scattered folded chromosome rods, several paired forms and one highlighted chromosome with an offset segment. Whole chromosome-level variation is the focus, no tiny gene mutation motif, no DNA base letters, no fixed karyotype. Distinct overhead composition.",
+    "reference": "https://www.genome.gov/about-genomics/fact-sheets/Chromosome-Abnormalities-Fact-Sheet",
+    "source_filename": "exec-715b65fe-9086-44f8-b742-a02c026044d7.png",
+    "source_sha256": "6f2de4c39853c493dcebec7fadae60337d3d925c5338fd93cad9bfa3de91ed1a",
+    "asset": "disease-12862.webp"
+  },
+  {
+    "disease_id": "12828",
+    "name": "Number anomalies of chromosome X",
+    "prompt": "Create one landscape 16:9 conceptual educational illustration for a Vietnamese health-library card. Premium sculpted paper / gentle 3D editorial style, warm-white pale lavender background, violet #7450b8 accents and restrained coral anatomy. Large clear single focal subject, generous safe margins. No text, numbers, lettering, logo, watermark, grid, gore or clinical photograph. Not diagnostic evidence. An abstract laboratory tabletop composition with a magnifying lens focused on a small loose group of large X-shaped chromosomes in sculpted lavender paper, one extra coral X-shaped form offset beside the group. Concept of numerical variation without presenting a full karyotype or exact syndrome. No letters, numbers, human phenotype, or labels.",
+    "reference": "https://www.genome.gov/about-genomics/fact-sheets/Chromosome-Abnormalities-Fact-Sheet",
+    "source_filename": "exec-d079f305-d49a-458e-bb74-b8ed84af3390.png",
+    "source_sha256": "60ca171ac3d9ff8304cd5b5fdf5ea6a5b883ee24a89868b023e9daf617baa38d",
+    "asset": "disease-12828.webp"
+  }
+]

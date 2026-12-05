@@ -1,0 +1,44 @@
+[
+  {
+    "disease_id": "2745",
+    "name": "Drug-induced thrombocytopenic purpura",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Cohesive premium soft sculpted-paper and gentle 3D editorial style: warm white and pale lavender background, violet #7450b8 accents, muted coral skin and blood cells, subtle shadows and crop-safe margins. No text, letters, numbers, labels, logos, watermark, panel grid, needles, medication instructions or gore. Do not suggest a diagnosis from skin appearance. A clean adult forearm with a few tiny flat purple-red petechiae on intact skin in the foreground. Beside it a separate conceptual glass blood droplet contains red cells and a few small violet platelet fragments; an unbranded medicine capsule lies behind the droplet to symbolize a possible drug trigger. No blood outside skin, no severity scale.",
+    "reference": "https://www.nhlbi.nih.gov/health/thrombocytopenia",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-f35000d8-92c3-4e83-a906-418ee0caa7c5.png"
+  },
+  {
+    "disease_id": "2747",
+    "name": "Thrombotic thrombocytopenic purpura",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Cohesive premium soft sculpted-paper and gentle 3D editorial style: warm white and pale lavender background, violet #7450b8 accents, muted coral skin and blood cells, subtle shadows and crop-safe margins. No text, letters, numbers, labels, logos, watermark, panel grid, needles, medication instructions or gore. Do not suggest a diagnosis from skin appearance. A stylized curved small blood vessel with a partial cutaway. Biconcave coral red blood cells pass a small irregular violet platelet cluster attached to one inner wall, partially narrowing the passage. Very simple abstract educational concept of platelet clumping in small vessels, not an exact histology diagram. No organ failure, no bleeding, no giant cholesterol plaque.",
+    "reference": "https://medlineplus.gov/genetics/condition/thrombotic-thrombocytopenic-purpura/",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-54c3af2f-aaac-4f37-9af8-281526ee8043.png"
+  },
+  {
+    "disease_id": "2743",
+    "name": "Immune thrombocytopenic purpura",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Cohesive premium soft sculpted-paper and gentle 3D editorial style: warm white and pale lavender background, violet #7450b8 accents, muted coral skin and blood cells, subtle shadows and crop-safe margins. No text, letters, numbers, labels, logos, watermark, panel grid, needles, medication instructions or gore. Do not suggest a diagnosis from skin appearance. One large stylized violet platelet fragment surrounded by a few small Y-shaped antibody symbols, with softly blurred coral red blood cells behind. A subtle small intact-skin patch bearing a few pinpoint purplish dots appears in the lower corner. Concept of immune targeting of platelets, not a precise molecular mechanism or laboratory measurement.",
+    "reference": "https://www.nhlbi.nih.gov/health/thrombocytopenia",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-d8e0b3e8-9486-47f9-a828-a8bf829fcae3.png"
+  },
+  {
+    "disease_id": "2744",
+    "name": "Secondary thrombocytopenic purpura",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Cohesive premium soft sculpted-paper and gentle 3D editorial style: warm white and pale lavender background, violet #7450b8 accents, muted coral skin and blood cells, subtle shadows and crop-safe margins. No text, letters, numbers, labels, logos, watermark, panel grid, needles, medication instructions or gore. Do not suggest a diagnosis from skin appearance. A dignified adult hand and wrist with several small flat purple spots, alongside a transparent crescent-shaped blood vessel containing red cells and a few tiny platelet fragments. A subtle abstract branching network behind suggests related systemic factors without naming one cause. Use a wide diagonal composition distinct from the forearm-and-capsule drug illustration. No medicine, no disease severity claims.",
+    "reference": "https://www.nhlbi.nih.gov/health/thrombocytopenia",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-66f3ff67-7fcb-4aa3-b51f-6dcfeb622e18.png"
+  },
+  {
+    "disease_id": "8980",
+    "name": "Purpura or bruising due to disorders of coagulation",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Cohesive premium soft sculpted-paper and gentle 3D editorial style: warm white and pale lavender background, violet #7450b8 accents, muted coral skin and blood cells, subtle shadows and crop-safe margins. No text, letters, numbers, labels, logos, watermark, panel grid, needles, medication instructions or gore. Do not suggest a diagnosis from skin appearance. A friendly conceptual skin cutaway with a small violet discoloration beneath an intact surface. Beside it a magnified abstract blood droplet contains coral red blood cells and a delicate incomplete fibrin-like thread mesh. Broad educational concept of altered blood clotting associated with bruising, not a precise clotting pathway. No numerical measurement, no open wound.",
+    "reference": "https://medlineplus.gov/bleedingdisorders.html",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-24e2c41f-2f4f-4717-b129-f9d77c1f098a.png"
+  },
+  {
+    "disease_id": "8913",
+    "name": "Purpura or bruising due to vascular fragility",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Cohesive premium soft sculpted-paper and gentle 3D editorial style: warm white and pale lavender background, violet #7450b8 accents, muted coral skin and blood cells, subtle shadows and crop-safe margins. No text, letters, numbers, labels, logos, watermark, panel grid, needles, medication instructions or gore. Do not suggest a diagnosis from skin appearance. A gentle conceptual shallow skin cross-section over a fine curved branching capillary network, with a few small reddish-purple cell shapes just outside a tiny segment of a delicate vessel beneath intact skin. Soft mild purple patch visible on the skin surface. Concept of fragile small vessels and bruising, not an exact anatomical or diagnostic diagram. No trauma object, no platelets blocking a vessel, no external bleeding.",
+    "reference": "https://medlineplus.gov/ency/article/003232.htm",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-0acf4bcb-c77e-4853-be58-bf610fd2b6c2.png"
+  }
+]

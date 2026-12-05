@@ -2,35 +2,35 @@
 :root {
   --canvas: #f8f9fc;
   --surface: #ffffff;
-  --surface-soft: #f2f0f8;
+  --surface-soft: #f0f8f7;
   --ink: #242438;
   --muted: #737386;
-  --purple: #7450b8;
-  --purple-hover: #593a96;
-  --purple-soft: #eee8f8;
+  --purple: #50b8a8;
+  --purple-hover: #3a9688;
+  --purple-soft: #e8f8f6;
   --border: #e7e7ef;
-  --mint: #eee8f8;
-  --mint-ink: #7450b8;
-  --scene: #f0edf9;
-  --hero-wash: #eee8f8;
+  --mint: #e8f8f6;
+  --mint-ink: #50b8a8;
+  --scene: #edf9f7;
+  --hero-wash: #e8f8f6;
   --shadow: 0 8px 30px #193d2e06;
-  --accent-lilac: #e8dff7;
+  --accent-lilac: #dff7f3;
   --display-font: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
 }
 :root[data-theme='dark'] {
   --canvas: #161820;
   --surface: #20232e;
   --surface-soft: #292b39;
-  --ink: #efedf7;
+  --ink: #edf7f5;
   --muted: #b0afc1;
-  --purple: #ba9aed;
-  --purple-hover: #d2b7fc;
+  --purple: #9aede1;
+  --purple-hover: #baf9f0;
   --purple-soft: #373047;
   --border: #353847;
   --mint: #373047;
-  --mint-ink: #ba9aed;
+  --mint-ink: #9aede1;
   --scene: #272231;
-  --hero-wash: #30283d;
+  --hero-wash: #283d3a;
   --accent-lilac: #373047;
 }
 body {
@@ -49,8 +49,8 @@ body {
   gap: 22px;
 }
 .brand-icon {
-  background: #7450b8;
-  color: #eee8f8;
+  background: #50b8a8;
+  color: #e8f8f6;
   border-radius: 50%;
   box-shadow: none;
 }
@@ -92,14 +92,14 @@ body {
 .button.primary,
 .login-button,
 .assistant-send {
-  background: #7450b8;
+  background: #50b8a8;
   color: #fff;
   box-shadow: none;
 }
 .button.primary:hover,
 .login-button:hover,
 .assistant-send:hover {
-  background: #593a96;
+  background: #3a9688;
 }
 .button.secondary {
   background: var(--surface);
@@ -205,11 +205,11 @@ body {
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  background: #7450b8;
+  background: #50b8a8;
   color: #fff;
 }
 .discover-search > button:hover {
-  background: #593a96;
+  background: #3a9688;
 }
 .discover-suggestions,
 .discover-trust {
@@ -237,11 +237,6 @@ body {
   padding: 14px;
   border-radius: 24px;
   background: var(--accent-lilac);
-}
-.knowledge-scene {
-  height: 230px;
-  max-width: 400px;
-  margin: auto;
 }
 .knowledge-note {
   bottom: 0;
@@ -311,12 +306,12 @@ body {
   color: var(--ink);
 }
 .mosaic-symptoms {
-  background: #f1eafa;
-  color: #49325e;
+  background: #eafaf8;
+  color: #325e57;
 }
 :root[data-theme='dark'] .mosaic-symptoms {
   background: #352b40;
-  color: #f1e8fb;
+  color: #e8fbf8;
 }
 .mosaic-card h2 {
   font-family: var(--display-font);
@@ -346,26 +341,26 @@ body {
   padding: 24px;
 }
 .landing-cta {
-  background: #7450b8;
-  color: #f4efff;
+  background: #50b8a8;
+  color: #f0fefc;
   box-shadow: none;
 }
 .landing-cta h2 {
-  color: #f4efff;
+  color: #f0fefc;
 }
 .landing-cta p,
 .landing-cta .section-kicker {
-  color: #ded1ef;
+  color: #d1efea;
 }
 .site-footer {
   background: #242438;
-  color: #f4efff;
+  color: #f0fefc;
 }
 .site-footer p,
 .site-footer button,
 .site-footer small,
 .site-footer h3 {
-  color: #ded1ef;
+  color: #d1efea;
 }
 /* Library and shared content */
 .panel,
@@ -393,9 +388,9 @@ body {
   font-size: 13px;
 }
 .filter-chip.selected {
-  background: #7450b8;
+  background: #50b8a8;
   color: white;
-  border-color: #7450b8;
+  border-color: #50b8a8;
   box-shadow: none;
 }
 .unified-library-card,
@@ -480,11 +475,11 @@ textarea:focus-visible {
   border-radius: 50%;
 }
 .pagination button.active {
-  background: #7450b8;
+  background: #50b8a8;
   color: #fff;
 }
 .modal-backdrop {
-  background: #24163865;
+  background: #16383365;
   backdrop-filter: blur(5px);
 }
 .modal h2 {
@@ -508,16 +503,16 @@ textarea:focus-visible {
   border-color: var(--purple);
 }
 .symptom-summary-masthead {
-  background: #7450b8;
-  color: #f4efff;
+  background: #50b8a8;
+  color: #f0fefc;
 }
 .symptom-summary-masthead .step-label,
 .symptom-selection-number small {
-  color: #ded1ef;
+  color: #d1efea;
 }
 .symptom-orbit-core {
-  background: #7450b8;
-  box-shadow: 0 16px 30px #7450b825;
+  background: #50b8a8;
+  box-shadow: 0 16px 30px #50b8a825;
 }
 .symptom-orbit-badge.spark {
   background: var(--accent-lilac);
@@ -610,10 +605,6 @@ textarea:focus-visible {
     gap: 14px;
     align-items: center;
   }
-  .knowledge-scene {
-    width: 100%;
-    height: 220px;
-  }
   .discover-paths {
     grid-template-columns: 1fr;
     margin: 0;
@@ -652,10 +643,6 @@ textarea:focus-visible {
   .discover-visual {
     display: block;
     padding: 12px;
-  }
-  .knowledge-scene {
-    height: 170px;
-    max-width: 260px;
   }
   .discover-paths {
     grid-template-columns: 1fr 1fr;
@@ -721,7 +708,7 @@ textarea:focus-visible {
 :root[data-theme='dark'] .button.primary,
 :root[data-theme='dark'] .login-button,
 :root[data-theme='dark'] .assistant-send {
-  background: #7450b8;
+  background: #50b8a8;
   color: white;
 }
 .discover-paths button strong {
@@ -737,33 +724,33 @@ textarea:focus-visible {
 
 /* Unified workspace and floating surfaces. Keep this final section authoritative. */
 :root {
-  --canvas: #f7f6fb;
+  --canvas: #f6fbfa;
   --surface: #ffffff;
-  --surface-soft: #f5f2fb;
-  --ink: #282239;
+  --surface-soft: #f2fbfa;
+  --ink: #223936;
   --muted: #706981;
-  --purple: #7650bd;
-  --purple-hover: #603aa6;
-  --purple-soft: #eee7f9;
-  --border: #e8e3f0;
-  --shadow: 0 8px 32px #35225507;
+  --purple: #50bdad;
+  --purple-hover: #3aa696;
+  --purple-soft: #e7f9f6;
+  --border: #e3f0ee;
+  --shadow: 0 8px 32px #22554d07;
   --mint: var(--purple-soft);
   --mint-ink: var(--purple);
-  --scene: #f2edf9;
-  --hero-wash: #eee7f8;
+  --scene: #edf9f7;
+  --hero-wash: #e7f8f5;
 }
 :root[data-theme='dark'] {
   --canvas: #17151f;
   --surface: #22202c;
   --surface-soft: #2b2738;
-  --ink: #f1edf8;
-  --muted: #beb5cf;
-  --purple: #c4a7fa;
-  --purple-hover: #d7c2ff;
-  --purple-soft: #382d4b;
+  --ink: #edf8f6;
+  --muted: #b5cfcb;
+  --purple: #a9f8ec;
+  --purple-hover: #c7faf3;
+  --purple-soft: #2d4b46;
   --border: #3a324b;
-  --scene: #2b2539;
-  --hero-wash: #342941;
+  --scene: #253936;
+  --hero-wash: #29413d;
   --shadow: 0 8px 32px #00000018;
 }
 body {
@@ -790,9 +777,9 @@ body {
 }
 .brand-icon {
   border-radius: 14px;
-  background: #7650bd;
+  background: #50bdad;
   color: #fff;
-  box-shadow: 0 5px 16px #7650bd1f;
+  box-shadow: 0 5px 16px #50bdad1f;
 }
 .brand-word strong {
   font-size: 25px;
@@ -904,11 +891,11 @@ main:not(.home-main) {
 .discover-search {
   border-radius: 16px;
   padding: 7px 8px 7px 16px;
-  box-shadow: 0 5px 20px #7650bd0c;
+  box-shadow: 0 5px 20px #50bdad0c;
 }
 .discover-search button {
   border-radius: 11px;
-  background: #7650bd;
+  background: #50bdad;
   color: #fff;
 }
 .discover-suggestions {
@@ -923,9 +910,6 @@ main:not(.home-main) {
 }
 .discover-visual {
   min-width: 0;
-}
-.knowledge-scene {
-  height: 250px;
 }
 .discover-paths {
   gap: 10px;
@@ -981,13 +965,13 @@ main:not(.home-main) {
   font-weight: 600;
 }
 .button.primary {
-  background: #7650bd;
+  background: #50bdad;
   color: #fff;
-  box-shadow: 0 4px 12px #7650bd20;
+  box-shadow: 0 4px 12px #50bdad20;
 }
 .button.primary:hover {
-  background: #603aa6;
-  box-shadow: 0 6px 18px #7650bd30;
+  background: #3aa696;
+  box-shadow: 0 6px 18px #50bdad30;
 }
 .button.secondary {
   background: var(--surface);
@@ -1029,9 +1013,9 @@ main:not(.home-main) {
   border-radius: 10px;
 }
 .filter-chip.selected {
-  background: #7650bd;
+  background: #50bdad;
   color: white;
-  border-color: #7650bd;
+  border-color: #50bdad;
 }
 .unified-library-card,
 .topic-card,
@@ -1044,7 +1028,7 @@ main:not(.home-main) {
 .topic-card:hover,
 .disease-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px #49316b12;
+  box-shadow: 0 14px 30px #316b6212;
 }
 .library-card-body {
   padding: 20px;
@@ -1151,7 +1135,7 @@ textarea::placeholder {
   opacity: 0.85;
 }
 .modal-backdrop {
-  background: #21143188;
+  background: #14312d88;
   backdrop-filter: blur(9px);
   padding: 24px;
 }
@@ -1162,7 +1146,7 @@ textarea::placeholder {
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--surface);
-  box-shadow: 0 32px 100px #160a3b3d;
+  box-shadow: 0 32px 100px #0a3b343d;
 }
 .modal.wide {
   max-width: 860px;
@@ -1257,43 +1241,6 @@ textarea::placeholder {
   width: 24px;
   height: 24px;
 }
-.toast {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 21px;
-  padding: 22px 22px 26px;
-  gap: 14px;
-  box-shadow:
-    0 24px 90px #2c174b30,
-    0 0 0 6px #7650bd09;
-}
-.toast-icon {
-  color: var(--purple);
-  background: var(--purple-soft);
-  border-radius: 15px;
-}
-.toast-content strong {
-  font-size: 15px;
-}
-.toast-content p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
-}
-.toast button {
-  color: var(--muted);
-  padding: 8px;
-  border-radius: 9px;
-}
-.toast button:hover {
-  color: var(--purple);
-  background: var(--purple-soft);
-}
-.toast-countdown {
-  background: var(--purple);
-  height: 3px;
-}
 .symptom-picker {
   padding: 24px;
 }
@@ -1325,7 +1272,7 @@ textarea::placeholder {
   border-color: var(--purple);
 }
 .symptom-summary-masthead {
-  background: #51357e;
+  background: #357e73;
   border-radius: 19px 19px 0 0;
 }
 .symptom-selection-number {
@@ -1414,7 +1361,7 @@ textarea::placeholder {
   background: var(--surface);
   border-radius: 17px;
   border: 1px solid var(--border);
-  box-shadow: 0 5px 20px #35225507;
+  box-shadow: 0 5px 20px #22554d07;
 }
 .assistant-input-box:focus-within {
   border-color: var(--purple);
@@ -1515,9 +1462,6 @@ textarea::placeholder {
   }
   .discover-visual {
     padding: 0;
-  }
-  .knowledge-scene {
-    display: none;
   }
   .discover-paths {
     grid-template-columns: 1fr 1fr;
@@ -1635,11 +1579,6 @@ textarea::placeholder {
   .table-wrap td {
     padding: 13px;
   }
-  .toast {
-    width: calc(100vw - 32px);
-    padding: 19px 17px 23px;
-    gap: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1678,8 +1617,8 @@ textarea::placeholder {
 
 /* UI UX Pro Max: search-first hierarchy, readable controls, accessible feedback. */
 :root {
-  --action: #7650bd;
-  --action-hover: #603aa6;
+  --action: #50bdad;
+  --action-hover: #3aa696;
   --on-action: #fff;
   --danger-ink: #a32a42;
   --danger-surface: #fff1f3;
@@ -1759,9 +1698,6 @@ h3 {
 }
 .discover-visual {
   background: transparent;
-}
-.knowledge-scene {
-  height: 230px;
 }
 .mosaic-card {
   min-height: 250px;
@@ -1875,13 +1811,6 @@ h3 {
 .assistant-input-box textarea {
   font-size: 16px;
 }
-.toast button {
-  min-width: 44px;
-  min-height: 44px;
-}
-.toast-content p {
-  font-size: 15px;
-}
 .auth-switch {
   min-height: 44px;
 }
@@ -1939,12 +1868,35 @@ h3 {
 }
 
 @media (max-width: 420px) {
-  .header-inner { padding-inline: 12px; gap: 8px; }
-  .header-actions { gap: 4px; }
-  .brand { gap: 8px; min-width: 0; }
-  .brand-icon { width: 32px; height: 36px; flex-shrink: 0; }
-  .brand-word strong { font-size: 22px; }
-  .login-button { padding-inline: 10px; font-size: 13px; }
-  .profile-button { font-size: 0; gap: 0; padding: 0; }
-  .profile-button > span { font-size: 14px; }
+  .header-inner {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .brand-word strong {
+    font-size: 22px;
+  }
+  .login-button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .profile-button {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .profile-button > span {
+    font-size: 14px;
+  }
 }

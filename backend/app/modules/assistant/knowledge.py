@@ -150,23 +150,89 @@ def extract_symptoms(text):
 STOPWORDS = set(
     "toi ban la va cua co bi mot nhung gi thi khi cho ve voi duoc hay nhu nao khong xin vui long".split()
 )
+# Từ chung trong câu hỏi tiếng Việt: không dùng làm bằng chứng chủ đề.
+# Không đưa vào đây các âm tiết dễ trùng thuật ngữ sau khi bỏ dấu (dau = đau, do = đỏ).
+GENERIC = set(
+    "benh the sao cach lam phai nen can hiem gap thuong cac nhieu it rat qua ai "
+    "ra sao gioi thieu thong tin biet muon hoi giup minh em anh chi a oi a "
+    "what is are the of and or a an to in on for how does do".split()
+)
 
 
 def tokens(text):
     return [t for t in re.findall(r"[a-z0-9]+", normalize(text)) if t not in STOPWORDS]
 
 
+def topic_tokens(text):
+    return [t for t in tokens(text) if t not in GENERIC]
+
+
+def accented_words(text):
+    """Giữ dấu để phân biệt nấm/nám, mụn/mũn khi người dùng gõ có dấu."""
+    words = re.findall(r"\w+", unicodedata.normalize("NFC", text).lower().replace("_", " "))
+    return [w for w in words if normalize(w) not in STOPWORDS | GENERIC]
+
+
+def has_accents(text):
+    return normalize(text) != unicodedata.normalize("NFC", text).lower()
+
+
+def name_variants(entry, accented):
+    """Tên tiếng Việt, tiếng Anh, bí danh và tiêu đề tài liệu (bỏ tên nhà xuất bản).
+
+    accented=True: chỉ so tên có dấu (bí danh không dấu bị bỏ qua để tránh nấm ~ nám).
+    """
+    values = [entry.get("disease_name", ""), entry.get("english_name", ""),
+              re.split(r"\s[—-]\s", entry.get("title", ""))[0]]
+    if not accented:
+        for alias in entry.get("aliases") or []:
+            if isinstance(alias, str) and (":" not in alias or alias.startswith("vi:")):
+                values.append(alias.removeprefix("vi:"))
+    # "Nấm da (hắc lào)" cũng được gọi đơn giản là "Nấm da".
+    values += [value.split("(")[0] for value in values if "(" in value]
+    variants = []
+    for value in values:
+        words = accented_words(value) if accented else topic_tokens(value)
+        if words and words not in variants:
+            variants.append(words)
+    return variants
+
+
+def contains_phrase(words, phrase):
+    size = len(phrase)
+    return any(words[i:i + size] == phrase for i in range(len(words) - size + 1))
+
+
 def retrieve(question, entries, top_k=3):
-    """BM25 with exact symptom-term expansion. Returns original text and provenance."""
-    query_tokens = tokens(question)
+    """BM25 trên tên bệnh + nội dung, kèm điều kiện chấp nhận chặt để tránh trích đoạn lạc đề.
+
+    Một tài liệu chỉ được trả về khi có ít nhất một bằng chứng chủ đề:
+    - câu hỏi nêu đúng một tên/bí danh của bệnh, hoặc từ khóa của câu hỏi là một phần tên bệnh;
+    - một dấu hiệu đang có trong câu hỏi thuộc bệnh đó;
+    - hoặc nội dung chứa phần lớn (>= 75%, tối thiểu 2) từ khóa chủ đề của câu hỏi.
+    """
     parsed = extract_symptoms(question)
+    focus = list(dict.fromkeys(topic_tokens(question)))
+    query_tokens = list(focus)
     for symptom in parsed["symptoms"]:
         if symptom["presence"] == "present":
             query_tokens.extend(tokens(symptom["name"]))
     query_tokens = list(dict.fromkeys(query_tokens))
     if not query_tokens or not entries:
         return []
-    corpus = [Counter(tokens(e["title"] + " " + e["content"])) for e in entries]
+    accented = has_accents(question)
+    question_words = accented_words(question) if accented else topic_tokens(question)
+    focus_words = list(dict.fromkeys(question_words))
+    names = [name_variants(e, accented) for e in entries]
+    plain_names = [name_variants(e, False) for e in entries]
+    content = [Counter(tokens(e["title"] + " " + e["content"])) for e in entries]
+    corpus = [
+        content[i] + Counter(t for v in plain_names[i] for t in v) for i in range(len(entries))
+    ]
+    vocabulary = {t for document in corpus for t in document}
+    # Từ chủ đề không xuất hiện ở bất kỳ tài liệu nào (vd. "zzz", "khôn") cho thấy câu hỏi
+    # nói về chủ đề ngoài thư viện; khi đó bỏ khớp lỏng theo nội dung.
+    unknown_topic = any(t not in vocabulary for t in focus)
     length = [sum(c.values()) for c in corpus]
     average_length = sum(length) / max(1, len(length)) or 1
     frequency = Counter(t for document in corpus for t in document)
@@ -180,16 +246,32 @@ def retrieve(question, entries, top_k=3):
             overlap.append(token)
             idf = math.log(1 + (len(corpus) - frequency[token] + 0.5) / (frequency[token] + 0.5))
             score += idf * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * length[index] / average_length))
-        # Require substantive lexical evidence; a single incidental word is not enough.
-        disease_name = tokens(entries[index]["disease_name"])
-        exact_name = bool(disease_name and all(t in query_tokens for t in disease_name))
+        if not score:
+            continue
+        # Câu hỏi nêu đủ một tên bệnh ("Cúm là gì", "bệnh vảy nến điều trị thế nào").
+        named = any(contains_phrase(question_words, variant) for variant in names[index])
+        # Từ khóa ngắn là một phần tên bệnh ("chàm" -> "Chàm đồng tiền", "zona" -> "Zona thần kinh").
+        partial = bool(focus_words) and len(focus_words) <= 2 and any(
+            contains_phrase(variant, focus_words) for variant in names[index]
+        )
         symptom_match = any(
             s["presence"] == "present" and s["id"] in entries[index]["symptom_ids"]
             for s in parsed["symptoms"]
         )
-        if score > 0 and (exact_name or symptom_match or len(set(overlap)) >= 2):
-            scored.append(
-                {**entries[index], "score": round(score, 4), "matched_terms": sorted(set(overlap))}
-            )
-    scored.sort(key=lambda e: (-e["score"], e["document_id"]))
-    return scored[:top_k]
+        # Độ phủ chỉ tính trên nội dung tài liệu; tên bệnh đã bỏ dấu không được cộng vào
+        # (tránh "nấm da" khớp "nám da").
+        covered = len({t for t in focus if t in content[index]})
+        content_match = covered >= 2 and covered >= 0.75 * len(focus)
+        if unknown_topic:
+            content_match = False  # khớp tên bệnh và dấu hiệu vẫn được giữ
+        if not (named or partial or symptom_match or content_match):
+            continue
+        rank = 2 if named else 1 if (partial or symptom_match) else 0
+        # Tên càng ngắn so với từ khóa càng sát nghĩa ("chàm" gần "Chàm đồng tiền" hơn).
+        closeness = max((len(focus_words) / len(v) for v in names[index]
+                         if contains_phrase(v, focus_words)), default=0) if partial else 0
+        scored.append({**entries[index], "score": round(score, 4), "rank": rank,
+                       "closeness": closeness,
+                       "matched_terms": sorted(set(overlap))})
+    scored.sort(key=lambda e: (-e["rank"], -e["closeness"], -e["score"], e["document_id"]))
+    return [{k: v for k, v in e.items() if k not in {"rank", "closeness"}} for e in scored[:top_k]]

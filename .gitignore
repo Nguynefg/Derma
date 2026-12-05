@@ -15,10 +15,19 @@ artifacts/
 *.db
 
 backend/database.local.json
-backend/models/
+# Mô hình ảnh: không đưa trọng số (best.pt, 45-60 MB) lên git, chỉ giữ README mô tả các phiên bản
+/backend/models/*
+!/backend/models/README.md
 /storage/backups/*
 /storage/exports/*
 /storage/imports/*
+!/storage/imports/illustration-batches/
 /storage/temporary/*
 /work/
 /outputs/
+/output/
+
+# Ảnh thu nhỏ để train (khoảng 1 GB, tự tạo lại) và tệp tạm khi cài PyTorch
+/research/cache/
+/.pip-tmp/
+

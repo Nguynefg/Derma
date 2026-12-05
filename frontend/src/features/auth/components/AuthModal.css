@@ -1,0 +1,29 @@
+.google-signin > div:first-child {
+  display: flex;
+  justify-content: center;
+}
+.google-signin > small {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-guest {
+  margin-top: 12px;
+  min-height: 44px;
+}

@@ -20,9 +20,9 @@ class Label(BaseModel):
 
 class ModelCard(BaseModel):
     version: str = Field(min_length=1, max_length=80)
-    architecture: Literal["resnet18"]
+    architecture: Literal["resnet18", "efficientnet_b0", "efficientnet_b2", "convnext_tiny"]
     image_type: Literal["clinical", "dermoscopy"]
-    input_size: Literal[224]
+    input_size: Literal[224, 256, 288, 320]
     classification_unit: Literal["disease", "group"] = "disease"
     data_limitations: list[str] = Field(default_factory=list, max_length=20)
     checkpoint: str
@@ -80,7 +80,7 @@ def read_configuration(card_path=None):
 
     checkpoint = asset(card.checkpoint)
     report_path = asset(card.evaluation_report)
-    if checkpoint.stat().st_size > 100 * 1024 * 1024:
+    if checkpoint.stat().st_size > 160 * 1024 * 1024:
         raise ValueError("Checkpoint too large")
     if report_path.stat().st_size > 1024 * 1024:
         raise ValueError("Evaluation report too large")
@@ -155,10 +155,29 @@ def public_status():
         }
 
 
-@lru_cache(maxsize=1)
-def load_runtime(path, sha, labels, manifest):
+def build_model(architecture, classes):
+    """Bản sao của research/architectures.py: dựng mạng torchvision với lớp cuối `classes` đầu ra."""
     import torch
-    from torchvision import models, transforms
+    from torchvision import models
+
+    if architecture == "resnet18":
+        model = models.resnet18(weights=None)
+        model.fc = torch.nn.Linear(model.fc.in_features, classes)
+    elif architecture in ("efficientnet_b0", "efficientnet_b2"):
+        model = getattr(models, architecture)(weights=None)
+        model.classifier[1] = torch.nn.Linear(model.classifier[1].in_features, classes)
+    elif architecture == "convnext_tiny":
+        model = models.convnext_tiny(weights=None)
+        model.classifier[2] = torch.nn.Linear(model.classifier[2].in_features, classes)
+    else:
+        raise ValueError("Unsupported architecture")
+    return model
+
+
+@lru_cache(maxsize=1)
+def load_runtime(path, sha, labels, manifest, architecture="resnet18", input_size=224):
+    import torch
+    from torchvision import transforms
 
     version = tuple(int(part) for part in torch.__version__.split("+")[0].split(".")[:2])
     if version < (2, 6):
@@ -167,18 +186,18 @@ def load_runtime(path, sha, labels, manifest):
         raise ValueError("Checkpoint changed")
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     if (
-        checkpoint.get("architecture") != "resnet18"
+        checkpoint.get("architecture") != architecture
+        or checkpoint.get("input_size", 224) != input_size
         or checkpoint.get("labels") != list(labels)
         or checkpoint.get("manifest_sha256") != manifest
     ):
         raise ValueError("Checkpoint metadata mismatch")
-    model = models.resnet18(weights=None)
-    model.fc = torch.nn.Linear(model.fc.in_features, len(labels))
+    model = build_model(architecture, len(labels))
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     model.eval()
     transform = transforms.Compose(
         [
-            transforms.Resize((224, 224)),
+            transforms.Resize((input_size, input_size)),
             transforms.ToTensor(),
             transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
@@ -194,6 +213,8 @@ def score_image(image, card, checkpoint):
         card.checkpoint_sha256,
         tuple(x.label for x in card.labels),
         card.dataset_manifest_sha256,
+        card.architecture,
+        card.input_size,
     )
     with torch.inference_mode():
         logits = model(transform(image).unsqueeze(0))[0]
@@ -246,14 +267,30 @@ def analyze_with_model(image, image_type, quality, db):
         ):
             raise ValueError("Invalid scores")
         ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+        # Ba nhóm điểm cao nhất: đúng nhóm nằm trong 3 gợi ý đầu thường xuyên hơn hẳn gợi ý thứ nhất,
+        # nên giao diện hiện cả ba để người dùng tham khảo (không phải chẩn đoán).
+        top_groups = (
+            [
+                {
+                    "label": card.labels[i].label,
+                    "name": getattr(card.labels[i], "display_name", None) or card.labels[i].label,
+                    "score": round(scores[i], 4),
+                }
+                for i in ranked[:3]
+            ]
+            if group_model
+            else None
+        )
         if (
             scores[ranked[0]] < card.minimum_score
             or scores[ranked[0]] - scores[ranked[1]] < card.minimum_margin
         ):
+            extra = {"top_groups": top_groups} if top_groups else {}
             return response(
                 "insufficient_confidence",
                 "Mô hình chưa đủ chắc chắn để gợi ý chủ đề. Bạn có thể tra cứu bằng dấu hiệu.",
                 model_version=card.version,
+                **extra,
             )
         if group_model:
             label = card.labels[ranked[0]]
@@ -273,6 +310,7 @@ def analyze_with_model(image, image_type, quality, db):
                     "score": round(scores[ranked[0]], 4),
                 },
                 related_articles=related,
+                top_groups=top_groups,
                 score_notice="Điểm phân loại nhóm không phải xác suất mắc từng bệnh trong nhóm.",
             )
         return response(

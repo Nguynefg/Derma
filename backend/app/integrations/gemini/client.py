@@ -83,7 +83,7 @@ def generate(
                 401: "Khóa dịch vụ AI không hợp lệ. Cần cập nhật cấu hình máy chủ.",
                 403: "Dịch vụ AI từ chối truy cập. Cần kiểm tra quyền truy cập.",
                 404: "Model phân tích đã cấu hình không còn khả dụng.",
-                429: "Google đang chặn yêu cầu do hạn mức hoặc giới hạn lượt gọi; chưa xác định được hạn mức cụ thể.",
+                429: "Trợ lý đang tạm giới hạn lượt sử dụng. Bạn vui lòng thử lại sau ít phút.",
                 503: "Dịch vụ AI đang bận. Vui lòng thử lại sau ít phút.",
             }
             failure = HTTPException(

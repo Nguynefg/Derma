@@ -115,11 +115,12 @@ def verify_schema(connection, allow_pending_bookmarks=False):
     missing = expected - present
     if allow_pending_bookmarks:
         missing.discard("tblbookmarks")
+        missing.discard("tblgoogle_identities")
     if missing:
         raise ValueError("Missing application tables: " + ", ".join(sorted(missing)))
     counts = {}
     for table in Base.metadata.sorted_tables:
-        if allow_pending_bookmarks and table.name == "tblbookmarks" and table.name not in present:
+        if allow_pending_bookmarks and table.name in {"tblbookmarks", "tblgoogle_identities"} and table.name not in present:
             continue
         columns = {c["name"]: c for c in inspector.get_columns(table.name)}
         if set(table.columns.keys()) - set(columns):
@@ -164,17 +165,19 @@ def upgrade(engine, backup_dir, apply=False):
                     Base.metadata.create_all(engine)
                 return {"status": "new_database"}
             counts = verify_schema(connection, allow_pending_bookmarks=True)
-            if "tblbookmarks" not in names:
+            additions = {"tblbookmarks", "tblgoogle_identities"} - names
+            if additions:
                 if not apply:
                     return {
                         "status": "upgrade_required",
                         "tables": counts,
-                        "target_tables": ["tblbookmarks"],
+                        "target_tables": sorted(additions),
                     }
                 # Additive change only; existing account and library rows are untouched.
                 connection.rollback()
                 with connection.begin():
-                    Base.metadata.tables["tblbookmarks"].create(connection, checkfirst=True)
+                    for name in sorted(additions):
+                        Base.metadata.tables[name].create(connection, checkfirst=True)
                 counts = verify_schema(connection)
             return {"status": "current", "tables": counts}
         if current_names:

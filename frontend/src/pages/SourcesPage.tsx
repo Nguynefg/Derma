@@ -1,4 +1,4 @@
-import covers from '../shared/data/diseaseCovers.json';
+import covers from '../shared/data/diseasePhotoCredits.json';
 import { ShieldCheck } from 'lucide-react';
 import type { Disease } from '../shared/types/index';
 import { Heading } from '../shared/components/Heading';
@@ -28,6 +28,10 @@ export function SourcesPage({ all }: { all: Disease[] }) {
         <h2 id="image-source-title">Nguồn hình ảnh thư viện</h2>
         <p>
           Ảnh đã được đổi kích thước và chuyển sang WebP. Giấy phép của từng ảnh được ghi bên dưới.
+        </p>
+        <p>
+          Thư viện cũng sử dụng ảnh minh họa tạo bằng AI; đây là hình minh họa khái niệm, không phải
+          ảnh lâm sàng.
         </p>
         <div className="table-scroll">
           <table>

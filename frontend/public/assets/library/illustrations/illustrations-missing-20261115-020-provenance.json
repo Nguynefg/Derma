@@ -1,0 +1,110 @@
+[
+  {
+    "disease_id": "6727",
+    "name": "Atrioventricular block, first degree",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. An adult heart teaching model with a soft abstract pulse ribbon and clinical observation lens on an ivory tabletop, stethoscope resting nearby. Suggest conduction assessment without ECG timing, numerical interval, blocked artery, lesion or treatment device.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-65161d6e-8cca-4a2e-a250-8da98759c6c3.png",
+    "source_sha256": "ed4bd91cea934bfca0c7424f8735d92e33a432fae9667223d510b3a5340b8a99",
+    "asset": "disease-6727.webp"
+  },
+  {
+    "disease_id": "6739",
+    "name": "Left posterior fascicular block",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A simple heart teaching model beside an abstract branching electrical motif and observation lens, posterior-oblique composition. Do not draw an exact fascicle map or ECG tracing, no lesion or cause, broad cardiac conduction topic.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-c419d6d3-e4a4-40df-a997-dd7776176875.png",
+    "source_sha256": "24983af29f95cfec35926a6504cb6a93d924edb2ff4848859dde0e79f2193ad6",
+    "asset": "disease-6739.webp"
+  },
+  {
+    "disease_id": "6738",
+    "name": "Left anterior fascicular block",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A cardiologist studying a small heart model under an observation lamp, a faint abstract branching pulse motif in background. Front-oblique view distinct from other conduction images, no exact pathway, ECG, lesion or treatment.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-fee0d5b4-8122-4278-9abd-817a472c0155.png",
+    "source_sha256": "1d7b9eaa96c2938da373a0e48bb7b61f1f539d5d26fbf6ea302f32cbef158ddf",
+    "asset": "disease-6738.webp"
+  },
+  {
+    "disease_id": "6776",
+    "name": "Sinoatrial block",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A sculpted heart teaching model with a small soft observation halo over its upper atrial region and a few abstract pulse dots nearby. No precise node diagram, ECG or pulse ratio, no artery blockage or treatment device. Spare calm composition.",
+    "reference": "https://www.nhlbi.nih.gov/health/conduction-disorders",
+    "source_filename": "exec-5e6334de-1e3b-4826-bdc1-7a25fd2a52ae.png",
+    "source_sha256": "dc3b058c5978bcd3222399faa0daddc3b754595919e6ceaa59169e9dc4a8ac7c",
+    "asset": "disease-6776.webp"
+  },
+  {
+    "disease_id": "12830",
+    "name": "Karyotype 45, X",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A conceptual genetics display with ONE prominent X-shaped chromosome sculpture under an observation lens, an empty soft outline beside it suggests a missing counterpart. No full karyotype or chromosome count, no human phenotype, no alphabet text. Ivory and lavender calm lab scene.",
+    "reference": "https://medlineplus.gov/genetics/chromosome/x/",
+    "source_filename": "exec-6595755e-8b1a-4539-9228-b7bc877f3772.png",
+    "source_sha256": "6e129f59efb6050b37212dcb6091dc38a72a08edc04d2a566a36fdcd3cdb14b4",
+    "asset": "disease-12830.webp"
+  },
+  {
+    "disease_id": "12832",
+    "name": "Karyotype 46, X with abnormal sex chromosome, except iso Xq",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A genetics laboratory still life showing one prominent X-shaped chromosome model and a separate abstract chromosome form with a subtle changed contour under a magnifying lens. No full karyotype, exact mutation, isochromosome diagram, phenotype or numbers. Broad structural assessment.",
+    "reference": "https://medlineplus.gov/genetics/chromosome/x/",
+    "source_filename": "exec-d0cbb314-2ff7-4f7e-9028-854fb055517a.png",
+    "source_sha256": "71953bcaf6a14487400cdc282c115ad9ab4c9f75618ad3f2e346a1a640db9765",
+    "asset": "disease-12832.webp"
+  },
+  {
+    "disease_id": "12831",
+    "name": "Karyotype 46, X iso Xq",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A clinical cytogenetics still life with one chromosome teaching model and a separate mirrored-arm chromosome concept under an observation lens, soft symmetric lavender bands. Do not present a full karyogram, exact banding, mutation map or human phenotype; conceptual chromosome-structure assessment only.",
+    "reference": "https://medlineplus.gov/genetics/chromosome/x/",
+    "source_filename": "exec-c0bdfb8c-6a90-4374-90af-043d939db861.png",
+    "source_sha256": "71daafbefde92404d241a8f6fcd7984acd4fef67c749b7c3db926cd80c115ff1",
+    "asset": "disease-12831.webp"
+  },
+  {
+    "disease_id": "12836",
+    "name": "Karyotype 47,XXX",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A conceptual genetics display showing EXACTLY THREE large X-shaped chromosome sculptures, two lavender and one coral, inside a translucent nucleus-like circle. No additional chromosomes, full karyotype, numbers, letters or patient phenotype. Clear simple educational arrangement.",
+    "reference": "https://medlineplus.gov/genetics/condition/trisomy-x/",
+    "source_filename": "exec-8d90475b-dcb8-4146-bff2-85863e90069a.png",
+    "source_sha256": "0aa09732e1c27493d9714cf724984064310d0688010ace9c85cf5faefff1ebe9",
+    "asset": "disease-12836.webp"
+  },
+  {
+    "disease_id": "5903",
+    "name": "Posterior vitreous detachment",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A simplified adult eye in cross-section, transparent vitreous gel boundary gently pulling forward away from the posterior retina, retina remains attached to the eye wall. A magnifying lens highlights the small separation, no retinal tear, bleeding, treatment or diagnostic claim.",
+    "reference": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/vitreous-detachment",
+    "source_filename": "exec-211dceff-33e6-4861-aec6-c3e241692fac.png",
+    "source_sha256": "e61f7dae780a354cb5cf23ed93cb8a733e02caf085c3e6ed4b7d53a932f307ff",
+    "asset": "disease-5903.webp"
+  },
+  {
+    "disease_id": "14960",
+    "name": "Strain or sprain of muscle, fascia or tendon of abdomen",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. An adult torso teaching silhouette with abdominal muscle layers gently highlighted in coral and a separate magnified bundle of intact muscle fibers. Mild strain concept, no torn open tissue, organ injury, exact severity, treatment or exercise demonstration.",
+    "reference": "",
+    "source_filename": "exec-8a1f1410-f988-4630-b0e3-bbd83a0e44fe.png",
+    "source_sha256": "b3a2d609d915e9b4e3afe9fa1b9f77ccfd79406c47ccaa3e759651eaf8df164d",
+    "asset": "disease-14960.webp"
+  },
+  {
+    "disease_id": "14961",
+    "name": "Strain or sprain of muscle, fascia or tendon of lower back",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. Back-view clothed adult lower torso with a soft coral highlight over lumbar muscles, an observation lens shows intact muscle and fascia fibers. No disc herniation, fracture, nerve injury, exact severity or corrective exercise. Calm educational composition.",
+    "reference": "",
+    "source_filename": "exec-a9f11558-db12-45cb-8035-960c15073d3a.png",
+    "source_sha256": "e739a778220145d2f959239b0ed68b4b9a45bfeaedd45994164446a2a8efc948",
+    "asset": "disease-14961.webp"
+  },
+  {
+    "disease_id": "14962",
+    "name": "Strain or sprain of muscle, fascia or tendon of pelvis",
+    "prompt": "ONE unique landscape 16:9 conceptual educational health-library illustration. Sculpted-paper gentle 3D editorial look, warm ivory and pale lavender, violet #7450b8 accents, restrained coral anatomy, calm light and crop-safe margins. No text, numbers, alphabet letters, logos, watermark, gore or treatment instruction. Not clinical photography or diagnostic evidence. Avoid exact diagnostic tracings or a full karyogram. A nonsexual adult pelvic musculoskeletal teaching model with surrounding smooth muscle and fascia layers, a gentle coral observation halo and magnifying lens. No external genitalia, pregnancy, fracture, exact injury severity or treatment demonstration.",
+    "reference": "",
+    "source_filename": "exec-b4ac71f0-082f-4c1b-94f6-05bd5f50744b.png",
+    "source_sha256": "c9298db722ab8ac6a01a199de04e3874e9aabfd5a4efecfdc6a29d4b6a2bd078",
+    "asset": "disease-14962.webp"
+  }
+]

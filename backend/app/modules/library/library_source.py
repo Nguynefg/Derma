@@ -21,15 +21,15 @@ def preload_sources(db, rows):
 
 
 def source_data(row):
+    cached = getattr(row, '_library_source', None)
+    if cached is not None:
+        return cached
     try:
         data = json.loads(row.details)
         if isinstance(data, dict) and 'class_kind' in data:
             return data
     except (ValueError, TypeError):
         pass
-    cached = getattr(row, '_library_source', None)
-    if cached is not None:
-        return cached
     db = object_session(row)
     if db is None:
         raise ValueError('Source document requires an attached database session')

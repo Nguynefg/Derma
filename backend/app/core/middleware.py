@@ -1,6 +1,7 @@
 """Request limits and response security headers."""
 
 import re
+import os
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from app.core.config import ORIGINS
@@ -74,6 +75,12 @@ async def safeguards(request: Request, call_next):
     if request.url.path.startswith("/api"):
         response.headers["Cache-Control"] = "no-store"
     else:
+        if os.getenv('GOOGLE_CLIENT_ID', '').strip():
+            response.headers['Referrer-Policy'] = (
+                'no-referrer-when-downgrade' if request.url.hostname == 'localhost' and request.url.scheme == 'http'
+                else 'strict-origin-when-cross-origin'
+            )
+            response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
         # Vite fingerprints these files; revised builds get different URLs.
         # Clinical images and HTML must still revalidate after updates.
         if response.status_code == 200 and request.url.path.startswith("/assets/") and re.search(
@@ -83,6 +90,10 @@ async def safeguards(request: Request, call_next):
         else:
             response.headers["Cache-Control"] = "no-cache"
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+            "default-src 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; "
+            "style-src 'self' 'unsafe-inline' https://accounts.google.com; "
+            "script-src 'self' https://accounts.google.com/gsi/client; "
+            "connect-src 'self' https://accounts.google.com; frame-src https://accounts.google.com; "
+            "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         )
     return response

@@ -1,0 +1,44 @@
+[
+  {
+    "disease_id": "8982",
+    "name": "Other specified purpura",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Same cohesive premium sculpted-paper / gentle 3D editorial style: warm-white and pale lavender background, violet #7450b8, muted coral skin, generous crop-safe margins, clear calm single-topic composition. No text, labels, numbers, logo, watermark, panel grid, diagnostic certainty, treatment instructions, gore or open wounds. An elegant conceptual close view of an adult lower leg with a small cluster of flat irregular violet purpuric spots under intact skin. Beside the leg, a simple magnifying circle enlarges one patch and a few superficial capillary shapes. Do not imply a specific cause, mechanism, subtype or severity. Soft medium-brown skin, restrained marks, calm neutral scene.",
+    "reference": "https://medlineplus.gov/ency/article/003232.htm",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-d5f8ef9a-75c1-4c91-babc-63fa6f3fe889.png"
+  },
+  {
+    "disease_id": "8983",
+    "name": "Purpura of unspecified aetiology",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Same cohesive premium sculpted-paper / gentle 3D editorial style: warm-white and pale lavender background, violet #7450b8, muted coral skin, generous crop-safe margins, clear calm single-topic composition. No text, labels, numbers, logo, watermark, panel grid, diagnostic certainty, treatment instructions, gore or open wounds. A softly sculpted adult forearm and relaxed hand lying diagonally on a pale lavender cloth, with a few flat purple-red patches beneath intact skin. A faint unlabelled translucent observation lens is placed behind the arm, suggesting evaluation without declaring a cause. No pills, antibodies or injury objects. A composition distinct from the lower-leg purpura artwork.",
+    "reference": "https://medlineplus.gov/ency/article/003232.htm",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-1a2b0156-1ff2-4db4-844c-a2ffab79775c.png"
+  },
+  {
+    "disease_id": "9144",
+    "name": "Sunburn erythema",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Same cohesive premium sculpted-paper / gentle 3D editorial style: warm-white and pale lavender background, violet #7450b8, muted coral skin, generous crop-safe margins, clear calm single-topic composition. No text, labels, numbers, logo, watermark, panel grid, diagnostic certainty, treatment instructions, gore or open wounds. A dignified stylized adult upper back and shoulder partly covered by a simple garment, showing a clearly defined mild pink-red sun-exposed area with a pale protected strap line. A small soft golden sun disc in one corner signals sunlight. Skin smooth and intact, no blistering, peeling, pain expressions or heat-flame symbols.",
+    "reference": "https://medlineplus.gov/sunburn.html",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-88cd6940-bb25-4183-b4c5-af76a7ce4c8b.png"
+  },
+  {
+    "disease_id": "9126",
+    "name": "Erythema ab igne",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Same cohesive premium sculpted-paper / gentle 3D editorial style: warm-white and pale lavender background, violet #7450b8, muted coral skin, generous crop-safe margins, clear calm single-topic composition. No text, labels, numbers, logo, watermark, panel grid, diagnostic certainty, treatment instructions, gore or open wounds. A close conceptual view of adult shins with a subtle reddish-brown net-like mottled patch on one shin; an unbranded hot-water bottle stands well separated at the edge as a heat-exposure symbol. No flames, no severe burn, no blisters or open sores. Depict the reticular pattern gently as a broad concept, not a clinical diagnostic sample.",
+    "reference": "https://dermnetnz.org/topics/erythema-ab-igne",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-6aec6892-4d3b-40af-ba84-5a60dc0921c0.png"
+  },
+  {
+    "disease_id": "8413",
+    "name": "Necrolytic acral erythema",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Same cohesive premium sculpted-paper / gentle 3D editorial style: warm-white and pale lavender background, violet #7450b8, muted coral skin, generous crop-safe margins, clear calm single-topic composition. No text, labels, numbers, logo, watermark, panel grid, diagnostic certainty, treatment instructions, gore or open wounds. A clean stylized top view of adult feet, with one well-demarcated dusky red-brown scaly plaque over the dorsum and base of the toes. Non-graphic conceptual morphology only, no ulcers, no tissue necrosis, no fungal growth, no claims about hepatitis or other cause. Dignified neutral illustration against lavender sculpted-paper forms.",
+    "reference": "https://dermnetnz.org/topics/necrolytic-acral-erythema",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-879cb4d4-55c0-4978-9aa6-c1dec3c80e01.png"
+  },
+  {
+    "disease_id": "8545",
+    "name": "Annular erythema",
+    "prompt": "Create ONE landscape 16:9 conceptual health-library illustration, not a clinical photograph. Same cohesive premium sculpted-paper / gentle 3D editorial style: warm-white and pale lavender background, violet #7450b8, muted coral skin, generous crop-safe margins, clear calm single-topic composition. No text, labels, numbers, logo, watermark, panel grid, diagnostic certainty, treatment instructions, gore or open wounds. A clean conceptual adult upper arm with two delicate pink-red ring-shaped skin patches, each with relatively clearer center, one ring incomplete like a gentle arc. Thin subtle borders, no fungus, no insect or tick, no target bullseye diagnosis, no wound or vesicles. Educational depiction of a ring-shaped eruption as a descriptive pattern, not one specific cause.",
+    "reference": "https://dermnetnz.org/topics/annular-erythema",
+    "source_file": "C:/Users/phnng/.codex/generated_images/01a13889-0bd3-7620-be6d-7febdc75dcad/exec-c34ff63d-2e43-43c4-8dd1-cc6f3395a731.png"
+  }
+]
