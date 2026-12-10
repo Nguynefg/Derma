@@ -48,12 +48,13 @@ if errorlevel 1 goto frontend_error
 popd
 del /q "%DERMA_START_LOG%" >nul 2>nul
 
-set "ALLOWED_ORIGINS=http://127.0.0.1:8000,http://localhost:8000"
+if not defined DERMA_PORT set "DERMA_PORT=8000"
+set "ALLOWED_ORIGINS=http://127.0.0.1:%DERMA_PORT%,http://localhost:%DERMA_PORT%"
 cd backend
 echo.
-echo Derma: http://127.0.0.1:8000
+echo Derma: http://127.0.0.1:%DERMA_PORT%
 echo Keep this window open. Press Ctrl+C to stop the server.
-"%DERMA_PYTHON%" -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+"%DERMA_PYTHON%" -m uvicorn app.main:app --host 127.0.0.1 --port %DERMA_PORT% --no-access-log
 exit /b %errorlevel%
 
 :check_ok

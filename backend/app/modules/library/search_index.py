@@ -1,6 +1,8 @@
 """Bounded, per-engine keyword snapshots; never cache private user data."""
 import json
+import logging
 import re
+import threading
 from bisect import bisect_left
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass
@@ -23,6 +25,31 @@ _cache = OrderedDict()
 _lists = {}  # (engine, key) -> (created, value): ready-made public lists such as all articles.
 _lock = RLock()
 MAX_AGE = 60  # Also bounds staleness of edits made outside this application.
+# Bản hết hạn vẫn được trả ngay trong lúc luồng nền dựng bản mới, để không request nào phải chờ
+# vài giây. Sửa trong ứng dụng (commit) xóa bộ nhớ đệm nên lần đọc sau luôn thấy dữ liệu mới.
+_generation = defaultdict(int)  # engine -> số lần bị xóa; bản dựng nền cũ hơn thì bỏ.
+_refreshing = set()
+log = logging.getLogger(__name__)
+
+
+def _refresh_later(engine, slot, job):
+    """Chạy job(db) ở luồng nền, mỗi slot tối đa một luồng."""
+    with _lock:
+        if slot in _refreshing:
+            return
+        _refreshing.add(slot)
+
+    def run():
+        try:
+            with Session(bind=engine) as db:
+                job(db)
+        except Exception:  # noqa: BLE001 - luồng nền: giữ bản cũ, lần sau thử lại.
+            log.exception("Library cache refresh failed: %s", slot[1] if isinstance(slot, tuple) else slot)
+        finally:
+            with _lock:
+                _refreshing.discard(slot)
+
+    threading.Thread(target=run, name="library-cache-refresh", daemon=True).start()
 
 
 @dataclass
@@ -55,15 +82,27 @@ class Snapshot:
 
 
 def cached_list(db, key, build):
-    """Return a cached public list, rebuilt after MAX_AGE or after any library commit."""
-    slot = (db.get_bind(), key)
+    """Return a cached public list. build(db) runs again after MAX_AGE (in the background,
+    serving the previous value meanwhile) or right away after any library commit."""
+    engine = db.get_bind()
+    slot = (engine, key)
     with _lock:
         hit = _lists.get(slot)
-        if hit and monotonic() - hit[0] < MAX_AGE:
-            return hit[1]
-    value = build()
+    if hit is None:
+        return _store_list(db, key, build)
+    if monotonic() - hit[0] >= MAX_AGE:
+        _refresh_later(engine, slot, lambda session: _store_list(session, key, build))
+    return hit[1]
+
+
+def _store_list(db, key, build):
+    engine = db.get_bind()
     with _lock:
-        _lists[slot] = (monotonic(), value)
+        generation = _generation[engine]
+    value = build(db)
+    with _lock:
+        if _generation[engine] == generation:
+            _lists[(engine, key)] = (monotonic(), value)
     return value
 
 
@@ -73,35 +112,57 @@ def cached_icd_links(db):
     article_icd_links quét bảng ICD lớn (~0,6 s trên SQL Server), nên không chạy lại cho từng lượt
     mở bài hay tìm kiếm. Giá trị dùng chung giữa các request: chỉ đọc, không sửa.
     """
-    return cached_list(db, "icd-links", lambda: article_icd_links(db))
+    return cached_list(db, "icd-links", article_icd_links)
 
 
 def snapshot(db):
     engine = db.get_bind()
     with _lock:
         cached = _cache.get(engine)
-        if cached and monotonic() - cached.created < MAX_AGE:
+        if cached:
             _cache.move_to_end(engine)
-            return cached
-        postings = defaultdict(set)
-        for identity, name, english, aliases in db.execute(select(
-            Disease.id, Disease.name, Disease.english_name, Disease.aliases
-        )):
-            folk = GUIDES.get(english, {}).get('aka', [])
-            terms = [name or '', english or '', *folk, *(a for a in (aliases or [])
-                if isinstance(a, str) and not a.startswith(('merged-id:', 'merged-slug:', 'chapter:', 'kind:', 'article-columns:', 'hidden:', 'icd-parent:')))]
-            for word in set(re.findall(r'\w+', normalize(' '.join(terms)))):
-                postings[word].add(identity)
-        for identity, title in db.execute(select(MedicalDocument.disease_id, MedicalDocument.title).where(
-            MedicalDocument.slug.startswith(PREFIX), MedicalDocument.published == True
-        )):
-            for word in set(re.findall(r'\w+', normalize(title))):
-                postings[word].add(identity)
-        value = Snapshot(monotonic(), sorted(postings), dict(postings), article_icd_links(db))
-        _cache[engine] = value
-        while len(_cache) > 4:
-            _cache.popitem(last=False)
-        return value
+    if cached is None:
+        return _store_snapshot(db)
+    if monotonic() - cached.created >= MAX_AGE:
+        _refresh_later(engine, (engine, "snapshot"), _store_snapshot)
+    return cached
+
+
+def _store_snapshot(db):
+    engine = db.get_bind()
+    with _lock:
+        generation = _generation[engine]
+    value = _build_snapshot(db)
+    with _lock:
+        if _generation[engine] == generation:
+            _cache[engine] = value
+            _cache.move_to_end(engine)
+            while len(_cache) > 4:
+                _cache.popitem(last=False)
+    return value
+
+
+def _build_snapshot(db):
+    postings = defaultdict(set)
+    for identity, name, english, aliases in db.execute(select(
+        Disease.id, Disease.name, Disease.english_name, Disease.aliases
+    )):
+        folk = GUIDES.get(english, {}).get('aka', [])
+        terms = [name or '', english or '', *folk, *(a for a in (aliases or [])
+            if isinstance(a, str) and not a.startswith(('merged-id:', 'merged-slug:', 'chapter:', 'kind:', 'article-columns:', 'hidden:', 'icd-parent:')))]
+        for word in set(re.findall(r'\w+', normalize(' '.join(terms)))):
+            postings[word].add(identity)
+    for identity, title in db.execute(select(MedicalDocument.disease_id, MedicalDocument.title).where(
+        MedicalDocument.slug.startswith(PREFIX), MedicalDocument.published == True
+    )):
+        for word in set(re.findall(r'\w+', normalize(title))):
+            postings[word].add(identity)
+    return Snapshot(monotonic(), sorted(postings), dict(postings), cached_icd_links(db))
+
+
+def warm_up(engine):
+    """Dựng sẵn chỉ mục tìm kiếm khi khởi động, để lượt tìm đầu tiên không phải chờ."""
+    _refresh_later(engine, (engine, "snapshot"), _store_snapshot)
 
 
 def matching_ids(db, ids):
@@ -161,6 +222,7 @@ def invalidate_library(session):
     if session.info.pop('_library_index_dirty', False):
         with _lock:
             engine = session.get_bind()
+            _generation[engine] += 1
             _cache.pop(engine, None)
             for slot in [slot for slot in _lists if slot[0] is engine]:
                 _lists.pop(slot, None)

@@ -164,7 +164,7 @@ def admin_library(
         )
     # Sắp xếp theo bảng chữ cái tiếng Việt trên SQL Server tốn ~2 s cho mỗi lượt lọc, nên lấy thứ tự
     # của toàn thư viện một lần (dựng lại khi thư viện thay đổi) rồi chỉ lọc id theo điều kiện.
-    ranks = cached_list(db, "admin-order", lambda: admin_order(db, joined))
+    ranks = cached_list(db, "admin-order", lambda session: admin_order(session, joined))
     ids = sorted(
         set(db.scalars(query.with_only_columns(Disease.id, maintain_column_froms=True))),
         key=lambda record_id: ranks.get(record_id, len(ranks)),

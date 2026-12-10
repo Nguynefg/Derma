@@ -34,7 +34,7 @@ def first_letter(name):
 
 
 def article_names(db):
-    return cached_list(db, "article-names", lambda: db.execute(select(Disease.id, Disease.name).where(
+    return cached_list(db, "article-names", lambda session: session.execute(select(Disease.id, Disease.name).where(
         Disease.published == True, Disease.review_status != "icd_classification"
     )).all())
 
@@ -230,7 +230,7 @@ def diseases(request: Request, q: str = "", category: str = "", specialty: str =
         return _disease_list(db, q, category, specialty)
     # Danh sách đầy đủ được mọi trang tải lúc mở web: giữ sẵn bản đã dựng và gửi kèm ETag,
     # trình duyệt hỏi lại thì trả 304 (không gửi lại khoảng 200 KB, không truy vấn lại SQL Server).
-    body, etag = cached_list(db, "diseases", lambda: _encoded(_disease_list(db)))
+    body, etag = cached_list(db, "diseases", lambda session: _encoded(_disease_list(session)))
     headers = {"ETag": etag}
     if etag in request.headers.get("if-none-match", ""):
         return Response(status_code=304, headers=headers)

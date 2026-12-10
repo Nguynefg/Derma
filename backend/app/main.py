@@ -125,6 +125,10 @@ async def lifespan(_):
         edited = load_overrides(db)
     if edited:
         logging.getLogger("uvicorn.error").info("Edited article guides: %s", edited)
+    # Dựng sẵn chỉ mục tìm kiếm (~3 s trên SQL Server) ở luồng nền cho lượt tìm đầu tiên.
+    from app.modules.library.search_index import warm_up
+
+    warm_up(engine)
     # Nạp sẵn mô hình ảnh ở luồng nền để lượt phân tích đầu tiên không phải chờ vài giây.
     threading.Thread(target=warm_up_image_model, name="image-model-warmup", daemon=True).start()
     yield

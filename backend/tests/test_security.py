@@ -51,3 +51,24 @@ def test_password_hashing():
 def test_image_path_rejects_non_uuid(value):
     with pytest.raises(HTTPException):
         image_path(value)
+
+
+def test_unhandled_error_hides_details():
+    """Lỗi bất ngờ trả 500 chung chung, không lộ thông báo lỗi, đường dẫn hay stack trace."""
+    from fastapi.testclient import TestClient
+
+    from app.database.connection import get_db
+    from app.main import app
+
+    def broken_db():
+        raise RuntimeError(r"secret C:\derma\backend\database.local.json")
+
+    app.dependency_overrides[get_db] = broken_db
+    try:
+        # Không dùng "with" để không chạy lại phần khởi động (seed) của ứng dụng.
+        response = TestClient(app, raise_server_exceptions=False).get("/api/v1/diseases")
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+    assert response.status_code == 500
+    assert "secret" not in response.text and "Traceback" not in response.text
+    assert "database.local.json" not in response.text
