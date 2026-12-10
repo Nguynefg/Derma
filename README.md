@@ -73,7 +73,7 @@ derma/
 │   └── data/images/    Ảnh người dùng và ảnh chờ duyệt
 ├── research/   Huấn luyện, đánh giá và đóng gói mô hình ảnh
 ├── scripts/    Công cụ chạy tay: khởi động, nhập ICD, tìm ảnh, huấn luyện, bảo trì (*.cmd)
-├── docs/       Sơ đồ ERD và schema SQL Server
+├── docs/       Báo cáo nghiệm thu, slide, kịch bản demo, sơ đồ ERD và schema
 ├── storage/    Sao lưu, báo cáo, file tạm (không lên git)
 ├── start.cmd   Khởi động web trên Windows
 └── compose.yaml  Chạy bằng Docker
@@ -91,7 +91,7 @@ derma/
    .\start.cmd
    ```
 
-   Lần đầu script tự tạo `.venv`, cài thư viện Python (thêm PyTorch nếu có `backend/models/active/model-card.json`), cài và build giao diện. Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000). Giữ cửa sổ mở khi dùng; `Ctrl + C` để dừng.
+   Lần đầu script tự tạo `.venv`, cài thư viện Python (thêm PyTorch nếu có `backend/models/active/model-card.json`), cài và build giao diện. Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000). Giữ cửa sổ mở khi dùng; `Ctrl + C` để dừng. Cổng 8000 đang bận thì chạy `set DERMA_PORT=8001` trước `start.cmd`.
 
 4. **Tài khoản quản trị** (chạy trong thư mục `backend`):
 
@@ -149,6 +149,7 @@ Bộ test (`backend/tests`) chạy trên CSDL SQLite và thư mục ảnh tạm 
 
 ## Tài liệu
 
+- [Báo cáo nghiệm thu](docs/bao-cao-nghiem-thu.md) · [Slide thuyết trình](docs/slide-derma.pptx) · [Kịch bản demo](docs/demo.md)
 - [Sơ đồ cơ sở dữ liệu (ERD)](docs/database/erd-tong-the.md)
 - [Schema SQL Server](docs/database/schema-sqlserver.sql)
 - [Mô hình ảnh](backend/models/README.md)
