@@ -9,9 +9,9 @@ from app.database.models import Disease, MedicalDocument, DocumentVersion, now
 from app.modules.library.library_source import SOURCE_PREFIX, source_data
 from app.modules.library.library_editorial import editorials
 from app.modules.library.catalog import normalize
-from app.modules.library.icd_terminology import medical_title
+from app.modules.library.icd.terminology import medical_title
 from app.modules.library.library_groups import specific_group
-from app.modules.library.icd_chapters import CHAPTER_TITLES_VI
+from app.modules.library.icd.chapters import CHAPTER_TITLES_VI
 
 
 def conversion_status(db):
@@ -47,7 +47,7 @@ def conversion_status(db):
 
 
 def convert_articles(engine, backup_dir):
-    from app.modules.library.icd_routes import group_name
+    from app.modules.library.icd.routes import group_name
     translations_path = Path(__file__).resolve().parents[2] / 'data/icd_titles_vi.json'
     translations = json.loads(translations_path.read_text(encoding='utf-8'))['translations']
     with Session(engine) as db, db.begin():

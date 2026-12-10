@@ -1,25 +1,42 @@
-from app.modules.library.library_source import source_filter, preload_sources, SOURCE_PREFIX
 """Library HTTP endpoints."""
 
+from app.modules.library.library_source import source_filter, preload_sources
+
+import hashlib
 import re
-from fastapi import APIRouter, Depends, HTTPException, Query
+import unicodedata
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi.encoders import jsonable_encoder
 from typing import Literal
 from app.modules.library.identifiers import find_record
-from sqlalchemy import select, func, cast, or_, and_, false, case
-from app.database.models import Text, MedicalDocument, DocumentVersion
-from sqlalchemy.orm import Session, load_only
+from sqlalchemy import select, func, or_, and_, false, case
+from app.data.article_guides import GUIDES
+from app.database.models import MedicalDocument
+from sqlalchemy.orm import Session
 from app.database.connection import get_db, Disease, Symptom, DiseaseSymptom
-from app.core.schemas import SymptomSearch
+from app.core.responses import PublicJSONResponse
 from app.modules.library.catalog import normalize, serialize_disease, preload_disease_relations
 from app.modules.library.specialties import specialty_for, DERMATOLOGY_CATEGORIES, GENERAL_SPECIALTIES
-from app.modules.library.icd_routes import item as icd_item
-from app.modules.library.icd_links import article_icd_links
+from app.modules.library.icd.routes import item as icd_item
+from app.modules.library.icd.visibility import top_level_icd, visible_icd
 from app.modules.library.library_editorial import editorials, PREFIX
 from app.modules.library.library_order import alphabetical
 from app.modules.library.library_pagination import article_page
-from app.modules.library.search_index import snapshot, matching_ids, source_code_ids
+from app.modules.library.search_index import cached_icd_links, cached_list, snapshot, matching_ids, source_code_ids
 
 router = APIRouter()
+
+
+def first_letter(name):
+    """Chữ cái mục lục: bỏ dấu (Á → A, Ư → U) nhưng giữ Đ riêng như bảng chữ cái tiếng Việt."""
+    head = unicodedata.normalize("NFD", (name or "?").strip()[:1].upper())[:1]
+    return head if head.isalpha() else "#"
+
+
+def article_names(db):
+    return cached_list(db, "article-names", lambda: db.execute(select(Disease.id, Disease.name).where(
+        Disease.published == True, Disease.review_status != "icd_classification"
+    )).all())
 
 ICD_SPECIALTIES = {
     "Da liễu": ["14"],
@@ -42,12 +59,14 @@ def combined_library(
     category: str = Query("", max_length=60),
     symptom: str = Query("", max_length=50),
     chapter: str = Query("", max_length=10),
+    site: str = Query("", max_length=20),
+    letter: str = Query("", max_length=1),
     sort: Literal["name", "updated"] = "name",
     page: int = Query(1, ge=1),
     page_size: int = Query(12, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
-    is_icd = Disease.review_status == "icd_classification"
+    is_icd = and_(Disease.review_status == "icd_classification", visible_icd())
     is_article = and_(Disease.published == True, Disease.review_status != "icd_classification")
     index = snapshot(db)
     links = index.links
@@ -75,6 +94,20 @@ def combined_library(
             target = next((aid for aid, link in links.items() if link['id'] == target), target)
             name_match = Disease.id == target
         query = query.where(name_match)
+    else:
+        # Khi duyệt chỉ hiện bệnh gốc; thể con nằm trong trang bệnh gốc và vẫn tìm được.
+        query = query.where(top_level_icd())
+    # Mở thư viện mà chưa tìm hay lọc gì: chỉ hiện bài biên soạn. Mục tra cứu ICD (nội dung
+    # ngắn, phần lớn ngoài da liễu) chỉ ra khi người dùng tìm kiếm hoặc chọn bộ lọc.
+    articles_only = content_type == "all" and not (
+        q.strip() or specialty or category or symptom or chapter or site or letter
+    )
+    searchable_icd = None
+    if articles_only:
+        searchable_icd = db.scalar(select(func.count()).select_from(
+            query.where(is_icd).with_only_columns(Disease.id).subquery()
+        ))
+        query = query.where(is_article)
     if specialty:
         article_match = (
             Disease.category.in_(DERMATOLOGY_CATEGORIES)
@@ -106,6 +139,13 @@ def combined_library(
                 Disease.id.in_([aid for aid, link in links.items() if link["chapter"] == chapter]),
             )
         )
+    if site:
+        # Vị trí trên cơ thể và mục lục chữ cái chỉ áp dụng cho bài biên soạn.
+        names = [name for name, guide in GUIDES.items() if site in guide["sites"]]
+        query = query.where(is_article, Disease.english_name.in_(names or [""]))
+    if letter:
+        ids = [aid for aid, name in article_names(db) if first_letter(name) == letter.upper()]
+        query = query.where(is_article, Disease.id.in_(ids or [-1]))
     if symptom:
         row = find_record(db, Symptom, symptom)
         if not row:
@@ -126,6 +166,9 @@ def combined_library(
     ordering = (
         [Disease.updated_at.desc(), Disease.id] if sort == "updated" else [*alphabetical(db, Disease.name), Disease.id]
     )
+    if sort == "name":
+        # Bài biên soạn (có ảnh, nội dung đầy đủ) đứng trước mục tra cứu ICD.
+        ordering = [case((Disease.review_status == "icd_classification", 1), else_=0), *ordering]
     if q.strip() and sort == "name":
         # Exact names first, then prefixes, before ordinary alphabetical results.
         phrase = " ".join(q.lower().split())
@@ -172,22 +215,42 @@ def combined_library(
         "total": total,
         "article_count": article_count,
         "icd_count": total - article_count,
+        # Có giá trị khi danh sách mặc định chỉ gồm bài viết: số mục tra cứu tìm/lọc được thêm.
+        "searchable_icd": searchable_icd,
         "page": page,
         "page_size": page_size,
     }
 
 
 @router.get("/api/v1/diseases")
-def diseases(q: str = "", category: str = "", specialty: str = "", db: Session = Depends(get_db)):
+def diseases(request: Request, q: str = "", category: str = "", specialty: str = "", db: Session = Depends(get_db)):
     if len(q) > 300:
         raise HTTPException(422, "Từ khóa quá dài.")
+    if q or category or specialty:
+        return _disease_list(db, q, category, specialty)
+    # Danh sách đầy đủ được mọi trang tải lúc mở web: giữ sẵn bản đã dựng và gửi kèm ETag,
+    # trình duyệt hỏi lại thì trả 304 (không gửi lại khoảng 200 KB, không truy vấn lại SQL Server).
+    body, etag = cached_list(db, "diseases", lambda: _encoded(_disease_list(db)))
+    headers = {"ETag": etag}
+    if etag in request.headers.get("if-none-match", ""):
+        return Response(status_code=304, headers=headers)
+    return Response(body, media_type="application/json", headers=headers)
+
+
+def _encoded(payload):
+    # Same bytes the default response class would send (numeric ids as strings).
+    body = PublicJSONResponse(None).render(jsonable_encoder(payload))
+    return body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"'
+
+
+def _disease_list(db, q="", category="", specialty=""):
     query = select(Disease).where(Disease.published == True)
     if category:
         query = query.where(Disease.category == category)
     rows = db.scalars(query.order_by(*alphabetical(db, Disease.name), Disease.id)).all()
     tokens = re.findall(r"\w+", normalize(q))
     result = []
-    links = article_icd_links(db)
+    links = cached_icd_links(db)
     preload_disease_relations(db, rows)
     for row in rows:
         if category and row.category != category:

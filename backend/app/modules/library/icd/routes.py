@@ -1,21 +1,22 @@
-from app.modules.library.library_source import source_data, source_filter, preload_sources
 """Paginated public classification lookup, without publishing draft clinical articles."""
 
-import json
+from app.modules.library.library_source import source_data, source_filter, preload_sources
+
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select, func, cast, or_
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from app.database.connection import get_db, Disease, MedicalDocument, DocumentVersion
-from app.database.models import Text
-from app.modules.library.icd_links import article_icd_links
-from app.modules.library.icd_chapters import CHAPTER_TITLES_VI
-from app.modules.library.icd_translation import translated_title
-from app.modules.library.catalog import normalize
+from app.modules.library.icd.links import article_icd_links
+from app.modules.library.icd.chapters import CHAPTER_TITLES_VI
+from app.modules.library.icd.translation import translated_title
 from app.modules.library.library_groups import specific_group, group_title
 from app.modules.library.library_editorial import editorials
 from app.modules.library.library_order import alphabetical
 from app.modules.library.library_pagination import article_page
+from app.modules.library.icd.visibility import (
+    HIDDEN_CHAPTERS, HIDE_NON_DISEASE, PARENT_PREFIX, children_of, is_marked, top_level_icd, visible_icd,
+)
 
 router = APIRouter(prefix="/api/v1/icd", tags=["Thư viện sức khỏe"])
 KINDS = {"chapter": "Nhóm chủ đề", "block": "Nhóm chủ đề", "category": "Nội dung thư viện"}
@@ -31,7 +32,8 @@ def group_name(chapter):
 
 
 def base_query():
-    return select(Disease).where(Disease.review_status == "icd_classification")
+    """Mục ICD công khai: bỏ các mục không phải bệnh riêng (xem icd/visibility.py)."""
+    return select(Disease).where(Disease.review_status == "icd_classification", visible_icd())
 
 
 def item(row, edit=None):
@@ -55,7 +57,7 @@ def item(row, edit=None):
         "source_url": data["browser_url"],
     }
     if 'article-columns:v1' in (row.aliases or []) or any(a.startswith('merged-id:') for a in (row.aliases or [])):
-        from app.modules.library.icd_terminology import medical_title
+        from app.modules.library.icd.terminology import medical_title
         result.update(title=medical_title(data['title'], next((a[3:] for a in row.aliases if a.startswith('vi:')), row.name)),
             group_name=specific_group(data) or group_title(row.category),
             article_content={key: getattr(row, key) for key in ['summary', 'details', 'risk_factors', 'prevention']})
@@ -73,11 +75,7 @@ def item(row, edit=None):
 
 @router.get("/summary")
 def summary(db: Session = Depends(get_db)):
-    total = db.scalar(
-        select(func.count())
-        .select_from(Disease)
-        .where(Disease.review_status == "icd_classification")
-    )
+    total = db.scalar(select(func.count()).select_from(base_query().subquery()))
     chapters = []
     rows = db.scalars(
         base_query().where(source_filter("class_kind", "chapter"))
@@ -92,7 +90,11 @@ def summary(db: Session = Depends(get_db)):
         for aliases in db.scalars(select(Disease.aliases).where(Disease.review_status == 'icd_classification')):
             available.update(a[8:] for a in (aliases or []) if isinstance(a,str) and a.startswith('chapter:'))
         chapters = [{'code': code, 'title': group_name(code)} for code in sorted(available)]
-    chapters = sorted({c["code"]: c for c in chapters}.values(), key=lambda c: c["code"])
+    hidden_chapters = HIDDEN_CHAPTERS if HIDE_NON_DISEASE else set()
+    chapters = sorted(
+        {c["code"]: c for c in chapters if c["code"] not in hidden_chapters}.values(),
+        key=lambda c: c["code"],
+    )
     return {
         "total": total,
         "merged_articles": len(article_icd_links(db)),
@@ -117,6 +119,8 @@ def search(
         from app.modules.library.search_index import snapshot, matching_ids, source_code_ids
         index = snapshot(db)
         query = query.where(matching_ids(db, index.search(q) | source_code_ids(db, q, index.links)))
+    else:
+        query = query.where(top_level_icd())
     if chapter:
         query = query.where(source_filter("chapter_no", chapter))
     if kind:
@@ -142,8 +146,19 @@ def detail(entity_id: int, db: Session = Depends(get_db)):
     merged_public = row is not None and row.published and any(a.startswith('merged-id:') for a in (row.aliases or []))
     if not row or (row.review_status != "icd_classification" and not merged_public):
         raise HTTPException(404, "Không tìm thấy nội dung thư viện.")
+    if row.review_status == "icd_classification" and is_marked(row):
+        raise HTTPException(404, "Không tìm thấy nội dung thư viện.")
     result = item(row, editorials(db, [row.id]).get(row.id))
     result["metadata"] = source_data(row)
+    result["subtypes"] = subtypes(db, row) if row.review_status == "icd_classification" else []
+    parent = next((a[len(PARENT_PREFIX):] for a in (row.aliases or []) if a.startswith(PARENT_PREFIX)), None)
+    result["parent"] = parent_entry(db, parent) if parent else None
+    # Mục đã gộp với một bài biên soạn: trang này là phần tra cứu WHO của chính bài đó.
+    result["article"] = (
+        full_article(db, row)
+        if row.review_status == "icd_classification"
+        else {"slug": row.slug, "name": row.name, "relation": "same"}
+    )
     result["chapters"] = []
     docs = db.execute(
         select(MedicalDocument.id, MedicalDocument.title, DocumentVersion.content)
@@ -156,3 +171,54 @@ def detail(entity_id: int, db: Session = Depends(get_db)):
     ).all()
     result["chapters"] = [{"id": d.id, "title": d.title, "content": d.content} for d in docs]
     return result
+
+
+def full_article(db, row):
+    """Bài biên soạn ứng với mục ICD này (cùng mã), hoặc với mã cha gần nhất của nó."""
+    from app.modules.library.icd.visibility import parent_code
+    from app.modules.library.search_index import cached_icd_links
+
+    links = cached_icd_links(db)
+    by_code = {link["code"].upper(): aid for aid, link in links.items() if link.get("code")}
+    by_id = {link["id"]: aid for aid, link in links.items()}
+    article_id, relation = by_id.get(row.id), "same"
+    code = (source_data(row).get("code") or "").upper()
+    if article_id is None and code in by_code:
+        article_id = by_code[code]
+    while article_id is None and code:
+        code = (parent_code(code) or "").upper()
+        if code in by_code:
+            article_id, relation = by_code[code], "parent"
+    if article_id is None:
+        return None
+    article = db.get(Disease, article_id)
+    if not article or not article.published:
+        return None
+    return {"slug": article.slug, "name": article.name, "relation": relation}
+
+
+def subtypes(db, row):
+    """Các thể con trực tiếp, hiện trong trang bệnh gốc thay vì trong danh sách thư viện."""
+    code = source_data(row).get("code")
+    if not code:
+        return []
+    rows = db.scalars(base_query().where(children_of(code))).all()
+    preload_sources(db, rows)
+    edits = editorials(db, [r.id for r in rows])
+    values = [item(r, edits.get(r.id)) for r in rows]
+    return sorted(
+        ({"id": v["id"], "code": v["code"], "title": v["title"]} for v in values),
+        key=lambda v: v["code"] or "",
+    )
+
+
+def parent_entry(db, code):
+    """Bệnh gốc trực tiếp của một thể con, để trang thể con dẫn ngược lên."""
+    from app.modules.library.search_index import source_code_ids
+
+    ids = source_code_ids(db, code, {})
+    row = db.scalar(base_query().where(Disease.id.in_(ids))) if ids else None
+    if not row:
+        return None
+    value = item(row, editorials(db, [row.id]).get(row.id))
+    return {"id": value["id"], "code": value["code"], "title": value["title"]}

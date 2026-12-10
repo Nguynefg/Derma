@@ -40,12 +40,28 @@ def seed_documents():
         db.commit()
 
 
-def serialize_document(doc, db, include_content=False):
-    version = db.scalar(
-        select(DocumentVersion).where(
-            DocumentVersion.document_id == doc.id, DocumentVersion.version == doc.version
+def document_checksums(db, docs):
+    """Checksum của phiên bản hiện hành cho nhiều tài liệu trong một truy vấn (không tải nội dung)."""
+    wanted = {(doc.id, doc.version) for doc in docs}
+    if not wanted:
+        return {}
+    rows = db.execute(
+        select(DocumentVersion.document_id, DocumentVersion.version, DocumentVersion.checksum).where(
+            DocumentVersion.document_id.in_([doc_id for doc_id, _ in wanted])
         )
     )
+    return {doc_id: checksum for doc_id, version, checksum in rows if (doc_id, version) in wanted}
+
+
+def serialize_document(doc, db, include_content=False, checksums=None):
+    # Danh sách công khai truyền sẵn checksums để tránh một truy vấn cho mỗi tài liệu.
+    version = None
+    if include_content or checksums is None:
+        version = db.scalar(
+            select(DocumentVersion).where(
+                DocumentVersion.document_id == doc.id, DocumentVersion.version == doc.version
+            )
+        )
     value = {
         key: getattr(doc, key)
         for key in [
@@ -60,7 +76,9 @@ def serialize_document(doc, db, include_content=False):
         ]
     }
     value["updated_at"] = doc.updated_at.isoformat()
-    value["checksum"] = version.checksum if version else None
+    value["checksum"] = (
+        checksums.get(doc.id) if checksums is not None else (version.checksum if version else None)
+    )
     if include_content:
         value["content"] = version.content if version else ""
     return value

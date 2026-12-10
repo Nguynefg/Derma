@@ -1,22 +1,14 @@
-from app.modules.library.library_source import source_filter, preload_sources
-"""Library HTTP endpoints."""
+"""Symptom search endpoints."""
 
-import re
-from fastapi import APIRouter, Depends, HTTPException, Query
-from typing import Literal
+from fastapi import APIRouter, Depends, HTTPException
 from app.modules.library.identifiers import find_record
-from sqlalchemy import select, func, cast, or_, and_, false, case
-from app.database.models import Text, MedicalDocument
-from sqlalchemy.orm import Session, load_only
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 from app.database.connection import get_db, Disease, Symptom, DiseaseSymptom
 from app.core.schemas import SymptomSearch
-from app.modules.library.catalog import normalize, serialize_disease, preload_disease_relations
-from app.modules.library.specialties import specialty_for, DERMATOLOGY_CATEGORIES, GENERAL_SPECIALTIES
-from app.modules.library.icd_routes import item as icd_item
-from app.modules.library.icd_links import article_icd_links
-from app.modules.library.library_editorial import editorials, PREFIX
-from app.modules.library.library_order import alphabetical
-from app.modules.library.library_pagination import article_page
+from app.modules.library.catalog import serialize_disease, preload_disease_relations
+from app.modules.library.specialties import specialty_for
+from app.modules.library.search_index import cached_icd_links
 
 router = APIRouter()
 
@@ -62,7 +54,7 @@ def symptom_search(body: SymptomSearch, db: Session = Depends(get_db)):
     if not present:
         raise HTTPException(422, "Hãy chọn ít nhất một triệu chứng đang có.")
     result = []
-    links = article_icd_links(db)
+    links = cached_icd_links(db)
     matching_ids = select(DiseaseSymptom.disease_id).where(
         DiseaseSymptom.symptom_id.in_(present)
     )

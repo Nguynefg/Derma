@@ -1,12 +1,12 @@
-from app.modules.library.library_source import source_data, source_filter, preload_sources
 """Conservative, reversible article/ICD associations; source rows remain intact."""
 
-import json
+from app.modules.library.library_source import source_data, preload_sources
+
 from collections import defaultdict
 from sqlalchemy import select, func, or_
 from sqlalchemy.orm import load_only
 from app.database.connection import Disease
-from app.modules.library.icd_translation import translated_title
+from app.modules.library.icd.translation import translated_title
 
 
 def article_icd_links(db):

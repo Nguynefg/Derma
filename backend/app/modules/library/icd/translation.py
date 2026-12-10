@@ -1,15 +1,16 @@
-from app.modules.library.library_source import source_data, source_filter, preload_sources
 """Resumable title translations; original WHO source fields remain intact."""
+
+from app.modules.library.library_source import source_data, preload_sources
 
 import json
 from pathlib import Path
 from sqlalchemy import select, or_, and_
 from sqlalchemy.orm import Session
 from app.database.models import Disease
-from app.modules.library.icd_terminology import medical_title
+from app.modules.library.icd.terminology import medical_title
 
-TRANSLATION_FILE = Path(__file__).resolve().parents[4] / "storage/imports/icd-import/titles-vi.json"
-PACKAGED_TRANSLATIONS = Path(__file__).resolve().parents[2] / "data/icd_titles_vi.json"
+TRANSLATION_FILE = Path(__file__).resolve().parents[5] / "storage/imports/icd-import/titles-vi.json"
+PACKAGED_TRANSLATIONS = Path(__file__).resolve().parents[3] / "data/icd_titles_vi.json"
 
 
 def translated_title(row, source):

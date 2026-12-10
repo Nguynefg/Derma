@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
-from sqlalchemy import select, func, text
+from sqlalchemy import select, text
 from app.database.legacy_icd_models import ICDBase, ICDRelease, ICDSource, ICDEntity, ICDChapterDocument
 from app.database.models import now
 
@@ -224,7 +224,7 @@ def import_legacy_payload(engine, payload):
 
 
 def import_payload(engine, payload):
-    from app.modules.library.icd_merge import existing_unified_import, merge_icd_tables
+    from app.modules.library.icd.merge import existing_unified_import, merge_icd_tables
     from app.database.models import Base
 
     existing = existing_unified_import(engine, payload)
@@ -232,16 +232,12 @@ def import_payload(engine, payload):
         return existing
     Base.metadata.create_all(engine)
     imported = import_legacy_payload(engine, payload)
-    merge_icd_tables(engine, Path(__file__).resolve().parents[4] / 'storage/backups')
+    merge_icd_tables(engine, Path(__file__).resolve().parents[5] / 'storage/backups')
     result = existing_unified_import(engine, payload)
     if not result:
         raise ValueError("Unified import did not complete")
     result["status"] = imported["status"]
     return result
-
-
-def import_files(engine, zip_path, docx_path):
-    return import_payload(engine, parse_sources(zip_path, docx_path))
 
 
 def process_pending_import(engine, folder):

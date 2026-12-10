@@ -8,6 +8,35 @@ from app.modules.images.vision_labels import photo_scope
 from app.modules.library.specialties import supports_photo
 
 
+def lookalikes(db, english_name):
+    """Tên tiếng Việt các bệnh "dễ nhầm với" của bài (phần hướng dẫn bài da liễu), để người dùng
+    đối chiếu ngay trên kết quả ảnh."""
+    from app.data.article_guides import GUIDES
+
+    guide = GUIDES.get(english_name)
+    if not guide:
+        return []
+    names = [name for name, _ in guide["confused"]]
+    rows = dict(db.execute(select(Disease.english_name, Disease.name).where(
+        Disease.english_name.in_(names), Disease.published == True,
+        Disease.review_status != "icd_classification",
+    )).all())
+    return [{"name": rows[name], "hint": without_name(hint, rows[name])}
+            for name, hint in guide["confused"] if name in rows]
+
+
+def without_name(hint, name):
+    """Bỏ phần tên bệnh lặp ở đầu chú thích, kể cả tên rút gọn (các chữ theo đúng thứ tự trong tên):
+    "chàm đồng tiền chảy dịch" → "Chảy dịch", "nấm chân ở kẽ ngón" (Nấm bàn chân) → "Ở kẽ ngón"."""
+    words, name_words = hint.split(" "), name.lower().replace("(", " ").replace(")", " ").split()
+    n = pos = 0
+    while n < len(words) - 1 and words[n].lower() in name_words[pos:]:
+        pos = name_words.index(words[n].lower(), pos) + 1
+        n += 1
+    rest = " ".join(words[n:])
+    return rest[:1].upper() + rest[1:]
+
+
 def catalog_coverage(db):
     topics = list(db.scalars(select(Disease).where(Disease.published == True)))
     photo_topics = [topic for topic in topics if supports_photo(topic)]
@@ -50,6 +79,20 @@ def match_model_result(result, db):
         ),
         "message": "Chưa đủ cơ sở đối chiếu ảnh với bệnh lý trong CSDL; không thể kết luận ảnh nằm ngoài thư viện.",
     }
+    # Bài đọc kèm từng nhóm trong top-3: chỉ giữ bài da liễu đang xuất bản, mỗi bài một lần.
+    if result.get("top_groups"):
+        seen_top = set()
+        groups = []
+        for group in result["top_groups"]:
+            related = []
+            for candidate in group.get("related_articles", []):
+                topic = find_record(db, Disease, candidate["disease_id"])
+                if topic and topic.published and supports_photo(topic) and topic.id not in seen_top:
+                    seen_top.add(topic.id)
+                    related.append({"disease_id": topic.id, "slug": topic.slug, "name": topic.name,
+                                    "lookalikes": lookalikes(db, topic.english_name)})
+            groups.append({**group, "related_articles": related})
+        result["top_groups"] = groups
     if status == "group_result":
         related = []
         seen = set()
@@ -87,12 +130,14 @@ def match_model_result(result, db):
             {
                 **candidate,
                 "disease_id": topic.id,
+                "slug": topic.slug,
                 "name": topic.name,
                 "english_name": topic.english_name,
                 "category": topic.category,
                 "summary": topic.summary,
                 "content_version": topic.version,
                 "photo_scope": photo_scope(getattr(topic, "slug", "")),
+                "lookalikes": lookalikes(db, topic.english_name),
             }
         )
     if not enriched:

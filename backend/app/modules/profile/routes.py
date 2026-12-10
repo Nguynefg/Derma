@@ -5,15 +5,13 @@ from sqlalchemy import select, delete
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.database.connection import get_db, User, LoginSession
-from app.core.config import COOKIE
-from app.core.security import hash_password, verify_password, digest, rate_limit
-from app.core.schemas import Credentials
+from app.core.security import hash_password, verify_password, rate_limit
 from app.core.password_policy import valid_new_password, PASSWORD_REQUIREMENT
-from app.modules.auth.dependencies import get_user, current_session, public_user, start_session
+from app.modules.auth.dependencies import get_user, public_user, start_session
 from pydantic import BaseModel, Field, ConfigDict
 from app.database.models import Bookmark, Disease
 from app.modules.library.catalog import serialize_disease, preload_disease_relations
-from app.modules.library.icd_links import article_icd_links
+from app.modules.library.search_index import cached_icd_links
 from app.modules.library.identifiers import find_record
 
 router = APIRouter()
@@ -72,7 +70,7 @@ def bookmarks(db: Session = Depends(get_db), user: User = Depends(get_user)):
     if not rows:
         return []
     preload_disease_relations(db, rows)
-    links = article_icd_links(db)
+    links = cached_icd_links(db)
     return [serialize_disease(row, db, links) for row in rows]
 
 

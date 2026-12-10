@@ -1,8 +1,11 @@
-"""Create an administrator without a default or hard-coded password."""
+"""Tạo tài khoản quản trị (không có mật khẩu mặc định).
+
+Chạy trong thư mục backend:  python -m app.cli.create_admin
+"""
 
 import getpass
 from sqlalchemy import select
-from app.database.connection import Base, engine, SessionLocal, User
+from app.database.connection import engine, SessionLocal, User
 from app.core.security import hash_password
 from app.core.password_policy import valid_new_password, PASSWORD_REQUIREMENT
 from app.data.seed import seed
@@ -11,7 +14,7 @@ from app.database.migrations.numeric_ids import upgrade
 
 
 def main():
-    upgrade(engine, Path(__file__).resolve().parents[2] / 'storage/backups', apply=True)
+    upgrade(engine, Path(__file__).resolve().parents[3] / 'storage/backups', apply=True)
     seed()
     email = input("Admin email: ").strip().lower()
     if "@" not in email or "." not in email.split("@")[-1]:

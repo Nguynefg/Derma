@@ -10,16 +10,13 @@ h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
 idna==3.20
-iniconfig==2.3.1
 opentelemetry-api==1.45.1
 packaging==26.3
 pillow==13.0.0
-pluggy==1.6.0
 psycopg==3.2.6
 psycopg-binary==3.2.6
 pydantic==2.14.1
 pydantic_core==2.50.1
-pytest==9.0.3
 python-multipart==0.0.32
 SQLAlchemy==2.0.40
 starlette==1.8.0

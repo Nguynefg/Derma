@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database.models import Disease, MedicalDocument, DocumentVersion
 from app.modules.assistant.external import ProposedDisease
+from app.modules.images.article_draft import start_draft
 from app.modules.library.catalog import normalize
 
 STATUS = 'ai_proposed'
@@ -19,11 +20,11 @@ def canonical(value):
     return ' '.join(normalize(value).split()).strip(' .,-;')
 
 
-def save_disease_proposal(result, db, record=None, create=True):
+def save_disease_proposal(result, db, record=None):
     """Link the image to the topic Gemini named; create an unpublished proposal if missing.
 
     Labels are always suggestions (is_reference=False) until an administrator confirms them.
-    Guests (create=False) only get a lookup: nothing is written to the database.
+    Runs for guests too: the image then has no owner and is only visible to administrators.
     """
     external = result.get('external_result') or result
     if not external.get('proposed_disease'):
@@ -47,10 +48,10 @@ def save_disease_proposal(result, db, record=None, create=True):
                 record.disease_id = identity
                 record.is_reference = False
                 db.commit()
+            if review == STATUS:
+                start_draft(identity)  # Bỏ qua nếu đã có bài nháp.
             return {'status': 'already_exists', 'disease_id': identity, 'name': name,
                     'pending_review': review == STATUS, 'image_labeled': record is not None}
-    if not create:
-        return {'status': 'not_created', 'reason': 'login_required', 'name': candidate.name.strip()}
     slug = PREFIX + hashlib.sha256(canonical(candidate.english_name).encode()).hexdigest()[:40]
     disease = Disease(slug=slug, name=candidate.name.strip(), english_name=candidate.english_name.strip(),
         category='Da liễu', summary=candidate.summary.strip(),
@@ -80,6 +81,7 @@ def save_disease_proposal(result, db, record=None, create=True):
             record.disease_id = disease.id
             record.is_reference = False
         db.commit()
+        start_draft(disease.id)
         return {'status': 'pending_review', 'disease_id': disease.id, 'name': disease.name,
                 'image_labeled': record is not None}
     except IntegrityError:

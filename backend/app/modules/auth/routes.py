@@ -10,10 +10,6 @@ from app.core.security import hash_password, verify_password, digest, rate_limit
 from app.core.schemas import Credentials
 from app.core.password_policy import valid_new_password, PASSWORD_REQUIREMENT
 from app.modules.auth.dependencies import get_user, current_session, public_user, start_session
-from pydantic import BaseModel, Field, ConfigDict
-from app.database.models import Bookmark, Disease
-from app.modules.library.catalog import serialize_disease
-from app.modules.library.icd_links import article_icd_links
 
 router = APIRouter()
 

@@ -2,9 +2,13 @@
 
 import os
 import logging
+import mimetypes
 from contextlib import asynccontextmanager
+import re
+import threading
 from pathlib import Path
 from dotenv import load_dotenv
+from app.modules.images.image_model import warm_up_image_model
 from app.core.paths import PROJECT_ROOT
 
 load_dotenv(PROJECT_ROOT / '.env', override=False)
@@ -17,15 +21,17 @@ from app.database.connection import Base, engine
 from app.core.responses import PublicJSONResponse
 from app.database.migrations.numeric_ids import upgrade
 from app.database.migrations.disease_name_index import ensure_name_index
+from app.database.migrations.image_review_uploads import ensure_nullable_image_owner
 from app.data.seed import seed
 from app.data.library_expansion import seed_expansion
 from app.data.library_extended import seed_extended
 from app.data.library_dermnet import seed_dermnet
 from app.data.library_general import seed_general
-from app.modules.library.icd_import import process_pending_import
-from app.modules.library.icd_merge import merge_icd_tables
-from app.modules.library.icd_chapters import translate_chapter_titles
-from app.modules.library.icd_translation import apply_translated_titles
+from app.modules.library.icd.importer import process_pending_import
+from app.modules.library.icd.merge import merge_icd_tables
+from app.modules.library.icd.chapters import translate_chapter_titles
+from app.modules.library.icd.translation import apply_translated_titles
+from app.modules.library.icd.visibility import sync_hidden_markers
 from app.modules.library.documents import seed_documents
 from app.core.middleware import BoundedBody, PublicCompression, safeguards
 import app.modules.auth.routes as auth
@@ -35,15 +41,38 @@ import app.modules.history.routes as history
 import app.modules.images.routes as images
 import app.modules.assistant.routes as knowledge
 import app.modules.admin.routes as admin
-import app.modules.library.icd_routes as icd
+import app.modules.library.icd.routes as icd
 import app.modules.symptoms.routes as symptoms
 import app.modules.profile.routes as profile
 
 Image.MAX_IMAGE_PIXELS = 12_000_000
 
 
+def quiet_client_disconnects():
+    """Windows: trình duyệt đóng kết nối giữa chừng (tải lại, rời trang) làm asyncio in một
+    ConnectionResetError vô hại. Bỏ qua riêng lỗi đó; mọi lỗi khác vẫn được ghi như cũ."""
+    import asyncio
+    import sys
+
+    if sys.platform != "win32":
+        return
+    loop = asyncio.get_running_loop()
+    previous = loop.get_exception_handler()
+
+    def handler(loop, context):
+        if isinstance(context.get("exception"), ConnectionResetError):
+            return
+        if previous:
+            previous(loop, context)
+        else:
+            loop.default_exception_handler(context)
+
+    loop.set_exception_handler(handler)
+
+
 @asynccontextmanager
 async def lifespan(_):
+    quiet_client_disconnects()
     result = upgrade(engine, PROJECT_ROOT / 'storage/backups', apply=True)
     logging.getLogger("uvicorn.error").info(
         "Database schema v2: %s; provider=%s; expected tables=%d",
@@ -54,6 +83,16 @@ async def lifespan(_):
     if result.get("backup"):
         logging.getLogger("uvicorn.error").info("Database backup: %s", result["backup"])
     logging.getLogger("uvicorn.error").info("Disease name index: %s", ensure_name_index(engine))
+    logging.getLogger("uvicorn.error").info(
+        "Image review uploads: %s", ensure_nullable_image_owner(engine)
+    )
+    from app.database.connection import SessionLocal
+    from app.modules.images.image_store import purge_stale_review_images
+
+    with SessionLocal() as db:
+        logging.getLogger("uvicorn.error").info(
+            "Stale review images removed: %s", purge_stale_review_images(db)
+        )
     seed()
     seed_documents()
     seed_expansion()
@@ -79,8 +118,22 @@ async def lifespan(_):
     translated_titles = apply_translated_titles(engine)
     if translated_titles["updated_titles"]:
         logging.getLogger("uvicorn.error").info("ICD Vietnamese titles: %s", translated_titles)
+    logging.getLogger("uvicorn.error").info("Hidden non-disease ICD entries: %s", sync_hidden_markers(engine))
+    from app.modules.library.guides import load_overrides
+
+    with SessionLocal() as db:
+        edited = load_overrides(db)
+    if edited:
+        logging.getLogger("uvicorn.error").info("Edited article guides: %s", edited)
+    # Nạp sẵn mô hình ảnh ở luồng nền để lượt phân tích đầu tiên không phải chờ vài giây.
+    threading.Thread(target=warm_up_image_model, name="image-model-warmup", daemon=True).start()
     yield
 
+
+# Windows thiếu kiểu MIME của WebP/AVIF trong registry: không khai báo thì ảnh bị trả về
+# dạng application/octet-stream.
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("image/avif", ".avif")
 
 app = FastAPI(
     title="Derma Library API",
@@ -125,7 +178,7 @@ def index():
     return FileResponse(FRONTEND / "index.html")
 
 
-# Đường dẫn của các trang giao diện (khớp frontend/src/shared/utils/routes.ts).
+# Đường dẫn của các trang giao diện (khớp frontend/src/app/routes.ts).
 # Trả index.html để F5 hoặc mở link trực tiếp không bị 404; đường dẫn khác vẫn 404.
 FRONTEND_ROUTES = {
     "thu-vien", "tro-ly", "trieu-chung", "hinh-anh", "lich-su", "nguon", "tai-khoan", "quan-tri",
@@ -140,4 +193,15 @@ def frontend_page(route: str):
         if not (FRONTEND / "index.html").exists():
             raise HTTPException(404, "Không tìm thấy trang.")
         return FileResponse(FRONTEND / "index.html", status_code=404)
+    return index()
+
+
+# Trang con của Thư viện: /thu-vien/<tên-bài> và /thu-vien/muc/<mã> (xem frontend/src/app/routes.ts).
+ARTICLE_PATH = re.compile(r"(?:muc/)?[\w-]{1,80}")
+
+
+@app.get("/thu-vien/{rest:path}", include_in_schema=False)
+def library_article_page(rest: str):
+    if not ARTICLE_PATH.fullmatch(rest.strip("/")):
+        return frontend_page("__unknown__")
     return index()

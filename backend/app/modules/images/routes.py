@@ -1,7 +1,9 @@
 """Images HTTP endpoints."""
 
+import logging
+from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, UploadFile, File, Form
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from app.modules.library.identifiers import find_record
@@ -14,16 +16,24 @@ from app.core.security import rate_limit
 from app.modules.images.image_analysis import Crop, decode_image, inspect_quality
 from app.modules.images.image_model import public_status, analyze_with_model
 from app.modules.images.image_catalog import catalog_coverage, match_model_result
-from app.modules.images.image_store import store_image, reference_result, image_path
+from app.modules.images.image_store import (
+    store_image, reference_result, image_path, discard_image, review_queue_full,
+    purge_stale_review_images,
+)
 from app.modules.images.image_gemini import analyze_with_gemini
 from app.modules.assistant.external import external_answer
 from app.modules.images.disease_proposals import save_disease_proposal
+from app.modules.images.article_draft import has_draft, write_draft
 from app.modules.images.image_scope import verify_skin_scope, quality_block
 from app.modules.images.vision_labels import ObservationContext, LABELS, SITES, photo_scope
 from app.database.models import Symptom
 from app.modules.library.specialties import supports_photo
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
+# Gemini kiểm tra phạm vi chạy trong luồng riêng để không phải chờ nó rồi mới chạy mô hình.
+_scope_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="image-scope")
+SCOPE_WAIT_SECONDS = 20  # verify_skin_scope tự hết hạn sau 15 s; chờ thêm một chút cho mạng.
 
 
 @router.get("/api/v1/images/labels")
@@ -146,19 +156,38 @@ def analyze_image(
             known = reference_result(image, image_type, db)
             if known['status'] == 'research_result':
                 result = known
+        scope_job = None
         if result is None and analysis_mode in {'ai', 'gemini'} and allow_external_ai is True:
-            # Chỉ gửi ảnh ra ngoài khi người dùng cho phép.
+            # Chỉ gửi ảnh ra ngoài khi người dùng cho phép. Gemini kiểm tra phạm vi chạy song song
+            # với mô hình cục bộ; kết quả mô hình chỉ được dùng khi Gemini không chặn ảnh.
             try:
                 rate_limit(request, 'image-scope', 5)
-                scope = verify_skin_scope(image)
+                scope_job = _scope_pool.submit(verify_skin_scope, image.copy())
             except HTTPException:
+                scope_job = False
+
+        def scope_stop():
+            """Câu trả lời dừng nếu Gemini chặn ảnh; None nếu được đi tiếp."""
+            if scope_job is None:
+                return None
+            try:
+                if scope_job is False:
+                    raise HTTPException(429, 'Quá nhiều lượt kiểm tra phạm vi.')
+                scope = scope_job.result(timeout=SCOPE_WAIT_SECONDS)
+            except Exception as error:
+                if not isinstance(error, HTTPException):
+                    logger.warning('Skin scope check failed: %s', type(error).__name__)
                 if analysis_mode == 'gemini':
                     return stopped('scope_unverified', 'Tạm thời chưa xác minh được ảnh có phù hợp để phân tích. Vui lòng thử lại sau hoặc tra cứu bằng triệu chứng.')
-                scope = None  # Gemini lỗi: vẫn chạy mô hình cục bộ.
-            if scope and scope.scope == 'not_skin':
+                return None  # Gemini lỗi: vẫn dùng mô hình cục bộ.
+            if scope.scope == 'not_skin':
                 return stopped('out_of_scope', 'Ảnh không phù hợp. Hãy gửi ảnh chụp rõ vùng da bạn muốn kiểm tra.')
-            if scope and scope.scope == 'uncertain':
+            if scope.scope == 'uncertain':
                 return stopped('quality_review_required', 'Chưa thấy rõ vùng da cần kiểm tra. Hãy chụp gần hơn, đủ sáng và giữ ảnh rõ nét.')
+            return None
+
+        if analysis_mode == 'gemini' and (blocked := scope_stop()):
+            return blocked
         if result is not None:
             pass
         elif analysis_mode == "gemini":
@@ -173,7 +202,9 @@ def analyze_image(
         else:
             # Bước 2: mô hình cục bộ, chạy được cả khi không có Gemini.
             result = analyze_with_model(image, image_type, quality, db)
-            result["method"] = "resnet18-image-v1"
+            if blocked := scope_stop():
+                return blocked
+            result.setdefault("method", "local-image-model")
             if result["status"] == "model_unavailable":
                 result["status"] = "unknown"
                 result["reason"] = "model_unavailable"
@@ -213,19 +244,32 @@ def analyze_image(
                                   'model': getattr(error, 'upstream_model', None),
                                   'upstream_status': getattr(error, 'upstream_status', None),
                                   'error_kind': getattr(error, 'error_kind', None)}}
-        # Bước 4: lưu ảnh (chỉ tài khoản đã đăng nhập) và gắn nhãn gợi ý theo chủ đề Gemini nêu.
+        # Bước 4: lưu ảnh vào tài khoản nếu người dùng chọn. Khi thư viện chưa có bệnh và
+        # Gemini nêu được chủ đề, ảnh và nhãn mới luôn được gửi admin duyệt, kể cả với khách.
         record = store_image(image, image_type, user, db) if user else None
+        review_record = None
         if (result.get('external_result') or result).get('proposed_disease'):
             from sqlalchemy.exc import SQLAlchemyError
             try:
+                if record is None:
+                    purge_stale_review_images(db)
+                if record is None and not review_queue_full(db):
+                    try:
+                        review_record = store_image(image, image_type, None, db)
+                    except HTTPException:
+                        review_record = None
                 result['disease_proposal'] = save_disease_proposal(
-                    result, db, record, create=record is not None
+                    result, db, record or review_record
                 )
             except SQLAlchemyError:
                 db.rollback()
                 import logging
                 logging.getLogger(__name__).exception('Could not persist unpublished AI topic')
                 result['disease_proposal'] = {'status': 'not_saved'}
+            if review_record and not result['disease_proposal'].get('image_labeled'):
+                # Không gắn được nhãn thì không giữ bản ảnh gửi duyệt.
+                discard_image(review_record, db)
+                review_record = None
         return {
             "file_valid": True,
             **metadata,
@@ -233,6 +277,9 @@ def analyze_image(
             "analysis_mode": analysis_mode,
             "stored": record is not None,
             "image_record_id": record.id if record else None,
+            "submitted_for_review": bool(
+                (record or review_record) and result.get('disease_proposal', {}).get('image_labeled')
+            ),
             "metadata_removed": True,
             "quality": quality,
             **result,
@@ -250,8 +297,16 @@ def record_json(record, db):
         "height": record.height,
         "created_at": record.created_at.isoformat(),
         "is_reference": record.is_reference,
-        "disease_id": record.disease_id,
+        # Chuỗi, cùng kiểu với mã bệnh ở các API khác.
+        "disease_id": str(record.disease_id) if record.disease_id is not None else None,
         "disease_name": disease.name if disease else None,
+        # Nhãn gợi ý có thể là chủ đề AI đề xuất chưa xuất bản: admin cần biên soạn trước khi duyệt.
+        "disease_published": bool(disease and disease.published),
+        "disease_review_status": disease.review_status if disease else None,
+        # Chủ đề AI đề xuất đã có bài nháp do AI viết, chờ admin duyệt.
+        "disease_ai_draft": bool(disease and has_draft(disease)),
+        # Ảnh không có chủ sở hữu là bản hệ thống tự gửi duyệt (kể cả của khách).
+        "owner": "user" if record.user_id is not None else "review",
         "label_status": 'confirmed' if record.is_reference else ('suggested' if disease else 'unlabeled'),
         "image_url": "/api/v1/images/records/" + str(record.id) + "/file",
     }
@@ -292,19 +347,65 @@ def delete_image(record_id: str, db: Session = Depends(get_db), user: User = Dep
     db.commit()
 
 
+@router.delete("/api/v1/images/records")
+def delete_my_images(db: Session = Depends(get_db), user: User = Depends(get_user)):
+    """Xóa toàn bộ ảnh người dùng đã lưu (chỉ ảnh của chính họ, kể cả với quản trị viên)."""
+    records = list(db.scalars(select(ImageRecord).where(ImageRecord.user_id == user.id)))
+    for record in records:
+        # Xóa tệp trước: lỗi tệp thì bản ghi còn lại để thử lại, không thành bản ghi mồ côi.
+        image_path(record.file_uuid).unlink(missing_ok=True)
+        db.delete(record)
+    db.commit()
+    return {"deleted": len(records)}
+
+
 class ReferenceEdit(BaseModel):
     disease_id: str | None = Field(default=None, max_length=60)
     is_reference: bool = False
 
 
+class BulkDelete(BaseModel):
+    ids: list[str] = Field(min_length=1, max_length=500)
+
+
+@router.post("/api/v1/admin/image-records/delete")
+def admin_delete_images(body: BulkDelete, db: Session = Depends(get_db), admin: User = Depends(get_admin)):
+    """Admin xóa nhiều ảnh một lần (các ảnh đang hiện theo bộ lọc trong kho ảnh)."""
+    # Chỉ ảnh có nhãn (ảnh admin nhìn thấy); ảnh riêng chưa có nhãn của người dùng không bị đụng tới.
+    records = [r for r in (find_record(db, ImageRecord, i) for i in dict.fromkeys(body.ids))
+               if r and r.disease_id is not None]
+    for record in records:
+        # Xóa tệp trước: lỗi tệp thì bản ghi còn lại để thử lại, không thành bản ghi mồ côi.
+        image_path(record.file_uuid).unlink(missing_ok=True)
+        db.delete(record)
+    db.add(AuditLog(actor_id=admin.id, action="image_bulk_delete", entity_id="image-records",
+                    snapshot={"ids": [str(r.id) for r in records]}))
+    db.commit()
+    return {"deleted": len(records)}
+
+
 @router.get("/api/v1/admin/image-records")
 def admin_images(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
-    return [
-        record_json(row, db)
-        for row in db.scalars(
-            select(ImageRecord).order_by(ImageRecord.created_at.desc()).limit(100)
-        )
-    ]
+    # Chỉ ảnh có nhãn: chờ duyệt (nhãn gợi ý) và ảnh mẫu. Ảnh riêng chưa có nhãn của người dùng
+    # không hiện với admin; người dùng tự quản lý trong tài khoản.
+    newest = ImageRecord.created_at.desc()
+    rows = db.scalars(
+        select(ImageRecord).where(ImageRecord.disease_id.is_not(None)).order_by(newest).limit(500)
+    )
+    return [record_json(row, db) for row in rows]
+
+
+@router.post("/api/v1/admin/diseases/{disease_id}/ai-draft")
+def ai_draft(disease_id: str, db: Session = Depends(get_db), admin: User = Depends(get_admin)):
+    """Viết (lại) bài nháp AI cho chủ đề AI đề xuất chưa có bài; chờ đến khi xong."""
+    disease = find_record(db, Disease, disease_id)
+    if not disease or disease.review_status != "ai_proposed" or disease.published:
+        raise HTTPException(422, "Chỉ viết bài nháp cho chủ đề AI đề xuất chưa xuất bản.")
+    if has_draft(disease):
+        return {"status": "exists"}
+    if not write_draft(disease.id):
+        raise HTTPException(502, "AI chưa tìm được nguồn để viết bài. Hãy thử lại sau.")
+    return {"status": "created"}
 
 
 @router.put("/api/v1/admin/image-records/{record_id}")
@@ -319,7 +420,9 @@ def label_image(
         raise HTTPException(404, "Không tìm thấy ảnh.")
     if body.is_reference:
         disease = find_record(db, Disease, body.disease_id) if body.disease_id else None
-        if not disease or not disease.published:
+        # Bài chưa xuất bản (kể cả chủ đề AI đề xuất) duyệt sẵn được: đối chiếu ảnh (reference_result) vẫn bỏ qua chủ đề
+        # chưa xuất bản, nên ảnh mẫu chỉ có hiệu lực khi bài được xuất bản.
+        if not disease or not (disease.published or disease.review_status != 'icd_classification'):
             raise HTTPException(422, "Chọn bệnh lý đang xuất bản trước khi dùng làm ảnh mẫu.")
         if not supports_photo(disease):
             raise HTTPException(

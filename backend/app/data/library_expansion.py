@@ -2,7 +2,6 @@
 
 import hashlib
 from app.modules.library.identifiers import find_record
-from sqlalchemy import select
 from app.database.connection import (
     SessionLocal,
     LibraryUpdate,

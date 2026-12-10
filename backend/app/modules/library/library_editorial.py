@@ -36,7 +36,7 @@ def editorials(db, ids):
 
 
 def imported_form(row, db, edits=None):
-    from app.modules.library.icd_routes import item
+    from app.modules.library.icd.routes import item
 
     value = item(row)
     edit = (editorials(db, [row.id]) if edits is None else edits).get(row.id)

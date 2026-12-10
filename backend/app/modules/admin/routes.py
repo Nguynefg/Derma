@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from app.modules.library.identifiers import find_record
 from sqlalchemy import select, delete, func, update, and_, or_, cast, case
-from app.database.models import Text
+from app.database.models import ArticleGuide, Text
 from sqlalchemy.orm import Session
 from app.database.connection import (
     get_db,
@@ -25,11 +25,10 @@ from app.modules.library.documents import serialize_document
 from app.core.schemas import DiseaseEdit, DocumentEdit
 from app.modules.auth.dependencies import get_admin
 from app.modules.library.catalog import serialize_disease, preload_disease_relations
-from app.modules.library.icd_links import article_icd_links
+from app.modules.library.search_index import cached_icd_links, cached_list
 from app.modules.library.library_editorial import PREFIX, editorials, imported_form, save_editorial
 from app.modules.library.library_source import SOURCE_PREFIX, preload_sources
 from app.modules.library.library_order import alphabetical
-from app.modules.library.library_pagination import article_page
 
 router = APIRouter()
 
@@ -83,7 +82,7 @@ def edit_account(
 
 @router.get("/api/v1/admin/diseases")
 def admin_diseases(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
-    links = article_icd_links(db)
+    links = cached_icd_links(db)
     return [
         serialize_disease(d, db, links)
         for d in db.scalars(
@@ -94,25 +93,44 @@ def admin_diseases(db: Session = Depends(get_db), admin: User = Depends(get_admi
     ]
 
 
+def admin_order(db, joined):
+    """Thứ tự chữ cái của mọi mục (id -> vị trí), đúng như cách sắp xếp ở trang Thư viện."""
+    title = case((MedicalDocument.id.is_not(None), MedicalDocument.title), else_=Disease.name)
+    ordered = db.scalars(
+        select(Disease.id).outerjoin(MedicalDocument, joined).order_by(*alphabetical(db, title), Disease.id)
+    )
+    return {record_id: index for index, record_id in enumerate(ordered)}
+
+
 @router.get("/api/v1/admin/library")
 def admin_library(
     q: str = Query("", max_length=300),
     status: Literal["", "pending", "published", "draft"] = "",
     category: str = Query("", max_length=60),
+    visibility: Literal["visible", "subtypes", "hidden", "all"] = "visible",
     page: int = Query(1, ge=1),
     page_size: int = Query(25, ge=1, le=100),
     db: Session = Depends(get_db),
     admin: User = Depends(get_admin),
 ):
-    from app.modules.library.icd_routes import group_name
+    from app.modules.library.icd.routes import group_name
+    from app.modules.library.icd.visibility import top_level_icd, visible_icd
     from app.modules.library.catalog import normalize
 
-    links = article_icd_links(db)
+    links = cached_icd_links(db)
     imported = Disease.review_status == "icd_classification"
     joined = and_(MedicalDocument.disease_id == Disease.id, MedicalDocument.slug.startswith(PREFIX))
     query = select(Disease).outerjoin(MedicalDocument, joined)
     if links:
         query = query.where(~Disease.id.in_([v["id"] for v in links.values()]))
+    # Mặc định chỉ những mục người đọc thấy khi duyệt Thư viện (bỏ mục ẩn và thể con),
+    # để số ở đây khớp với trang Thư viện. Bộ lọc "Hiển thị" mở lại các nhóm còn lại.
+    if visibility == "visible":
+        query = query.where(visible_icd(), top_level_icd())
+    elif visibility == "subtypes":
+        query = query.where(visible_icd(), ~top_level_icd())
+    elif visibility == "hidden":
+        query = query.where(~visible_icd())
     total_all = db.scalar(select(func.count()).select_from(query.subquery()))
     if status == "pending":
         query = query.where(or_(and_(imported, MedicalDocument.id.is_(None)),
@@ -144,11 +162,17 @@ def admin_library(
                 Disease.id == code_id,
             )
         )
-    total = db.scalar(select(func.count()).select_from(query.subquery()))
-    rows = article_page(db, query, [
-            *alphabetical(db, case((MedicalDocument.id.is_not(None), MedicalDocument.title), else_=Disease.name)),
-            Disease.id,
-        ], page, page_size)
+    # Sắp xếp theo bảng chữ cái tiếng Việt trên SQL Server tốn ~2 s cho mỗi lượt lọc, nên lấy thứ tự
+    # của toàn thư viện một lần (dựng lại khi thư viện thay đổi) rồi chỉ lọc id theo điều kiện.
+    ranks = cached_list(db, "admin-order", lambda: admin_order(db, joined))
+    ids = sorted(
+        set(db.scalars(query.with_only_columns(Disease.id, maintain_column_froms=True))),
+        key=lambda record_id: ranks.get(record_id, len(ranks)),
+    )
+    total = len(ids)
+    shown = ids[(page - 1) * page_size : page * page_size]
+    found = {row.id: row for row in db.scalars(select(Disease).where(Disease.id.in_(shown)))} if shown else {}
+    rows = [found[record_id] for record_id in shown if record_id in found]
     preload_sources(db, rows)
     preload_disease_relations(db, [r for r in rows if r.review_status != 'icd_classification'])
     edits = editorials(db, [r.id for r in rows])
@@ -219,8 +243,16 @@ def apply_edit(row, body, db, admin, action):
     if row.review_status == "icd_classification":
         return save_editorial(row, body, db, admin)
     before = serialize_disease(row, db) if action == "update" else None
+    guide = None
+    if body.guide is not None:
+        from app.modules.library.guides import validate
+
+        try:
+            guide = validate(body.guide.model_dump(), db)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
     for key, value in body.model_dump(
-        exclude={"symptom_ids", "source_title", "source_url"}
+        exclude={"symptom_ids", "source_title", "source_url", "guide"}
     ).items():
         setattr(row, key, value)
     row.review_status = "editor_reviewed"
@@ -230,6 +262,10 @@ def apply_edit(row, body, db, admin, action):
     db.add(row)
     db.flush()
     db.execute(delete(DiseaseSymptom).where(DiseaseSymptom.disease_id == row.id))
+    if guide is not None:
+        stored = db.get(ArticleGuide, row.id) or ArticleGuide(disease_id=row.id)
+        stored.data, stored.updated_at = guide, now()
+        db.add(stored)
     for symptom_id in {s.id for s in selected}:
         db.add(DiseaseSymptom(disease_id=row.id, symptom_id=symptom_id))
     # The editable source is additional; preserve seeded provenance.
@@ -283,6 +319,10 @@ def apply_edit(row, body, db, admin, action):
         )
     )
     db.commit()
+    if guide is not None:
+        from app.modules.library.guides import apply_override
+
+        apply_override(row.english_name, guide)
     return serialize_disease(row, db)
 
 
@@ -319,14 +359,21 @@ def statistics(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
 
 @router.get("/api/v1/admin/audit-logs")
 def audits(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
+    rows = list(db.scalars(select(AuditLog).order_by(AuditLog.created_at.desc()).limit(50)))
+    # Tên bài cho các thao tác trên nội dung thư viện, để nhật ký không chỉ hiện mã số.
+    ids = {int(r.entity_id) for r in rows
+           if r.action in {"create", "update", "library_edit"} and r.entity_id.isdigit()}
+    names = dict(db.execute(select(Disease.id, Disease.name).where(Disease.id.in_(ids))).all()) if ids else {}
     return [
         {
             "id": r.id,
             "action": r.action,
             "entity_id": r.entity_id,
+            "entity_name": (names.get(int(r.entity_id)) if r.entity_id.isdigit() else None)
+            or (((r.snapshot or {}).get("input") or {}).get("name") if r.action in {"create", "update", "library_edit"} else None),
             "created_at": r.created_at.isoformat(),
         }
-        for r in db.scalars(select(AuditLog).order_by(AuditLog.created_at.desc()).limit(50))
+        for r in rows
     ]
 
 

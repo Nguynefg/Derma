@@ -29,11 +29,29 @@ def preload_disease_relations(db, rows):
             targets[reference.disease_id]._catalog_references.append(reference)
 
 
+def guide_for(english_name):
+    """Phần "Khi nào cần đi khám", "Dễ nhầm với"… của bài da liễu, nếu có."""
+    from app.data.article_guides import GUIDES, SITES
+    from app.modules.library.guides import contagion_text
+
+    guide = GUIDES.get(english_name)
+    if not guide:
+        return None
+    return {
+        "aka": guide["aka"],
+        "sites": [{"key": key, "label": SITES[key]} for key in guide["sites"]],
+        "doctor": guide["doctor"],
+        "confused": [{"english_name": name, "hint": hint} for name, hint in guide["confused"]],
+        "care": guide["care"],
+        "contagion": contagion_text(english_name),
+    }
+
+
 def serialize_disease(disease, db, icd_links=None):
     if icd_links is None:
-        from app.modules.library.icd_links import article_icd_links
+        from app.modules.library.search_index import cached_icd_links
 
-        icd_links = article_icd_links(db)
+        icd_links = cached_icd_links(db)
     symptoms = getattr(disease, '_catalog_symptoms', None)
     if symptoms is None:
         symptoms = db.scalars(
@@ -68,6 +86,7 @@ def serialize_disease(disease, db, icd_links=None):
         "photo_supported": supports_photo(disease),
         "slug": disease.slug,
         "updated_at": disease.updated_at.isoformat(),
+        "guide": guide_for(disease.english_name),
         "symptoms": [{"id": s.id, "name": s.name} for s in symptoms],
         "references": [
             {

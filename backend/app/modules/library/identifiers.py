@@ -26,7 +26,3 @@ def find_record(db, model, value):
     if record is None and model is Disease:
         return db.scalar(select(Disease).where(cast(Disease.aliases,Text).contains('"merged-slug:'+text+'"',autoescape=True)))
     return record
-
-
-def display_code(prefix, value):
-    return f"{prefix}{value:06d}"

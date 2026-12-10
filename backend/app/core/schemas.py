@@ -36,6 +36,29 @@ class SaveHistory(BaseModel):
     result_ids: list[str] = Field(max_length=30)
 
 
+class LookalikeEdit(BaseModel):
+    english_name: str = Field(min_length=2, max_length=120)
+    hint: str = Field(min_length=2, max_length=200)
+
+
+class GuideEdit(BaseModel):
+    """Phần hướng dẫn cho người đọc; để trống trường nào thì trang bài không hiện phần đó."""
+
+    aka: list[str] = Field(default_factory=list, max_length=12)
+    sites: list[str] = Field(default_factory=list, max_length=9)
+    doctor: str = Field(default="", max_length=600)
+    confused: list[LookalikeEdit] = Field(default_factory=list, max_length=6)
+    care: str = Field(default="", max_length=800)
+    contagion: str = Field(default="", max_length=400)
+
+    @field_validator("aka")
+    @classmethod
+    def short_names(cls, value):
+        if any(len(name) > 60 for name in value):
+            raise ValueError("Mỗi tên gọi khác tối đa 60 ký tự")
+        return value
+
+
 class DiseaseEdit(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     english_name: str = Field(min_length=2, max_length=120)
@@ -48,6 +71,7 @@ class DiseaseEdit(BaseModel):
     symptom_ids: list[str] = Field(max_length=30)
     source_title: str = Field(min_length=3, max_length=200)
     source_url: str = Field(max_length=1000)
+    guide: GuideEdit | None = None
 
     @field_validator("source_url")
     @classmethod

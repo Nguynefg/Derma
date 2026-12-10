@@ -7,16 +7,20 @@ from dataclasses import dataclass
 from threading import RLock
 from time import monotonic
 
-from sqlalchemy import Integer, cast, event, func, select, case, or_
+from sqlalchemy import Integer, cast, event, func, select, case
 from sqlalchemy.orm import Session
 
-from app.database.models import Disease, MedicalDocument, DocumentVersion
+from app.database.models import (
+    Disease, DiseaseSymptom, DocumentVersion, MedicalDocument, Reference, Symptom,
+)
+from app.data.article_guides import GUIDES
 from app.modules.library.catalog import normalize
-from app.modules.library.icd_links import article_icd_links
+from app.modules.library.icd.links import article_icd_links
 from app.modules.library.library_editorial import PREFIX
 from app.modules.library.library_source import SOURCE_PREFIX
 
 _cache = OrderedDict()
+_lists = {}  # (engine, key) -> (created, value): ready-made public lists such as all articles.
 _lock = RLock()
 MAX_AGE = 60  # Also bounds staleness of edits made outside this application.
 
@@ -50,6 +54,28 @@ class Snapshot:
         return result
 
 
+def cached_list(db, key, build):
+    """Return a cached public list, rebuilt after MAX_AGE or after any library commit."""
+    slot = (db.get_bind(), key)
+    with _lock:
+        hit = _lists.get(slot)
+        if hit and monotonic() - hit[0] < MAX_AGE:
+            return hit[1]
+    value = build()
+    with _lock:
+        _lists[slot] = (monotonic(), value)
+    return value
+
+
+def cached_icd_links(db):
+    """Liên kết bài viết – ICD cho trang công khai. Dựng lại sau MAX_AGE hoặc khi thư viện thay đổi.
+
+    article_icd_links quét bảng ICD lớn (~0,6 s trên SQL Server), nên không chạy lại cho từng lượt
+    mở bài hay tìm kiếm. Giá trị dùng chung giữa các request: chỉ đọc, không sửa.
+    """
+    return cached_list(db, "icd-links", lambda: article_icd_links(db))
+
+
 def snapshot(db):
     engine = db.get_bind()
     with _lock:
@@ -61,8 +87,9 @@ def snapshot(db):
         for identity, name, english, aliases in db.execute(select(
             Disease.id, Disease.name, Disease.english_name, Disease.aliases
         )):
-            terms = [name or '', english or '', *(a for a in (aliases or [])
-                if isinstance(a, str) and not a.startswith(('merged-id:', 'merged-slug:', 'chapter:', 'kind:', 'article-columns:')))]
+            folk = GUIDES.get(english, {}).get('aka', [])
+            terms = [name or '', english or '', *folk, *(a for a in (aliases or [])
+                if isinstance(a, str) and not a.startswith(('merged-id:', 'merged-slug:', 'chapter:', 'kind:', 'article-columns:', 'hidden:', 'icd-parent:')))]
             for word in set(re.findall(r'\w+', normalize(' '.join(terms)))):
                 postings[word].add(identity)
         for identity, title in db.execute(select(MedicalDocument.disease_id, MedicalDocument.title).where(
@@ -124,7 +151,7 @@ def source_code_ids(db, query, links):
 
 @event.listens_for(Session, 'before_flush')
 def mark_library_changes(session, *_):
-    if any(isinstance(row, (Disease, MedicalDocument, DocumentVersion))
+    if any(isinstance(row, (Disease, MedicalDocument, DocumentVersion, Symptom, DiseaseSymptom, Reference))
            for row in (*session.new, *session.dirty, *session.deleted)):
         session.info['_library_index_dirty'] = True
 
@@ -133,14 +160,20 @@ def mark_library_changes(session, *_):
 def invalidate_library(session):
     if session.info.pop('_library_index_dirty', False):
         with _lock:
-            _cache.pop(session.get_bind(), None)
+            engine = session.get_bind()
+            _cache.pop(engine, None)
+            for slot in [slot for slot in _lists if slot[0] is engine]:
+                _lists.pop(slot, None)
 
 
 @event.listens_for(Session, 'do_orm_execute')
 def mark_bulk_library_changes(state):
     if state.is_insert or state.is_update or state.is_delete:
         table = getattr(state.statement, 'table', None)
-        if getattr(table, 'name', None) in {'tbldiseases', 'tblmedical_documents', 'tbldocument_versions'}:
+        if getattr(table, 'name', None) in {
+            'tbldiseases', 'tblmedical_documents', 'tbldocument_versions',
+            'tblsymptoms', 'tbldisease_symptoms', 'tblmedical_references',
+        }:
             state.session.info['_library_index_dirty'] = True
 
 

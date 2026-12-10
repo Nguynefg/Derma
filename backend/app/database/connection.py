@@ -19,6 +19,13 @@ from app.database.models import (
 )
 from app.database.config import configured_url
 
+# Các module khác import model qua đây (from app.database.connection import Disease, ...).
+__all__ = [
+    "Base", "User", "LoginSession", "Disease", "Symptom", "DiseaseSymptom", "Reference",
+    "History", "AuditLog", "MedicalDocument", "DocumentVersion", "LibraryUpdate", "now",
+    "DATA_DIR", "DATABASE_URL", "engine", "SessionLocal", "get_db",
+]
+
 DATA_DIR = Path(os.getenv("DATA_DIR", str(Path(__file__).resolve().parents[2] / "data")))
 DATABASE_URL = configured_url(DATA_DIR)
 engine = create_engine(

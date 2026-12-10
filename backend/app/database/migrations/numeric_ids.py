@@ -108,6 +108,10 @@ def _backup(folder, original, mappings):
     return path
 
 
+# Bảng thêm sau v2: tạo bổ sung khi thiếu, không chạm vào bảng và dữ liệu sẵn có.
+ADDITIVE_TABLES = {"tblbookmarks", "tblgoogle_identities", "tblarticle_guides"}
+
+
 def verify_schema(connection, allow_pending_bookmarks=False):
     inspector = inspect(connection)
     expected = set(Base.metadata.tables)
@@ -116,11 +120,12 @@ def verify_schema(connection, allow_pending_bookmarks=False):
     if allow_pending_bookmarks:
         missing.discard("tblbookmarks")
         missing.discard("tblgoogle_identities")
+        missing.discard("tblarticle_guides")
     if missing:
         raise ValueError("Missing application tables: " + ", ".join(sorted(missing)))
     counts = {}
     for table in Base.metadata.sorted_tables:
-        if allow_pending_bookmarks and table.name in {"tblbookmarks", "tblgoogle_identities"} and table.name not in present:
+        if allow_pending_bookmarks and table.name in ADDITIVE_TABLES and table.name not in present:
             continue
         columns = {c["name"]: c for c in inspector.get_columns(table.name)}
         if set(table.columns.keys()) - set(columns):
@@ -165,7 +170,7 @@ def upgrade(engine, backup_dir, apply=False):
                     Base.metadata.create_all(engine)
                 return {"status": "new_database"}
             counts = verify_schema(connection, allow_pending_bookmarks=True)
-            additions = {"tblbookmarks", "tblgoogle_identities"} - names
+            additions = ADDITIVE_TABLES - names
             if additions:
                 if not apply:
                     return {

@@ -8,16 +8,19 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db, Disease, DiseaseSymptom, MedicalDocument, Symptom
 from app.database.models import DocumentVersion
 from app.core.security import rate_limit
-from app.modules.library.documents import serialize_document
+from app.modules.library.documents import document_checksums, serialize_document
 import unicodedata
 from app.modules.assistant.knowledge import extract_symptoms, retrieve, has_accents
 from app.core.schemas import QuestionInput, ChatInput
 from app.modules.library.catalog import normalize
 from app.modules.assistant.chat import generate_answer
 from app.modules.assistant.external import external_answer
+from app.modules.assistant.intents import SECTION_LABELS, compose, detect_intent, red_flags, section_answer, urgent_notice
+from app.data.article_guides import GUIDES
 from app.modules.library.specialties import supports_photo
 
 router = APIRouter()
+AMBIGUOUS_AKA = {"mụn", "lác"}
 
 
 def conversational_message(text):
@@ -40,6 +43,19 @@ def followup_message(text):
 @router.post("/api/v1/chat")
 def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_db)):
     rate_limit(request, "chat", 10)
+    result = answer_chat(body, request, db)
+    # Dấu hiệu nguy hiểm được báo trước mọi nội dung khác, kể cả khi câu trả lời đến từ web.
+    urgent = urgent_notice(red_flags(body.question))
+    if urgent:
+        result["urgent"] = urgent
+        if urgent["self_harm"] or not (result.get("passages") or result.get("answer")
+                                       or result.get("external_sources")):
+            result["reply"] = ("Tình huống này cần được người có chuyên môn hỗ trợ trực tiếp, "
+                               "thư viện không thay thế được việc đó. Hãy làm theo hướng dẫn ở khung phía trên.")
+    return result
+
+
+def answer_chat(body, request, db):
     history = [m.model_dump() for m in body.history]
     result = {"status": "general", "passages": [], "message": "Trò chuyện cùng trợ lý AI."}
     social = conversational_message(body.question)
@@ -55,9 +71,15 @@ def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_d
             accented = has_accents(value)
             fold = (lambda text: unicodedata.normalize("NFC", text).lower()) if accented else normalize
             value = fold(value)
+            # Tên gọi khác ("zona", "giời leo", "gút"). Tên ngắn chỉ so khi gõ có dấu (không dấu
+            # "nam", "cum" dễ trùng từ thường); "mụn", "lác" có nhiều nghĩa nên bỏ qua.
             return [t.id for t in published if any(
                 re.search(r"(?<!\w)" + re.escape(fold(name)) + r"(?!\w)", value)
                 for name in [t.name, t.english_name] if len(name) > 2
+            ) or any(
+                re.search(r"(?<!\w)" + re.escape(fold(name)) + r"(?!\w)", value)
+                for name in (GUIDES.get(t.english_name) or {}).get("aka", [])
+                if name not in AMBIGUOUS_AKA and (len(name) > 3 or accented)
             )]
 
         current = named_topics(body.question)
@@ -89,6 +111,14 @@ def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_d
         result.update(passages=evidence["passages"])
         if evidence["passages"]:
             result.update(status="supported", message="Có bài viết tham khảo trong thư viện.")
+        intent = detect_intent(body.question) if focus else None
+        if intent:
+            section = intent_answer(db, focus, intent, result["passages"], body.question)
+            if section:
+                result.update(status="supported", answer=section["answer"], reply=section["reply"],
+                              method="intent-section-v1",
+                              message="Trả lời từ phần tương ứng của bài trong thư viện.")
+                return result
     result["reply"] = generate_answer(body.question, result["passages"], history, image_context)
     result["method"] = "bm25-extractive-v1"
     if not social and not result["passages"]:
@@ -100,6 +130,49 @@ def chat_question(body: ChatInput, request: Request, db: Session = Depends(get_d
             except HTTPException as error:
                 result['fallback'] = {'status': 'unavailable', 'message': str(error.detail)}
     return result
+
+
+def intent_answer(db, focus, intent, passages, question):
+    """Trả đúng phần bài cho loại câu hỏi (có lây không, kiêng gì…), ưu tiên bệnh có đoạn trích."""
+    ranked = [p["disease_id"] for p in passages if p["disease_id"] in focus] + list(focus)
+    disease = next((d for d in (db.get(Disease, i) for i in dict.fromkeys(ranked)) if d and d.published), None)
+    if disease is None:
+        return None
+    symptom_names = db.scalars(select(Symptom.name).join(DiseaseSymptom, DiseaseSymptom.symptom_id == Symptom.id)
+                               .where(DiseaseSymptom.disease_id == disease.id)).all()
+    confused = [name for name, _ in (GUIDES.get(disease.english_name) or {}).get("confused", [])]
+    names = dict(db.execute(select(Disease.english_name, Disease.name).where(
+        Disease.english_name.in_(confused or [""]), Disease.published == True,
+        Disease.review_status != "icd_classification")).all())
+    part = section_answer(disease, intent, symptom_names, names)
+    if intent == "confused":
+        pair = compare_pair(db, disease, focus)
+        if pair:
+            part = pair
+    return {"reply": compose(disease, intent, part, question),
+            "answer": {"disease_id": disease.id, "slug": disease.slug, "name": disease.name,
+                       "intent": intent, "label": SECTION_LABELS[part["section"]], "section": part["section"],
+                       "found": bool(part["text"])}}
+
+
+def compare_pair(db, disease, focus):
+    """Hỏi "A khác gì B": lấy cách phân biệt giữa đúng hai bệnh đó từ phần "Dễ nhầm với"."""
+    from app.modules.images.image_catalog import without_name
+
+    others = [d for d in (db.get(Disease, i) for i in focus if i != disease.id) if d and d.published]
+    for other in others:
+        lines = []
+        for first, second in [(disease, other), (other, disease)]:
+            for name, hint in (GUIDES.get(first.english_name) or {}).get("confused", []):
+                if name == second.english_name:
+                    lines.append(f"- **{second.name}** (so với {first.name}): {without_name(hint, second.name)}")
+        title = f"{disease.name} và {other.name} khác nhau thế nào"
+        if lines:
+            return {"text": "\n".join(lines), "section": "confused", "title": title}
+        return {"text": "", "section": "confused", "title": title,
+                "missing": f"Thư viện chưa có so sánh trực tiếp giữa {disease.name} và {other.name}. "
+                           "Bạn có thể đọc hai bài để đối chiếu dấu hiệu, hoặc hỏi bác sĩ."}
+    return None
 
 
 @router.post("/api/v1/chat/image")
@@ -237,4 +310,6 @@ def public_documents(db: Session = Depends(get_db)):
         .where(MedicalDocument.published == True, Disease.published == True)
         .order_by(MedicalDocument.title)
     )
-    return [serialize_document(doc, db) for doc in docs]
+    docs = docs.all()
+    checksums = document_checksums(db, docs)
+    return [serialize_document(doc, db, checksums=checksums) for doc in docs]

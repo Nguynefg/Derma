@@ -3,6 +3,7 @@
 import hashlib
 import importlib.util
 import json
+import logging
 import math
 import os
 from functools import lru_cache
@@ -32,6 +33,8 @@ class ModelCard(BaseModel):
     minimum_score: float = Field(gt=0, lt=1)
     minimum_margin: float = Field(ge=0, lt=1)
     temperature: float = Field(gt=0, le=100)
+    # "flip4": chấm ảnh gốc + 3 bản lật rồi lấy trung bình logits; ngưỡng phải được chọn với đúng cách chấm này.
+    test_time_augmentation: Literal["none", "flip4"] = "none"
     evaluation_report: str
     evaluation_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     reviewed_for_research: bool
@@ -115,6 +118,7 @@ def read_configuration(card_path=None):
     if (
         report.get("validation_policy") != expected
         or report.get("policy_selected_on") != "validation"
+        or report.get("test_time_augmentation", "none") != card.test_time_augmentation
     ):
         raise ValueError("Policy must come from validation")
     return card, checkpoint
@@ -205,10 +209,8 @@ def load_runtime(path, sha, labels, manifest, architecture="resnet18", input_siz
     return model, transform
 
 
-def score_image(image, card, checkpoint):
-    import torch
-
-    model, transform = load_runtime(
+def runtime_for(card, checkpoint):
+    return load_runtime(
         str(checkpoint),
         card.checkpoint_sha256,
         tuple(x.label for x in card.labels),
@@ -216,8 +218,30 @@ def score_image(image, card, checkpoint):
         card.architecture,
         card.input_size,
     )
+
+
+def warm_up_image_model():
+    """Nạp mô hình trước khi có người gửi ảnh. Không có mô hình hoặc thiếu torch thì bỏ qua."""
+    log = logging.getLogger("uvicorn.error")
+    try:
+        config = read_configuration()
+        if not config or importlib.util.find_spec("torch") is None:
+            return
+        runtime_for(*config)
+        log.info("Image model ready: %s", config[0].version)
+    except Exception:
+        log.exception("Image model warm-up failed")
+
+
+def score_image(image, card, checkpoint):
+    import torch
+
+    model, transform = runtime_for(card, checkpoint)
     with torch.inference_mode():
-        logits = model(transform(image).unsqueeze(0))[0]
+        x = transform(image).unsqueeze(0)
+        if getattr(card, "test_time_augmentation", "none") == "flip4":
+            x = torch.cat([x, x.flip(3), x.flip(2), x.flip(2).flip(3)])
+        logits = model(x).mean(0)
         if not torch.isfinite(logits).all():
             raise ValueError("Nonfinite output")
         return torch.softmax(logits / card.temperature, dim=0).tolist()
@@ -227,8 +251,10 @@ def analyze_with_model(image, image_type, quality, db):
     from app.modules.library.identifiers import find_record
     from app.database.connection import Disease
 
+    method = "local-image-model"
+
     def response(status, message, **extra):
-        return {"status": status, "message": message, **extra}
+        return {"status": status, "message": message, "method": method, **extra}
 
     try:
         config = read_configuration()
@@ -238,6 +264,7 @@ def analyze_with_model(image, image_type, quality, db):
                 "Đã kiểm tra chất lượng ảnh. Chưa có mô hình đã kiểm thử để nhận diện bệnh.",
             )
         card, checkpoint = config
+        method = f"{card.architecture}-{card.version}"
         if image_type != card.image_type:
             return response(
                 "out_of_scope",
@@ -267,6 +294,15 @@ def analyze_with_model(image, image_type, quality, db):
         ):
             raise ValueError("Invalid scores")
         ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+
+        def related_for(label):
+            items = []
+            for disease_id in getattr(label, "related_disease_ids", []):
+                topic = find_record(db, Disease, disease_id)
+                if topic and topic.published:
+                    items.append({"disease_id": topic.id, "name": topic.name})
+            return items
+
         # Ba nhóm điểm cao nhất: đúng nhóm nằm trong 3 gợi ý đầu thường xuyên hơn hẳn gợi ý thứ nhất,
         # nên giao diện hiện cả ba để người dùng tham khảo (không phải chẩn đoán).
         top_groups = (
@@ -275,6 +311,7 @@ def analyze_with_model(image, image_type, quality, db):
                     "label": card.labels[i].label,
                     "name": getattr(card.labels[i], "display_name", None) or card.labels[i].label,
                     "score": round(scores[i], 4),
+                    "related_articles": related_for(card.labels[i]),
                 }
                 for i in ranked[:3]
             ]
@@ -288,17 +325,17 @@ def analyze_with_model(image, image_type, quality, db):
             extra = {"top_groups": top_groups} if top_groups else {}
             return response(
                 "insufficient_confidence",
-                "Mô hình chưa đủ chắc chắn để gợi ý chủ đề. Bạn có thể tra cứu bằng dấu hiệu.",
+                (
+                    "Mô hình chưa đủ chắc chắn để chọn một nhóm. Ảnh có thể thuộc một trong các nhóm dưới đây."
+                    if top_groups
+                    else "Mô hình chưa đủ chắc chắn để gợi ý chủ đề. Bạn có thể tra cứu bằng dấu hiệu."
+                ),
                 model_version=card.version,
                 **extra,
             )
         if group_model:
             label = card.labels[ranked[0]]
-            related = []
-            for disease_id in getattr(label, "related_disease_ids", []):
-                topic = find_record(db, Disease, disease_id)
-                if topic and topic.published:
-                    related.append({"disease_id": topic.id, "name": topic.name})
+            related = related_for(label)
             return response(
                 "group_result",
                 "Mô hình gợi ý một nhóm nhãn gộp từ tập huấn luyện, không xác định riêng bệnh và không phải chẩn đoán.",
@@ -330,6 +367,8 @@ def analyze_with_model(image, image_type, quality, db):
             score_notice="Điểm mô hình không phải xác suất bạn mắc bệnh. Điểm cao cũng không chứng minh ảnh thuộc phạm vi dữ liệu đã kiểm thử.",
         )
     except Exception:
+        # Ghi lại lỗi thật; người dùng chỉ thấy thông báo chung và luồng chuyển sang bước dự phòng.
+        logging.getLogger(__name__).exception("Local image model failed")
         return response(
             "model_unavailable",
             "Chưa thể chạy mô hình với cấu hình hiện tại. Kết quả kiểm tra chất lượng ảnh vẫn được giữ.",

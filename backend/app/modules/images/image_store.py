@@ -1,6 +1,8 @@
 """Private, normalized image storage and exact reference lookup; no diagnostic inference."""
 
 import hashlib
+import logging
+from datetime import datetime, timedelta, timezone
 import io
 import os
 from pathlib import Path
@@ -9,6 +11,7 @@ from PIL import Image
 from fastapi import HTTPException
 from app.modules.library.identifiers import find_record
 from sqlalchemy import select, func
+from sqlalchemy.exc import SQLAlchemyError
 from app.database.models import ImageRecord, Disease
 from app.modules.library.specialties import supports_photo
 
@@ -37,8 +40,40 @@ def image_path(record_id):
     return storage_root() / (safe_id + ".png")
 
 
+# Trần số ảnh hệ thống tự gửi đang chờ duyệt; vượt trần thì vẫn trả kết quả nhưng không lưu ảnh.
+REVIEW_QUEUE_LIMIT = 500
+
+
+# Ảnh hệ thống tự gửi mà admin chưa duyệt sau ngần này ngày thì tự xóa (ảnh y tế, không giữ lâu).
+REVIEW_RETENTION_DAYS = 30
+
+
+def purge_stale_review_images(db):
+    """Xóa ảnh gửi duyệt quá hạn chưa được duyệt thành ảnh mẫu; trả về số ảnh đã xóa."""
+    cutoff = datetime.now(timezone.utc) - timedelta(days=REVIEW_RETENTION_DAYS)
+    stale = list(db.scalars(select(ImageRecord).where(
+        ImageRecord.user_id.is_(None),
+        ImageRecord.is_reference == False,  # noqa: E712
+        ImageRecord.created_at < cutoff,
+    )))
+    for record in stale:
+        db.delete(record)
+    db.commit()
+    for record in stale:
+        image_path(record.file_uuid).unlink(missing_ok=True)
+    return len(stale)
+
+
+def review_queue_full(db):
+    pending = select(func.count()).select_from(ImageRecord).where(
+        ImageRecord.user_id.is_(None), ImageRecord.is_reference == False  # noqa: E712
+    )
+    return db.scalar(pending) >= REVIEW_QUEUE_LIMIT
+
+
 def store_image(image, image_type, user, db):
-    if (
+    """Lưu ảnh đã chuẩn hóa. user=None: bản gửi admin duyệt, không vào thư viện ảnh của ai."""
+    if user is not None and (
         db.scalar(
             select(func.count()).select_from(ImageRecord).where(ImageRecord.user_id == user.id)
         )
@@ -53,7 +88,8 @@ def store_image(image, image_type, user, db):
         raise HTTPException(422, "Ảnh sau chuẩn hóa quá lớn để lưu.")
     record = ImageRecord(
         file_uuid=str(uuid4()),
-        user_id=user.id,
+        user_id=user.id if user is not None else None,
+        consent_version="image-storage-v1" if user is not None else "image-review-v1",
         pixel_sha256=pixel_hash,
         image_type=image_type,
         width=normalized.width,
@@ -73,6 +109,18 @@ def store_image(image, image_type, user, db):
         path.unlink(missing_ok=True)
         raise
     return record
+
+
+def discard_image(record, db):
+    """Xóa bản ảnh gửi duyệt; lỗi chỉ ghi log để người dùng vẫn nhận kết quả phân tích."""
+    try:
+        db.rollback()
+        db.delete(db.merge(record))
+        db.commit()
+        image_path(record.file_uuid).unlink(missing_ok=True)
+    except (SQLAlchemyError, OSError):
+        db.rollback()
+        logging.getLogger(__name__).exception("Could not discard review image %s", record.id)
 
 
 def reference_result(image, image_type, db):

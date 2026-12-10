@@ -127,6 +127,18 @@ class History(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class ArticleGuide(Base):
+    """Phần hướng dẫn do biên tập viên sửa (tên gọi khác, khi nào cần đi khám, dễ nhầm, xử trí,
+    có lây không). Bài chưa có dòng ở đây dùng nội dung mặc định trong app/data/article_guides*.py."""
+
+    __tablename__ = "tblarticle_guides"
+    disease_id: Mapped[int] = mapped_column(
+        ForeignKey("tbldiseases.disease_id", ondelete="CASCADE"), primary_key=True
+    )
+    data: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class AuditLog(Base):
     __tablename__ = "tbladmin_audit_logs"
     id: Mapped[int] = mapped_column("audit_id", Integer, Identity(), primary_key=True)
@@ -179,12 +191,16 @@ class LibraryUpdate(Base):
 
 
 class ImageRecord(Base):
-    """Private uploads; only administrator-labelled records become reference images."""
+    """Private uploads; only administrator-labelled records become reference images.
+
+    user_id trống: ảnh hệ thống tự gửi admin duyệt (consent_version image-review-v1), không thuộc
+    thư viện ảnh của ai.
+    """
 
     __tablename__ = "tblimage_records"
     id: Mapped[int] = mapped_column("image_id", Integer, Identity(), primary_key=True)
     file_uuid: Mapped[str] = mapped_column(String(36), unique=True, default=lambda: str(uuid4()))
-    user_id: Mapped[int] = mapped_column(ForeignKey("tblusers.user_id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("tblusers.user_id"), nullable=True)
     disease_id: Mapped[int | None] = mapped_column(
         ForeignKey("tbldiseases.disease_id"), nullable=True
     )

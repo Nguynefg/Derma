@@ -73,7 +73,8 @@ async def safeguards(request: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     if request.url.path.startswith("/api"):
-        response.headers["Cache-Control"] = "no-store"
+        # Public lists sent with an ETag may be kept and revalidated; everything else is never stored.
+        response.headers["Cache-Control"] = "no-cache" if "etag" in response.headers else "no-store"
     else:
         if os.getenv('GOOGLE_CLIENT_ID', '').strip():
             response.headers['Referrer-Policy'] = (
@@ -87,6 +88,9 @@ async def safeguards(request: Request, call_next):
             r"-[A-Za-z0-9_-]{8,}\.(?:js|css|woff2?)$", request.url.path
         ):
             response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        elif response.status_code in (200, 304) and request.url.path.startswith("/assets/library/illustrations/"):
+            # AI concept illustrations change rarely: reuse for a day, then revalidate in the background.
+            response.headers["Cache-Control"] = "public, max-age=86400, stale-while-revalidate=604800"
         else:
             response.headers["Cache-Control"] = "no-cache"
         response.headers["Content-Security-Policy"] = (

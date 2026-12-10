@@ -16,7 +16,7 @@ from app.database.legacy_icd_models import ICDBase, ICDRelease, ICDSource, ICDEn
 from app.database.legacy_source_models import SourceFile
 from app.core.paths import storage_path
 
-SOURCE_ARCHIVE = Path(__file__).resolve().parents[4] / 'storage/backups' / "icd-originals"
+SOURCE_ARCHIVE = Path(__file__).resolve().parents[5] / 'storage/backups' / "icd-originals"
 
 
 def encode(value):

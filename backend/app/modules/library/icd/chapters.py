@@ -1,5 +1,6 @@
-from app.modules.library.library_source import source_data, source_filter
 """Vietnamese display titles; original WHO titles and source JSON stay intact."""
+
+from app.modules.library.library_source import source_data, source_filter
 
 CHAPTER_TITLES_VI = {
     "01": "Một số bệnh nhiễm trùng hoặc ký sinh trùng",
@@ -34,8 +35,7 @@ CHAPTER_TITLES_VI = {
 
 
 def translate_chapter_titles(engine):
-    import json
-    from sqlalchemy import select, or_
+    from sqlalchemy import select
     from sqlalchemy.orm import Session
     from app.database.models import Disease
     from app.modules.library.catalog import normalize
