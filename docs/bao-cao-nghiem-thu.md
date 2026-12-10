@@ -12,7 +12,7 @@ Kết quả chính:
 |---|---|
 | Thư viện | 141 bài đã xuất bản có nguồn, 7.982 mục phân loại ICD-11 tiếng Việt, 80 dấu hiệu, 370 nguồn tham khảo |
 | Mô hình ảnh | ConvNeXt-Tiny v3.1, 23 nhóm bệnh da: top-1 71,6%; trả lời 58,4% số ảnh với độ đúng 90,9% |
-| Kiểm thử | 139 test tự động (pytest) qua 100%, chạy trong CI mỗi lần push |
+| Kiểm thử | 142 test tự động (pytest) qua 100%, chạy trong CI mỗi lần push |
 | Hiệu năng | Tìm kiếm 0,1–0,2 s; FCP trang chủ 152 ms (localhost); bundle chính 137 KB gzip |
 | Bảo mật | pip-audit và npm audit: 0 lỗ hổng đã biết |
 | Kế hoạch | 23/23 issue trên GitHub đã đóng, 5 sprint |
@@ -64,9 +64,9 @@ Ngưỡng chọn trên validation; tập test chỉ đọc một lần. Gói mô
 
 ## 6. Kiểm thử
 
-- **Tự động:** 139 test pytest (`backend/tests`), chạy trên SQLite và thư mục ảnh tạm; Gemini và mô hình được thay bằng bản giả. Phủ: tra cứu, triệu chứng, đăng nhập, CSRF, phân quyền, ảnh, hàng chờ duyệt, bài nháp AI, trợ lý, cảnh báo cấp cứu, bộ nhớ đệm tìm kiếm, lỗi 500. Mã lỗi được kiểm tra: 400, 401, 403, 404, 413, 422, 429, 500, 502, 503.
+- **Tự động:** 142 test pytest (`backend/tests`), chạy trên SQLite và thư mục ảnh tạm; Gemini và mô hình được thay bằng bản giả. Phủ: tra cứu, triệu chứng, đăng nhập, CSRF, phân quyền, ảnh, hàng chờ duyệt, bài nháp AI, trợ lý, cảnh báo cấp cứu, bộ nhớ đệm tìm kiếm, lỗi 500. Mã lỗi được kiểm tra: 400, 401, 403, 404, 413, 422, 429, 500, 502, 503.
 - **CI (GitHub Actions):** Ruff, pytest, pip-audit; frontend: npm audit, kiểm tra kiểu và build.
-- **Thủ công (11/12/2026):** duyệt ảnh, xóa ảnh, "Xóa tất cả" trên trang quản trị; cài đặt từ bản clone sạch bằng `start.cmd`.
+- **Thủ công (11/12/2026):** duyệt ảnh, xóa ảnh, "Xóa tất cả" trên trang quản trị; cài đặt từ bản clone sạch bằng `start.cmd`; diễn tập kịch bản demo (tìm kiếm, triệu chứng, trợ lý, cảnh báo cấp cứu); phân tích ảnh bằng Gemini thật.
 
 ## 7. Bảo mật
 
