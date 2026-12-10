@@ -9,6 +9,8 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 3. Chuẩn bị một ảnh da để thử, ví dụ tải về ảnh vảy phấn hồng có trong thư viện:
    `frontend/public/assets/library/diseases/pityriasis-rosea.webp`.
 4. Kiểm tra nhanh: `.\.venv\Scripts\python.exe -m pytest backend\tests -q` phải qua hết.
+5. Máy demo phải có mô hình ảnh trong `backend/models/active/` (`best.pt`, `model-card.json`, `evaluation.json`). Thư mục này **không có trong git**: bản clone mới sẽ báo "mô hình AI chưa sẵn sàng" cho tới khi chép vào.
+6. Gemini có lúc quá tải (503) hoặc giới hạn lượt (429). Phần demo chính dùng mô hình cục bộ; chỉ bật "cho phép AI bên ngoài" khi đã thử được ngay trước buổi demo.
 
 ## 1. Trang chủ và Thư viện (2 phút)
 
@@ -43,7 +45,7 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 | Bước | Câu hỏi | Điều cần chỉ ra |
 |---|---|---|
 | 4.1 | `Vảy nến có lây không?` | Trả đúng mục "Có lây không" của bài, kèm nguồn bấm mở được |
-| 4.2 | `Còn cách chăm sóc thì sao?` | Hiểu câu hỏi nối tiếp về cùng bệnh |
+| 4.2 | `Còn cách chăm sóc thì sao?` | Hiểu câu hỏi nối tiếp, vẫn trả lời về Vảy nến |
 | 4.3 | `Nổi mề đay rồi khó thở` | Khung đỏ **Cần đi khám ngay**, nhắc gọi 115 |
 | 4.4 | `cách nấu phở bò` | Không có trong thư viện: báo chưa đủ thông tin, không bịa |
 

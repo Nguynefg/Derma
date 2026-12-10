@@ -36,7 +36,8 @@ def followup_message(text):
     return bool(re.search(
         r"\b(?:benh do|benh nay|no co|dieu do|ket qua anh|anh nay|co lay|phong ngua|"
         r"trieu chung|nguyen nhan|can luu y|tom tat lai|noi ro hon|giai thich ro hon|"
-        r"toi can biet them|cho vi du)\b", value
+        r"toi can biet them|cho vi du|thi sao|the con|cham soc|dieu tri|xu tri|di kham|"
+        r"de nham)\b", value
     ))
 
 

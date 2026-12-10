@@ -53,6 +53,19 @@ def test_chat_followup_uses_previous_topic(client):
 
 
 @pytest.mark.parametrize("question", [
+    "Còn cách chăm sóc thì sao?",
+    "Thế còn điều trị?",
+    "Khi nào cần đi khám?",
+])
+def test_chat_common_followups_keep_topic(client, question):
+    history = [{"role": "user", "content": "Vảy nến có lây không?"},
+               {"role": "assistant", "content": "Vảy nến không lây từ người sang người."}]
+    data = client.post("/api/v1/chat", json={"question": question, "history": history}).json()
+    assert data["status"] == "supported", question
+    assert any("psoriasis" in (p.get("title") or "").lower() for p in data["passages"]), question
+
+
+@pytest.mark.parametrize("question", [
     "Bệnh zzz hiếm gặp là gì",
     "đau răng khôn phải làm sao",
     "cách nấu phở bò",
