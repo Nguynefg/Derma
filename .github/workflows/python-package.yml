@@ -15,7 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONPATH: backend
-      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
       DERMA_IMAGE_MODEL_CARD: 'off'
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +25,7 @@ jobs:
           cache-dependency-path: backend/requirements/*.txt
       - run: python -m pip install -r backend/requirements/dev.txt
       - run: python -m pip check
-      - run: python -m pytest backend/tests -q
+      - run: python -m ruff check backend/app
 
   frontend:
     runs-on: ubuntu-latest

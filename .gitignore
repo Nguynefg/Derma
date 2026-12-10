@@ -25,7 +25,6 @@ backend/database.local.json
 /storage/temporary/*
 /work/
 /outputs/
-/output/
 
 # Ảnh thu nhỏ để train (khoảng 1 GB, tự tạo lại) và tệp tạm khi cài PyTorch
 /research/cache/

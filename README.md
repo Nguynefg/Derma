@@ -1,141 +1,154 @@
-# Derma Library
+# Derma
 
-Website hỗ trợ tra cứu thông tin bệnh lý bằng tiếng Việt theo tên và triệu chứng. Dự án phát triển thêm chức năng phân loại ảnh da liễu bằng mô hình chạy cục bộ và hỏi đáp dựa trên tài liệu trong thư viện.
+Website tra cứu thông tin bệnh lý bằng tiếng Việt: thư viện bài viết, tra theo triệu chứng, trợ lý hỏi đáp và kiểm tra ảnh da bằng mô hình chạy trên máy chủ.
 
-## Chức năng chính
+> Derma chỉ cung cấp thông tin tham khảo. Kết quả tra cứu, câu trả lời của trợ lý và nhóm bệnh do mô hình ảnh gợi ý không thay thế việc khám và chẩn đoán của bác sĩ.
 
-Khách có thể tìm bệnh, tra cứu triệu chứng, hỏi đáp và phân tích ảnh không lưu mà không cần tài khoản.
-Chỉ yêu cầu đăng nhập khi lưu bài, lịch sử hoặc ảnh riêng; quản trị cần quyền admin.
-Đăng nhập bằng Google được bật sau khi cấu hình OAuth Client ID; xem [hướng dẫn](docs/google-sign-in.md).
+## Chức năng
 
-| Chức năng | Mô tả |
-|---|---|
-| **Thư viện bệnh lý** | Tìm kiếm theo tên tiếng Việt, tên tiếng Anh hoặc từ khóa; lọc theo chuyên khoa, nhóm chủ đề và dấu hiệu; phân trang và sắp xếp kết quả. |
-| **Chi tiết bệnh lý** | Hiển thị tóm tắt, tổng quan, yếu tố liên quan, thông tin chăm sóc và tài liệu nguồn tùy theo dữ liệu của từng bài. |
-| **Tra cứu triệu chứng** | Cho phép chọn một hoặc nhiều dấu hiệu để tìm các bài bệnh lý có liên quan trong cơ sở dữ liệu. |
-| **Tài khoản cá nhân** | Đăng nhập, quản lý hồ sơ, lưu bài viết, xem lịch sử tra cứu và quản lý ảnh riêng. |
-| **Quản trị** | Biên tập và xuất bản bài viết, quản lý tài liệu và phiên bản, tài khoản, nhãn ảnh và nhật ký thao tác. |
+| Trang | Đường dẫn | Nội dung |
+|---|---|---|
+| Trang chủ | `/` | Bài nổi bật, danh mục chuyên khoa, lối vào nhanh các chức năng |
+| Thư viện | `/thu-vien` | Tìm theo tên Việt/Anh hoặc từ khóa; lọc theo chuyên khoa, nhóm, dấu hiệu. Trang bài gồm tổng quan, yếu tố nguy cơ, phòng ngừa, khi nào cần đi khám, chăm sóc, "Dễ nhầm với" và nguồn tham khảo. Bài bệnh da có ảnh lâm sàng thật (Wikimedia, có ghi công) |
+| Mục ICD | `/thu-vien/muc/{id}` | Mục phân loại ICD-11 đã dịch sang tiếng Việt |
+| Triệu chứng | `/trieu-chung` | Chọn một hoặc nhiều dấu hiệu để tìm bài liên quan |
+| Kiểm tra ảnh | `/hinh-anh` | Tải ảnh da, mô hình gợi ý 3 nhóm bệnh có điểm cao nhất kèm bài viết liên quan |
+| Trợ lý | `/tro-ly` | Hỏi đáp dựa trên thư viện; khi thư viện chưa có thì tra web qua Gemini (nếu được cấu hình) và hiện nguồn riêng. Nhận biết câu hỏi có dấu hiệu cấp cứu và nhắc đi khám ngay |
+| Nguồn | `/nguon` | Nguồn dữ liệu và ghi công ảnh |
+| Tài khoản | | Hồ sơ, bài đã lưu, lịch sử tra cứu, ảnh riêng |
+| Quản trị | `/quan-tri` | Biên tập và xuất bản bài, phần hướng dẫn, tài liệu, tài khoản, nhật ký thao tác; duyệt ảnh gửi lên thành ảnh mẫu |
 
-## Phân loại ảnh da liễu và hỏi đáp tài liệu
+Khách dùng được mọi chức năng tra cứu mà không cần tài khoản. Chỉ cần đăng nhập khi lưu bài, lịch sử hoặc ảnh riêng. Đăng nhập Google bật khi có `GOOGLE_CLIENT_ID`.
 
-### Phân loại ảnh da liễu
+### Hàng ảnh chờ duyệt
 
-Mô hình phân loại ảnh vào **23 nhóm** bệnh da (mỗi nhóm gồm nhiều bệnh), huấn luyện bằng PyTorch trên bộ ảnh DermNet.
-Luồng trên giao diện: người dùng tải ảnh và chọn vùng cần xem → backend kiểm tra và tiền xử lý ảnh → mô hình chấm điểm
-23 nhóm → hệ thống đối chiếu nhóm với bài viết trong SQL Server. Khi điểm chưa đủ ngưỡng tin cậy, hệ thống trả
-**Chưa đủ tin cậy** và vẫn hiện 3 nhóm có điểm cao nhất để tham khảo.
+Ảnh người dùng kiểm tra có thể được gửi về hàng chờ của admin (không gắn với tài khoản, tự xóa sau 30 ngày nếu chưa duyệt, tối đa 500 ảnh). Khi Gemini nhận ra bệnh, ảnh được gắn sẵn nhãn gợi ý. Nếu bệnh chưa có trong thư viện, hệ thống tạo chủ đề mới ở trạng thái chưa xuất bản và tự viết một bài nháp kèm nguồn để admin duyệt. Admin duyệt ảnh thành **ảnh mẫu**, từ chối hoặc xóa (từng ảnh hoặc cả danh sách).
 
-| Phiên bản | Kiến trúc | Đúng nhóm trên tập test | Đúng khi mô hình đủ tin cậy | Vị trí |
+## Mô hình ảnh
+
+Mô hình phân ảnh vào **23 nhóm** bệnh da, huấn luyện bằng PyTorch trên bộ ảnh DermNet (19.559 ảnh; tập test 3.779 ảnh). Khi điểm chưa đủ ngưỡng, web báo **Chưa đủ tin cậy** và vẫn hiện 3 nhóm cao nhất để tham khảo.
+
+| Phiên bản | Kiến trúc | Đúng nhóm (top-1) | Ảnh được trả lời | Đúng trong số đã trả lời |
 |---|---|---|---|---|
-| v1 | ResNet-18 (chỉ học lớp cuối) | 34,6% | 64,2% | `backend/models/archive/folder-groups-v1/` |
-| v2 | ResNet-18 (học toàn bộ mạng) | 61,4% | 92,4% | `backend/models/archive/folder-groups-v2/` |
-| **v3 (đang dùng)** | ConvNeXt-Tiny (học toàn bộ mạng, EMA) | **71,2%** | **95,3%** | `backend/models/active/` |
+| v1 | ResNet-18, chỉ học lớp cuối | 34,6% | 28,0% | 64,2% |
+| v2 | ResNet-18, học toàn bộ | 61,4% | 26,7% | 92,4% |
+| v3 | ConvNeXt-Tiny, EMA | 71,2% | 39,1% | 95,3% |
+| **v3.1 (đang dùng)** | Trọng số v3 + chấm 4 góc nhìn (TTA) + ngưỡng mới | **71,6%** | **58,4%** | **90,9%** |
 
-Chi tiết chỉ số và cách đổi mô hình: [backend/models/README.md](backend/models/README.md).
-Cách huấn luyện lại: [research/README.md](research/README.md). Ngưỡng điểm không bảo đảm nhận ra mọi ảnh ngoài
-tập huấn luyện; kết quả chỉ để tham khảo.
+Chi tiết chỉ số và cách đổi mô hình: [backend/models/README.md](backend/models/README.md). Huấn luyện lại: [research/README.md](research/README.md). Mô hình chưa được thẩm định lâm sàng.
 
-### Hỏi đáp dựa trên tài liệu
+## Dữ liệu
 
-Chức năng hỏi đáp được thiết kế để nhận câu hỏi, tìm nội dung liên quan trong tài liệu đã xuất bản và hiển thị đoạn trích kèm nguồn. Khi thư viện không có tài liệu phù hợp, hệ thống thông báo chưa tìm thấy thông tin.
+- **Bài viết**: biên soạn từ các nguồn y khoa công khai (MedlinePlus, NHS, DermNet…), mỗi bài ghi nguồn tham khảo.
+- **Phân loại**: nhập từ [ICD-11 của WHO](https://icd.who.int/), dịch và chuẩn hóa sang tiếng Việt. Chỉ giữ các mục là bệnh; mục hành chính, thủ thuật… đã được lọc bỏ.
+- **Ảnh**: ảnh lâm sàng từ Wikimedia Commons (Public domain, CC0, CC BY, CC BY-SA), tranh minh họa tự tạo. Tác giả và giấy phép từng ảnh ở trang **Nguồn**.
 
-Giao diện hội thoại dùng API nội bộ `/api/v1/chat`, truy xuất BM25 và trả đoạn trích nguyên văn kèm nguồn; không cần Gemini API key. Đây là hỏi đáp trích xuất, không phải mô hình ngôn ngữ trò chuyện tự do. Có nhánh Gemini/Google Search dự phòng khi thư viện chưa có bài hoặc tài liệu phù hợp và người dùng cho phép. Nguồn web được hiển thị riêng; xem [luồng kết hợp](docs/hybrid-ai.md).
-
-## Dữ liệu và nguồn tham khảo
-
-Dữ liệu phân loại ban đầu được nhập từ ICD-11 của Tổ chức Y tế Thế giới (WHO), sau đó dịch, chuẩn hóa và tổ chức lại theo cấu trúc bài viết. Các bản ghi mẫu đã đối chiếu trong SQL Server có lưu liên kết đến [nền tảng ICD-11 của WHO](https://icd.who.int/dev11/l-m/en).
-
-Dữ liệu phân loại cung cấp tên và thông tin phân nhóm. Mức độ đầy đủ của nội dung và tài liệu tham khảo phụ thuộc từng bài. Thông tin ghi công ảnh thư viện được tập hợp tại trang **Nguồn**.
-
-## Công nghệ sử dụng
+## Công nghệ
 
 | Thành phần | Công nghệ |
 |---|---|
-| Giao diện | React, TypeScript, Vite, CSS |
-| Backend và máy chủ web | Python, FastAPI, Uvicorn |
-| Cơ sở dữ liệu | Microsoft SQL Server |
-| Kết nối và truy vấn dữ liệu | SQLAlchemy, pyodbc |
-| Kiểm tra và tiền xử lý ảnh | Pillow |
-| Huấn luyện và chạy mô hình ảnh | PyTorch, Torchvision (ResNet-18, ConvNeXt-Tiny) |
-| Kiểm thử backend | pytest |
+| Giao diện | React 19, TypeScript, Vite, CSS thuần |
+| Backend | Python, FastAPI, Uvicorn, SQLAlchemy |
+| Cơ sở dữ liệu | Microsoft SQL Server (pyodbc); SQLite để thử nhanh; PostgreSQL khi chạy Docker |
+| Mô hình ảnh | PyTorch, Torchvision (ConvNeXt-Tiny), Pillow |
+| AI bên ngoài (tùy chọn) | Google Gemini, có tra cứu Google Search |
+| Kiểm tra mã | Ruff (Python), ESLint, Prettier, TypeScript |
 
-## Kiến trúc hệ thống
+## Cấu trúc thư mục
 
-Giao diện React gửi yêu cầu đến FastAPI. Backend sử dụng SQL Server để tra cứu bệnh lý, triệu chứng, tài liệu và quản lý tài khoản. Nhánh phân loại ảnh chạy mô hình CNN (hiện là ConvNeXt-Tiny) trên máy chủ và dùng dữ liệu thư viện để liên kết nhãn với bài viết phù hợp.
-
-## Cấu trúc dự án
-
-| Đường dẫn | Nội dung |
-|---|---|
-| `frontend/src/` | Mã nguồn giao diện và các trang theo chức năng |
-| `backend/app/` | API, nghiệp vụ, xác thực và truy cập cơ sở dữ liệu |
-| `backend/models/` | Mô hình ảnh: `active/` là bản web đang dùng, `archive/` là bản cũ (xem README trong thư mục) |
-| `backend/requirements/` | Danh sách thư viện Python |
-| `backend/tests/` | Kiểm thử tự động |
-| `research/` | Chuẩn bị dữ liệu, huấn luyện, đánh giá và đóng gói mô hình ảnh (xem README trong thư mục) |
-| `scripts/` | Công cụ khởi động và xử lý dữ liệu |
-| `docs/` | Tài liệu kiến trúc, cơ sở dữ liệu và sơ đồ |
+```
+derma/
+├── frontend/   Giao diện React
+│   ├── src/app/        Khung ứng dụng: định tuyến, header, footer, thanh tab mobile
+│   ├── src/features/   Mỗi thư mục một trang (home, library, symptoms, images, assistant, admin…)
+│   ├── src/shared/     Dùng chung: gọi API, component, kiểu dữ liệu, tiện ích, CSS nền
+│   └── public/assets/  Logo, ảnh lâm sàng, tranh minh họa
+├── backend/    API FastAPI
+│   ├── app/core/       Cấu hình, middleware bảo mật, schema chung
+│   ├── app/database/   Kết nối, bảng dữ liệu, migration
+│   ├── app/modules/    Chức năng: library, images, assistant, symptoms, auth, profile, history, admin
+│   ├── app/integrations/gemini/  Gọi Gemini
+│   ├── app/data/       Nội dung có sẵn: bài gốc, hướng dẫn, tên ICD tiếng Việt
+│   ├── models/         Mô hình ảnh (active/ đang dùng, archive/ bản cũ)
+│   └── data/images/    Ảnh người dùng và ảnh chờ duyệt
+├── research/   Huấn luyện, đánh giá và đóng gói mô hình ảnh
+├── scripts/    Công cụ chạy tay: khởi động, nhập ICD, tìm ảnh, huấn luyện, bảo trì (*.cmd)
+├── docs/       Sơ đồ ERD và schema SQL Server
+├── storage/    Sao lưu, báo cáo, file tạm (không lên git)
+├── start.cmd   Khởi động web trên Windows
+└── compose.yaml  Chạy bằng Docker
+```
 
 ## Chạy trên Windows
 
-1. Cài Python **3.11 trở lên**, Node.js **22 trở lên**, Microsoft SQL Server và driver ODBC phù hợp.
-2. Thiết lập kết nối SQL Server bằng `backend/database.local.json` hoặc biến môi trường theo cấu hình của backend.
-3. Nếu thử nghiệm nhánh phân loại ảnh cục bộ, chuẩn bị bộ trọng số, tệp cấu hình mô hình và các thư viện PyTorch, Torchvision.
-4. Mở PowerShell tại thư mục gốc dự án và chạy:
+**Cần có:** Python 3.11+, Node.js 22+. Dùng SQL Server thì cần thêm SQL Server và ODBC Driver 17/18.
 
-```powershell
-.\start.cmd
-```
+1. **Cơ sở dữ liệu.** Sao chép `backend/database.sqlserver.example.json` thành `backend/database.local.json` rồi sửa tên máy chủ, tên CSDL (mặc định `BenhLy`) và cách đăng nhập. Không có file này và không đặt `DATABASE_URL` thì backend dùng SQLite tại `backend/data/derma.db`.
+2. **Biến môi trường.** Tạo file `.env` ở thư mục gốc nếu cần (xem bảng bên dưới). Không có `.env` web vẫn chạy, chỉ không có phần Gemini và đăng nhập Google.
+3. **Khởi động.** Mở thư mục gốc dự án và chạy:
 
-Truy cập [http://127.0.0.1:8000](http://127.0.0.1:8000). Giữ terminal mở khi sử dụng website; nhấn `Ctrl + C` để dừng máy chủ.
+   ```powershell
+   .\start.cmd
+   ```
 
-Thông tin đăng nhập cơ sở dữ liệu, ảnh riêng, dữ liệu huấn luyện và trọng số không có trong repository cần được quản lý riêng.
+   Lần đầu script tự tạo `.venv`, cài thư viện Python (thêm PyTorch nếu có `backend/models/active/model-card.json`), cài và build giao diện. Sau đó mở [http://127.0.0.1:8000](http://127.0.0.1:8000). Giữ cửa sổ mở khi dùng; `Ctrl + C` để dừng.
 
-Không có `backend/database.local.json` và `DATABASE_URL` thì backend dùng SQLite tại `backend/data/derma.db`, phù hợp để thử nhanh.
+4. **Tài khoản quản trị** (chạy trong thư mục `backend`):
 
-Tạo tài khoản quản trị (chạy trong thư mục `backend`):
+   ```powershell
+   ..\.venv\Scripts\python.exe -m app.cli.create_admin
+   ```
 
-```powershell
-..\.venv\Scripts\python.exe -m app.admin
-```
+Sửa giao diện chỉ cần build lại (`npm run build` trong `frontend`) rồi tải lại trang. Sửa backend thì phải chạy lại `start.cmd`.
+
+### Biến môi trường
+
+| Biến | Ý nghĩa |
+|---|---|
+| `GEMINI_API_KEY` | Khóa Gemini. Để trống thì trợ lý chỉ trả lời từ thư viện và không tự nhận diện bệnh trên ảnh |
+| `GEMINI_MODEL`, `GEMINI_CHAT_MODEL`, `GEMINI_IMAGE_MODEL` | Đổi model Gemini dùng cho từng việc (tùy chọn) |
+| `GOOGLE_CLIENT_ID` | Bật đăng nhập Google |
+| `ALLOWED_ORIGINS` | Các địa chỉ được gọi API, cách nhau bằng dấu phẩy |
+| `COOKIE_SECURE` | `true` khi chạy qua HTTPS |
+| `DATABASE_URL` | Chuỗi kết nối SQLAlchemy, thay cho `database.local.json` |
+| `DERMA_SQL_PASSWORD` | Mật khẩu SQL Server khi đăng nhập bằng tài khoản SQL |
+| `DERMA_IMAGE_STORAGE` | Thư mục lưu ảnh (mặc định `backend/data/images`) |
+| `DERMA_IMAGE_MODEL_CARD` | Đường dẫn thẻ mô hình; `off` để tắt mô hình ảnh |
+| `POSTGRES_PASSWORD` | Mật khẩu PostgreSQL khi chạy Docker |
+
+Không đưa `.env`, `database.local.json`, ảnh người dùng, dữ liệu huấn luyện hay trọng số mô hình lên git.
 
 ## Chạy bằng Docker
 
-`compose.yaml` dùng **PostgreSQL** thay cho SQL Server để chạy nhanh trên mọi máy. Đặt `POSTGRES_PASSWORD` trong `.env`, sau đó:
+`compose.yaml` dùng PostgreSQL thay cho SQL Server. Đặt `POSTGRES_PASSWORD` trong `.env`, rồi:
 
 ```bash
 docker compose up --build
 ```
 
-## Kiểm thử
+## Phát triển
 
-Kiểm thử backend dùng SQLite tạm, không cần SQL Server:
+Giao diện (trong `frontend`):
+
+```powershell
+npm run dev            # máy chủ phát triển Vite
+npm run lint           # ESLint
+npm run format:check   # Prettier
+npm run build          # kiểm tra kiểu + build vào dist/
+```
+
+Backend (ở thư mục gốc):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements\dev.txt
-.\.venv\Scripts\python.exe -m pytest backend\tests -q
+.\.venv\Scripts\python.exe -m ruff check backend\app
 ```
 
-GitHub Actions chạy cùng bộ kiểm thử và build giao diện mỗi lần push hoặc tạo pull request vào `main`.
+GitHub Actions chạy Ruff và build giao diện mỗi lần push hoặc mở pull request vào `main`.
 
-## Kế hoạch thực hiện
+## Tài liệu
 
-| Sprint | Nội dung |
-|---|---|
-| **Sprint 1** | Khảo sát, phân tích yêu cầu và thiết kế hệ thống |
-| **Sprint 2** | Xây dựng cơ sở dữ liệu và thư viện bệnh lý |
-| **Sprint 3** | Phát triển tra cứu triệu chứng, tài khoản và quản trị |
-| **Sprint 4** | Huấn luyện mô hình phân loại ảnh và xây dựng hỏi đáp tài liệu |
-| **Sprint 5** | Kiểm thử, tối ưu và hoàn thiện sản phẩm |
-
-## Phạm vi sử dụng
-
-Derma phục vụ tra cứu thông tin sức khỏe. Kết quả tìm kiếm theo triệu chứng, đoạn trích tài liệu và nhóm ảnh do mô hình gợi ý chỉ dùng để tham khảo, không thay thế việc khám và chẩn đoán của bác sĩ.
-
-## Tài liệu yêu cầu và nghiệm thu
-
-- [Yêu cầu và Use Case](docs/requirements.md)
-- [Bố cục và tiêu chí kiểm tra giao diện](docs/interface-layout.md)
-- [Kế hoạch 5 Sprint](docs/ISSUES.md)
-
-Các snapshot phiên bản mới áp dụng cho thao tác biên tập từ bản cập nhật này; không tái tạo lịch sử chưa từng được lưu. Hiệu năng SQL Server và cấu hình bảo vệ nhánh GitHub cần xác nhận trên môi trường thật.
+- [Sơ đồ cơ sở dữ liệu (ERD)](docs/database/erd-tong-the.md)
+- [Schema SQL Server](docs/database/schema-sqlserver.sql)
+- [Mô hình ảnh](backend/models/README.md)
+- [Huấn luyện mô hình](research/README.md)
