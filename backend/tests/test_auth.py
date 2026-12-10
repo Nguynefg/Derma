@@ -83,3 +83,11 @@ def test_auth_rate_limit(client):
         for _ in range(16)
     ]
     assert statuses[-1] == 429
+
+
+def test_google_login_unconfigured_returns_503(client):
+    """Không có GOOGLE_CLIENT_ID thì đăng nhập Google báo dịch vụ chưa sẵn sàng."""
+    client.cookies.clear()
+    assert client.get("/api/v1/auth/providers").json().get("google") in (None, False, {}, "")
+    response = client.post("/api/v1/auth/google", json={"credential": "x" * 40})
+    assert response.status_code == 503
