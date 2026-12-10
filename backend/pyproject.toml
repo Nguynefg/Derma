@@ -9,3 +9,7 @@ target-version = "py311"
 [tool.ruff.lint]
 # Lỗi thật (pyflakes, cú pháp); không ép phong cách, định dạng do black lo.
 select = ["F", "E9"]
+
+[tool.pytest.ini_options]
+cache_dir = "../storage/temporary/pytest-cache"
+testpaths = ["tests"]

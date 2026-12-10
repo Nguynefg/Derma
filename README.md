@@ -141,10 +141,11 @@ Backend (ở thư mục gốc):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements\dev.txt
-.\.venv\Scripts\python.exe -m ruff check backend\app
+.\.venv\Scripts\python.exe -m ruff check backend\app backend\tests
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-GitHub Actions chạy Ruff và build giao diện mỗi lần push hoặc mở pull request vào `main`.
+Bộ test (`backend/tests`) chạy trên CSDL SQLite và thư mục ảnh tạm riêng, không đụng tới SQL Server hay ảnh thật; Gemini và mô hình ảnh được thay bằng bản giả. GitHub Actions chạy Ruff, pytest và build giao diện mỗi lần push hoặc mở pull request vào `main`.
 
 ## Tài liệu
 
