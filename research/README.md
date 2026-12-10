@@ -29,7 +29,7 @@ Tập test chỉ được đọc đúng một lần ở bước 3, sau khi ngư�
 
 | Lệnh | Làm gì | Thời gian trên RTX 3050 |
 |---|---|---|
-| `scripts\train-gpu.cmd` | Cài PyTorch bản GPU (lần đầu), train ResNet-18 → `folder-run-v2`, đóng gói → `folder-package-v2` | khoảng 1 giờ |
+| `scripts\archive\train-gpu.cmd` | Cài PyTorch bản GPU (lần đầu), train ResNet-18 → `folder-run-v2`, đóng gói → `folder-package-v2` | khoảng 1 giờ |
 | `scripts\train-v3.cmd` | Train ConvNeXt-Tiny → `folder-run-v3`, đóng gói → `folder-package-v3`, so sánh với v2 | khoảng 45 phút (mỗi lượt khoảng 97 giây) |
 
 Cả hai đều bỏ qua bước đã xong (có `best.pt` thì không train lại, có gói thì không đóng gói lại),

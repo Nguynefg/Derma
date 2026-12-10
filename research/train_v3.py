@@ -107,7 +107,7 @@ def main(args):
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda" and not args.allow_cpu:
-        raise SystemExit("Không thấy GPU. Chạy scripts\\train-gpu.cmd một lần để cài PyTorch bản CUDA.")
+        raise SystemExit("Không thấy GPU. Chạy scripts\\archive\\train-gpu.cmd một lần để cài PyTorch bản CUDA.")
     use_amp = device.type == "cuda"
     gpu = torch.cuda.get_device_name(0) if use_amp else "CPU"
     print(f"Thiết bị: {gpu} | Kiến trúc: {args.arch} | Cỡ ảnh: {args.size} | Số nhóm: {len(labels)}", flush=True)

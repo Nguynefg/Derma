@@ -11,7 +11,7 @@ set "PKG=research\artifacts\folder-package-v3"
 
 "%PY%" -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)" 2>nul
 if errorlevel 1 (
-  echo Chưa có PyTorch bản GPU. Chạy scripts\train-gpu.cmd một lần trước.
+  echo Chưa có PyTorch bản GPU. Chạy scripts\archive\train-gpu.cmd một lần trước.
   goto :fail
 )
 

@@ -1,6 +1,6 @@
 ﻿# Quet dung luong o C, D, F va liet ke cac thu muc/tep co the la rac.
 # CHI DOC, KHONG XOA GI. Ket qua ghi vao output\junk-report.txt
-# Chay: powershell -ExecutionPolicy Bypass -File scripts\find-junk.ps1
+# Chay: powershell -ExecutionPolicy Bypass -File scripts\maintenance\find-junk.ps1
 
 $ErrorActionPreference = 'SilentlyContinue'
 $report = Join-Path $PSScriptRoot '..\output\junk-report.txt'

@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env")
 from app.database.connection import engine
-from app.modules.library.icd_import import parse_sources, import_payload
+from app.modules.library.icd.importer import parse_sources, import_payload
 
 parser = argparse.ArgumentParser()
 parser.add_argument(

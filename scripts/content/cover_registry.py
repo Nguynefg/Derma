@@ -37,5 +37,5 @@ def write_frontend_indexes(covers: list[dict], root: Path) -> None:
 
 if __name__ == '__main__':
     project = Path(__file__).resolve().parents[2]
-    registry = project / 'frontend/src/shared/data/diseaseCovers.json'
+    registry = project / 'scripts/data/diseaseCovers.json'
     write_frontend_indexes(json.loads(registry.read_text(encoding='utf-8')), project)

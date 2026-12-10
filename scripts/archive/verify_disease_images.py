@@ -4,7 +4,7 @@ import json,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 rows=json.loads((ROOT/'frontend/public/assets/library/diseases/credits.json').read_text(encoding='utf-8'))
-registry=json.loads((ROOT/'frontend/src/shared/data/diseaseCovers.json').read_text(encoding='utf-8'))
+registry=json.loads((ROOT/'scripts/data/diseaseCovers.json').read_text(encoding='utf-8'))
 assert len(rows)==len(registry)
 names=set();sources=set()
 for row,entry in zip(rows,registry):

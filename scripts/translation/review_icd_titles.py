@@ -22,9 +22,9 @@ from fastapi import HTTPException
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from app.integrations.gemini.client import generate
-from app.modules.library.icd_terminology import medical_title, TITLE_OVERRIDES
-from app.modules.library.icd_chapters import CHAPTER_TITLES_VI
-from app.modules.library.icd_translation import PACKAGED_TRANSLATIONS
+from app.modules.library.icd.terminology import medical_title, TITLE_OVERRIDES
+from app.modules.library.icd.chapters import CHAPTER_TITLES_VI
+from app.modules.library.icd.translation import PACKAGED_TRANSLATIONS
 
 FOLDER = ROOT / "storage/imports/icd-import/medical-review"
 SCHEMA = {

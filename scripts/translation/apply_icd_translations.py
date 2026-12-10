@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from app.database.connection import engine
-from app.modules.library.icd_translation import apply_translated_titles
+from app.modules.library.icd.translation import apply_translated_titles
 
 if __name__ == "__main__":
     try:

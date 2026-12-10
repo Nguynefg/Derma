@@ -36,7 +36,7 @@ def main():
             )).mappings()]
         source = 'live_database'
     normalize = lambda value: ' '.join((value or '').lower().strip().split())
-    covers = json.loads((ROOT / 'frontend/src/shared/data/diseaseCovers.json').read_text(encoding='utf-8'))
+    covers = json.loads((ROOT / 'scripts/data/diseaseCovers.json').read_text(encoding='utf-8'))
     by_id = {str(value): cover for cover in covers for value in cover.get('diseaseIds', [])}
     by_name = {normalize(name): cover for cover in covers if not cover.get('diseaseIds') for name in cover['names']}
     counts = {}

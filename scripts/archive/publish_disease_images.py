@@ -3,7 +3,7 @@ import re
 import json,shutil,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'storage/temporary/disease-covers'
-registry=ROOT/'frontend/src/shared/data/diseaseCovers.json';public=ROOT/'frontend/public/assets/library/diseases'
+registry=ROOT/'scripts/data/diseaseCovers.json';public=ROOT/'frontend/public/assets/library/diseases'
 rows=json.loads((public/'credits.json').read_text(encoding='utf-8'));staged={r['key']:r for r in json.loads((OUT/'staged.json').read_text(encoding='utf-8'))};approvals=json.loads((OUT/'approvals.json').read_text(encoding='utf-8'))
 norm=lambda s:' '.join(s.casefold().split())
 known={norm(n) for r in rows for n in r['names']};added=0

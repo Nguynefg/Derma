@@ -58,7 +58,7 @@ def main():
             source['source_created_at'] = previous.get('source_created_at') or previous.get('checked_at')
     else:
         rows, source = read_records()
-    covers = json.loads((ROOT / 'frontend/src/shared/data/diseaseCovers.json').read_text(encoding='utf-8'))
+    covers = json.loads((ROOT / 'scripts/data/diseaseCovers.json').read_text(encoding='utf-8'))
     normalize = lambda value: ' '.join((value or '').strip().lower().split())
     by_id = {str(value): cover for cover in covers for value in cover.get('diseaseIds', [])}
     lookup = {normalize(name): cover for cover in covers if not cover.get('diseaseIds') for name in cover['names']}

@@ -226,7 +226,7 @@ def main(args):
             break
     minutes = (time.monotonic() - started_all) / 60
     print(f"Xong sau {minutes:.0f} phút. Tốt nhất ở lượt {best_epoch}, validation macro-F1 {best:.3f}.")
-    print("Bước tiếp theo: package_model.py đánh giá trên tập test và đóng gói (xem scripts/train-gpu.cmd).")
+    print("Bước tiếp theo: package_model.py đánh giá trên tập test và đóng gói (xem scripts/archive/train-gpu.cmd).")
 
 
 if __name__ == "__main__":

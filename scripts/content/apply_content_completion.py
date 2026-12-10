@@ -149,7 +149,7 @@ def main():
         if not isinstance(exc, OperationalError):
             raise
         result = {'status': 'connection_failed_nothing_applied', 'conflicts': [],
-                  'reason': 'Cannot connect to configured SQL Server from this process. Run scripts\\complete-content.cmd in the local project terminal.'}
+                  'reason': 'Cannot connect to configured SQL Server from this process. Run scripts\\archive\\complete-content.cmd in the local project terminal.'}
     result['database_backend'] = engine.dialect.name
     (folder / 'apply-result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), 'utf-8')
     print(json.dumps(result, ensure_ascii=True))

@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0.."
+cd /d "%~dp0..\.."
 ".venv\Scripts\python.exe" -X utf8 "scripts\import_export\merge_icd.py"
 if errorlevel 1 (
   echo Merge failed. See the error above. Do not manually delete the ICD tables.

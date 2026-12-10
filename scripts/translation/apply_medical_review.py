@@ -12,8 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-from app.modules.library.icd_terminology import medical_title
-from app.modules.library.icd_translation import PACKAGED_TRANSLATIONS, TRANSLATION_FILE
+from app.modules.library.icd.terminology import medical_title
+from app.modules.library.icd.translation import PACKAGED_TRANSLATIONS, TRANSLATION_FILE
 
 spec = importlib.util.spec_from_file_location(
     "medical_review_job", ROOT / "scripts/translation/review_icd_titles.py"

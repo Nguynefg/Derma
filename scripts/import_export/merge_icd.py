@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env")
 from app.database.connection import engine
-from app.modules.library.icd_merge import merge_icd_tables
+from app.modules.library.icd.merge import merge_icd_tables
 
 result = merge_icd_tables(engine, ROOT / 'storage/backups')
 (ROOT / 'storage/imports/icd-import' / "merge-result.json").write_text(

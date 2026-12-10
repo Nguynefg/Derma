@@ -20,7 +20,7 @@ def main():
     inventory = ROOT / 'storage/exports/library-image-audit-20261115/all-records.csv'
     with inventory.open(encoding='utf-8-sig', newline='') as stream:
         records = {str(row['disease_id']): row for row in csv.DictReader(stream)}
-    registry = ROOT / 'frontend/src/shared/data/diseaseCovers.json'
+    registry = ROOT / 'scripts/data/diseaseCovers.json'
     credits = ROOT / 'frontend/public/assets/library/diseases/credits.json'
     covers = json.loads(registry.read_text(encoding='utf-8'))
     normalize = lambda value: ' '.join((value or '').lower().split())

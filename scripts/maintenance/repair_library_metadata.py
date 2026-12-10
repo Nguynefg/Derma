@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT/'backend'))
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app.database.models import Disease, now
-from app.modules.library.icd_terminology import medical_title
+from app.modules.library.icd.terminology import medical_title
 from app.modules.library.library_groups import group_title
 from app.modules.library.catalog import normalize
 from app.modules.library.library_editorial import editorials

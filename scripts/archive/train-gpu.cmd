@@ -3,7 +3,7 @@ rem Huấn luyện lại mô hình ảnh da trên GPU NVIDIA rồi đánh giá v
 rem Không tự thay mô hình đang chạy trên web (backend\models\active).
 chcp 65001 >nul
 setlocal
-cd /d "%~dp0.."
+cd /d "%~dp0..\.."
 set "PY=.venv-research\Scripts\python.exe"
 set "MANIFEST=research\artifacts\folder-audit-v1\manifest.csv"
 set "RUN=research\artifacts\folder-run-v2"

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / 'storage/exports/library-image-audit-20261115/all-records.csv'
 WORK = ROOT / 'storage/exports/bulk-illustrations'
 OUTPUT = ROOT / 'output/imagegen/library'
-REGISTRY = ROOT / 'frontend/src/shared/data/diseaseCovers.json'
+REGISTRY = ROOT / 'scripts/data/diseaseCovers.json'
 STYLE = ('Use case: stylized-concept. Create one distinct landscape educational health-library cover. '
          'Premium sculpted-paper gentle 3D editorial, ivory and pale lavender, violet #7450b8 accents, '
          'muted coral, soft studio light, generous crop-safe margins. No text, numbers, logo, watermark, '
