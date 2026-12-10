@@ -120,6 +120,8 @@ Không đưa `.env`, `database.local.json`, ảnh người dùng, dữ liệu hu
 
 ## Chạy bằng Docker
 
+> Cấu hình Docker có sẵn nhưng **chưa được chạy thử**, và ảnh Docker chưa kèm PyTorch nên không có chức năng nhận diện ảnh bằng mô hình cục bộ.
+
 `compose.yaml` dùng PostgreSQL thay cho SQL Server. Đặt `POSTGRES_PASSWORD` trong `.env`, rồi:
 
 ```bash

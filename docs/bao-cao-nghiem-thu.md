@@ -15,7 +15,7 @@ Kết quả chính:
 | Kiểm thử | 139 test tự động (pytest) qua 100%, chạy trong CI mỗi lần push |
 | Hiệu năng | Tìm kiếm 0,1–0,2 s; FCP trang chủ 152 ms (localhost); bundle chính 137 KB gzip |
 | Bảo mật | pip-audit và npm audit: 0 lỗ hổng đã biết |
-| Kế hoạch | 23/23 issue trên GitHub, 5 sprint |
+| Kế hoạch | 23/23 issue trên GitHub đã đóng, 5 sprint |
 
 ## 2. Phạm vi và yêu cầu
 
@@ -85,7 +85,7 @@ Mật khẩu băm scrypt; phiên cookie HttpOnly hết hạn sau 12 giờ; token
 - Mô hình ảnh chưa được thẩm định lâm sàng; chỉ để tham khảo.
 - Dữ liệu DermNet không có mã người bệnh, nên chưa loại được ảnh của cùng một người nằm ở hai tập.
 - Nhận diện bằng Gemini phụ thuộc dịch vụ bên ngoài (có thể quá tải hoặc giới hạn lượt).
-- Ảnh Docker không kèm PyTorch và mô hình: trang Kiểm tra ảnh trong Docker báo mô hình chưa sẵn sàng.
+- Cấu hình Docker (`Dockerfile`, `compose.yaml`) chưa được chạy thử và nằm ngoài phạm vi nghiệm thu; ảnh Docker không kèm PyTorch và mô hình ảnh.
 - FCP đo trên localhost, chưa giả lập mạng chậm.
 
 ## 10. Hướng phát triển
