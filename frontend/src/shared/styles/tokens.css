@@ -1,0 +1,109 @@
+/* Biến giao diện: màu, bo góc, bóng đổ cho giao diện sáng và tối. */
+
+/* Smaller home introduction without shrinking reading text across the site. */
+/* Layout inspired by the reference, retaining the original Derma purple palette. */
+:root {
+  --accent-lilac: #dff7f3;
+  --display-font: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+}
+:root[data-theme='dark'] {
+  --mint-ink: #9aede1;
+  --accent-lilac: #373047;
+}
+/* Unified workspace and floating surfaces. Keep this final section authoritative. */
+:root {
+  --canvas: #f6fbfa;
+  --surface: #ffffff;
+  --surface-soft: #f2fbfa;
+  --ink: #223936;
+  --muted: #706981;
+  --purple: #50bdad;
+  --purple-hover: #3aa696;
+  --purple-soft: #e7f9f6;
+  --border: #e3f0ee;
+  --shadow: 0 8px 32px #22554d07;
+  --mint: var(--purple-soft);
+  --mint-ink: var(--purple);
+  --scene: #edf9f7;
+  --hero-wash: #e7f8f5;
+}
+:root[data-theme='dark'] {
+  --scene: #253936;
+  --hero-wash: #29413d;
+}
+/* UI UX Pro Max: search-first hierarchy, readable controls, accessible feedback. */
+:root {
+  --action: #50bdad;
+  --action-hover: #3aa696;
+  --on-action: #fff;
+  --danger-ink: #a32a42;
+  --danger-surface: #fff1f3;
+  --radius-control: 12px;
+  --space-section: 32px;
+}
+:root[data-theme='dark'] {
+  --danger-ink: #ffb4c2;
+  --danger-surface: #382530;
+}
+/* Derma catalog: original composition inspired by documentation libraries.
+   Shared purple tokens and existing content/assets remain the source of truth. */
+:root {
+  --catalog-radius: 14px;
+}
+/* =====================================================================
+   Derma 3.0 — "Ngọc lam y khoa". Nạp SAU CÙNG (app/main.tsx) để ghi đè
+   các lớp CSS cũ. Bản thiết kế: canvas "Derma 3.0 – Giao diện điện ảnh".
+   Màu, chữ, bo góc dùng biến; muốn chỉnh giao diện thì sửa ở :root trước.
+   ===================================================================== */
+:root {
+  /* Tên biến giữ như cũ (--purple, --coral…) để không phải sửa các file khác;
+     giá trị đã đổi sang bảng "Ngọc lam y khoa": --purple = ngọc lam, --coral = hổ phách. */
+  --canvas: #effaf8;
+  --surface: #ffffff;
+  --surface-soft: #e3f5f1;
+  --ink: #062a2b;
+  --muted: #3f625e;
+  --purple: #0f766e;
+  --purple-hover: #115e59;
+  --purple-soft: #d5f5ef;
+  --purple-line: #a7e3d9;
+  --border: #cdebe6;
+  --coral: #d97706;
+  --coral-ink: #92400e;
+  --coral-soft: #fef3c7;
+  --amber: #fbbf24;
+  --amber-ink: #422006;
+  --mint: #0e7c61;
+  --mint-soft: #e2f5ee;
+  --night: #06181a;
+  --night-2: #0a2225;
+  --night-ink: #e8fbf7;
+  --night-muted: #a7d3cc;
+  --teal-bright: #2dd4bf;
+  --on-accent: #ffffff;
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --shadow: 0 16px 40px -28px #06181a59;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme='dark'] {
+  --canvas: #061416;
+  --surface: #0b1f22;
+  --surface-soft: #10292c;
+  --ink: #e8fbf7;
+  --muted: #a7d3cc;
+  --purple: #2dd4bf;
+  --purple-hover: #5eead4;
+  --purple-soft: #0f3533;
+  --purple-line: #1d5550;
+  --border: #173a3d;
+  --coral: #fbbf24;
+  --coral-ink: #fcd34d;
+  --coral-soft: #3a2c0b;
+  --mint: #5fd3ae;
+  --mint-soft: #16302a;
+  --night: #030c0d;
+  --night-2: #071a1c;
+  --on-accent: #042f2e;
+  --shadow: 0 16px 40px -28px #000000a6;
+}

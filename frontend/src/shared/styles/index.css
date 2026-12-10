@@ -1,0 +1,20 @@
+/*
+ * Điểm nạp CSS duy nhất của trang web (app/main.tsx).
+ * Thứ tự: biến giao diện → nền chung → thành phần dùng chung → khung trang → từng tính năng.
+ * CSS của một tính năng nằm trong features/<tính năng>/styles/ và chỉ dùng class của tính năng đó;
+ * class dùng ở nhiều nơi đặt trong base.css hoặc components.css.
+ */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import '../../app/layout/layout.css';
+@import '../../features/home/styles/home.css';
+@import '../../features/library/styles/library.css';
+@import '../../features/symptoms/styles/symptoms.css';
+@import '../../features/images/styles/images.css';
+@import '../../features/assistant/styles/assistant.css';
+@import '../../features/history/styles/history.css';
+@import '../../features/sources/styles/sources.css';
+@import '../../features/profile/styles/profile.css';
+@import '../../features/admin/styles/admin.css';
+@import '../../features/auth/styles/auth.css';

@@ -1,0 +1,162 @@
+/* Cửa sổ đăng nhập / đăng ký (features/auth).
+   Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
+   chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
+
+.google-signin > div:first-child {
+  display: flex;
+  justify-content: center;
+}
+.google-signin > small {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-guest {
+  margin-top: 12px;
+  min-height: 44px;
+}
+.auth-switch {
+  display: block;
+  margin: 23px auto 0;
+  font-size: 14px;
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 520px) {
+  :where(.modal:has(.auth-form)) .button {
+    min-height: 45px;
+  }
+}
+.auth-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--purple-soft);
+  color: var(--purple);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  transform: rotate(-5deg);
+}
+.auth-emblem > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  bottom: -5px;
+  right: -9px;
+  width: 29px;
+  height: 29px;
+  background: #ffda81;
+  color: #429589;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+}
+:where(.modal:has(.auth-form)) .button {
+  min-height: 42px;
+}
+:where(.modal:has(.auth-form)) .button {
+  min-height: 42px;
+}
+:where(.modal:has(.auth-form)) .button {
+  min-height: 42px;
+}
+:where(.modal:has(.auth-form)) .button {
+  min-height: 42px;
+}
+:where(.modal:has(.auth-form)) .button {
+  min-height: 42px;
+}
+.auth-emblem {
+  width: 50px;
+  height: 50px;
+  margin: 0 0 18px;
+}
+.auth-emblem > svg {
+  width: 24px;
+  height: 24px;
+}
+:where(.modal:has(.auth-form)) .button,
+:where(.modal:has(.auth-form)) .filter-chip {
+  min-height: 44px;
+}
+:where(.modal:has(.auth-form)) .button,
+:where(.modal:has(.auth-form)) .filter-chip {
+  min-height: 44px;
+}
+:where(.modal:has(.auth-form)) .button,
+:where(.modal:has(.auth-form)) .filter-chip {
+  min-height: 44px;
+}
+:where(.modal:has(.auth-form)) .button,
+:where(.modal:has(.auth-form)) .filter-chip {
+  min-height: 44px;
+}
+.password-control {
+  display: flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+}
+.password-control input {
+  width: 100%;
+  padding-right: 54px !important;
+}
+.password-control button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  border-radius: 9px;
+}
+.password-control button:hover {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.form-error-summary {
+  border: 1px solid color-mix(in srgb, var(--danger-ink) 30%, var(--border));
+  border-left: 3px solid var(--danger-ink);
+  background: var(--danger-surface);
+  color: var(--danger-ink);
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.form-error-summary strong {
+  display: block;
+  font-size: 14px;
+}
+.form-error-summary p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+.form-error-summary:focus {
+  outline: 2px solid var(--danger-ink);
+  outline-offset: 3px;
+}
+.auth-switch {
+  min-height: 44px;
+}
+:where(.modal:has(.auth-form)) :where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}

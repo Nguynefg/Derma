@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Info, X } from 'lucide-react';
-import './Toast.css';
 
 export function Toast({
   message,

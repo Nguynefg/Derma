@@ -189,7 +189,7 @@ export function ProfilePage({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              <small>Từ 6–128 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</small>
+              <small>Ít nhất 6 ký tự.</small>
             </label>
             <label>
               Xác nhận mật khẩu mới

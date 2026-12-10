@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
+  AlertTriangle,
+  ArrowRight,
   ArrowUp,
   BookOpen,
   Check,
@@ -14,7 +16,8 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../../../shared/api/api';
-import type { Answer } from '../../../shared/types/documents';
+import type { Answer, ChatSectionAnswer, ChatUrgent } from '../../../shared/types/documents';
+import { openAtSection } from '../../../shared/utils/pendingSection';
 import { WebSources } from '../../../shared/components/WebSources';
 import { askImage } from '../imageChat';
 
@@ -32,6 +35,8 @@ export type ChatTurn = {
   passages?: Answer['passages'];
   external_sources?: Answer['external_sources'];
   search_suggestions_html?: string;
+  answer?: ChatSectionAnswer;
+  urgent?: ChatUrgent;
 };
 
 // Render a small Markdown subset as React nodes; never interpret model output as HTML.
@@ -272,6 +277,8 @@ export function AssistantChat({
           external_sources: answer.external_sources,
           search_suggestions_html: answer.search_suggestions_html,
           image_context: answer.image_context,
+          answer: answer.answer,
+          urgent: answer.urgent,
         },
       ]);
       retry.current = null;
@@ -400,7 +407,32 @@ export function AssistantChat({
                   <p className="assistant-user-text">{turn.content}</p>
                 </>
               ) : (
-                <Reply text={turn.content} sources={turn.external_sources} />
+                <>
+                  {turn.urgent && (
+                    <div className="assistant-urgent" role="alert">
+                      <AlertTriangle size={20} aria-hidden="true" />
+                      <div>
+                        <strong>{turn.urgent.title}</strong>
+                        <p>{turn.urgent.message}</p>
+                      </div>
+                    </div>
+                  )}
+                  <Reply text={turn.content} sources={turn.external_sources} />
+                  {turn.answer && (
+                    <button
+                      className="assistant-section-link"
+                      onClick={() => {
+                        if (turn.answer!.found) openAtSection(turn.answer!.section);
+                        open(turn.answer!.slug);
+                      }}
+                    >
+                      {turn.answer.found
+                        ? `Đọc phần "${turn.answer.label}" trong bài ${turn.answer.name}`
+                        : `Đọc bài đầy đủ: ${turn.answer.name}`}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                  )}
+                </>
               )}
               {!!turn.passages?.length && (
                 <div className="assistant-references">

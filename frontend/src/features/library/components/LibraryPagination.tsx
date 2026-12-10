@@ -1,7 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 type Props = { page: number; pageSize: number; total: number; onChange: (page: number) => void };
-const format = (value: number) => value.toLocaleString('vi-VN');
 
 export function LibraryPagination({ page, pageSize, total, onChange }: Props) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -52,41 +51,6 @@ export function LibraryPagination({ page, pageSize, total, onChange }: Props) {
           <span>Tiếp</span>
           <ArrowRight size={16} aria-hidden="true" />
         </button>
-      </div>
-      <div className="catalog-page-footer">
-        <p>
-          Đang xem {format((page - 1) * pageSize + 1)}–{format(Math.min(page * pageSize, total))} /{' '}
-          {format(total)} mục
-        </p>
-        <form
-          className="catalog-page-jump"
-          onSubmit={(event) => {
-            event.preventDefault();
-            const input = event.currentTarget.elements.namedItem('destination') as HTMLInputElement;
-            const destination = Number(input.value);
-            if (Number.isInteger(destination) && destination >= 1 && destination <= pages) {
-              onChange(destination);
-              input.value = '';
-            }
-          }}
-        >
-          <label htmlFor="catalog-destination">Đến trang</label>
-          <input
-            id="catalog-destination"
-            name="destination"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={pages}
-            step={1}
-            required
-            placeholder={String(page)}
-            aria-label={`Đến trang, từ 1 đến ${pages}`}
-          />
-          <button type="submit" aria-label="Đi đến trang đã nhập">
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </form>
       </div>
     </nav>
   );

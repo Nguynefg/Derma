@@ -66,26 +66,6 @@ export function PageHeading({
     </div>
   );
 }
-export function ReadingGuide() {
-  return (
-    <div className="reading-guide">
-      <span>
-        <BookOpen size={17} />
-        Đọc nội dung
-      </span>
-      <i />
-      <span>
-        <ShieldCheck size={17} />
-        Đối chiếu nguồn
-      </span>
-      <i />
-      <span>
-        <FileText size={17} />
-        Lưu khi bạn muốn
-      </span>
-    </div>
-  );
-}
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {

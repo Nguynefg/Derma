@@ -38,7 +38,10 @@ export function ImageModelSummary() {
           {state?.status === 'ready' ? 'Mô hình nghiên cứu đã cấu hình' : 'Nhận diện chưa sẵn sàng'}
         </span>
       </p>
-      <p className="muted">{state?.message || 'Chưa đọc được trạng thái mô hình từ máy chủ.'}</p>
+      {/* Thông báo trùng với nhãn ở trên thì không lặp lại. */}
+      {state?.message !== 'Mô hình nghiên cứu đã cấu hình.' && (
+        <p className="muted">{state?.message || 'Chưa đọc được trạng thái mô hình từ máy chủ.'}</p>
+      )}
       {state?.version && (
         <p className="muted">
           Phiên bản {state.version} · {state.label_count || 0} nhóm

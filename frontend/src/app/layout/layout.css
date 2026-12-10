@@ -1,0 +1,1375 @@
+/* Khung trang (app/layout): thanh đầu trang, menu, dòng "Trang chủ > …", chân trang, thanh dưới đáy.
+   Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
+   chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
+
+/* Trang chủ Derma 3.0 — màu lấy từ biến trong shared/styles/06-theme-teal.css.
+   Phần đầu hiện lên và số chạy dùng GSAP (HomePage.tsx); còn lại là CSS.
+   Mọi chuyển động tắt khi người dùng bật giảm chuyển động. */
+main.home-main {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+/* Đầu trang tối của trang chủ: chỉ áp dụng ở giao diện tối */
+:root[data-theme='dark'] body[data-page='home'] .site-header {
+  background: var(--night);
+  border-bottom-color: #ffffff0f;
+  box-shadow: none;
+}
+:root[data-theme='dark'] body[data-page='home'] .site-header .brand-word strong,
+:root[data-theme='dark'] body[data-page='home'] .desktop-nav button {
+  color: var(--night-ink);
+}
+:root[data-theme='dark'] body[data-page='home'] .desktop-nav button:not(.active):hover {
+  background: #ffffff14;
+  color: #fff;
+}
+:root[data-theme='dark'] body[data-page='home'] .site-header .login-button {
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+:root[data-theme='dark'] body[data-page='home'] .site-header .profile-button {
+  color: var(--night-ink);
+}
+/* ---------- Lời kêu gọi cuối trang ---------- */
+/* Phần kêu gọi nối liền chân trang tối */
+body[data-page='home'] .site-footer {
+  border-top: 1px solid #ffffff12;
+}
+.app-shell {
+  min-height: 100vh;
+}
+.site-header {
+  background: var(--surface);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.brand-icon {
+  width: 41px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+}
+.brand-word {
+  text-align: left;
+}
+.brand-word strong {
+  display: block;
+  line-height: 1.2;
+}
+.brand-word small {
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+}
+.desktop-nav button {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.desktop-nav button:hover {
+  color: var(--purple);
+  background: var(--surface-soft);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 150px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.profile-button > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mobile-menu {
+  display: none;
+}
+.subnav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  color: var(--muted);
+}
+.subnav button {
+  color: var(--purple);
+}
+.subnav strong {
+  font-weight: 500;
+}
+main.home-main {
+  max-width: none;
+  padding: 0;
+}
+td .text-button {
+  white-space: nowrap;
+}
+/* Footer and loading. */
+.site-footer {
+  padding: 50px 32px 0;
+}
+.footer-inner {
+  max-width: 1176px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 70px;
+  padding-bottom: 38px;
+}
+.footer-brand {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.footer-brand span {
+  color: #87ebdc;
+}
+.footer-intro p {
+  color: #add5cf;
+  font-size: 14px;
+  max-width: 340px;
+  margin-top: 16px;
+  line-height: 1.85;
+}
+.footer-links h3 {
+  color: #d9f0ed;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+.footer-links button {
+  color: #b4d7d2;
+  font-size: 14px;
+  padding: 0;
+  display: block;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.footer-bottom {
+  max-width: 1176px;
+  margin: auto;
+  border-top: 1px solid #38665f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  font-size: 14px;
+  color: #a1d0c9;
+}
+.mobile-drawer,
+.sidebar-scrim {
+  display: none;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  clip: auto;
+  overflow: visible;
+  padding: 12px 18px;
+  z-index: 200;
+  background: var(--surface);
+  color: var(--purple);
+  border: 2px solid var(--purple);
+  border-radius: 8px;
+}
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+[data-theme='dark'] .brand-icon,
+[data-theme='dark'] .login-button {
+  background: #46c5b2;
+  color: #fff;
+}
+[data-theme='dark'] .login-button:hover {
+  background: #58d6c3;
+}
+@media (max-width: 1200px) {
+  .header-inner {
+    gap: 18px;
+    padding-inline: 24px;
+  }
+  .desktop-nav button {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .brand-word strong {
+    font-size: 27px;
+  }
+  .brand-word small {
+    font-size: 14px;
+  }
+  .header-actions {
+    gap: 7px;
+  }
+  .admin-shortcut {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .desktop-nav {
+    display: none;
+  }
+  .header-inner {
+    justify-content: space-between;
+    min-height: 78px;
+  }
+  .header-actions {
+    margin-left: auto;
+    gap: 10px;
+  }
+  .mobile-menu {
+    display: inline-grid;
+  }
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 50;
+    width: min(340px, 88vw);
+    padding: 26px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -15px 0 50px #072b2622;
+    overflow-y: auto;
+    animation: content-in 0.25s ease both;
+  }
+  .drawer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .drawer-nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    text-align: left;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .drawer-nav button.active {
+    color: var(--purple);
+    background: var(--purple-soft);
+  }
+  .drawer-note {
+    margin-top: auto;
+    padding-top: 30px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: #10302b75;
+    backdrop-filter: blur(3px);
+  }
+  .footer-inner {
+    gap: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .footer-intro {
+    grid-column: 1/-1;
+  }
+  .footer-intro p {
+    max-width: 580px;
+  }
+  .site-footer {
+    padding-inline: 24px;
+  }
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .subnav {
+    padding-inline: 22px;
+    padding-top: 18px;
+  }
+}
+@media (max-width: 520px) {
+  .brand-icon {
+    border-radius: 10px;
+  }
+  .brand-icon svg {
+    width: 23px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .header-actions > .icon-button:not(.mobile-menu) {
+    display: none;
+  }
+  .login-button {
+    padding: 8px 10px;
+    min-height: 36px;
+    font-size: 14px;
+  }
+  .login-button svg {
+    display: none;
+  }
+  .mobile-menu {
+    width: 34px;
+    height: 36px;
+  }
+  .profile-button {
+    max-width: 75px;
+    font-size: 14px;
+  }
+  .profile-button > span {
+    width: 28px;
+    height: 28px;
+  }
+  .site-footer {
+    padding: 38px 23px 0;
+  }
+  .footer-inner {
+    gap: 29px 22px;
+  }
+  .footer-links h3 {
+    font-size: 15px;
+  }
+  .footer-links button {
+    font-size: 14px;
+  }
+  .footer-intro p {
+    font-size: 14px;
+  }
+  .footer-bottom {
+    font-size: 14px;
+  }
+  .subnav {
+    padding-inline: 19px;
+    font-size: 14px;
+  }
+}
+/* Shared editorial surfaces and original code-native artwork. */
+main:not(.home-main) {
+  position: relative;
+}
+.site-footer {
+  position: relative;
+}
+.site-footer::before {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid #86dfd220;
+  border-radius: 50%;
+  top: -135px;
+  right: 3%;
+  pointer-events: none;
+}
+.footer-inner,
+.footer-bottom {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-content {
+    opacity: 1;
+    transform: none;
+  }
+}
+.disease-cover-credit > span {
+  white-space: nowrap;
+}
+/* Editorial visual system. Component behavior and clinical content stay in their own modules. */
+.site-header {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--border) 75%, transparent);
+}
+/* Homepage */
+.site-footer {
+  padding-top: 45px;
+}
+.footer-brand .brand-word strong {
+  color: white;
+}
+@media (max-width: 1100px) {
+  .desktop-nav button {
+    padding: 9px;
+  }
+  .header-inner {
+    gap: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .brand-word small {
+    font-size: 14px;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 38px;
+  }
+  .header-actions .profile-button {
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+}
+@media (max-width: 1280px) {
+  .mobile-menu {
+    display: inline-flex;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+}
+@media (max-width: 520px) {
+  .header-actions .profile-button > span {
+    font-size: 14px;
+  }
+}
+/* Compact layout: retain readable body text while reducing oversized surfaces. */
+.header-inner {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+@media (max-width: 520px) {
+  .header-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+.site-header {
+  background: var(--canvas);
+}
+.desktop-nav {
+  padding: 5px;
+  border-radius: 40px;
+}
+.desktop-nav button {
+  color: var(--ink);
+}
+.desktop-nav button.active {
+  box-shadow: 0 2px 6px #24243808;
+}
+.desktop-nav button:hover {
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+.login-button {
+  border-radius: 30px;
+  font-size: 14px;
+  min-height: 42px;
+}
+.login-button {
+  background: #50b8a8;
+  color: #fff;
+  box-shadow: none;
+}
+.login-button:hover {
+  background: #3a9688;
+}
+.profile-button > span {
+  background: var(--accent-lilac);
+  color: var(--ink);
+}
+.subnav {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.page-content {
+  animation: botanical-enter 0.3s ease both;
+}
+/* Homepage: a quiet two-tone introduction and three clear entry points. */
+.site-footer {
+  color: #f0fefc;
+}
+.site-footer p,
+.site-footer button,
+.site-footer small,
+.site-footer h3 {
+  color: #d1efea;
+}
+@keyframes botanical-enter {
+  from {
+    opacity: 0.65;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1280px) {
+  .desktop-nav {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .header-inner {
+    padding: 12px 20px;
+  }
+}
+@media (max-width: 520px) {
+  .header-inner {
+    min-height: 64px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .brand-word strong {
+    font-size: 24px;
+  }
+  .brand-word small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-content {
+    animation: none;
+  }
+}
+:root[data-theme='dark'] .login-button {
+  background: #50b8a8;
+  color: white;
+}
+.site-header {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.brand-word small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.desktop-nav {
+  gap: 2px;
+}
+.desktop-nav button {
+  border-radius: 11px;
+  padding: 9px 12px;
+}
+.desktop-nav button.active {
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+main:not(.home-main) {
+  max-width: 1240px;
+  padding: 12px 28px 60px;
+}
+.subnav {
+  max-width: 1240px;
+  padding: 18px 28px;
+}
+.page-artwork {
+  transform: scale(0.78);
+}
+.auth-form input:not([type='checkbox']),
+.auth-form select,
+.auth-form textarea {
+  border: 1px solid var(--border);
+}
+.auth-form input:focus,
+.auth-form textarea:focus,
+.auth-form select:focus {
+  border-color: var(--purple);
+}
+.site-footer {
+  border-radius: 28px 28px 0 0;
+  margin-top: 24px;
+}
+@media (max-width: 1000px) {
+  .header-inner {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 700px) {
+  main:not(.home-main) {
+    padding: 8px 16px 36px;
+  }
+  .subnav {
+    padding: 14px 16px;
+    font-size: 12px;
+  }
+  .header-inner {
+    padding: 10px 16px;
+    min-height: 64px;
+  }
+}
+.desktop-nav {
+  background: transparent;
+  justify-content: center;
+  flex: 1;
+}
+.desktop-nav button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.desktop-nav button:not(.active):hover {
+  background: var(--surface-soft);
+  color: var(--purple);
+}
+@media (max-width: 700px) {
+  .mobile-drawer {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 420px) {
+  .header-inner {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .brand-word strong {
+    font-size: 22px;
+  }
+  .login-button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .profile-button {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .profile-button > span {
+    font-size: 14px;
+  }
+}
+.desktop-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.desktop-nav button svg {
+  flex-shrink: 0;
+}
+@media (min-width: 1101px) {
+  .site-header {
+    backdrop-filter: none;
+  }
+  .header-inner {
+    max-width: none;
+    padding: 14px 24px;
+    min-height: 78px;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+  .desktop-nav {
+    display: flex;
+    position: fixed;
+    z-index: 31;
+    top: 98px;
+    left: 20px;
+    bottom: 20px;
+    width: 210px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    padding: 16px 10px;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 7px;
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+  }
+  .desktop-nav::before {
+    content: 'KHÁM PHÁ';
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    padding: 10px 14px 14px;
+    font-weight: 700;
+  }
+  .desktop-nav button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border-radius: 11px;
+    text-align: left;
+    font-size: 13px;
+  }
+  .desktop-nav button.active {
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-weight: 700;
+  }
+  .desktop-nav button:last-child {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    padding-top: 20px;
+  }
+  .mobile-menu {
+    display: none;
+  }
+  main:not(.home-main),
+  main.home-main {
+    max-width: none;
+    margin: 0 24px 0 254px;
+    width: auto;
+    padding: 0 0 48px;
+  }
+  .subnav {
+    max-width: none;
+    margin-left: 254px;
+    margin-right: 24px;
+    padding: 24px 0;
+  }
+  .site-footer {
+    margin-left: 254px;
+    margin-right: 24px;
+    border-radius: 22px 22px 0 0;
+  }
+}
+@media (max-width: 1100px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: inline-grid;
+  }
+}
+.page-content {
+  min-width: 0;
+}
+.subnav {
+  font-size: 13px;
+}
+/* Home sections must fill the workspace; old landing max-widths no longer apply. */
+.site-header {
+  background: var(--surface);
+  opacity: 1;
+}
+.visually-hidden:not(:focus) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+/* ---------- Header + menu ngang ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 70px;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.brand-icon {
+  border-radius: 12px;
+  background: var(--purple);
+  color: #fff;
+  box-shadow: none;
+}
+.brand-word strong {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.brand-word small {
+  display: none;
+}
+.brand-dot {
+  color: var(--coral);
+}
+.login-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--night);
+  color: #fff;
+  font-weight: 600;
+}
+:root[data-theme='dark'] .login-button {
+  background: var(--purple);
+  color: var(--on-accent);
+}
+.login-button:hover {
+  background: var(--purple);
+  color: #fff;
+}
+.header-actions .icon-button {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.profile-button {
+  border-radius: 999px;
+}
+.mobile-tabbar {
+  display: none;
+}
+@media (min-width: 900px) {
+  .desktop-nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    width: auto;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    justify-content: flex-start;
+  }
+  .desktop-nav::before {
+    content: none;
+    display: none;
+  }
+  .desktop-nav button,
+  .desktop-nav button:last-child {
+    width: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .desktop-nav button svg {
+    display: none;
+  }
+  .desktop-nav button:not(.active):hover {
+    background: var(--surface-soft);
+    color: var(--purple);
+  }
+  .desktop-nav button.active {
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-weight: 700;
+  }
+  .mobile-menu {
+    display: none;
+  }
+  main:not(.home-main),
+  main.home-main {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px 72px;
+  }
+  .subnav {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 32px 4px;
+  }
+  .site-footer {
+    margin: 0;
+    border-radius: 0;
+  }
+}
+/* ---------- Điện thoại: thanh điều hướng dưới đáy ---------- */
+@media (max-width: 899px) {
+  .desktop-nav,
+  .mobile-menu {
+    display: none !important;
+  }
+  .header-inner {
+    padding: 10px 16px;
+    min-height: 60px;
+    gap: 12px;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+  .profile-button {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  main:not(.home-main),
+  main.home-main {
+    padding: 0 16px 24px;
+    margin: 0;
+    max-width: none;
+  }
+  .subnav {
+    padding: 14px 16px 2px;
+    margin: 0;
+  }
+  .mobile-tabbar {
+    position: fixed;
+    z-index: 45;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+  }
+  .mobile-tabbar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .mobile-tabbar button.active {
+    color: var(--purple);
+    font-weight: 700;
+  }
+  .site-footer {
+    padding-bottom: 76px;
+  }
+  .toast,
+  [class*='toast-'] {
+    bottom: 86px;
+  }
+}
+/* ---------- Đầu trang con ---------- */
+.subnav,
+.subnav button {
+  color: var(--muted);
+}
+/* ---------- Chân trang: chữ "derma." khổng lồ ---------- */
+.site-footer {
+  background: var(--night);
+  overflow: hidden;
+}
+.site-footer::before {
+  content: none;
+  display: none;
+}
+.site-footer .footer-brand span {
+  color: var(--amber);
+}
+.footer-links button {
+  transition:
+    color 0.2s,
+    transform 0.2s var(--ease-out);
+}
+.footer-links button:hover {
+  color: var(--teal-bright);
+  transform: translateX(3px);
+}
+.site-footer .footer-brand {
+  color: #fff;
+}
+.login-button {
+  transition:
+    transform 0.2s var(--ease-out),
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.login-button:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-button {
+    transition: none;
+  }
+}
+/* ---------- Derma 3.0: ghi đè các màu tím cố định còn sót trong CSS cũ ---------- */
+:root .brand-icon,
+:root[data-theme='dark'] .brand-icon {
+  background: var(--purple);
+  color: var(--on-accent);
+}
+:root[data-theme='dark'] .login-button {
+  background: var(--purple);
+  color: var(--on-accent);
+}
+:root[data-theme='dark'] .login-button:hover {
+  background: var(--purple-hover);
+}
+/* ---------- Derma 3.0: chân trang mới ----------
+   Mọi khối dùng cùng một khung (--fw) nên đường kẻ và chữ thẳng mép trái phải. */
+.derma-footer {
+  --fw: min(1216px, calc(100% - 64px));
+  position: relative;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: var(--night-muted);
+  background:
+    radial-gradient(
+      900px 420px at 50% 0%,
+      color-mix(in srgb, var(--teal-bright) 12%, transparent),
+      transparent 70%
+    ),
+    var(--night) !important;
+}
+.derma-footer > * {
+  width: var(--fw);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+.derma-footer .footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px;
+}
+.derma-footer .footer-cta h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  color: #fff;
+}
+.derma-footer .footer-cta h2 em {
+  font-style: normal;
+  color: var(--teal-bright);
+}
+.footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-cta-main,
+.footer-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.footer-cta-main {
+  border: 0;
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+.footer-cta-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--amber) 22%, transparent);
+}
+.footer-cta-main svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.footer-cta-main:hover svg {
+  transform: translateX(5px);
+}
+.footer-cta-ghost {
+  border: 1px solid #ffffff40;
+  background: transparent;
+  color: #fff;
+}
+.footer-cta-ghost:hover {
+  border-color: #fff;
+}
+.derma-footer .footer-inner {
+  max-width: none;
+  display: grid;
+}
+.derma-footer .footer-intro {
+  max-width: 400px;
+}
+.derma-footer .footer-brand {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  cursor: pointer;
+}
+.derma-footer .footer-intro p {
+  line-height: 1.6;
+  color: var(--night-muted);
+}
+.derma-footer .footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.derma-footer .footer-links h3 {
+  margin: 4px 0 10px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.derma-footer .footer-links button {
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--night-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    transform 0.2s var(--ease-out);
+}
+.derma-footer .footer-links button small {
+  font-size: 12px;
+  color: #5f8f89;
+}
+.derma-footer .footer-links button:hover {
+  color: var(--teal-bright);
+  transform: translateX(4px);
+}
+.derma-footer .footer-bottom {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border: 0 !important;
+  color: var(--night-muted);
+}
+@media (max-width: 899px) {
+  .derma-footer {
+    --fw: calc(100% - 32px);
+    padding-bottom: 76px !important;
+  }
+  .derma-footer .footer-cta {
+    padding: 56px 0 40px;
+  }
+  .derma-footer .footer-inner {
+    padding: 36px 0;
+  }
+  .derma-footer .footer-intro {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .derma-footer .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+:where(button, .button):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+:where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}
+:where(input, textarea, select):focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal-bright) 22%, transparent);
+}
+/* Logo ở đầu và chân trang */
+.brand .brand-icon,
+.footer-brand {
+  transition:
+    transform 0.35s var(--ease-out),
+    color 0.2s;
+}
+.brand:hover .brand-icon {
+  transform: rotate(-8deg) scale(1.06);
+}
+.brand:hover .brand-dot,
+.footer-brand:hover span {
+  color: var(--amber);
+}
+.derma-footer .footer-brand:hover {
+  transform: translateX(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand-icon {
+    transform: none;
+  }
+}
+/* Đường dẫn "Trang chủ > …" ở đầu các trang: vùng bấm đủ lớn trên điện thoại */
+.subnav button {
+  min-height: 36px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border-radius: 8px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.subnav button:hover {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+/* ---------- Chân trang kiểu trang thông tin y tế (bản 3.1) ----------
+   Dải hỏi trợ lý gọn một dòng; 4 cột đều; hộp lưu ý y tế; dòng bản quyền. */
+.derma-footer .footer-cta {
+  padding: 28px 0;
+  align-items: center;
+  border-bottom: 1px solid #ffffff14;
+}
+.derma-footer .footer-cta p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--night-muted);
+}
+.derma-footer .footer-cta p strong {
+  color: #fff;
+  font-weight: 700;
+}
+.derma-footer .footer-cta-main,
+.derma-footer .footer-cta-ghost {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+.derma-footer .footer-inner {
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding: 52px 0 44px;
+  border-bottom: 0;
+}
+.derma-footer .footer-brand {
+  font-size: 26px;
+}
+.derma-footer .footer-intro p {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+}
+.derma-footer .footer-links h3 {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--night-ink);
+}
+.derma-footer .footer-links button {
+  min-height: 32px;
+  font-size: 14.5px;
+}
+.derma-footer .footer-notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid #ffffff1f;
+  border-radius: 14px;
+  background: #ffffff06;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--night-muted);
+}
+.derma-footer .footer-notice strong {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.derma-footer .footer-bottom {
+  margin-top: 24px !important;
+  padding: 18px 0 28px;
+  border-top: 1px solid #ffffff14 !important;
+  font-size: 13px;
+}
+@media (max-width: 899px) {
+  .derma-footer .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+  .derma-footer .footer-notice {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+.derma-footer .footer-cta-main {
+  color: var(--amber-ink) !important;
+}
+/* Ô nhập nằm trong thanh tìm kiếm có khung riêng: không vẽ viền xanh quanh ô bên trong,
+   chỉ làm nổi khung ngoài để vẫn thấy đang nhập ở đâu. */
+:is(.home4-search, .library-search, .assistant-input-box)
+  :is(input, textarea):is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+:is(.home4-search, .library-search):has(input:focus-visible) {
+  border-color: color-mix(in srgb, var(--teal-bright) 55%, var(--border));
+}

@@ -1,0 +1,1895 @@
+/* Thư viện: danh sách, bộ lọc, thẻ bài và trang bài /thu-vien/<tên-bài> (features/library).
+   Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
+   chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
+
+.disease-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 25px;
+}
+.disease-card:hover {
+  transform: translateY(-4px);
+  border-color: #8dd7cc;
+  box-shadow: 0 12px 32px #18706310;
+}
+.topic-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topic-icon {
+  display: grid;
+  place-items: center;
+  color: #46a294;
+  background: #e8f8f6;
+}
+.topic-color-1 {
+  color: #9b6a36;
+  background: #fff1df;
+}
+.topic-color-2 {
+  color: #487e69;
+  background: #e8f4ef;
+}
+.topic-card-arrow {
+  margin-left: auto;
+  color: #a28dae;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-body h3 {
+  font-size: 22px;
+  line-height: 1.45;
+  margin-bottom: 5px;
+}
+.english-name {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+.card-body p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 13px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+.card-bottom > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-bottom > span:last-child {
+  color: var(--purple);
+  font-weight: 500;
+}
+.library-search {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.library-search > svg {
+  color: #96809e;
+}
+.library-search input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.library-search input:focus {
+  outline: 0;
+}
+.library-search:has(button:focus-visible) {
+  border-color: #84d1c5;
+  box-shadow: 0 0 0 3px #91dbd014;
+}
+.library-search input::placeholder {
+  color: var(--muted);
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter-row {
+  margin: 22px 0 25px;
+}
+.source-list {
+  display: grid;
+  gap: 15px;
+  margin: 27px 0;
+}
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.source-row:hover {
+  border-color: #8bd5ca;
+  background: var(--surface-soft);
+}
+.source-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--purple);
+}
+.source-row > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.source-row strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.source-row small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.source-row p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.source-row > svg {
+  color: #7eb5ad;
+}
+.sources-box {
+  padding: 21px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.sources-box a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+.sources-box strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--purple);
+  line-height: 1.7;
+}
+.sources-box small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 7px;
+  line-height: 1.75;
+}
+[data-theme='dark'] .topic-icon {
+  background: #30504b;
+  color: #9be1d6;
+}
+[data-theme='dark'] .topic-color-1 {
+  background: #463728;
+  color: #d4ae7a;
+}
+[data-theme='dark'] .topic-color-2 {
+  background: #283b33;
+  color: #94c5b0;
+}
+@media (max-width: 1200px) {
+  .disease-card {
+    padding: 23px;
+  }
+}
+@media (max-width: 760px) {
+  .disease-card {
+    padding: 22px;
+  }
+  .card-body h3 {
+    font-size: 21px;
+  }
+  .card-body p {
+    font-size: 14px;
+  }
+  .source-row {
+    padding: 21px;
+  }
+  .source-row strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .disease-card {
+    padding: 23px;
+  }
+  .card-body h3 {
+    font-size: 23px;
+  }
+  .card-body p {
+    font-size: 15px;
+  }
+  .english-name {
+    font-size: 14px;
+  }
+  .card-bottom {
+    font-size: 14px;
+  }
+  .library-search {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 10px;
+  }
+  .library-search input {
+    font-size: 16px;
+    padding: 10px 0;
+    width: calc(100% - 34px);
+  }
+  .library-search input::placeholder {
+    font-size: 14px;
+  }
+  .library-search .button {
+    width: 100%;
+  }
+  .source-row {
+    padding: 20px 17px;
+    gap: 12px;
+  }
+  .source-number {
+    width: 34px;
+    height: 38px;
+  }
+  .source-row strong {
+    font-size: 14px;
+  }
+  .source-row small,
+  .source-row p {
+    font-size: 14px;
+  }
+  .source-row > svg {
+    width: 16px;
+  }
+  .sources-box {
+    padding: 17px;
+  }
+}
+.topic-card-top {
+  margin-bottom: 15px;
+}
+.topic-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.topic-icon svg {
+  width: 18px;
+}
+.card-bottom {
+  padding-top: 17px;
+}
+.source-row {
+  border-radius: 17px;
+}
+.source-number {
+  background: linear-gradient(140deg, var(--purple-soft), var(--surface));
+  border: 1px solid var(--border);
+  width: 49px;
+  height: 53px;
+}
+.source-row:hover > svg {
+  transform: translate(2px, -2px);
+}
+.sources-box h3 {
+  border: 0;
+  padding: 0;
+}
+.library-result-heading {
+  scroll-margin-top: 110px;
+}
+.range-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.disease-card {
+  overflow: hidden;
+}
+.library-tools label {
+  flex: 1 1 210px;
+}
+@media (max-width: 700px) {
+  .library-tools {
+    padding: 15px;
+  }
+}
+.icd-detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.icd-detail-facts > div {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  overflow-wrap: anywhere;
+}
+.icd-detail-facts dt {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.icd-detail-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .icd-detail-facts {
+    grid-template-columns: 1fr;
+  }
+}
+.unified-library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.unified-library-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 450px;
+  box-shadow: 0 8px 24px -18px rgb(82 42 135 / 24%);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.unified-library-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px -22px rgb(82 42 135 / 35%);
+  border-color: var(--purple-soft);
+}
+.library-card-cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--purple-soft), var(--surface));
+}
+.library-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.unified-library-card:hover .library-card-cover img {
+  transform: scale(1.04);
+}
+.library-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.unified-card-title {
+  text-align: left;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  letter-spacing: -0.35px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.library-card-group {
+  max-width: 100%;
+  font-weight: 600;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.unified-card-title.library-card-long-title {
+  word-break: break-all;
+}
+.unified-library-card p {
+  color: var(--muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.unified-library-card .library-card-pending {
+  font-size: 14px;
+}
+.library-card-link {
+  margin-top: auto;
+  padding: 12px 0 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+}
+.library-card-link:hover svg {
+  transform: translateX(4px);
+}
+.library-card-vaccines .library-card-group {
+  background: #e8f3ee;
+  color: #30735e;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unified-library-card,
+  .library-card-cover img,
+  .library-card-link svg {
+    transition: none;
+  }
+  .unified-library-card:hover,
+  .unified-library-card:hover .library-card-cover img,
+  .library-card-link:hover svg {
+    transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  .unified-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .unified-library-grid {
+    grid-template-columns: 1fr;
+  }
+  .unified-library-card {
+    min-height: 410px;
+  }
+  .library-card-body {
+    padding: 22px;
+  }
+}
+.topic-name-button,
+.topic-read-button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.topic-read-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.topic-name-button:focus-visible,
+.topic-read-button:focus-visible {
+  outline: 2px solid #38c9b3;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+/* Shared content surfaces */
+.library-tools {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.library-tools label {
+  color: var(--muted);
+  font-size: 14px;
+}
+.library-tools select {
+  background: var(--canvas);
+  border-radius: 10px;
+}
+.unified-library-card:hover,
+.disease-card:hover {
+  border-color: color-mix(in srgb, var(--purple) 30%, var(--border));
+}
+:where(.page-library) .disease-cover {
+  background: var(--surface-soft);
+}
+@media (max-width: 800px) {
+  .unified-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .library-tools {
+    padding: 17px;
+  }
+  .unified-library-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.library-card-body > p,
+.card-body > p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.library-card-group,
+.library-tools label {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.library-card-link,
+.topic-read-button {
+  font-size: 15px;
+}
+.topic-read-button {
+  color: var(--purple);
+}
+.topic-read-button:hover {
+  color: var(--purple-hover);
+}
+.topic-name-button:focus-visible,
+.topic-read-button:focus-visible {
+  outline-color: var(--purple);
+}
+@media (max-width: 520px) {
+  .library-card-body {
+    padding: 18px;
+  }
+}
+.library-tools {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.library-search {
+  background: var(--surface);
+}
+.unified-library-card,
+.disease-card {
+  background: var(--surface);
+  overflow: hidden;
+}
+.unified-library-card:hover,
+.disease-card:hover {
+  border-color: var(--purple);
+}
+.library-card-body h3,
+.unified-card-title {
+  letter-spacing: -0.4px;
+}
+.library-card-group {
+  background: var(--scene);
+  color: var(--purple);
+  border-radius: 30px;
+  padding: 5px 10px;
+}
+:where(.page-library) .management-toolbar input,
+:where(.page-library) .management-toolbar select,
+:where(.page-library) .auth-form input,
+:where(.page-library) .auth-form textarea,
+:where(.page-library) .auth-form select {
+  background: var(--canvas);
+  border-radius: 12px;
+}
+@media (max-width: 520px) {
+  .library-tools {
+    padding: 16px;
+  }
+}
+.library-search {
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  padding: 8px 10px 8px 17px;
+  box-shadow: var(--shadow);
+}
+.library-tools {
+  border-radius: 16px;
+  padding: 17px;
+  background: var(--surface);
+}
+.filter-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.unified-library-card,
+.disease-card {
+  border-radius: 20px;
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+.unified-library-card:hover,
+.disease-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px #316b6212;
+}
+.library-card-body {
+  padding: 20px;
+  gap: 10px;
+}
+.library-card-body h3,
+.unified-card-title {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.library-card-body > p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.library-card-group {
+  border-radius: 7px;
+  font-size: 11px;
+  padding: 5px 9px;
+}
+:where(.page-library) .management-toolbar input,
+:where(.page-library) .management-toolbar select {
+  background: var(--surface);
+  border-radius: 11px;
+}
+:where(.page-library) .management-toolbar input,
+:where(.page-library) .management-toolbar select {
+  background: var(--surface);
+  border-radius: 11px;
+}
+:where(.page-library) .auth-form input:not([type='checkbox']),
+:where(.page-library) .auth-form select,
+:where(.page-library) .auth-form textarea {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+:where(.page-library) .auth-form input:focus,
+:where(.page-library) .auth-form textarea:focus,
+:where(.page-library) .auth-form select:focus {
+  background: var(--surface);
+  border-color: var(--purple);
+}
+.library-result-heading {
+  padding: 12px 0;
+  margin-top: 8px;
+}
+.library-result-heading p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.library-result-heading strong {
+  color: var(--ink);
+}
+.library-tools label {
+  font-size: 13px;
+  font-weight: 500;
+}
+:where(.page-library) .management-toolbar label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.library-card-group {
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .library-search input,
+  .library-tools select {
+    font-size: 16px;
+  }
+  :where(.page-library) .auth-form input:not([type='checkbox']),
+  :where(.page-library) .auth-form textarea,
+  :where(.page-library) .auth-form select,
+  :where(.page-library) .management-toolbar input,
+  :where(.page-library) .management-toolbar select {
+    font-size: 16px;
+  }
+}
+/* Home: editorial masthead and an actual specialty index. */
+.disease-card {
+  border-radius: 12px;
+  box-shadow: none;
+}
+.disease-card .card-body {
+  padding: 20px;
+}
+.disease-card .card-body h3 {
+  font-size: 20px;
+}
+.disease-card .card-body p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+/* Library: stable facets, separate results and accessible display controls. */
+.catalog-layout {
+  grid-template-columns: 225px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.catalog-filters {
+  top: 96px;
+}
+.catalog-filters summary {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 32px;
+}
+.catalog-filters summary::-webkit-details-marker {
+  display: none;
+}
+.catalog-filter-caption {
+  margin: 22px 0 8px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.catalog-filters .filter-row {
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+.catalog-filters .filter-chip {
+  box-shadow: none;
+}
+.catalog-filters .library-tools {
+  border-top: 1px solid var(--border);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.catalog-filters select {
+  display: block;
+  min-width: 0;
+  padding-inline: 10px;
+}
+.catalog-results {
+  min-width: 0;
+}
+.catalog-results .library-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  min-height: 42px;
+}
+.catalog-results .library-result-heading p {
+  font-size: 13px;
+  margin: 0;
+}
+.catalog-view-switch {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  background: var(--surface);
+}
+.catalog-view-switch button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.catalog-view-switch button[aria-pressed='true'] {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.catalog-results .unified-library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.catalog-results .unified-library-card {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.catalog-results .disease-cover-placeholder {
+  height: 154px;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.catalog-results .library-card-body {
+  padding: 20px;
+  gap: 10px;
+}
+.catalog-results .library-card-group {
+  align-self: flex-start;
+  font-size: 11px;
+  line-height: 1.6;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+.catalog-results .unified-card-title {
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.catalog-results .library-card-body > p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+.catalog-results .library-card-link {
+  font-size: 13px;
+  min-height: 40px;
+  padding-top: 10px;
+}
+.catalog-results .catalog-view-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.catalog-view-list .unified-library-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+.catalog-results .catalog-view-list .disease-cover-placeholder {
+  height: 100%;
+  min-height: 178px;
+  border-radius: 0;
+}
+.catalog-view-list .disease-cover-placeholder small {
+  display: none;
+}
+.catalog-view-list .library-card-body > p {
+  -webkit-line-clamp: 2;
+}
+.catalog-results .catalog-view-list .library-card-link {
+  border: 0;
+  padding-top: 0;
+}
+.catalog-library .library-search {
+  padding: 8px 8px 8px 18px;
+  margin: 0;
+}
+.catalog-library .library-search input {
+  font-size: 16px;
+}
+.catalog-library .library-search .button {
+  border-radius: 7px;
+}
+:where(.page-library) .management-toolbar,
+:where(.page-library) .empty {
+  border-radius: 12px;
+}
+@media (min-width: 1600px) {
+  .catalog-results .unified-library-grid:not(.catalog-view-list) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1200px) {
+  .catalog-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 1000px) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog-filters {
+    position: static;
+  }
+  .catalog-filters details {
+    padding: 16px;
+  }
+  .catalog-filters .filter-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .catalog-filters .filter-chip {
+    width: auto;
+    border: 1px solid var(--border);
+    min-height: 40px;
+  }
+  .catalog-filters .library-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .catalog-results .unified-library-grid {
+    gap: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .catalog-results .unified-library-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog-filters .library-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog-results .library-result-heading {
+    align-items: flex-start;
+  }
+  .catalog-results .library-result-heading p {
+    font-size: 12px;
+  }
+  .catalog-results .range-label {
+    display: block;
+    margin-top: 4px;
+  }
+  .catalog-results .catalog-view-list .unified-card-title {
+    font-size: 16px;
+  }
+  .catalog-results .catalog-view-list .disease-cover-placeholder span {
+    font-size: 10px;
+  }
+  .catalog-results .catalog-view-list .disease-cover-placeholder svg {
+    width: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-results .unified-library-card {
+    transition: none;
+    transform: none;
+  }
+}
+/* Compact, image-free entries for the large ICD catalog. */
+.catalog-entry-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 20px 0 0 20px;
+  border-radius: 12px;
+  color: var(--purple);
+  background: var(--purple-soft);
+  flex-shrink: 0;
+}
+.catalog-results .catalog-view-list .library-card-body {
+  padding: 18px 20px;
+  gap: 7px;
+}
+.catalog-results .catalog-view-list .unified-card-title {
+  font-size: 18px;
+}
+.catalog-results .catalog-view-list .library-card-body > p {
+  margin-bottom: 0;
+}
+.catalog-results .catalog-view-list .library-card-link {
+  min-height: 44px;
+}
+:where(.page-library) .disease-detail-figure {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+@media (max-width: 520px) {
+  .catalog-entry-icon {
+    width: 32px;
+    height: 32px;
+    margin: 16px 0 0 12px;
+  }
+  .catalog-results .catalog-view-list .library-card-body {
+    padding: 14px;
+  }
+}
+.catalog-pagination {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.catalog-page-controls,
+.catalog-page-numbers,
+.catalog-page-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.catalog-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.catalog-pagination button:hover:not(:disabled) {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+.catalog-pagination button[aria-current='page'],
+.catalog-pagination button[aria-current='page']:hover {
+  color: var(--on-action, #fff);
+  background: var(--action, var(--purple));
+  border-color: var(--action, var(--purple));
+  font-weight: 700;
+}
+.catalog-pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.catalog-pagination button:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+.catalog-page-ellipsis {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  color: var(--muted);
+}
+.catalog-page-mobile {
+  display: none;
+}
+@media (max-width: 650px) {
+  .catalog-page-numbers {
+    display: none;
+  }
+  .catalog-page-mobile {
+    display: block;
+    min-width: 108px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .catalog-page-controls {
+    gap: 12px;
+  }
+  .catalog-page-step > span {
+    display: none;
+  }
+}
+/* Thẻ: ảnh minh họa ở đầu, 3 cột trên màn hình rộng. */
+@media (min-width: 1100px) {
+  .catalog-results .unified-library-grid:not(.catalog-view-list) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+.catalog-results .catalog-view-cards .unified-library-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.library-card-thumb {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: var(--purple-soft);
+}
+/* Ảnh lâm sàng trên thẻ: làm mờ nhẹ, rõ khi đưa chuột vào; bài mở ra vẫn che mờ như cũ. */
+.library-card-thumb.is-clinical {
+  filter: blur(5px) saturate(0.85);
+  clip-path: inset(0);
+  transition: filter 0.25s var(--ease);
+}
+.unified-library-card:hover .library-card-thumb.is-clinical {
+  filter: blur(2px) saturate(0.95);
+}
+.catalog-view-cards .catalog-entry-icon {
+  display: none;
+}
+.catalog-view-list .library-card-thumb {
+  display: none;
+}
+.catalog-results .catalog-view-cards .library-card-body {
+  padding: 16px 18px 18px;
+  gap: 8px;
+  flex: 1;
+}
+.catalog-results .catalog-view-cards .unified-card-title {
+  line-height: 1.4;
+}
+.catalog-results .catalog-view-cards .library-card-body > p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+}
+.catalog-results .catalog-view-cards .library-card-link {
+  margin-top: auto;
+}
+/* Nút "Đồng ý lưu tra cứu" nằm trên thanh công cụ cạnh nút đổi kiểu hiển thị. */
+.catalog-results .library-result-heading {
+  flex-wrap: wrap;
+}
+.catalog-results .library-result-heading > p {
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  .catalog-filters details:not([open]) {
+    padding-bottom: 0;
+  }
+  .catalog-filters summary {
+    cursor: pointer;
+  }
+}
+:where(.page-library) .page-banner {
+  margin: 6px 0 26px;
+}
+:where(.page-library) .page-banner p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+:where(.page-library) .panel,
+:where(.page-library) .empty {
+  border-radius: var(--radius-card);
+}
+.library-card-group {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* ---------- Thư viện: chip lọc ngang + lưới thẻ có ảnh ---------- */
+.catalog-library .library-search {
+  border: 1.5px solid var(--purple-line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.catalog-layout {
+  display: block;
+  margin-top: 18px;
+}
+.catalog-filters {
+  position: static;
+  width: auto;
+  padding: 0 0 18px;
+  margin: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.catalog-filters details {
+  padding: 0;
+}
+.catalog-filters details > summary {
+  display: none;
+}
+.catalog-filter-caption {
+  display: none;
+}
+.catalog-filters .filter-row {
+  display: flex;
+  flex-direction: row;
+}
+.catalog-filters .filter-chip {
+  width: auto;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+.catalog-filters .filter-chip:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.catalog-filters .filter-chip.selected {
+  border-color: var(--night);
+  background: var(--night);
+  color: #fff;
+  font-weight: 600;
+}
+:root[data-theme='dark'] .catalog-filters .filter-chip.selected {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: var(--on-accent);
+}
+.catalog-filters .library-tools {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+.catalog-filters .library-tools label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: auto;
+  flex: 0 1 240px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.catalog-filters select {
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  margin-top: 0;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.catalog-filters .text-button {
+  align-self: flex-end;
+  min-height: 42px;
+}
+.catalog-results .library-result-heading {
+  padding-top: 18px;
+}
+@media (min-width: 1200px) {
+  .catalog-results .unified-library-grid:not(.catalog-view-list) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.catalog-results .unified-library-card {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+  background: var(--surface);
+}
+.catalog-results .unified-library-card:hover {
+  border-color: var(--purple-line);
+  box-shadow: 0 20px 40px -30px #06181a80;
+}
+.library-card-thumb {
+  aspect-ratio: auto;
+  height: 170px;
+}
+.catalog-results .catalog-view-cards .unified-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.catalog-results .library-card-link {
+  color: var(--purple);
+  font-weight: 700;
+  border-top: 0;
+}
+@media (max-width: 760px) {
+  .catalog-filters details > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--purple-line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--purple);
+    font-weight: 700;
+    list-style: none;
+    width: fit-content;
+  }
+  .catalog-filters details[open] > summary {
+    margin-bottom: 12px;
+  }
+  .catalog-filters .library-tools label {
+    flex: 1 1 140px;
+  }
+}
+/* Chế độ danh sách: ảnh nhỏ bên trái thay cho icon (giống bản thiết kế điện thoại). */
+.catalog-results .catalog-view-list .unified-library-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: stretch;
+}
+.catalog-view-list .catalog-entry-icon {
+  display: none;
+}
+.catalog-results .catalog-view-list .library-card-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 132px;
+  object-fit: cover;
+}
+@media (max-width: 520px) {
+  .catalog-results .catalog-view-list .unified-library-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .catalog-results .catalog-view-list .library-card-thumb {
+    min-height: 112px;
+  }
+}
+:root[data-theme='dark'] .library-search .button.primary {
+  color: var(--on-accent);
+}
+/* ---------- Derma 3.0: thư viện ---------- */
+.catalog-results .unified-library-card {
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+.catalog-results .unified-library-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--purple) 50%, transparent);
+}
+.library-card-thumb {
+  transition: transform 0.6s var(--ease-out);
+}
+.unified-library-card:hover .library-card-thumb {
+  transform: scale(1.03);
+}
+.catalog-filters .filter-chip {
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.2s var(--ease-out);
+}
+.catalog-filters .filter-chip:active {
+  transform: scale(0.96);
+}
+@keyframes derma3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.catalog-results .unified-library-card {
+  animation: derma3-rise 0.6s var(--ease-out) both;
+}
+.catalog-results .unified-library-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.catalog-results .unified-library-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.catalog-results .unified-library-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.catalog-results .unified-library-card:nth-child(n + 5) {
+  animation-delay: 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-results .unified-library-card {
+    animation: none;
+  }
+  .catalog-results .unified-library-card,
+  .library-card-thumb {
+    transition: none;
+  }
+}
+:where(.page-library) :where(button, .button):disabled {
+  cursor: not-allowed;
+}
+:where(.page-library) :where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}
+:where(.page-library) :where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}
+:where(.page-library) :where(input, textarea, select):focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal-bright) 22%, transparent);
+}
+/* Thẻ bài trong thư viện: tiêu đề và nút "Xem thông tin" phản hồi khi rê chuột */
+.unified-card-title {
+  transition: color 0.2s;
+}
+.unified-card-title:hover,
+.unified-library-card:hover .unified-card-title {
+  color: var(--purple);
+}
+.library-card-link svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.library-card-link:hover svg,
+.unified-library-card:hover .library-card-link svg {
+  transform: translateX(5px);
+}
+.library-card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Trang con của Thư viện: /thu-vien/<tên-bài> và /thu-vien/muc/<mã>. */
+.article-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px 0 10px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--purple);
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.article-back:hover,
+.article-back:focus-visible {
+  background: var(--purple-soft);
+  border-color: var(--purple-line);
+}
+.article-head {
+  margin-bottom: 26px;
+}
+.article-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.article-kicker span + span::before {
+  content: '•';
+  margin-right: 14px;
+  color: var(--purple-line);
+}
+.article-head h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.article-subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+.entry-full-article {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--action);
+  border-radius: var(--radius-control);
+  background: var(--purple-soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+.entry-full-article:hover {
+  background: var(--surface-soft);
+}
+.entry-full-article > svg {
+  flex: none;
+  color: var(--action);
+}
+.entry-full-article span {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.entry-full-article small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.article-meta span + span::before {
+  content: '·';
+  margin-right: 14px;
+}
+.article-sites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px !important;
+}
+.article-section.article-warning {
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--danger-ink) 28%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--danger-surface);
+}
+.article-warning h2,
+.article-warning p {
+  color: var(--danger-ink);
+}
+.lookalike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.lookalike-grid > * {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 14px 34px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.lookalike-grid button {
+  cursor: pointer;
+}
+.lookalike-grid button:hover {
+  border-color: var(--action);
+}
+.lookalike-grid span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lookalike-grid svg {
+  position: absolute;
+  top: 16px;
+  right: 12px;
+  color: var(--action);
+}
+#article-handling small {
+  display: block;
+  margin-top: 10px;
+}
+.library-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 16px;
+}
+.library-letters button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.library-letters button:hover {
+  border-color: var(--action);
+}
+.library-letters button[aria-pressed='true'] {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 40px;
+  align-items: start;
+}
+.article-body {
+  min-width: 0;
+}
+.article-summary {
+  margin: 0 0 18px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.article-section {
+  margin-top: 34px;
+  scroll-margin-top: 96px;
+}
+.article-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 22px;
+  color: var(--ink);
+}
+.article-section p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.article-section .icd-detail-facts {
+  margin-top: 18px;
+}
+.article-section.sources-box {
+  padding: 22px;
+  border-radius: var(--radius-card);
+}
+.article-version {
+  display: block;
+  margin-top: 28px;
+}
+.article-aside {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 16px;
+}
+.article-actions {
+  display: grid;
+  gap: 8px;
+}
+.article-actions .button {
+  width: 100%;
+  justify-content: center;
+}
+.article-toc,
+.article-related {
+  display: grid;
+  gap: 2px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.article-toc > strong,
+.article-related > strong {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-toc button,
+.article-related button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 15px;
+}
+.article-toc button:hover,
+.article-toc button:focus-visible,
+.article-related button:hover,
+.article-related button:focus-visible {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.article-related small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.article-related svg {
+  flex: none;
+  color: var(--purple);
+}
+.article-page .empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+@media (max-width: 900px) {
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  /* Điện thoại: nút lưu lên trên nội dung, mục lục ẩn, bài liên quan xuống cuối. */
+  .article-aside {
+    position: static;
+    display: contents;
+  }
+  .article-actions {
+    order: -1;
+  }
+  .article-toc {
+    display: none;
+  }
+  .article-summary {
+    font-size: 17px;
+  }
+}
+/* Thanh 3 bước: trên điện thoại rút gọn chữ để mỗi bước nằm trên một dòng. */
+/* Trang danh sách Thư viện. */
+/* Chuyên khoa: một hàng, cuộn ngang khi không đủ chỗ (không để một nút lẻ xuống dòng). */
+.catalog-filters .filter-row {
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+.catalog-filters .filter-chip {
+  flex: none;
+  padding: 0 14px;
+}
+/* Lưu tra cứu: nằm sau danh sách kết quả. */
+.library-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 22px;
+  padding: 16px 20px;
+  border: 1px dashed var(--purple-line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.library-save-row > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+/* Ảnh lâm sàng ở đầu bài: che mờ, người đọc bấm mới xem. */
+.clinical-photo-frame {
+  position: relative;
+  /* clip (không phải hidden) để khung không cuộn ngang khi ảnh phóng to được cuộn vào tầm nhìn. */
+  overflow: clip;
+}
+.clinical-photo-frame img {
+  display: block;
+  transition: filter 0.25s ease;
+}
+.clinical-photo-frame.veiled img {
+  filter: blur(22px) saturate(0.6);
+  transform: scale(1.06);
+}
+.clinical-photo-reveal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  padding: 16px;
+  color: var(--ink);
+  text-align: center;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 0;
+  cursor: pointer;
+}
+.clinical-photo-reveal strong {
+  justify-self: center;
+  padding: 10px 18px;
+  color: var(--on-accent);
+  background: var(--purple);
+  border-radius: 999px;
+}
+.clinical-photo-reveal small {
+  color: var(--ink);
+}
+.clinical-photo-reveal:focus-visible strong {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clinical-photo-frame img {
+    transition: none;
+  }
+}
+
+/* Trang mục tra cứu: dẫn lên bệnh gốc và danh sách các thể con. */
+.entry-parent {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.entry-parent a {
+  color: var(--purple);
+  font-weight: 600;
+}
+.entry-subtypes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-subtypes a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.entry-subtypes a:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+.entry-subtypes span {
+  flex: 1;
+  min-width: 0;
+}
+.entry-subtypes small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.entry-subtypes svg {
+  flex: none;
+  color: var(--muted);
+}
+
+/* Gợi ý tra cứu ICD dưới dòng đếm khi danh sách mặc định chỉ gồm bài viết. */
+.library-icd-hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}

@@ -1,0 +1,138 @@
+/* Nguồn tham khảo (features/sources).
+   Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
+   chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
+
+/* Reading, documents, history, management. */
+.source-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--surface-soft);
+}
+.source-intro > svg {
+  color: var(--purple);
+  margin-top: 4px;
+}
+.source-intro h2 {
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+.source-intro p {
+  font-size: 15px;
+  color: var(--muted);
+}
+.use-guide h2 {
+  margin-bottom: 24px;
+  font-size: 23px;
+}
+.use-guide > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+.use-guide p {
+  font-size: 15px;
+  color: var(--muted);
+}
+.use-guide strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .use-guide > div {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+@media (max-width: 520px) {
+  .source-intro {
+    gap: 14px;
+  }
+  .source-intro > svg {
+    width: 24px;
+  }
+  .source-intro h2 {
+    font-size: 20px;
+  }
+  .source-intro p {
+    font-size: 14px;
+  }
+}
+.source-intro {
+  border-top: 4px solid #6ea28b;
+}
+.use-guide > div p {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+@media (max-width: 760px) {
+  .use-guide > div p {
+    font-size: 14px;
+  }
+}
+.image-source-list {
+  margin: 24px 0;
+  padding: 24px;
+}
+.image-source-list .table-scroll {
+  overflow-x: auto;
+}
+.image-source-list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.image-source-list th,
+.image-source-list td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+:where(.page-sources) .panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+:where(.page-sources) .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+:where(.page-sources) .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+:where(.page-sources) .panel {
+  border-radius: var(--catalog-radius);
+}
+:where(.page-sources) .panel {
+  border-radius: var(--catalog-radius);
+}
+:where(.page-sources) .panel,
+:where(.page-sources) .empty {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+}
+:where(.page-sources) .panel,
+:where(.page-sources) .empty {
+  border-radius: var(--radius-card);
+}
+:where(.page-sources) .panel,
+:where(.page-sources) .empty {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+}
+:where(.page-sources) .panel,
+:where(.page-sources) .empty {
+  border-radius: var(--radius-card);
+}
+:where(.page-sources) :where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}
+:where(.page-sources) :where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}

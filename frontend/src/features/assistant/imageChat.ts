@@ -44,7 +44,9 @@ export async function askImage(
     result = await api<Analysis>('/images/analyze', { method: 'POST', body: form, signal });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404)
-      throw new Error('Máy chủ chưa bật phân tích ảnh. Hãy khởi động lại web rồi gửi lại ảnh.');
+      throw new Error('Máy chủ chưa bật phân tích ảnh. Hãy khởi động lại web rồi gửi lại ảnh.', {
+        cause: error,
+      });
     throw error;
   }
   const external = result.external_result;

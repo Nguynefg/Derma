@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import {
   Activity,
@@ -87,18 +88,39 @@ export function SymptomPage({
       setBusy(false);
     }
   };
+  // Thanh ghim đáy (điện thoại) ẩn đi khi nút tìm chính đang hiện trên màn hình.
+  // Thanh được gắn vào <body> vì khung trang có hiệu ứng chuyển động làm hỏng position: fixed.
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const [searchButtonVisible, setSearchButtonVisible] = useState(false);
+  useEffect(() => {
+    const el = searchButtonRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setSearchButtonVisible(entry.isIntersecting),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  // Tìm rồi cuộn tới phần kết quả (trên điện thoại kết quả nằm dưới cả danh sách dấu hiệu).
+  const searchAndShow = () =>
+    submit().then(() => {
+      window.setTimeout(() => {
+        const target =
+          document.querySelector('.results-section') || document.getElementById('symptom-explorer');
+        target?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+          block: 'start',
+        });
+      }, 60);
+    });
   // Mở từ trang chủ với dấu hiệu chọn sẵn: tìm ngay và cuộn tới phần kết quả.
   const autoRan = useRef(false);
   useEffect(() => {
     if (autoRan.current || !initialChosen.length) return;
     autoRan.current = true;
-    void submit().then(() => {
-      window.setTimeout(() => {
-        const target =
-          document.querySelector('.results-section') || document.getElementById('symptom-explorer');
-        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    });
+    void searchAndShow();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
@@ -292,9 +314,10 @@ export function SymptomPage({
             )}
           </div>
           <button
+            ref={searchButtonRef}
             className="button primary symptom-search-button"
             disabled={!chosen.length || busy}
-            onClick={submit}
+            onClick={() => void searchAndShow()}
           >
             {busy ? <LoaderCircle className="spin" size={18} /> : <Search size={18} />}
             {busy ? 'Đang tìm kiếm…' : 'Tìm bài viết liên quan'}
@@ -312,6 +335,22 @@ export function SymptomPage({
           </div>
         </aside>
       </div>
+      {/* Điện thoại: danh sách dấu hiệu dài, nên số đã chọn và nút tìm luôn nằm sát đáy màn hình. */}
+      {chosen.length > 0 &&
+        !items &&
+        !searchButtonVisible &&
+        createPortal(
+          <div className="symptom-mobile-bar">
+            <span aria-live="polite">
+              <strong>{chosen.length}</strong> dấu hiệu đã chọn
+            </span>
+            <button className="button primary" disabled={busy} onClick={() => void searchAndShow()}>
+              {busy ? <LoaderCircle className="spin" size={18} /> : <Search size={18} />}
+              {busy ? 'Đang tìm…' : 'Tìm bài viết'}
+            </button>
+          </div>,
+          document.body,
+        )}
       {items && (
         <section className="results-section">
           <div className="results-heading">

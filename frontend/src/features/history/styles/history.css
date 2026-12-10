@@ -1,0 +1,90 @@
+/* Lịch sử tra cứu (features/history).
+   Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
+   chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
+
+.quick-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+.mint {
+  background: #e7f3ef;
+  color: #397760;
+}
+.history-list {
+  display: grid;
+  gap: 15px;
+}
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.history-item > div {
+  flex: 1;
+  min-width: 0;
+}
+.history-item small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.history-item h3 {
+  font-size: 19px;
+  margin: 8px 0 14px;
+}
+.history-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.history-links button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--purple-soft);
+  color: #52958b;
+  font-size: 14px;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+.danger-fill {
+  background: #a9554c;
+  color: #fff;
+}
+[data-theme='dark'] .mint {
+  background: #283b33;
+  color: #94c5b0;
+}
+[data-theme='dark'] .history-links button {
+  color: #a9e0d8;
+}
+@media (max-width: 520px) {
+  .history-item {
+    padding: 20px;
+  }
+  .history-item > .quick-icon {
+    display: none;
+  }
+  .history-item h3 {
+    font-size: 18px;
+  }
+  .history-links button {
+    font-size: 14px;
+  }
+}
+.history-item {
+  border-radius: 18px;
+  border-left: 3px solid var(--purple);
+}
+.history-item:hover {
+  box-shadow: 0 8px 24px #27796d0b;
+}
+:where(.page-history) :where(select):hover:not(:disabled) {
+  border-color: var(--purple);
+}

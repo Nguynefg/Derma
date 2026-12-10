@@ -1,13 +1,11 @@
-import { Reply, type ImageChatContext } from '../assistant/components/AssistantChat';
+import type { ImageChatContext } from '../assistant/components/AssistantChat';
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight,
   Camera,
   Check,
   Crop,
   FileImage,
   Focus,
-  Info,
   LoaderCircle,
   LockKeyhole,
   UploadCloud,
@@ -17,110 +15,8 @@ import { api } from '../../shared/api/api';
 import { PageHeading } from '../../shared/components/Decor';
 import type { User } from '../../shared/types/index';
 import { ImageArchive } from './components/ImageArchive';
-import { SaveButton } from '../profile/components/SaveButton';
-import { formatImageReport } from '../../shared/utils/imageReport';
-import { WebSources, type WebSource } from '../../shared/components/WebSources';
-
-type Quality = {
-  status: 'needs_review' | 'no_obvious_issue';
-  lighting: 'low' | 'high' | 'balanced';
-  detail: 'limited' | 'visible';
-  metrics: { brightness: number; contrast: number; detail_variance: number };
-  issues: { code: string; message: string }[];
-  notice: string;
-};
-type Result = {
-  disease_proposal?: {
-    status: string;
-    name?: string;
-    disease_id?: string;
-    pending_review?: boolean;
-    image_labeled?: boolean;
-    reason?: string;
-  };
-  status: string;
-  reason?: string;
-  message: string;
-  observations?: string;
-  observation_labels?: { id: string; name: string }[];
-  width: number;
-  height: number;
-  original_width: number;
-  original_height: number;
-  crop: { x: number; y: number; width: number; height: number } | null;
-  quality: Quality;
-  model_version?: string;
-  score_notice?: string;
-  usage_note?: string;
-  method?: string;
-  group?: { label: string; name: string; score: number };
-  top_groups?: { label: string; name: string; score: number }[];
-  related_articles?: { disease_id: string; name: string }[];
-  stored: boolean;
-  image_record_id?: string | null;
-  database_match?: {
-    status: 'matched' | 'missing_article' | 'inconclusive' | 'not_evaluated';
-    message: string;
-  };
-  external_sources?: WebSource[];
-  search_suggestions_html?: string;
-  fallback?: {
-    status: string;
-    reason?: string;
-    message?: string;
-    model?: string;
-    upstream_status?: number;
-    error_kind?: string;
-  };
-  external_result?: {
-    status: string;
-    reply: string;
-    evidence_status?: string;
-    source_reply?: string;
-    source_lookup?: { status: string; message?: string };
-    external_sources?: WebSource[];
-    search_suggestions_html?: string;
-  };
-  candidates?: {
-    disease_id: string;
-    name: string;
-    score: number;
-    english_name: string;
-    category: string;
-    summary: string;
-    content_version: number;
-    photo_scope?: { code: string; name: string; note: string };
-  }[];
-};
-
-type Region = { x: number; y: number; width: number; height: number };
-const defaultRegion: Region = { x: 10, y: 10, width: 80, height: 80 };
-
-/** Ba nhóm điểm cao nhất của mô hình ảnh. Điểm dùng để so sánh giữa các nhóm, không phải xác suất mắc bệnh. */
-function TopGroups({ groups }: { groups?: { label: string; name: string; score: number }[] }) {
-  if (!groups?.length) return null;
-  const max = Math.max(...groups.map((g) => g.score), 0.0001);
-  return (
-    <div className="image-top-groups">
-      <span className="section-kicker">3 NHÓM CÓ ĐIỂM CAO NHẤT</span>
-      <ol>
-        {groups.map((g, i) => (
-          <li key={g.label} className={i === 0 ? 'first' : ''}>
-            <span className="name">{g.name}</span>
-            <span className="bar" aria-hidden="true">
-              <i style={{ width: `${Math.max(6, (g.score / max) * 100)}%` }} />
-            </span>
-            <span className="score">{Math.round(g.score * 100)}</span>
-          </li>
-        ))}
-      </ol>
-      <small>
-        Khi kiểm thử, khoảng 86% ảnh có nhóm đúng nằm trong 3 gợi ý này. Điểm chỉ để so sánh giữa
-        các nhóm, không phải xác suất bạn mắc bệnh.
-      </small>
-    </div>
-  );
-}
+import { defaultRegion, type Region, type Result } from './types';
+import { ImageResult } from './components/ImageResult';
 
 export function ImagePage({
   discuss,
@@ -144,8 +40,9 @@ export function ImagePage({
     [drag, setDrag] = useState(false),
     [error, setError] = useState(''),
     [result, setResult] = useState<Result | null>(null);
+  // Ảnh chỉ được lưu khi người dùng đã đăng nhập và tự bật; hỏi lại mỗi lần vào trang.
+  // Người đã đăng nhập: ảnh luôn được lưu riêng tư vào tài khoản (xóa được ở cuối trang).
   const saveImage = Boolean(user);
-  const allowExternal = true;
   const input = useRef<HTMLInputElement>(null),
     request = useRef<AbortController | null>(null),
     mounted = useRef(true);
@@ -185,6 +82,21 @@ export function ImagePage({
     }
     setFile(next);
   };
+  // Dán ảnh (Ctrl+V / Cmd+V) ở bất kỳ đâu trên trang, trừ khi đang gõ trong ô nhập chữ.
+  const chooseRef = useRef(choose);
+  chooseRef.current = choose;
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, textarea, [contenteditable="true"]')) return;
+      const image = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
+      if (!image) return;
+      e.preventDefault();
+      chooseRef.current(image);
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
   const updateRegion = (key: keyof Region, value: number) => {
     const next = { ...region, [key]: value };
     if (key === 'x') next.width = Math.min(next.width, 100 - value);
@@ -214,7 +126,8 @@ export function ImagePage({
     data.append('image_type', 'clinical');
     data.append('save_image', String(saveImage));
     data.append('analysis_mode', 'ai');
-    data.append('allow_external_ai', String(allowExternal));
+    // Thư viện không nhận ra ảnh thì máy chủ tự tra tiếp bằng Gemini.
+    data.append('allow_external_ai', 'true');
     data.append('observations', JSON.stringify({ site: 'unspecified', label_ids: [] }));
     if (cropEnabled)
       data.append(
@@ -250,24 +163,6 @@ export function ImagePage({
       if (mounted.current) setBusy(false);
     }
   };
-  const [saveNotice, setSaveNotice] = useState('');
-  useEffect(() => setSaveNotice(''), [result]);
-  const hasFindings = Boolean(
-    result && (result.group || result.observations || result.candidates?.length),
-  );
-  const hasSupplement = Boolean(result?.external_result?.reply?.trim());
-  const resultHeading =
-    result?.reason === 'model_unavailable'
-      ? 'Mô hình phân tích hiện chưa sẵn sàng'
-      : (
-          {
-            insufficient_confidence: 'Chưa đủ độ tin cậy để gợi ý nhóm bệnh',
-            quality_review_required: 'Cần ảnh rõ hơn để tiếp tục',
-            out_of_scope: 'Ảnh không phù hợp để phân tích',
-            scope_unverified: 'Chưa thể kiểm tra nội dung ảnh',
-            catalog_mismatch: 'Thư viện chưa có bài phù hợp với nhãn gợi ý',
-          } as Record<string, string>
-        )[result?.status || ''] || 'Chưa có kết quả đủ cơ sở';
   return (
     <>
       <PageHeading
@@ -281,7 +176,9 @@ export function ImagePage({
           <i>{file ? <Check size={15} /> : 1}</i>Chọn ảnh
         </span>
         <span className={file && !result ? 'active' : ''}>
-          <i>2</i>Kiểm tra vùng ảnh
+          <i>2</i>
+          <span className="image-flow-long">Kiểm tra vùng ảnh</span>
+          <span className="image-flow-short">Vùng ảnh</span>
         </span>
         <span className={result ? 'active' : ''}>
           <i>3</i>Đọc kết quả
@@ -327,11 +224,12 @@ export function ImagePage({
               </span>
               <h3>Thả ảnh vào đây</h3>
               <p>
-                hoặc <span>chọn từ thiết bị</span>
+                hoặc <span>chọn từ thiết bị</span> · dán ảnh bằng <kbd>Ctrl</kbd>+<kbd>V</kbd>
               </p>
               <small>JPEG, PNG, WebP · Tối đa 5 MB · Mỗi chiều từ 224 px</small>
             </button>
-          ) : (
+          ) : null}
+          {file && (
             <>
               <div
                 className={
@@ -495,7 +393,7 @@ export function ImagePage({
               (busy ? 'is-analyzing' : '')
             }
             disabled={!file || !dimensions.width || busy || tooSmall || tooLarge}
-            onClick={() => analyze()}
+            onClick={() => void analyze()}
           >
             {busy ? <LoaderCircle size={18} className="spin" /> : <Focus size={18} />}{' '}
             {busy ? 'Đang phân tích và tìm thông tin…' : 'Phân tích ảnh bằng AI'}
@@ -516,259 +414,16 @@ export function ImagePage({
         </section>
       </div>
       {result && (
-        <section className="image-analysis-result" aria-live="polite">
-          <div className="results-heading">
-            <h2>Kết quả phân tích ảnh</h2>
-            <span className="state-badge">
-              {result.width} × {result.height} px {result.crop ? '· Vùng đã chọn' : ''}
-            </span>
-          </div>
-          <p className="muted">
-            {result.stored
-              ? 'Đã lưu ảnh vào kho riêng; gợi ý AI chưa phải nhãn bệnh đã xác nhận.'
-              : 'Ảnh không được lưu.'}
-          </p>
-          <div className="panel image-unified-report">
-            {result.disease_proposal?.status === 'pending_review' && (
-              <p className="inline-note">
-                Đã gửi chủ đề “{result.disease_proposal.name}” vào hàng chờ biên tập
-                {result.disease_proposal.image_labeled ? ' và gắn nhãn gợi ý cho ảnh đã lưu' : ''}.
-                Đây là gợi ý chưa xác minh, không phải kết luận bệnh.
-              </p>
-            )}
-            {result.disease_proposal?.status === 'already_exists' && (
-              <p className="inline-note">
-                Chủ đề “{result.disease_proposal.name}” đã có trong thư viện
-                {result.disease_proposal.image_labeled
-                  ? '; ảnh đã lưu được gắn nhãn gợi ý, chờ quản trị viên xác nhận'
-                  : ''}
-                .{' '}
-                {!result.disease_proposal.pending_review && result.disease_proposal.disease_id && (
-                  <button
-                    className="text-button"
-                    onClick={() => open(String(result.disease_proposal?.disease_id))}
-                  >
-                    Xem bài viết
-                  </button>
-                )}
-              </p>
-            )}
-            {result.disease_proposal?.reason === 'login_required' && (
-              <p className="muted">
-                Đăng nhập và chọn lưu ảnh để ảnh được lưu kèm nhãn gợi ý “
-                {result.disease_proposal.name}” cho quản trị viên duyệt.
-              </p>
-            )}
-            {result.disease_proposal?.status === 'not_saved' && (
-              <p className="muted">
-                Chưa lưu được đề xuất vào hàng chờ. Kết quả phân tích vẫn được giữ ở đây.
-              </p>
-            )}
-            {!hasFindings && !hasSupplement && (
-              <div className="image-inconclusive">
-                <div className="image-inconclusive-heading">
-                  <Info size={24} aria-hidden="true" />
-                  <div>
-                    <span className="section-kicker">TRẠNG THÁI PHÂN TÍCH</span>
-                    <h3>{resultHeading}</h3>
-                  </div>
-                </div>
-                <p>
-                  {result.fallback?.status === 'unavailable'
-                    ? 'Hiện chưa thể hoàn tất phân tích ảnh. Vui lòng thử lại sau hoặc tra cứu bằng triệu chứng.'
-                    : result.message}
-                </p>
-                {result.status === 'insufficient_confidence' && (
-                  <p className="muted">
-                    Kết quả này không khẳng định có hay không có bệnh. Hãy thử ảnh đủ sáng, lấy nét
-                    rõ vùng da và giữ một ít da xung quanh.
-                  </p>
-                )}
-                {result.status === 'insufficient_confidence' && (
-                  <TopGroups groups={result.top_groups} />
-                )}
-                {!!result.quality.issues.length && (
-                  <ul>
-                    {result.quality.issues.map((issue) => (
-                      <li key={issue.code}>{issue.message}</li>
-                    ))}
-                  </ul>
-                )}
-                <div className="image-inconclusive-actions">
-                  <button
-                    className="button primary"
-                    disabled={busy}
-                    onClick={() => input.current?.click()}
-                  >
-                    <Camera size={18} aria-hidden="true" /> Chọn ảnh khác
-                  </button>
-                  <button className="button secondary" onClick={symptoms}>
-                    Tra cứu bằng triệu chứng <ArrowRight size={17} />
-                  </button>
-                </div>
-              </div>
-            )}
-            {result.group && !hasSupplement && (
-              <div>
-                <span className="section-kicker">NHÓM NHÃN DO MÔ HÌNH GỢI Ý</span>
-                <h3>{result.group.name}</h3>
-                {result.external_sources?.length ? (
-                  <Reply text={result.message} sources={result.external_sources} />
-                ) : (
-                  <p>{result.message}</p>
-                )}
-                <p className="muted">
-                  Điểm nhóm: {result.group.score.toFixed(3)}. {result.score_notice}
-                </p>
-                <TopGroups groups={result.top_groups} />
-                <div className="chips">
-                  {result.related_articles?.map((article) => (
-                    <button
-                      className="filter-chip"
-                      key={article.disease_id}
-                      onClick={() => open(article.disease_id)}
-                    >
-                      Đọc thêm: {article.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            {hasSupplement && result.external_result && (
-              <article className="image-report-observations">
-                <span className="section-kicker">BÁO CÁO THAM KHẢO</span>
-                <Reply text={formatImageReport(result.external_result.reply)} />
-                {result.external_result.source_reply && (
-                  <details className="image-report-more">
-                    <summary>Thông tin tham khảo bổ sung</summary>
-                    <Reply
-                      text={result.external_result.source_reply}
-                      sources={result.external_result.external_sources}
-                    />
-                  </details>
-                )}
-                <WebSources
-                  sources={result.external_result.external_sources}
-                  suggestions={result.external_result.search_suggestions_html}
-                />
-              </article>
-            )}
-            <WebSources
-              sources={result.external_sources}
-              suggestions={result.search_suggestions_html}
-            />
-            {result.observations && !hasSupplement && (
-              <article>
-                <span className="section-kicker">NHẬN XÉT TỪ HỆ THỐNG</span>
-                <h3>Dấu hiệu quan sát được</h3>
-                <p style={{ whiteSpace: 'pre-wrap' }}>{result.observations}</p>
-                {!!result.observation_labels?.length && (
-                  <div className="chips" aria-label="Nhãn hình thái AI gợi ý">
-                    {result.observation_labels.map((l) => (
-                      <span className="chip" key={l.id}>
-                        {l.name}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <small className="muted">{result.usage_note}</small>
-              </article>
-            )}
-            {(hasFindings ||
-              ['external_result', 'external_observation'].includes(
-                result.external_result?.status || '',
-              )) && (
-              <button
-                className="button primary explain-image-button"
-                onClick={() =>
-                  discuss({
-                    observations: (result.observations || result.group?.name || '').slice(0, 2000),
-                    explanation: (result.external_result?.reply || result.message).slice(0, 3000),
-                    external:
-                      ['external_result', 'external_observation'].includes(
-                        result.external_result?.status || '',
-                      ) || result.method?.endsWith('-web-fallback'),
-                    disease_ids: Array.from(
-                      new Set([
-                        ...(result.candidates || []).map((c) => c.disease_id),
-                        ...(result.related_articles || []).map((c) => c.disease_id),
-                      ]),
-                    ).slice(0, 3),
-                  })
-                }
-              >
-                Trao đổi với AI về kết quả này <ArrowRight size={18} />
-              </button>
-            )}
-            {hasFindings && !hasSupplement && (
-              <div className="image-next-step">
-                <div>
-                  <span className="section-kicker">BƯỚC TIẾP THEO</span>
-                  <h3>
-                    {result.status === 'research_result'
-                      ? 'Bệnh lý tham khảo có trong thư viện'
-                      : 'Tìm hiểu thêm từ dấu hiệu'}
-                  </h3>
-                  {result.external_sources?.length ? (
-                    <Reply text={result.message} sources={result.external_sources} />
-                  ) : (
-                    <p>{result.message}</p>
-                  )}
-                </div>
-                {result.candidates && (
-                  <div className="image-candidates">
-                    {result.candidates.map((c) => (
-                      <button key={c.disease_id} onClick={() => open(c.disease_id)}>
-                        <span>
-                          {c.name}
-                          <small>
-                            {c.english_name} · {c.category} · Nội dung v{c.content_version}
-                          </small>
-                          <small>{c.summary}</small>
-                          {c.photo_scope && (
-                            <small>
-                              <strong>{c.photo_scope.name}:</strong> {c.photo_scope.note}
-                            </small>
-                          )}
-                          <small>
-                            {result.method === 'exact-reference-v1'
-                              ? 'Trùng điểm ảnh với ảnh mẫu'
-                              : result.method === 'gemini-vision'
-                                ? 'Gợi ý tham khảo từ AI'
-                                : 'Điểm mô hình: ' + c.score.toFixed(3)}
-                          </small>
-                          <small>Đọc bài viết và nguồn tham khảo →</small>
-                        </span>
-                        <ArrowRight size={18} />
-                      </button>
-                    ))}
-                    <small>{result.score_notice}</small>
-                    {result.usage_note && <small>{result.usage_note}</small>}
-                  </div>
-                )}
-                <button className="button secondary" onClick={symptoms}>
-                  Tra cứu bằng triệu chứng
-                  <ArrowRight size={17} />
-                </button>
-              </div>
-            )}
-            <SaveButton
-              key={result.image_record_id || result.external_result?.reply || result.message}
-              user={user}
-              auth={auth}
-              toast={setSaveNotice}
-              mode="image"
-              query={`Phân tích ảnh: ${result.group?.name || result.external_result?.reply || result.observations || result.message}`}
-              items={[...(result.candidates || []), ...(result.related_articles || [])].map(
-                (item) => ({ id: item.disease_id }),
-              )}
-            />
-            <small className="muted">
-              Lưu tóm tắt và bài liên quan vào lịch sử; không lưu ảnh gốc.
-            </small>
-            {saveNotice && <p role="status">{saveNotice}</p>}
-          </div>
-        </section>
+        <ImageResult
+          result={result}
+          busy={busy}
+          user={user}
+          auth={auth}
+          open={open}
+          discuss={discuss}
+          symptoms={symptoms}
+          chooseAnother={() => input.current?.click()}
+        />
       )}
       {user && <ImageArchive userId={user.id} refreshKey={String(result?.image_record_id || '')} />}
     </>

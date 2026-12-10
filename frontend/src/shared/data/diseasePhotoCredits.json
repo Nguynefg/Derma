@@ -870,5 +870,584 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hypertrophic_decidual_vasculopathy_high_mag.jpg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-78ea3f0f26594c127c27",
+    "names": ["Actinic keratoses", "Dày sừng ánh sáng"],
+    "creator": "Dr. Thomas Brinkmeier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aktinische_Keratosen_am_Handr%C3%BCcken,_sog._Feldkanzerisierung,_%C2%A9WIKIDERM.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "key": "skin-f4184fffed5556fb38e7",
+    "names": ["Head lice and nits", "Chấy đầu"],
+    "creator": "Aditya Suseno",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_Infested_With_Louse.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "key": "skin-2dd8716f0e30eea22fee",
+    "names": ["Venous eczema", "Chàm do ứ trệ tĩnh mạch"],
+    "creator": "Cardiologist61",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stasis_dermatitis_(Gravitational_eczema).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "skin-a37ab9fdea00e1ac6a10",
+    "names": [
+      "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+      "Hội chứng Stevens–Johnson / TEN"
+    ],
+    "creator": "Kaleysmom71 at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steven_Johnsons_Syndrome.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "skin-6e22d1e1980425b670c5",
+    "names": ["Fixed drug eruption", "Hồng ban cố định do thuốc"],
+    "creator": "Donald M. Pillsbury, M.D., and Clarence S. Livingood, M.D. are the authors of the accompanying chapter; the photographer is unknown\nderivative work: Natr (talk)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Drug_eruption2.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "skin-35e02d032bbac4e5d1e3",
+    "names": ["Lentigo maligna", "Lentigo ác tính"],
+    "creator": "kilbad (talk)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lentigo_maligna.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "key": "skin-18310ecda45097642fd0",
+    "names": ["Lichen planus", "Lichen phẳng"],
+    "creator": "James Heilman, MD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lichen_Planus_(2).JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-f40ad3ace77c95c7b2f2",
+    "names": ["Aphthous ulcer", "Loét áp-tơ miệng"],
+    "creator": "TheBlunderbuss",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aphtha2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "skin-ea05dab3990990e309eb",
+    "names": ["Epidermolysis bullosa", "Ly thượng bì bóng nước"],
+    "creator": "Master Sgt. Keith A. Milks",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iraqi-boy-epidermolysis_bullosa-090216-M-8096M-00-legs.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "skin-4630efc02689d7da8068",
+    "names": ["Boils", "Nhọt"],
+    "creator": "Mahdouch (French Wikipedia)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Furoncle.jpg",
+    "license": "CC BY 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/1.0"
+  },
+  {
+    "key": "skin-5e775ad365f8d31c634e",
+    "names": ["Traction alopecia", "Rụng tóc do kéo"],
+    "creator": "Người tải lên trên Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traction_alopecia.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "skin-4039d5b505a5088acb3c",
+    "names": ["Nodular prurigo", "Sẩn ngứa dạng cục"],
+    "creator": "Masryyy",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nodularis_prurigo.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "key": "skin-ebf834173ebc3ab98977",
+    "names": ["Keloid scars", "Sẹo lồi"],
+    "creator": "Htirgan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keloid,_Post_Surgical.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-84da30dabe9275d7c574",
+    "names": ["Hyperhidrosis", "Tăng tiết mồ hôi"],
+    "creator": "Hans-Christian Wichert",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyper_schweisshand_sb.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "skin-cca935d44caeef77c191",
+    "names": ["Granuloma annulare", "U hạt vòng"],
+    "creator": "Mravlja Matjaz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Granuloma_anulare_7.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "skin-4007538cdd0fc522c463",
+    "names": ["Basal cell carcinoma", "Ung thư biểu mô tế bào đáy"],
+    "creator": "Kelly Nelson, M.D., (Photographer)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superficial_basal_cell_carcinoma.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "key": "skin-331cf7c39ea04c85ebb1",
+    "names": ["Non-melanoma skin cancer", "Ung thư da không hắc tố"],
+    "creator": "John Hendrix",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basal_cell_carcinoma.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "skin-b3aee9d91353717aa7ca",
+    "names": ["Palmoplantar psoriasis", "Vảy nến lòng bàn tay bàn chân"],
+    "creator": "MCvanVeen",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psoriasis_July_2016.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "skin-3848ff237d2a77bde3db",
+    "names": ["Nail psoriasis", "Vảy nến móng"],
+    "creator": "Seenms",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luszczyca_paznokcia.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-2bb3828943836bd31183",
+    "names": ["Pityriasis lichenoides", "Vảy phấn dạng lichen"],
+    "creator": "Florian Jesse",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLEVA.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "skin-70b3ca9daec816ddc491",
+    "names": ["Dermatomyositis", "Viêm da cơ"],
+    "creator": "Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, Lisa G. Rider",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dermatomyositis.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-f923a1de939590181262",
+    "names": ["Dermatitis herpetiformis", "Viêm da dạng herpes"],
+    "creator": "Madhero88",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dermatitis-herpetiformis2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-d3c5682af56dbab9312a",
+    "names": ["Cutaneous small vessel vasculitis", "Viêm mạch máu nhỏ ở da"],
+    "creator": "Diasbuenasio",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasculitis_on_legs.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "key": "skin-188e63b9f322e59ae08d",
+    "names": ["Capillaritis", "Viêm mao mạch da"],
+    "creator": "Ytrottier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Purpura_annularis_telangiectodes.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "skin-e348e8d743e063a87e7d",
+    "names": ["Morphoea", "Xơ cứng bì khu trú"],
+    "creator": "Leith C Jones at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MercMorphea.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "key": "photo-c51e234be4b6ba07491a",
+    "names": ["Telogen effluvium", "Rụng tóc telogen"],
+    "creator": "Mvolz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Postpartum_telogen_effluvium_(hair_loss).jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "key": "photo-f68f94764b888f0198cd",
+    "names": ["Cutaneous lupus erythematosus", "Lupus ban đỏ ở da"],
+    "creator": "Successful treatment of refractory subacute cutaneous lupus erythematosus with deucravacitinib\nBouché, Nicole et al.\n\nJAAD Case Reports, Volume 39, 93 - 95",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Subacute_cutaneous_lupus_erythematosus.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "key": "photo-241b3c2b3aac3e5009db",
+    "names": ["Cutaneous squamous cell carcinoma", "Ung thư biểu mô tế bào vảy ở da"],
+    "creator": "Unknown photographer/artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-13bcd7bd233e3376d769",
+    "names": ["Influenza", "Cúm"],
+    "creator": "Photo Credit: Cynthia Goldsmith\nContent Providers(s): CDC/ Dr. Terrence Tumpey",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EM_of_influenza_virus.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-2b982e758f9236e38145",
+    "names": ["Stomach ulcer", "Loét dạ dày tá tràng"],
+    "creator": "Ed Uthman, MD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benign_gastric_ulcer_1.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-042631fc3a3cc8d567f5",
+    "names": ["Gallstones", "Sỏi mật"],
+    "creator": "No machine-readable author provided. Stell98 assumed (based on copyright claims).",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gallensteine_2006_03_28.JPG",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-fec1f4c093c1ab83447a",
+    "names": ["High blood pressure", "Tăng huyết áp"],
+    "creator": "Steven Fruitsmaak",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grade_1_hypertension.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "key": "photo-1ebb1bb740ffa74645f3",
+    "names": ["Coronary heart disease", "Bệnh mạch vành"],
+    "creator": "Suyash Dwivedi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CAG%2BPTCA_67Yrs_Male_(1973).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "photo-4175429be23a7e825d12",
+    "names": ["Underactive thyroid", "Suy giáp"],
+    "creator": "Arya the Ace",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thyroid_hypothyroidism.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "key": "photo-e782ff9d32b630dba66b",
+    "names": ["Overactive thyroid", "Cường giáp"],
+    "creator": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyperthyroidism_(1).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "photo-ac5f52ccf0b0c2d3f0ad",
+    "names": ["Obesity", "Béo phì"],
+    "creator": "James Heilman, MD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FatCT2008_(cropped).JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-1ea85604db3f32ba39a1",
+    "names": ["Migraine", "Đau nửa đầu migraine"],
+    "creator": "Sasha Wolff from Grand Rapids",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Migraine.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "key": "photo-7547136edfa39a25f482",
+    "names": ["Tension headache", "Đau đầu căng thẳng"],
+    "creator": "Shanghai killer whale",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tension-headache.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-ea0962c9eb34f8456b05",
+    "names": ["Acanthosis nigricans", "Gai đen"],
+    "creator": "Vandana Mehta Rai MD DNB, C Balachandran MD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Familial_acanthosis_nigricans3.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-3d6666810eba84a67713",
+    "names": ["Acne", "Mụn trứng cá"],
+    "creator": "Roshu Bangal",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acne_vulgaris_on_a_very_oily_skin.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "photo-2c73c1e10d390b4109f6",
+    "names": ["Alopecia areata", "Rụng tóc từng mảng"],
+    "creator": "Abbassyma at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Allopecia_areata.JPG",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-2de1a32e43c4dfc55b40",
+    "names": ["Athlete’s foot", "Nấm bàn chân"],
+    "creator": "User Falloonb on en.wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tinea_pedis_interdigitalis.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-40212c92fc4e31ab6907",
+    "names": ["Atopic dermatitis", "Viêm da cơ địa"],
+    "creator": "James Heilman, MD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atopy2010.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-766c2b508c479e0f9db6",
+    "names": ["Chickenpox", "Thủy đậu"],
+    "creator": "Camiloaranzales",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varicela_Aranzales.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-1a49419bbfa8ce9e0cc0",
+    "names": ["Cold sores", "Herpes môi"],
+    "creator": "Metju12",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herpes_labialis.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-4e7d30f3232dda19de32",
+    "names": ["Contact dermatitis", "Viêm da tiếp xúc"],
+    "creator": "Digitalgadget at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contact_dermatitis_around_wound.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-33f7d1ee5a84327d3730",
+    "names": ["Dandruff", "Gàu"],
+    "creator": "BestShah",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dandruff_with_Hair.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "photo-00b605ded5bd97ff389a",
+    "names": ["Discoid eczema", "Chàm đồng tiền"],
+    "creator": "Topaz2",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nummular_eczema.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "photo-268ddb7caf71036b312a",
+    "names": ["Fungal nail infection", "Nấm móng"],
+    "creator": "pepsyrock",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nagelpilz-3.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-bf7600144f3ccafd4f63",
+    "names": ["Hand, foot and mouth disease", "Bệnh tay chân miệng"],
+    "creator": "KlatschmohnAcker",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hand_Foot_Mouth_Disease_Adult_36Years.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-3498aa0102aa4cd25c07",
+    "names": ["Heat rash (miliaria)", "Rôm sảy"],
+    "creator": "Sentient Planet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miliaria_rubra_mild.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-a8dfb750a1dffdcc426d",
+    "names": ["Hidradenitis suppurativa (HS)", "Viêm tuyến mồ hôi mủ"],
+    "creator": "Ziyad Alharbi†Email author, Jens Kauczok† and Norbert Pallua",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hidradenitis_suppurativa_(stage_II)_in_axilla.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  {
+    "key": "photo-46c8ed99b0ed3cb6c103",
+    "names": ["Hives (urticaria)", "Mề đay"],
+    "creator": "Psixtras",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hives_urticaria.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "key": "photo-a3649245f1fdfb73c0fe",
+    "names": ["Ingrown toenail", "Móng quặp"],
+    "creator": "ILAMETH at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ingrown_nail_002.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-5ca5edfaeba0207bff81",
+    "names": ["Dyshidrotic eczema (pompholyx)", "Tổ đỉa"],
+    "creator": "User:Maslesha",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Finger_Pompholyx_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-121b815c3359a97d4862",
+    "names": ["Psoriasis", "Vảy nến"],
+    "creator": "Psoriasis_on_back.jpg: Marnanel\nderivative work: James Heilman, MD (talk)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psoriasis_on_back1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "photo-3e6358598e9cf3e03924",
+    "names": ["Ringworm (tinea)", "Nấm da (hắc lào)"],
+    "creator": "Grook Da Oger",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herpes_circin%C3%A9_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-ea9ef8a5b56ca61bd776",
+    "names": ["Shingles (herpes zoster)", "Zona thần kinh"],
+    "creator": "Fisle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herpes_zoster_chest.png",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-bae021fe0ba0fe164386",
+    "names": ["Vitiligo", "Bạch biến"],
+    "creator": "James Heilman, MD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vitiligo2.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-17c1831156095fff76f0",
+    "names": ["Warts and verrucas", "Mụn cóc"],
+    "creator": "de:User:Raimar",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dornwarzen.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-140fbe81576b32fee6e3",
+    "names": ["Melasma", "Nám da"],
+    "creator": "User:Elord from Wikidocs",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melasmablemish.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-3f66a6b6d23c56e7ea6c",
+    "names": ["Milium (milia)", "Hạt kê"],
+    "creator": "Original uploader was Silver442n at en.wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milia_big.png",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-556a751e1db4a5131b0d",
+    "names": ["Asthma", "Hen phế quản"],
+    "creator": "Yale Rosen",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asthma_.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "key": "photo-a723413943dcfbe4520d",
+    "names": ["Type 1 diabetes", "Đái tháo đường típ 1"],
+    "creator": "User:David-i98 at en.Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Insulin_pump_and_infusion_set.JPG",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-281c03eacf5d931886f6",
+    "names": ["Type 2 diabetes", "Đái tháo đường típ 2"],
+    "creator": "Erik1980",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glucose_test.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "photo-9eec2880d9fc132c6c03",
+    "names": ["Cystitis", "Viêm bàng quang"],
+    "creator": "Bobjgalindo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyuria.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "photo-27ff1a789b3a6b3a47db",
+    "names": ["Kidney infection", "Nhiễm trùng thận"],
+    "creator": "Denis Desaulniers / Bernard Têtu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rein_et_Vessie_Py%C3%A9lo-n%C3%A9phrite_55-o.apatho-1338a-reives.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "photo-067ce9695d1c9360d8f5",
+    "names": ["Sinusitis", "Viêm xoang"],
+    "creator": "Hellerhoff",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinusitis_maxillaris_Roe_001.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "key": "photo-361cb0757f9c8285fa4a",
+    "names": ["Tonsillitis", "Viêm amidan"],
+    "creator": "Michaelbladon at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tonsillitis.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-66473324b5ee75eb0a0d",
+    "names": ["Ear infection", "Nhiễm trùng tai"],
+    "creator": "B. Welleschik",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otitis_media_incipient.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "key": "photo-b65bdb1710a376de1328",
+    "names": ["Hay fever", "Viêm mũi dị ứng theo mùa"],
+    "creator": "Dartmouth Electron Microscope Facility, Dartmouth College",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Misc_pollen_colorized.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain"
+  },
+  {
+    "key": "photo-f9ed99c9f7668450b986",
+    "names": ["Urinary incontinence", "Tiểu không tự chủ"],
+    "creator": "Wetfinder",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incontinence_pad_for_women_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
 ]

@@ -14,16 +14,51 @@ import { libraryArtwork } from '../../shared/utils/libraryArtwork';
 import type { Disease, User } from '../../shared/types/index';
 import { Heading } from '../../shared/components/Heading';
 import { LibraryPagination } from './components/LibraryPagination';
-import { ICDDetailModal } from './components/ICDCatalog';
 import { SaveButton } from '../profile/components/SaveButton';
 import { findDiseaseCover } from '../../shared/components/DiseaseCover';
-import { coverFor } from '../../shared/utils/specialtyArtwork';
+import { cardImageProps, coverFor } from '../../shared/utils/specialtyArtwork';
 
-// Ảnh đại diện thẻ: chỉ dùng tranh minh họa, không dùng ảnh lâm sàng (thư mục diseases/).
-const cardThumbnail = (d: { title: string; article?: Disease }) =>
-  coverFor(findDiseaseCover, { ...d.article, name: d.article?.name || d.title });
+const PHOTOS = '/assets/library/diseases/';
+
+/**
+ * Ảnh đại diện thẻ: bài biên soạn dùng ảnh thật (thư mục diseases/) nếu có, ảnh da liễu được
+ * làm mờ nhẹ vì là ảnh lâm sàng. Mục tra cứu ICD và bài chưa có ảnh thật dùng tranh minh họa.
+ */
+const cardThumbnail = (d: { type: string; title: string; article?: Disease }) => {
+  const article = { ...d.article, name: d.article?.name || d.title };
+  const photo =
+    d.type === 'article'
+      ? findDiseaseCover(
+          article.english_name,
+          article.name,
+          article.id ? String(article.id) : undefined,
+        )
+      : undefined;
+  if (photo?.src.startsWith(PHOTOS))
+    return { src: photo.src, clinical: article.specialty === 'Da liễu' };
+  return { src: coverFor(findDiseaseCover, article), clinical: false };
+};
 
 const PAGE_SIZE = 12;
+
+/** Vị trí trên cơ thể (khớp SITES ở backend/app/data/article_guides.py). */
+const BODY_SITES = [
+  ['mat', 'Mặt'],
+  ['da-dau', 'Da đầu, tóc'],
+  ['mieng', 'Môi, miệng'],
+  ['mong', 'Móng'],
+  ['tay-chan', 'Bàn tay, bàn chân'],
+  ['chi', 'Tay, chân'],
+  ['than', 'Thân mình'],
+  ['nep-gap', 'Nếp gấp, vùng kín'],
+  ['toan-than', 'Toàn thân'],
+] as const;
+
+/** Chữ cái mục lục: bỏ dấu (Á → A) nhưng giữ Đ riêng, như backend. */
+const firstLetter = (name: string) => {
+  const head = name.trim().charAt(0).toUpperCase().normalize('NFD').charAt(0);
+  return /\p{L}/u.test(head) ? head : '#';
+};
 
 type Entry = {
   id: string;
@@ -35,12 +70,20 @@ type Entry = {
   article?: Disease;
   icd?: { chapter?: string; chapter_title?: string; group_name?: string; original_title?: string };
 };
-type Results = { items: Entry[]; total: number; article_count: number; icd_count: number };
+type Results = {
+  items: Entry[];
+  total: number;
+  article_count: number;
+  icd_count: number;
+  /** Chỉ có khi danh sách mặc định gồm bài viết: số mục tra cứu tìm/lọc được thêm. */
+  searchable_icd?: number | null;
+};
 export function LibraryPage({
   initialQuery,
   initialSpecialty = '',
   all,
   open,
+  openEntry,
   user,
   auth,
   toast,
@@ -49,6 +92,7 @@ export function LibraryPage({
   initialSpecialty?: string;
   all: Disease[];
   open: (d: Disease) => void;
+  openEntry: (id: string) => void;
   user: User | null;
   auth: () => void;
   toast: (s: string) => void;
@@ -61,6 +105,8 @@ export function LibraryPage({
   const [specialty, setSpecialty] = useState(initialSpecialty),
     [category, setCategory] = useState(''),
     [symptom, setSymptom] = useState(''),
+    [site, setSite] = useState(''),
+    [letter, setLetter] = useState(''),
     [sort, setSort] = useState('name');
   // Máy tính: lưới thẻ có ảnh; điện thoại: danh sách có ảnh nhỏ.
   const [view, setView] = useState<'cards' | 'list'>(() =>
@@ -79,7 +125,6 @@ export function LibraryPage({
     icd_count: 0,
   });
   const [chapters, setChapters] = useState<{ code: string; title: string }[]>([]);
-  const [selectedIcd, setSelectedIcd] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     setQ(initialQuery);
@@ -106,6 +151,9 @@ export function LibraryPage({
   const categories = [
     ...new Set(all.filter((d) => !specialty || d.specialty === specialty).map((d) => d.category)),
   ].sort((a, b) => a.localeCompare(b, 'vi'));
+  const letters = [...new Set(all.map((d) => firstLetter(d.name)))].sort((a, b) =>
+    a.localeCompare(b, 'vi'),
+  );
   const symptoms = [...new Map(all.flatMap((d) => d.symptoms).map((s) => [s.id, s])).values()].sort(
     (a, b) => a.name.localeCompare(b.name, 'vi'),
   );
@@ -131,6 +179,8 @@ export function LibraryPage({
           category: categoryFilter,
           symptom: symptomFilter,
           chapter,
+          site,
+          letter,
           sort,
           page: String(page),
           page_size: String(PAGE_SIZE),
@@ -152,13 +202,30 @@ export function LibraryPage({
         if (!c.signal.aborted) setBusy(false);
       });
     return () => c.abort();
-  }, [submitted, specialty, categoryFilter, symptomFilter, chapter, sort, page, retry]);
+  }, [
+    submitted,
+    specialty,
+    categoryFilter,
+    symptomFilter,
+    chapter,
+    site,
+    letter,
+    sort,
+    page,
+    retry,
+  ]);
+  const siteLabel = BODY_SITES.find(([key]) => key === site)?.[1] ?? '';
+  const savedQuery = [submitted, specialty, category, symptom, siteLabel, letter]
+    .filter(Boolean)
+    .join(' · ');
   const reset = () => {
     setQ('');
     setSubmitted('');
     setSpecialty('');
     setCategory('');
     setSymptom('');
+    setSite('');
+    setLetter('');
     setSort('name');
     setPage(1);
   };
@@ -223,34 +290,62 @@ export function LibraryPage({
                 </button>
               ))}
             </div>
+            {(!specialty || specialty === 'Da liễu') && (
+              <>
+                <p className="catalog-filter-caption">VỊ TRÍ TRÊN CƠ THỂ</p>
+                <div className="filter-row">
+                  {BODY_SITES.map(([key, label]) => (
+                    <button
+                      key={key}
+                      className={'filter-chip ' + (site === key ? 'selected' : '')}
+                      aria-pressed={site === key}
+                      onClick={() => {
+                        setSite(site === key ? '' : key);
+                        setPage(1);
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
             <div className="management-toolbar library-tools">
               <label>
-                Nhóm chủ đề
+                Nhóm bệnh
                 <select
-                  value={category}
+                  value={category.startsWith('chapter:') ? '' : category}
+                  onChange={(e) => {
+                    setCategory(e.target.value);
+                    setPage(1);
+                  }}
+                >
+                  <option value="">Tất cả nhóm</option>
+                  {categories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Chương ICD-11
+                <select
+                  value={category.startsWith('chapter:') ? category : ''}
                   onChange={(e) => {
                     setCategory(e.target.value);
                     if (symptom === 'chapter:21') setSymptom('');
                     setPage(1);
                   }}
                 >
-                  <option value="">Tất cả nhóm</option>
-                  <optgroup label="Chủ đề thư viện">
-                    {categories.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
+                  <option value="">Tất cả chương</option>
+                  {chapters
+                    .filter((c) => c.code !== '21')
+                    .map((c) => (
+                      <option key={c.code} value={'chapter:' + c.code}>
+                        {c.title}
                       </option>
                     ))}
-                  </optgroup>
-                  <optgroup label="Nhóm phân loại">
-                    {chapters
-                      .filter((c) => c.code !== '21')
-                      .map((c) => (
-                        <option key={c.code} value={'chapter:' + c.code}>
-                          {c.title}
-                        </option>
-                      ))}
-                  </optgroup>
                 </select>
               </label>
               <label>
@@ -310,7 +405,8 @@ export function LibraryPage({
                 'Tra cứu chưa hoàn tất'
               ) : (
                 <>
-                  <strong>{data.total.toLocaleString('vi-VN')}</strong> nội dung trong thư viện
+                  <strong>{data.total.toLocaleString('vi-VN')}</strong>{' '}
+                  {data.searchable_icd ? 'bài viết' : 'nội dung trong thư viện'}
                   {data.total > 0 && (
                     <small className="range-label">
                       {' '}
@@ -320,19 +416,13 @@ export function LibraryPage({
                   )}
                 </>
               )}
+              {!busy && !error && data.searchable_icd ? (
+                <small className="library-icd-hint">
+                  Tìm tên bệnh hoặc chọn bộ lọc để tra thêm{' '}
+                  {data.searchable_icd.toLocaleString('vi-VN')} mục theo danh mục ICD-11.
+                </small>
+              ) : null}
             </p>
-            {!busy && !error && data.items.length > 0 && (
-              <SaveButton
-                user={user}
-                auth={auth}
-                toast={toast}
-                mode="keyword"
-                query={[submitted, specialty, category, symptom].filter(Boolean).join(' · ')}
-                items={data.items
-                  .filter((item) => item.type === 'article')
-                  .map((item) => ({ id: item.id }))}
-              />
-            )}
             <div className="catalog-view-switch" role="group" aria-label="Cách hiển thị thư viện">
               <button
                 aria-label="Hiển thị dạng thẻ"
@@ -350,6 +440,20 @@ export function LibraryPage({
               </button>
             </div>
           </div>
+          <nav className="library-letters" aria-label="Mục lục bài viết theo chữ cái">
+            {letters.map((l) => (
+              <button
+                key={l}
+                aria-pressed={letter === l}
+                onClick={() => {
+                  setLetter(letter === l ? '' : l);
+                  setPage(1);
+                }}
+              >
+                {l}
+              </button>
+            ))}
+          </nav>
           {error ? (
             <div className="inline-note error">
               {error}
@@ -368,6 +472,7 @@ export function LibraryPage({
                 {data.items.map((d) => {
                   const presentation = libraryPresentation(d);
                   const artwork = libraryArtwork(d, presentation.category);
+                  const thumb = cardThumbnail(d);
                   return (
                     <article
                       className={`unified-library-card library-card-${artwork.theme}`}
@@ -375,8 +480,8 @@ export function LibraryPage({
                       aria-labelledby={`library-title-${d.id}`}
                     >
                       <img
-                        className="library-card-thumb"
-                        src={cardThumbnail(d)}
+                        className={'library-card-thumb' + (thumb.clinical ? ' is-clinical' : '')}
+                        {...cardImageProps(thumb.src, '360px')}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -397,7 +502,7 @@ export function LibraryPage({
                           className={`unified-card-title${d.title.split(/\s+/).some((word) => word.length > 32) ? ' library-card-long-title' : ''}`}
                           id={`library-title-${d.id}`}
                           title={presentation.title}
-                          onClick={() => (d.article ? open(d.article) : setSelectedIcd(d.id))}
+                          onClick={() => (d.article ? open(d.article) : openEntry(d.id))}
                         >
                           {presentation.title}
                         </button>
@@ -413,7 +518,7 @@ export function LibraryPage({
                         )}
                         <button
                           className="library-card-link"
-                          onClick={() => (d.article ? open(d.article) : setSelectedIcd(d.id))}
+                          onClick={() => (d.article ? open(d.article) : openEntry(d.id))}
                         >
                           Xem thông tin <ArrowRight size={16} />
                         </button>
@@ -422,6 +527,22 @@ export function LibraryPage({
                   );
                 })}
               </div>
+              {/* Lưu tra cứu: chỉ khi có từ khóa hoặc bộ lọc, đặt sau kết quả để không lẫn với nút đổi kiểu xem. */}
+              {savedQuery && (
+                <div className="library-save-row">
+                  <p>Muốn xem lại sau? Lưu tra cứu này vào lịch sử của bạn.</p>
+                  <SaveButton
+                    user={user}
+                    auth={auth}
+                    toast={toast}
+                    mode="keyword"
+                    query={savedQuery}
+                    items={data.items
+                      .filter((item) => item.type === 'article')
+                      .map((item) => ({ id: item.id }))}
+                  />
+                </div>
+              )}
               <LibraryPagination
                 page={page}
                 pageSize={PAGE_SIZE}
@@ -444,7 +565,6 @@ export function LibraryPage({
           )}
         </section>
       </div>
-      {selectedIcd && <ICDDetailModal id={selectedIcd} onClose={() => setSelectedIcd(null)} />}
     </section>
   );
 }

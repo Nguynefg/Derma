@@ -1,9 +1,3 @@
-export type ParsedSymptom = {
-  id: string;
-  name: string;
-  presence: 'present' | 'absent' | 'unknown';
-  requires_confirmation: boolean;
-};
 export type Passage = {
   document_id: string;
   document_version: number;
@@ -25,7 +19,21 @@ export type Answer = {
   external_sources?: { title: string; url: string }[];
   search_suggestions_html?: string;
   fallback?: { status: string; message?: string };
+  /** Câu trả lời lấy đúng một phần của bài (có lây không, kiêng gì…). */
+  answer?: ChatSectionAnswer;
+  /** Dấu hiệu cần đi khám ngay có trong câu hỏi. */
+  urgent?: ChatUrgent;
 };
+export type ChatSectionAnswer = {
+  disease_id: string;
+  slug: string;
+  name: string;
+  intent: string;
+  label: string;
+  section: string;
+  found: boolean;
+};
+export type ChatUrgent = { title: string; message: string; flags: string[]; self_harm: boolean };
 export type Doc = {
   id: string;
   disease_id: string;

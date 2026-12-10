@@ -263,97 +263,338 @@
       "src": "/assets/library/illustrations/specific-phobia.webp"
     },
     {
-      "names": ["Atopic dermatitis", "Viêm da cơ địa"],
-      "src": "/assets/library/illustrations/atopic-dermatitis.webp"
-    },
-    { "names": ["Asthma", "Hen phế quản"], "src": "/assets/library/illustrations/asthma.webp" },
-    {
-      "names": ["Type 2 diabetes", "Đái tháo đường típ 2"],
-      "src": "/assets/library/illustrations/type-2-diabetes.webp"
-    },
-    { "names": ["Acne", "Mụn trứng cá"], "src": "/assets/library/illustrations/acne.webp" },
-    {
-      "names": ["Alopecia areata", "Rụng tóc từng mảng"],
-      "src": "/assets/library/illustrations/alopecia-areata.webp"
-    },
-    { "names": ["Psoriasis", "Vảy nến"], "src": "/assets/library/illustrations/psoriasis.webp" },
-    { "names": ["Vitiligo", "Bạch biến"], "src": "/assets/library/illustrations/vitiligo.webp" },
-    {
       "names": ["Allergic rhinitis", "Viêm mũi dị ứng"],
       "src": "/assets/library/illustrations/allergic-rhinitis.webp"
     },
     {
-      "names": ["Acanthosis nigricans", "Gai đen"],
-      "src": "/assets/library/illustrations/acanthosis-nigricans.webp"
-    },
-    { "names": ["Chickenpox", "Thủy đậu"], "src": "/assets/library/illustrations/chickenpox.webp" },
-    {
-      "names": ["Contact dermatitis", "Viêm da tiếp xúc"],
-      "src": "/assets/library/illustrations/contact-dermatitis.webp"
-    },
-    { "names": ["Dandruff", "Gàu"], "src": "/assets/library/illustrations/dandruff.webp" },
-    { "names": ["Hives (urticaria)", "Mề đay"], "src": "/assets/library/illustrations/hives.webp" },
-    {
-      "names": ["Ingrown toenail", "Móng quặp"],
-      "src": "/assets/library/illustrations/ingrown-toenail.webp"
-    },
-    {
-      "names": ["Shingles (herpes zoster)", "Zona thần kinh", "Shingles", "Herpes zoster"],
+      "names": ["Shingles", "Herpes zoster"],
       "src": "/assets/library/illustrations/shingles.webp"
     },
     {
-      "names": ["Ringworm (tinea)", "Nấm da (hắc lào)", "Ringworm", "Tinea", "Hắc lào", "Nấm da"],
+      "names": ["Ringworm", "Tinea", "Hắc lào", "Nấm da"],
       "src": "/assets/library/illustrations/ringworm.webp"
     },
     {
-      "names": ["Dyshidrotic eczema (pompholyx)", "Tổ đỉa", "Pompholyx", "Dyshidrotic eczema"],
+      "names": ["Pompholyx", "Dyshidrotic eczema"],
       "src": "/assets/library/illustrations/dyshidrotic-eczema.webp"
     },
     {
-      "names": ["Warts and verrucas", "Mụn cóc", "Warts", "Verrucas"],
+      "names": ["Warts", "Verrucas"],
       "src": "/assets/library/illustrations/warts-and-verrucas.webp"
     },
+    { "names": ["Herpes labialis"], "src": "/assets/library/illustrations/cold-sores.webp" },
+    { "names": ["Miliaria", "Heat rash"], "src": "/assets/library/illustrations/heat-rash.webp" },
+    { "names": ["Chloasma"], "src": "/assets/library/illustrations/melasma.webp" },
     {
-      "names": ["Cold sores", "Herpes môi", "Herpes labialis"],
-      "src": "/assets/library/illustrations/cold-sores.webp"
-    },
-    {
-      "names": ["Heat rash (miliaria)", "Rôm sảy", "Miliaria", "Heat rash"],
-      "src": "/assets/library/illustrations/heat-rash.webp"
-    },
-    {
-      "names": ["Nám da", "Melasma", "Chloasma"],
-      "src": "/assets/library/illustrations/melasma.webp"
-    },
-    {
-      "names": [
-        "Hand, foot and mouth disease",
-        "Bệnh tay chân miệng",
-        "Hand-foot-mouth disease",
-        "HFMD"
-      ],
+      "names": ["Hand-foot-mouth disease", "HFMD"],
       "src": "/assets/library/illustrations/hand-foot-and-mouth-disease.webp"
     },
     {
-      "names": [
-        "Hidradenitis suppurativa (HS)",
-        "Viêm tuyến mồ hôi mủ",
-        "Hidradenitis suppurativa",
-        "HS"
-      ],
+      "names": ["Hidradenitis suppurativa", "HS"],
       "src": "/assets/library/illustrations/hidradenitis-suppurativa.webp"
     },
     {
-      "names": ["Athlete’s foot", "Nấm bàn chân", "Athlete's foot", "Tinea pedis"],
+      "names": ["Athlete's foot", "Tinea pedis"],
       "src": "/assets/library/illustrations/athletes-foot.webp"
     },
     {
-      "names": ["Fungal nail infection", "Nấm móng", "Onychomycosis", "Tinea unguium"],
+      "names": ["Tinea unguium"],
       "src": "/assets/library/illustrations/fungal-nail-infection.webp"
     },
     {
-      "names": ["Discoid eczema", "Chàm đồng tiền", "Nummular eczema", "Discoid eczema (nummular)"],
+      "names": ["Nummular eczema", "Discoid eczema (nummular)"],
       "src": "/assets/library/illustrations/discoid-eczema.webp"
+    },
+    {
+      "names": ["Actinic keratoses", "Dày sừng ánh sáng"],
+      "src": "/assets/library/diseases/skin-78ea3f0f26594c127c27.webp"
+    },
+    {
+      "names": ["Head lice and nits", "Chấy đầu"],
+      "src": "/assets/library/diseases/skin-f4184fffed5556fb38e7.webp"
+    },
+    {
+      "names": ["Venous eczema", "Chàm do ứ trệ tĩnh mạch"],
+      "src": "/assets/library/diseases/skin-2dd8716f0e30eea22fee.webp"
+    },
+    {
+      "names": [
+        "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+        "Hội chứng Stevens–Johnson / TEN"
+      ],
+      "src": "/assets/library/diseases/skin-a37ab9fdea00e1ac6a10.webp"
+    },
+    {
+      "names": ["Fixed drug eruption", "Hồng ban cố định do thuốc"],
+      "src": "/assets/library/diseases/skin-6e22d1e1980425b670c5.webp"
+    },
+    {
+      "names": ["Lentigo maligna", "Lentigo ác tính"],
+      "src": "/assets/library/diseases/skin-35e02d032bbac4e5d1e3.webp"
+    },
+    {
+      "names": ["Lichen planus", "Lichen phẳng"],
+      "src": "/assets/library/diseases/skin-18310ecda45097642fd0.webp"
+    },
+    {
+      "names": ["Aphthous ulcer", "Loét áp-tơ miệng"],
+      "src": "/assets/library/diseases/skin-f40ad3ace77c95c7b2f2.webp"
+    },
+    {
+      "names": ["Epidermolysis bullosa", "Ly thượng bì bóng nước"],
+      "src": "/assets/library/diseases/skin-ea05dab3990990e309eb.webp"
+    },
+    {
+      "names": ["Boils", "Nhọt"],
+      "src": "/assets/library/diseases/skin-4630efc02689d7da8068.webp"
+    },
+    {
+      "names": ["Traction alopecia", "Rụng tóc do kéo"],
+      "src": "/assets/library/diseases/skin-5e775ad365f8d31c634e.webp"
+    },
+    {
+      "names": ["Nodular prurigo", "Sẩn ngứa dạng cục"],
+      "src": "/assets/library/diseases/skin-4039d5b505a5088acb3c.webp"
+    },
+    {
+      "names": ["Keloid scars", "Sẹo lồi"],
+      "src": "/assets/library/diseases/skin-ebf834173ebc3ab98977.webp"
+    },
+    {
+      "names": ["Hyperhidrosis", "Tăng tiết mồ hôi"],
+      "src": "/assets/library/diseases/skin-84da30dabe9275d7c574.webp"
+    },
+    {
+      "names": ["Granuloma annulare", "U hạt vòng"],
+      "src": "/assets/library/diseases/skin-cca935d44caeef77c191.webp"
+    },
+    {
+      "names": ["Basal cell carcinoma", "Ung thư biểu mô tế bào đáy"],
+      "src": "/assets/library/diseases/skin-4007538cdd0fc522c463.webp"
+    },
+    {
+      "names": ["Non-melanoma skin cancer", "Ung thư da không hắc tố"],
+      "src": "/assets/library/diseases/skin-331cf7c39ea04c85ebb1.webp"
+    },
+    {
+      "names": ["Palmoplantar psoriasis", "Vảy nến lòng bàn tay bàn chân"],
+      "src": "/assets/library/diseases/skin-b3aee9d91353717aa7ca.webp"
+    },
+    {
+      "names": ["Nail psoriasis", "Vảy nến móng"],
+      "src": "/assets/library/diseases/skin-3848ff237d2a77bde3db.webp"
+    },
+    {
+      "names": ["Pityriasis lichenoides", "Vảy phấn dạng lichen"],
+      "src": "/assets/library/diseases/skin-2bb3828943836bd31183.webp"
+    },
+    {
+      "names": ["Dermatomyositis", "Viêm da cơ"],
+      "src": "/assets/library/diseases/skin-70b3ca9daec816ddc491.webp"
+    },
+    {
+      "names": ["Dermatitis herpetiformis", "Viêm da dạng herpes"],
+      "src": "/assets/library/diseases/skin-f923a1de939590181262.webp"
+    },
+    {
+      "names": ["Cutaneous small vessel vasculitis", "Viêm mạch máu nhỏ ở da"],
+      "src": "/assets/library/diseases/skin-d3c5682af56dbab9312a.webp"
+    },
+    {
+      "names": ["Capillaritis", "Viêm mao mạch da"],
+      "src": "/assets/library/diseases/skin-188e63b9f322e59ae08d.webp"
+    },
+    {
+      "names": ["Morphoea", "Xơ cứng bì khu trú"],
+      "src": "/assets/library/diseases/skin-e348e8d743e063a87e7d.webp"
+    },
+    {
+      "names": ["Telogen effluvium", "Rụng tóc telogen"],
+      "src": "/assets/library/diseases/photo-c51e234be4b6ba07491a.webp"
+    },
+    {
+      "names": ["Cutaneous lupus erythematosus", "Lupus ban đỏ ở da"],
+      "src": "/assets/library/diseases/photo-f68f94764b888f0198cd.webp"
+    },
+    {
+      "names": ["Cutaneous squamous cell carcinoma", "Ung thư biểu mô tế bào vảy ở da"],
+      "src": "/assets/library/diseases/photo-241b3c2b3aac3e5009db.webp"
+    },
+    {
+      "names": ["Influenza", "Cúm"],
+      "src": "/assets/library/diseases/photo-13bcd7bd233e3376d769.webp"
+    },
+    {
+      "names": ["Stomach ulcer", "Loét dạ dày tá tràng"],
+      "src": "/assets/library/diseases/photo-2b982e758f9236e38145.webp"
+    },
+    {
+      "names": ["Gallstones", "Sỏi mật"],
+      "src": "/assets/library/diseases/photo-042631fc3a3cc8d567f5.webp"
+    },
+    {
+      "names": ["High blood pressure", "Tăng huyết áp"],
+      "src": "/assets/library/diseases/photo-fec1f4c093c1ab83447a.webp"
+    },
+    {
+      "names": ["Coronary heart disease", "Bệnh mạch vành"],
+      "src": "/assets/library/diseases/photo-1ebb1bb740ffa74645f3.webp"
+    },
+    {
+      "names": ["Underactive thyroid", "Suy giáp"],
+      "src": "/assets/library/diseases/photo-4175429be23a7e825d12.webp"
+    },
+    {
+      "names": ["Overactive thyroid", "Cường giáp"],
+      "src": "/assets/library/diseases/photo-e782ff9d32b630dba66b.webp"
+    },
+    {
+      "names": ["Obesity", "Béo phì"],
+      "src": "/assets/library/diseases/photo-ac5f52ccf0b0c2d3f0ad.webp"
+    },
+    {
+      "names": ["Migraine", "Đau nửa đầu migraine"],
+      "src": "/assets/library/diseases/photo-1ea85604db3f32ba39a1.webp"
+    },
+    {
+      "names": ["Tension headache", "Đau đầu căng thẳng"],
+      "src": "/assets/library/diseases/photo-7547136edfa39a25f482.webp"
+    },
+    {
+      "names": ["Acanthosis nigricans", "Gai đen"],
+      "src": "/assets/library/diseases/photo-ea0962c9eb34f8456b05.webp"
+    },
+    {
+      "names": ["Acne", "Mụn trứng cá"],
+      "src": "/assets/library/diseases/photo-3d6666810eba84a67713.webp"
+    },
+    {
+      "names": ["Alopecia areata", "Rụng tóc từng mảng"],
+      "src": "/assets/library/diseases/photo-2c73c1e10d390b4109f6.webp"
+    },
+    {
+      "names": ["Athlete’s foot", "Nấm bàn chân"],
+      "src": "/assets/library/diseases/photo-2de1a32e43c4dfc55b40.webp"
+    },
+    {
+      "names": ["Atopic dermatitis", "Viêm da cơ địa"],
+      "src": "/assets/library/diseases/photo-40212c92fc4e31ab6907.webp"
+    },
+    {
+      "names": ["Chickenpox", "Thủy đậu"],
+      "src": "/assets/library/diseases/photo-766c2b508c479e0f9db6.webp"
+    },
+    {
+      "names": ["Cold sores", "Herpes môi"],
+      "src": "/assets/library/diseases/photo-1a49419bbfa8ce9e0cc0.webp"
+    },
+    {
+      "names": ["Contact dermatitis", "Viêm da tiếp xúc"],
+      "src": "/assets/library/diseases/photo-4e7d30f3232dda19de32.webp"
+    },
+    {
+      "names": ["Dandruff", "Gàu"],
+      "src": "/assets/library/diseases/photo-33f7d1ee5a84327d3730.webp"
+    },
+    {
+      "names": ["Discoid eczema", "Chàm đồng tiền"],
+      "src": "/assets/library/diseases/photo-00b605ded5bd97ff389a.webp"
+    },
+    {
+      "names": ["Fungal nail infection", "Nấm móng"],
+      "src": "/assets/library/diseases/photo-268ddb7caf71036b312a.webp"
+    },
+    {
+      "names": ["Hand, foot and mouth disease", "Bệnh tay chân miệng"],
+      "src": "/assets/library/diseases/photo-bf7600144f3ccafd4f63.webp"
+    },
+    {
+      "names": ["Heat rash (miliaria)", "Rôm sảy"],
+      "src": "/assets/library/diseases/photo-3498aa0102aa4cd25c07.webp"
+    },
+    {
+      "names": ["Hidradenitis suppurativa (HS)", "Viêm tuyến mồ hôi mủ"],
+      "src": "/assets/library/diseases/photo-a8dfb750a1dffdcc426d.webp"
+    },
+    {
+      "names": ["Hives (urticaria)", "Mề đay"],
+      "src": "/assets/library/diseases/photo-46c8ed99b0ed3cb6c103.webp"
+    },
+    {
+      "names": ["Ingrown toenail", "Móng quặp"],
+      "src": "/assets/library/diseases/photo-a3649245f1fdfb73c0fe.webp"
+    },
+    {
+      "names": ["Dyshidrotic eczema (pompholyx)", "Tổ đỉa"],
+      "src": "/assets/library/diseases/photo-5ca5edfaeba0207bff81.webp"
+    },
+    {
+      "names": ["Psoriasis", "Vảy nến"],
+      "src": "/assets/library/diseases/photo-121b815c3359a97d4862.webp"
+    },
+    {
+      "names": ["Ringworm (tinea)", "Nấm da (hắc lào)"],
+      "src": "/assets/library/diseases/photo-3e6358598e9cf3e03924.webp"
+    },
+    {
+      "names": ["Shingles (herpes zoster)", "Zona thần kinh"],
+      "src": "/assets/library/diseases/photo-ea9ef8a5b56ca61bd776.webp"
+    },
+    {
+      "names": ["Vitiligo", "Bạch biến"],
+      "src": "/assets/library/diseases/photo-bae021fe0ba0fe164386.webp"
+    },
+    {
+      "names": ["Warts and verrucas", "Mụn cóc"],
+      "src": "/assets/library/diseases/photo-17c1831156095fff76f0.webp"
+    },
+    {
+      "names": ["Melasma", "Nám da"],
+      "src": "/assets/library/diseases/photo-140fbe81576b32fee6e3.webp"
+    },
+    {
+      "names": ["Milium (milia)", "Hạt kê"],
+      "src": "/assets/library/diseases/photo-3f66a6b6d23c56e7ea6c.webp"
+    },
+    {
+      "names": ["Asthma", "Hen phế quản"],
+      "src": "/assets/library/diseases/photo-556a751e1db4a5131b0d.webp"
+    },
+    {
+      "names": ["Type 1 diabetes", "Đái tháo đường típ 1"],
+      "src": "/assets/library/diseases/photo-a723413943dcfbe4520d.webp"
+    },
+    {
+      "names": ["Type 2 diabetes", "Đái tháo đường típ 2"],
+      "src": "/assets/library/diseases/photo-281c03eacf5d931886f6.webp"
+    },
+    {
+      "names": ["Cystitis", "Viêm bàng quang"],
+      "src": "/assets/library/diseases/photo-9eec2880d9fc132c6c03.webp"
+    },
+    {
+      "names": ["Kidney infection", "Nhiễm trùng thận"],
+      "src": "/assets/library/diseases/photo-27ff1a789b3a6b3a47db.webp"
+    },
+    {
+      "names": ["Sinusitis", "Viêm xoang"],
+      "src": "/assets/library/diseases/photo-067ce9695d1c9360d8f5.webp"
+    },
+    {
+      "names": ["Tonsillitis", "Viêm amidan"],
+      "src": "/assets/library/diseases/photo-361cb0757f9c8285fa4a.webp"
+    },
+    {
+      "names": ["Ear infection", "Nhiễm trùng tai"],
+      "src": "/assets/library/diseases/photo-66473324b5ee75eb0a0d.webp"
+    },
+    {
+      "names": ["Hay fever", "Viêm mũi dị ứng theo mùa"],
+      "src": "/assets/library/diseases/photo-b65bdb1710a376de1328.webp"
+    },
+    {
+      "names": ["Urinary incontinence", "Tiểu không tự chủ"],
+      "src": "/assets/library/diseases/photo-f9ed99c9f7668450b986.webp"
     }
   ],
   "diseaseIds": [

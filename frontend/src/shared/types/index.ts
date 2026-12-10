@@ -37,6 +37,16 @@ export type Disease = {
   references: Reference[];
   matched_symptoms?: string[];
   match_count?: number;
+  /** Phần hướng dẫn thêm, chỉ có ở bài da liễu. */
+  guide?: {
+    aka: string[];
+    sites: { key: string; label: string }[];
+    doctor: string;
+    confused: { english_name: string; hint: string }[];
+    care: string;
+    /** Có lây không; rỗng khi chưa có thông tin. */
+    contagion?: string;
+  } | null;
 };
 export type User = { id: string; name: string; email: string; role: string };
 export type HistoryItem = {

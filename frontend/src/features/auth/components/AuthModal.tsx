@@ -4,14 +4,14 @@ import { api, setCsrf } from '../../../shared/api/api';
 import type { User } from '../../../shared/types/index';
 import { Modal } from '../../../shared/components/Modal';
 import { GoogleSignIn } from './GoogleSignIn';
-import './AuthModal.css';
 
 export function AuthModal({
   onClose,
   onSuccess,
 }: {
   onClose: () => void;
-  onSuccess: (u: User) => void;
+  /** created = true khi vừa đăng ký tài khoản mới. */
+  onSuccess: (u: User, created?: boolean) => void;
 }) {
   const id = useId();
   const errorRef = useRef<HTMLDivElement>(null);
@@ -27,18 +27,8 @@ export function AuthModal({
   }, [error]);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (
-      register &&
-      !(
-        password.length >= 6 &&
-        password.length <= 128 &&
-        /[A-Z]/.test(password) &&
-        /[a-z]/.test(password) &&
-        /[0-9]/.test(password) &&
-        /[!"#$%&'()*+,\-./:;<=>?@[\]\\^_`{|}~]/.test(password)
-      )
-    ) {
-      setError('Mật khẩu phải có từ 6–128 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.');
+    if (register && password.length < 6) {
+      setError('Mật khẩu phải có ít nhất 6 ký tự.');
       return;
     }
     setBusy(true);
@@ -49,7 +39,7 @@ export function AuthModal({
         { method: 'POST', body: JSON.stringify({ email, password, name: name || 'Bạn đọc' }) },
       );
       setCsrf(r.csrf);
-      onSuccess(r.user);
+      onSuccess(r.user, register);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -132,11 +122,7 @@ export function AuthModal({
               )}
             </button>
           </span>
-          {register && (
-            <small id={id + '-password-hint'}>
-              Từ 6–128 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.
-            </small>
-          )}
+          {register && <small id={id + '-password-hint'}>Ít nhất 6 ký tự.</small>}
         </label>
         <button className="button primary full" disabled={busy} aria-busy={busy}>
           {busy ? 'Đang xử lý…' : register ? 'Tạo tài khoản' : 'Đăng nhập'}
