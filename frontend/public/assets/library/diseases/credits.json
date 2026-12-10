@@ -9325,5 +9325,1157 @@
     "licenseUrl": "",
     "assetType": "illustration",
     "caption": "Minh họa khái niệm, không phải ảnh lâm sàng."
+  },
+  {
+    "key": "skin-78ea3f0f26594c127c27",
+    "names": [
+      "Actinic keratoses",
+      "Dày sừng ánh sáng"
+    ],
+    "src": "/assets/library/diseases/skin-78ea3f0f26594c127c27.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aktinische_Keratosen_am_Handr%C3%BCcken,_sog._Feldkanzerisierung,_%C2%A9WIKIDERM.jpg",
+    "creator": "Dr. Thomas Brinkmeier",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "Dày sừng quang hóa trên mu bàn tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "1e6c098eadadc5f886bd6f3d2520cff23b6602a5c062ed153bf4aa1beee5726a",
+    "description": "Aktinische Keratosen am Handrücken, sog. Feldkanzerisierung"
+  },
+  {
+    "key": "skin-f4184fffed5556fb38e7",
+    "names": [
+      "Head lice and nits",
+      "Chấy đầu"
+    ],
+    "src": "/assets/library/diseases/skin-f4184fffed5556fb38e7.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_Infested_With_Louse.jpg",
+    "creator": "Aditya Suseno",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Trứng chấy bám trên tóc",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "4d5b2ce18326e6c8260b9c10a910186a6a98c405bfc038ebe134a28e4a5813a9",
+    "description": "Head Infested With Louse"
+  },
+  {
+    "key": "skin-2dd8716f0e30eea22fee",
+    "names": [
+      "Venous eczema",
+      "Chàm do ứ trệ tĩnh mạch"
+    ],
+    "src": "/assets/library/diseases/skin-2dd8716f0e30eea22fee.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stasis_dermatitis_(Gravitational_eczema).jpg",
+    "creator": "Cardiologist61",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Chàm ứ trệ tĩnh mạch ở hai cẳng chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "cc4107ce425077427b90d1a7b8062e3dcbb3297ac5e5e73578091f96496d7b7e",
+    "description": "Stasis dermatitis (Gravitational eczema)"
+  },
+  {
+    "key": "skin-a37ab9fdea00e1ac6a10",
+    "names": [
+      "Stevens–Johnson syndrome / toxic epidermal necrolysis",
+      "Hội chứng Stevens–Johnson / TEN"
+    ],
+    "src": "/assets/library/diseases/skin-a37ab9fdea00e1ac6a10.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steven_Johnsons_Syndrome.jpg",
+    "creator": "Kaleysmom71 at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Ban đỏ lan tỏa trên thân trong hội chứng Stevens–Johnson",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "ff4b6719c7a340604bead0968dbf913c64713723e1e0ad38cf38e97f5d30490e",
+    "description": "This picture was taken by me of my two year old daughter. This was taken on the third day after presentation of the rash. The initial stage of the rash appeared to look like chicken pox, the second day it looked like hives, the third day it was varied all over her body, from red and target like, to pink welts, to the purple rash beneath the skin that did not blanch when pressed, as shown in this picture. The suspected, not confirmed, cause of this is a delayed severe allergic reaction to penicil"
+  },
+  {
+    "key": "skin-6e22d1e1980425b670c5",
+    "names": [
+      "Fixed drug eruption",
+      "Hồng ban cố định do thuốc"
+    ],
+    "src": "/assets/library/diseases/skin-6e22d1e1980425b670c5.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Drug_eruption2.jpg",
+    "creator": "Donald M. Pillsbury, M.D., and Clarence S. Livingood, M.D. are the authors of the accompanying chapter; the photographer is unknown\nderivative work: Natr (talk)",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Mảng thâm tròn ở cổ chân do hồng ban cố định nhiễm sắc",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "ca55296c7e389e5ac6c3ddd17b24d543b266f42703213606816a7d0e82912fe5",
+    "description": "Drug eruption: Fixed drug eruption caused by phenolphtalein."
+  },
+  {
+    "key": "skin-35e02d032bbac4e5d1e3",
+    "names": [
+      "Lentigo maligna",
+      "Lentigo ác tính"
+    ],
+    "src": "/assets/library/diseases/skin-35e02d032bbac4e5d1e3.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lentigo_maligna.JPG",
+    "creator": "kilbad (talk)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "Mảng sắc tố nâu không đều của lentigo ác tính",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "b2ace0483de345703c6b684a399ac3b42db036314cb1b9313124f3b773906d05",
+    "description": "This is a skin lesion that had previously been biopsied, with pathology returning consistent with lentigo maligna"
+  },
+  {
+    "key": "skin-18310ecda45097642fd0",
+    "names": [
+      "Lichen planus",
+      "Lichen phẳng"
+    ],
+    "src": "/assets/library/diseases/skin-18310ecda45097642fd0.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lichen_Planus_(2).JPG",
+    "creator": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Sẩn tím dẹt của lichen phẳng ở hai cẳng chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "7a078e7e6a92041a792054ed32314695285681312fa75522121d743de205787a",
+    "description": "Lichen planus affecting the shins."
+  },
+  {
+    "key": "skin-f40ad3ace77c95c7b2f2",
+    "names": [
+      "Aphthous ulcer",
+      "Loét áp-tơ miệng"
+    ],
+    "src": "/assets/library/diseases/skin-f40ad3ace77c95c7b2f2.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aphtha2.jpg",
+    "creator": "TheBlunderbuss",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Vết loét áp-tơ ở mặt trong môi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "6da609022e6002479c3745903398e66e313d1e1d1e6dea974edc8d3074ffb7b0",
+    "description": "Aphtha"
+  },
+  {
+    "key": "skin-ea05dab3990990e309eb",
+    "names": [
+      "Epidermolysis bullosa",
+      "Ly thượng bì bóng nước"
+    ],
+    "src": "/assets/library/diseases/skin-ea05dab3990990e309eb.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iraqi-boy-epidermolysis_bullosa-090216-M-8096M-00-legs.jpg",
+    "creator": "Master Sgt. Keith A. Milks",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Tổn thương da ở chân trẻ mắc ly thượng bì bóng nước",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "03abd3e0f3af4d37762e8fcb5e10594be5df91b376788d4b19686ab8dacb4b43",
+    "description": "の足の部分のみにした。"
+  },
+  {
+    "key": "skin-4630efc02689d7da8068",
+    "names": [
+      "Boils",
+      "Nhọt"
+    ],
+    "src": "/assets/library/diseases/skin-4630efc02689d7da8068.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Furoncle.jpg",
+    "creator": "Mahdouch (French Wikipedia)",
+    "license": "CC BY 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/1.0",
+    "caption": "Nhọt sưng đỏ có mủ ở giữa",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "17f3cba22eb399c81fa00dcb1ef22d3d189956f49a7384bb8064bfdfc7fa826c",
+    "description": "Exemple de furoncle"
+  },
+  {
+    "key": "skin-5e775ad365f8d31c634e",
+    "names": [
+      "Traction alopecia",
+      "Rụng tóc do kéo"
+    ],
+    "src": "/assets/library/diseases/skin-5e775ad365f8d31c634e.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traction_alopecia.jpg",
+    "creator": "Người tải lên trên Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Mảng rụng tóc nơi tóc bị buộc kéo căng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "6adc4c55c3b14004eff452a4bbda3153948ff9f845037ff44dee7ee94eee1fab",
+    "description": "Traction alopecia from top=knot barette on a Yorkie"
+  },
+  {
+    "key": "skin-4039d5b505a5088acb3c",
+    "names": [
+      "Nodular prurigo",
+      "Sẩn ngứa dạng cục"
+    ],
+    "src": "/assets/library/diseases/skin-4039d5b505a5088acb3c.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nodularis_prurigo.jpg",
+    "creator": "Masryyy",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "Nhiều cục sẩn ngứa trên mu bàn tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "a7bc4885fdf783d8e168ceb1464d16c3bf31b21982b745d875d63c1a5b1f6b80",
+    "description": "nodularis prurigo /autoimmune disease"
+  },
+  {
+    "key": "skin-ebf834173ebc3ab98977",
+    "names": [
+      "Keloid scars",
+      "Sẹo lồi"
+    ],
+    "src": "/assets/library/diseases/skin-ebf834173ebc3ab98977.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keloid,_Post_Surgical.JPG",
+    "creator": "Htirgan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Sẹo lồi phát triển trên vết mổ ở bụng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "b9091c9acc3cad61d44086646b871c51b3be08df2a8b07f4313544311c33be62",
+    "description": "Post Surgical Keloid"
+  },
+  {
+    "key": "skin-84da30dabe9275d7c574",
+    "names": [
+      "Hyperhidrosis",
+      "Tăng tiết mồ hôi"
+    ],
+    "src": "/assets/library/diseases/skin-84da30dabe9275d7c574.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyper_schweisshand_sb.jpg",
+    "creator": "Hans-Christian Wichert",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Lòng bàn tay ướt đẫm mồ hôi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "338684c62808a4575c9deb6d99ae33aeb904392a322a6f6bd4fb93fde2bc4166",
+    "description": "Hand von Sascha Ballweg , Gründer der Selbsthilfeseite www.Hyperhidrosehilfe.de"
+  },
+  {
+    "key": "skin-cca935d44caeef77c191",
+    "names": [
+      "Granuloma annulare",
+      "U hạt vòng"
+    ],
+    "src": "/assets/library/diseases/skin-cca935d44caeef77c191.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Granuloma_anulare_7.jpg",
+    "creator": "Mravlja Matjaz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Các vòng sẩn của u hạt vòng trên mu bàn chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "6e09e6bb05e7d0613701ee10ddbc4c996529e7145f78a4dc9393dd4d47ab8941",
+    "description": "Granuloma anulare"
+  },
+  {
+    "key": "skin-4007538cdd0fc522c463",
+    "names": [
+      "Basal cell carcinoma",
+      "Ung thư biểu mô tế bào đáy"
+    ],
+    "src": "/assets/library/diseases/skin-4007538cdd0fc522c463.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Superficial_basal_cell_carcinoma.jpg",
+    "creator": "Kelly Nelson, M.D., (Photographer)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Ung thư biểu mô tế bào đáy thể nông trên da lưng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "0212d7944c34db047d1bd92935a6924d3e10aade262b825e3a37b7f7837b690d",
+    "description": "Photograph showing a skin cancer lesion (superficial basal cell carcinoma) that looks reddish brown and slightly raised."
+  },
+  {
+    "key": "skin-331cf7c39ea04c85ebb1",
+    "names": [
+      "Non-melanoma skin cancer",
+      "Ung thư da không hắc tố"
+    ],
+    "src": "/assets/library/diseases/skin-331cf7c39ea04c85ebb1.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basal_cell_carcinoma.jpg",
+    "creator": "John Hendrix",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Cận cảnh khối ung thư biểu mô tế bào đáy",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "c198ed8b61eb79ebd571e96456af0a3898659d2f85feefc322d34bab480a631c",
+    "description": "This is a photograph of a basal cell carcinoma on the back taken by me. Basal cell carcinoma is the most common skin cancer."
+  },
+  {
+    "key": "skin-b3aee9d91353717aa7ca",
+    "names": [
+      "Palmoplantar psoriasis",
+      "Vảy nến lòng bàn tay bàn chân"
+    ],
+    "src": "/assets/library/diseases/skin-b3aee9d91353717aa7ca.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psoriasis_July_2016.jpg",
+    "creator": "MCvanVeen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Mảng vảy nến ở lòng bàn chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "d8fa19164c3d971a64abe9d4a6d47a2b66a30e885d04be30f4d8b2c9f6cefd1c",
+    "description": "My feet with palmoplantar psoriasis, July 2016."
+  },
+  {
+    "key": "skin-3848ff237d2a77bde3db",
+    "names": [
+      "Nail psoriasis",
+      "Vảy nến móng"
+    ],
+    "src": "/assets/library/diseases/skin-3848ff237d2a77bde3db.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luszczyca_paznokcia.jpg",
+    "creator": "Seenms",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Móng tay rỗ và bong do vảy nến móng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "e8fcea892a15693b96525c2f2f3d3dd699af66f89b7406e8faca6ed2fb54aa11",
+    "description": "Nail displaying the characteristic pitting of psoriasis."
+  },
+  {
+    "key": "skin-2bb3828943836bd31183",
+    "names": [
+      "Pityriasis lichenoides",
+      "Vảy phấn dạng lichen"
+    ],
+    "src": "/assets/library/diseases/skin-2bb3828943836bd31183.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLEVA.jpg",
+    "creator": "Florian Jesse",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Dát sẩn đỏ rải rác trên thân trong vảy phấn dạng lichen",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "dee2d714fba3970fda2e16b73ab5f5bcd3bff1f47548542794543ac1cae2cb9a",
+    "description": "Photo of the Pityriasis lichenoides et varioliformis acuta or Mucha Habermann's Disease, showing the upper right leg beside the crotch."
+  },
+  {
+    "key": "skin-70b3ca9daec816ddc491",
+    "names": [
+      "Dermatomyositis",
+      "Viêm da cơ"
+    ],
+    "src": "/assets/library/diseases/skin-70b3ca9daec816ddc491.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dermatomyositis.jpg",
+    "creator": "Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, Lisa G. Rider",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Sẩn Gottron trên các khớp ngón tay trong viêm da cơ",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "81675649c9997619002610aabe908f0f3f6c071219c40aa7adc4cdf7c27a0ed8",
+    "description": "en:Dermatomyositis, Gottron's papules. Discrete erythematous papules overlying the metacarpal and interphalangeal joints in a patient with juvenile dermatomyositis."
+  },
+  {
+    "key": "skin-f923a1de939590181262",
+    "names": [
+      "Dermatitis herpetiformis",
+      "Viêm da dạng herpes"
+    ],
+    "src": "/assets/library/diseases/skin-f923a1de939590181262.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dermatitis-herpetiformis2.jpg",
+    "creator": "Madhero88",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Cụm mụn nước và vết trợt do gãi trong viêm da dạng herpes",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "d1fff431f231da740488d7c61b37b97244b8e5dac800555ed0f45b232fcb1afd",
+    "description": "en:dermatitis herpatiformis"
+  },
+  {
+    "key": "skin-d3c5682af56dbab9312a",
+    "names": [
+      "Cutaneous small vessel vasculitis",
+      "Viêm mạch máu nhỏ ở da"
+    ],
+    "src": "/assets/library/diseases/skin-d3c5682af56dbab9312a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasculitis_on_legs.jpg",
+    "creator": "Diasbuenasio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Ban xuất huyết sờ thấy ở cẳng chân do viêm mạch máu nhỏ",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "b2e005d0e716d5a693a61e4d30da0bacb44b6773d3b13d2969ad7576d21b81c0",
+    "description": "Vasculitis on legs"
+  },
+  {
+    "key": "skin-188e63b9f322e59ae08d",
+    "names": [
+      "Capillaritis",
+      "Viêm mao mạch da"
+    ],
+    "src": "/assets/library/diseases/skin-188e63b9f322e59ae08d.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Purpura_annularis_telangiectodes.JPG",
+    "creator": "Ytrottier",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Mảng ban xuất huyết hình vòng của viêm mao mạch da",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "ed2608d0ffe5ed3d34b85b843ff3249c3b28a4ce7c4b41d3eef158ec3dd71852",
+    "description": "Purpura annularis telangiectodes on someone's foot. This is a form of capillaritis."
+  },
+  {
+    "key": "skin-e348e8d743e063a87e7d",
+    "names": [
+      "Morphoea",
+      "Xơ cứng bì khu trú"
+    ],
+    "src": "/assets/library/diseases/skin-e348e8d743e063a87e7d.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MercMorphea.JPG",
+    "creator": "Leith C Jones at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "Các mảng xơ cứng bì khu trú trên da lưng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "2f7004aa94913c7e55527c0aadbb76050f45a8ef74b7536509a1db870bd96f44",
+    "description": "Morphea located on the back of a 16 year old caucasian woman"
+  },
+  {
+    "key": "photo-c51e234be4b6ba07491a",
+    "names": [
+      "Telogen effluvium",
+      "Rụng tóc telogen"
+    ],
+    "src": "/assets/library/diseases/photo-c51e234be4b6ba07491a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Postpartum_telogen_effluvium_(hair_loss).jpg",
+    "creator": "Mvolz",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Tóc thưa vùng trán sau sinh",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "19ef6bc5b0bb102dab818a4c6caa03230a262f83ed05a93657baeb4d4fe14f7f",
+    "description": "Postpartum telogen effluvium (hair loss) in the temple area"
+  },
+  {
+    "key": "photo-f68f94764b888f0198cd",
+    "names": [
+      "Cutaneous lupus erythematosus",
+      "Lupus ban đỏ ở da"
+    ],
+    "src": "/assets/library/diseases/photo-f68f94764b888f0198cd.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Subacute_cutaneous_lupus_erythematosus.jpg",
+    "creator": "Successful treatment of refractory subacute cutaneous lupus erythematosus with deucravacitinib\nBouché, Nicole et al.\n\nJAAD Case Reports, Volume 39, 93 - 95",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "Lupus ban đỏ da bán cấp ở má",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "a789d7d1ae6cc687086985afa7889c710b8b5390ddd1533c8ecf6fac76a9e921",
+    "description": "subacute cutaneous lupus erythematosus, initial presentation before the treatment."
+  },
+  {
+    "key": "photo-241b3c2b3aac3e5009db",
+    "names": [
+      "Cutaneous squamous cell carcinoma",
+      "Ung thư biểu mô tế bào vảy ở da"
+    ],
+    "src": "/assets/library/diseases/photo-241b3c2b3aac3e5009db.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma.jpg",
+    "creator": "Unknown photographer/artist",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Ung thư biểu mô tế bào vảy ở mũi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "371e6fcc7a7244316851ac95e7a24cb9dbf8b5e563bcc4230db40f066a861bbc",
+    "description": "Pathology: Patient: Squamous Cell Carcinoma. Tends to arise from pre-malignant lesions, actinic keratoses; surface is usually scaley and often ulcerates (as shown here)."
+  },
+  {
+    "key": "photo-13bcd7bd233e3376d769",
+    "names": [
+      "Influenza",
+      "Cúm"
+    ],
+    "src": "/assets/library/diseases/photo-13bcd7bd233e3376d769.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EM_of_influenza_virus.jpg",
+    "creator": "Photo Credit: Cynthia Goldsmith\nContent Providers(s): CDC/ Dr. Terrence Tumpey",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Virus cúm dưới kính hiển vi điện tử",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "c2a6a3637b277fb80fc3be7ad34c94c1d14aea3c24c710b54e09a3e88d1630ca",
+    "description": "This negative stained transmission electron micrograph (TEM) shows recreated 1918 influenza virions that were collected from supernatants of 1918-infected Madin-Darby Canine Kidney (MDCK) cells cultures 18 hours after infection.\nTo separate these virions, the MDCK cells are spun down (centrifugation), and the 1918 virus in the fluid is immediately fixed for negative staining. The solid mass in lower center contains MDCK cell debris that did not spin down during the procedure.\nDr. Terrence Tumpey"
+  },
+  {
+    "key": "photo-2b982e758f9236e38145",
+    "names": [
+      "Stomach ulcer",
+      "Loét dạ dày tá tràng"
+    ],
+    "src": "/assets/library/diseases/photo-2b982e758f9236e38145.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benign_gastric_ulcer_1.jpg",
+    "creator": "Ed Uthman, MD",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Ổ loét dạ dày lành tính",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "dda778f713a24696ffccfb4c1c25ff72b1527673f07d5203e77d95d131d41101",
+    "description": "gastric ulcer\nThis 1-cm benign gastric antral ulcer was discovered serendipitously in a gastrectomy specimen removed for adenocarcinoma of the fundus (not shown in the photo). The gross appearance is classic for a benign ulcer in that 1) it is relatively small, 2) the mucosa surrounding the ulcer base does not appear tumefactive, and 3) the radiating rugal folds extend nearly all the way to the margins of the base. Contrast this appearance with that of the malignant gastric ulcer included in thi"
+  },
+  {
+    "key": "photo-042631fc3a3cc8d567f5",
+    "names": [
+      "Gallstones",
+      "Sỏi mật"
+    ],
+    "src": "/assets/library/diseases/photo-042631fc3a3cc8d567f5.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gallensteine_2006_03_28.JPG",
+    "creator": "No machine-readable author provided. Stell98 assumed (based on copyright claims).",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Sỏi mật sau phẫu thuật",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "44413c74c35eca7005402d212b4931903c7c77ca268524e9468a0374aa86151d",
+    "description": "Gallensteine\nbiliary\ngallstones\nbilestone\n\nAutor: Stell98"
+  },
+  {
+    "key": "photo-fec1f4c093c1ab83447a",
+    "names": [
+      "High blood pressure",
+      "Tăng huyết áp"
+    ],
+    "src": "/assets/library/diseases/photo-fec1f4c093c1ab83447a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grade_1_hypertension.jpg",
+    "creator": "Steven Fruitsmaak",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "Máy đo huyết áp với chỉ số tăng huyết áp độ 1",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "a569dbb6b91d2e47e5aefbd9538b1e5532309607e9631ce343de6a4042c0dfe0",
+    "description": "Automatic brachial sphygmomanometer showing grade 2 arterial hypertension (systolic blood pressure 158 mmHg, diastolic blood pressure 99 mmHg). Heart rate shown is 80 beats per minute."
+  },
+  {
+    "key": "photo-1ebb1bb740ffa74645f3",
+    "names": [
+      "Coronary heart disease",
+      "Bệnh mạch vành"
+    ],
+    "src": "/assets/library/diseases/photo-1ebb1bb740ffa74645f3.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CAG%2BPTCA_67Yrs_Male_(1973).jpg",
+    "creator": "Suyash Dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Chụp mạch vành",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "9179e7bea754ca66b27a2986c1f9ce8ce4703ccbd64045f7648b4bcd7d45e8bb",
+    "description": "CAG Percutaneous transluminal coronary angioplasty (PTCA) of 67 Years Male from India"
+  },
+  {
+    "key": "photo-4175429be23a7e825d12",
+    "names": [
+      "Underactive thyroid",
+      "Suy giáp"
+    ],
+    "src": "/assets/library/diseases/photo-4175429be23a7e825d12.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thyroid_hypothyroidism.jpg",
+    "creator": "Arya the Ace",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "Mô tuyến giáp suy giáp dưới kính hiển vi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "290f797aa8a3e603b86dc62fbfafcda20bc1afd0e72406b5b6e5ec53c51a058f",
+    "description": "Thyroid affect by hypothyroidism"
+  },
+  {
+    "key": "photo-e782ff9d32b630dba66b",
+    "names": [
+      "Overactive thyroid",
+      "Cường giáp"
+    ],
+    "src": "/assets/library/diseases/photo-e782ff9d32b630dba66b.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyperthyroidism_(1).jpg",
+    "creator": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Mô tuyến giáp cường giáp dưới kính hiển vi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "0d2089994ceabe3267ef93b8921b2662b2ee617bbd6cd24959f82933472033e1",
+    "description": ""
+  },
+  {
+    "key": "photo-ac5f52ccf0b0c2d3f0ad",
+    "names": [
+      "Obesity",
+      "Béo phì"
+    ],
+    "src": "/assets/library/diseases/photo-ac5f52ccf0b0c2d3f0ad.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FatCT2008_(cropped).JPG",
+    "creator": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Lớp mỡ bụng trên phim cắt lớp vi tính",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "bbb4a19081a1e003beeaf9ff0f95fc7717e443c28aee0e047a17e95ba55ab826",
+    "description": "An abdominal CT of an obese person."
+  },
+  {
+    "key": "photo-1ea85604db3f32ba39a1",
+    "names": [
+      "Migraine",
+      "Đau nửa đầu migraine"
+    ],
+    "src": "/assets/library/diseases/photo-1ea85604db3f32ba39a1.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Migraine.jpg",
+    "creator": "Sasha Wolff from Grand Rapids",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "Cơn đau nửa đầu",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "083b0c55abde0f84038ee8c01f9e9ce713ac9bbd85cb1e9bc6c6aaa8cec3a435",
+    "description": "I've had a migraine/headache for 6 days straight. Today was so bad I couldn't concentrate on what I was saying. I'm not even sure I knew WHAT I was saying because of the pain. I even mixed up two people's names and felt really dumb afterwards. Anyone got a migraine cure? :)"
+  },
+  {
+    "key": "photo-7547136edfa39a25f482",
+    "names": [
+      "Tension headache",
+      "Đau đầu căng thẳng"
+    ],
+    "src": "/assets/library/diseases/photo-7547136edfa39a25f482.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tension-headache.jpg",
+    "creator": "Shanghai killer whale",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Đau đầu căng thẳng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "041e1ed5ecfb4a6b7c2a2795d789d02ec5933a086a743fae1a05ad7f0cf540eb",
+    "description": "Tension headache in this patient took 3 weeks to clear up. Headaches of this kind can be aggravated by TMJ disorders and care must be taken to resolve any TMJ issues by a dentist who cares. It is helpful when treating patients that they declare any other craniofacial issues."
+  },
+  {
+    "key": "photo-ea0962c9eb34f8456b05",
+    "names": [
+      "Acanthosis nigricans",
+      "Gai đen"
+    ],
+    "src": "/assets/library/diseases/photo-ea0962c9eb34f8456b05.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Familial_acanthosis_nigricans3.jpg",
+    "creator": "Vandana Mehta Rai MD DNB, C Balachandran MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Mảng da sẫm, dày ở cổ",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "7b9b378ea38d2fc97c6ed1f899b4c0072dbc52e2a7ba6200d1eabfb09d872917",
+    "description": "en:Familial acanthosis nigricans, 13-year-old boy with an 8-year history of generalized hyperpigmentation and velvety thickening of the skin. Based on the history and clinical examination a diagnosis of benign AN was considered. The diagnosis of epidermolytic hyperkeratosis was considered, but was excluded on the basis of negative history and histopathological findings. The patient was treated with oral vitamin A , topical retinoids, and keratolytics. After follow up for one year neither endocri"
+  },
+  {
+    "key": "photo-3d6666810eba84a67713",
+    "names": [
+      "Acne",
+      "Mụn trứng cá"
+    ],
+    "src": "/assets/library/diseases/photo-3d6666810eba84a67713.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acne_vulgaris_on_a_very_oily_skin.jpg",
+    "creator": "Roshu Bangal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Mụn trứng cá ở trán",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "9a1cf852775c13536c236b6062122375d877221917c1dd5246f765a104ab5a94",
+    "description": "Image of an 18 year old male with moderate acne vulgaris (white heads). His face appears to be very oily as well."
+  },
+  {
+    "key": "photo-2c73c1e10d390b4109f6",
+    "names": [
+      "Alopecia areata",
+      "Rụng tóc từng mảng"
+    ],
+    "src": "/assets/library/diseases/photo-2c73c1e10d390b4109f6.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Allopecia_areata.JPG",
+    "creator": "Abbassyma at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Mảng rụng tóc tròn ở sau đầu",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "f5dcbf776bfca9c0a336f9fa8e059dc05c6a453734f0fb912d30477fe141d8bc",
+    "description": "Alopecia areata."
+  },
+  {
+    "key": "photo-2de1a32e43c4dfc55b40",
+    "names": [
+      "Athlete’s foot",
+      "Nấm bàn chân"
+    ],
+    "src": "/assets/library/diseases/photo-2de1a32e43c4dfc55b40.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tinea_pedis_interdigitalis.jpg",
+    "creator": "User Falloonb on en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Nấm kẽ ngón chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "18f0be68babfd5b5554ea3e1b3a8f836a9317247d5a19477c9b0cd8513c09c12",
+    "description": "Athlete's foot is a fungal infection of the skin that causes scaling, flaking, and itching of affected areas. It is typically transmitted in moist areas where people walk barefoot, such as showers or bathhouses. The image shows the toes from below plus the front part of the sole."
+  },
+  {
+    "key": "photo-40212c92fc4e31ab6907",
+    "names": [
+      "Atopic dermatitis",
+      "Viêm da cơ địa"
+    ],
+    "src": "/assets/library/diseases/photo-40212c92fc4e31ab6907.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atopy2010.JPG",
+    "creator": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Viêm da cơ địa ở nếp khuỷu tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "6bb70ba4bf6818bcd4f10a8c1713945e5fb0f4a801117fcee900aa47939e3cf1",
+    "description": "Atopy of the flexure crease of the elbow."
+  },
+  {
+    "key": "photo-766c2b508c479e0f9db6",
+    "names": [
+      "Chickenpox",
+      "Thủy đậu"
+    ],
+    "src": "/assets/library/diseases/photo-766c2b508c479e0f9db6.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varicela_Aranzales.jpg",
+    "creator": "Camiloaranzales",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Ban thủy đậu trên thân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "4d1cbca592a9ac40bef8ad2d35def5acbd4c2209d0fbd4050d0b41ed82619df3",
+    "description": "Foto de varicela"
+  },
+  {
+    "key": "photo-1a49419bbfa8ce9e0cc0",
+    "names": [
+      "Cold sores",
+      "Herpes môi"
+    ],
+    "src": "/assets/library/diseases/photo-1a49419bbfa8ce9e0cc0.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herpes_labialis.jpg",
+    "creator": "Metju12",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Mụn rộp ở môi dưới",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "1a1c457181bbe860ec7eec7162ccdbe508ba17d94f4212b4d34b5f3b40400a43",
+    "description": "Herpes labialis. Cold sore on the lower lip (cluster of fluid-filled blisters = very infectious). These infections may appear on the lips, nose or in surrounding areas. The sores may appear to be either weeping or dry, and may resemble a pimple, insect bite, or large chicken-pox lesion. Lesions typically heal after a few days to a week (or more); this varies among individuals. In spain is knowe as \"fuego labial\""
+  },
+  {
+    "key": "photo-4e7d30f3232dda19de32",
+    "names": [
+      "Contact dermatitis",
+      "Viêm da tiếp xúc"
+    ],
+    "src": "/assets/library/diseases/photo-4e7d30f3232dda19de32.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contact_dermatitis_around_wound.jpg",
+    "creator": "Digitalgadget at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Viêm da tiếp xúc quanh vết thương",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "0954603ead705e669e137ffd4c21da2730f3be248bbabe580ee39e44b9379734",
+    "description": "Contact dermatitis around a healing rugburn. The burn was wrapped in a bandage that the wearer was sensitive to, causing an outbreak of itchy, raised spots."
+  },
+  {
+    "key": "photo-33f7d1ee5a84327d3730",
+    "names": [
+      "Dandruff",
+      "Gàu"
+    ],
+    "src": "/assets/library/diseases/photo-33f7d1ee5a84327d3730.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dandruff_with_Hair.jpg",
+    "creator": "BestShah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Vảy gàu bám trên tóc",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "a0494444e88710e6e3bc13469ce1cff5acb4118480177807c2857eb1c6c49920",
+    "description": "Picture of Dandruff with some Hair"
+  },
+  {
+    "key": "photo-00b605ded5bd97ff389a",
+    "names": [
+      "Discoid eczema",
+      "Chàm đồng tiền"
+    ],
+    "src": "/assets/library/diseases/photo-00b605ded5bd97ff389a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nummular_eczema.JPG",
+    "creator": "Topaz2",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Các mảng chàm đồng tiền ở cánh tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "52389eab781d878663860f1eee2ab0d50ebc4a04dfb83be37b2028b0d900a3c1",
+    "description": "aka nummular  dermatitis or discoid eczema"
+  },
+  {
+    "key": "photo-268ddb7caf71036b312a",
+    "names": [
+      "Fungal nail infection",
+      "Nấm móng"
+    ],
+    "src": "/assets/library/diseases/photo-268ddb7caf71036b312a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nagelpilz-3.jpg",
+    "creator": "pepsyrock",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Móng chân dày, đổi màu do nấm",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "b23792052791d6253a73f578568a8fe661406db75ead2aa4b5513b3eca07a96b",
+    "description": "Nail Fungus / Toe Nail Fungus"
+  },
+  {
+    "key": "photo-bf7600144f3ccafd4f63",
+    "names": [
+      "Hand, foot and mouth disease",
+      "Bệnh tay chân miệng"
+    ],
+    "src": "/assets/library/diseases/photo-bf7600144f3ccafd4f63.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hand_Foot_Mouth_Disease_Adult_36Years.jpg",
+    "creator": "KlatschmohnAcker",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Ban ở lòng bàn tay, bàn chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "d434e90986439fbeddba4940c4d8fcb3973c980304ed037ec81dccb894f57726",
+    "description": "Lesions caused by the Hand, Foot and Mouth Virus on a 36 year old male."
+  },
+  {
+    "key": "photo-3498aa0102aa4cd25c07",
+    "names": [
+      "Heat rash (miliaria)",
+      "Rôm sảy"
+    ],
+    "src": "/assets/library/diseases/photo-3498aa0102aa4cd25c07.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miliaria_rubra_mild.jpg",
+    "creator": "Sentient Planet",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Rôm sảy ở ngực",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "f6c507e0cb378450300c42944171cdb68b008f204005fedd8bbf8f4bf39cae04",
+    "description": "Mild case of miliaria rubra, also called heat rash, showing the typical red spots on chest, neck and shoulders."
+  },
+  {
+    "key": "photo-a8dfb750a1dffdcc426d",
+    "names": [
+      "Hidradenitis suppurativa (HS)",
+      "Viêm tuyến mồ hôi mủ"
+    ],
+    "src": "/assets/library/diseases/photo-a8dfb750a1dffdcc426d.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hidradenitis_suppurativa_(stage_II)_in_axilla.jpg",
+    "creator": "Ziyad Alharbi†Email author, Jens Kauczok† and Norbert Pallua",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "caption": "Viêm tuyến mồ hôi mủ ở nách",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "4866ea3c25f09e580fca3cda1b98613ef3c64c9aa01ac49e6be1438b8533c56f",
+    "description": "Hidradenitis suppurativa (Hurley's Staging II) in the left axilla."
+  },
+  {
+    "key": "photo-46c8ed99b0ed3cb6c103",
+    "names": [
+      "Hives (urticaria)",
+      "Mề đay"
+    ],
+    "src": "/assets/library/diseases/photo-46c8ed99b0ed3cb6c103.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hives_urticaria.jpg",
+    "creator": "Psixtras",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Mảng mề đay trên da",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "4e72c8564ba679357d3a78af757ae80e20db01e7ece91736af023daa700dcbdb",
+    "description": "κνίδωση, φαίνονται χαρακτηριστικά πομφοί"
+  },
+  {
+    "key": "photo-a3649245f1fdfb73c0fe",
+    "names": [
+      "Ingrown toenail",
+      "Móng quặp"
+    ],
+    "src": "/assets/library/diseases/photo-a3649245f1fdfb73c0fe.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ingrown_nail_002.jpg",
+    "creator": "ILAMETH at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Móng quặp ở ngón chân cái",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "ae2633af504fb56a2df874a2293432776692e22b8b2263d6eb2cdf053358b5ea",
+    "description": "Clear picture showing the ingrown nail and the wounded infected nail bed."
+  },
+  {
+    "key": "photo-5ca5edfaeba0207bff81",
+    "names": [
+      "Dyshidrotic eczema (pompholyx)",
+      "Tổ đỉa"
+    ],
+    "src": "/assets/library/diseases/photo-5ca5edfaeba0207bff81.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Finger_Pompholyx_1.jpg",
+    "creator": "User:Maslesha",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Mụn nước tổ đỉa ở ngón tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "a62ac771e003b4eeece637c8986ee24ba93010e6061a5cbbbcbdba2d85a0ddce",
+    "description": "Localized dyshidrotic eczema induced by acrylic-based adhesives present in the self-adhesive bandages."
+  },
+  {
+    "key": "photo-121b815c3359a97d4862",
+    "names": [
+      "Psoriasis",
+      "Vảy nến"
+    ],
+    "src": "/assets/library/diseases/photo-121b815c3359a97d4862.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Psoriasis_on_back1.jpg",
+    "creator": "Psoriasis_on_back.jpg: Marnanel\nderivative work: James Heilman, MD (talk)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Mảng vảy nến ở lưng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "b48090bc8b835d0d0abe0b73c1f8c1fd8d9b048f7b47ba72ea8f8dcf914a968a",
+    "description": "Psoriasis of the back."
+  },
+  {
+    "key": "photo-3e6358598e9cf3e03924",
+    "names": [
+      "Ringworm (tinea)",
+      "Nấm da (hắc lào)"
+    ],
+    "src": "/assets/library/diseases/photo-3e6358598e9cf3e03924.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herpes_circin%C3%A9_01.jpg",
+    "creator": "Grook Da Oger",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Hai vòng nấm da ở cẳng tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "cd00f120b34e2445515dde22797d952ead929380bc1de3115d55a07c1ef01dae",
+    "description": "2 lesions associated with ringworm on the forearm"
+  },
+  {
+    "key": "photo-ea9ef8a5b56ca61bd776",
+    "names": [
+      "Shingles (herpes zoster)",
+      "Zona thần kinh"
+    ],
+    "src": "/assets/library/diseases/photo-ea9ef8a5b56ca61bd776.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herpes_zoster_chest.png",
+    "creator": "Fisle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Dải mụn nước zona ở ngực",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "4ff652cc5a9d40667d161b75acc12ea44fb3c28f5e8ad3800b1d434a34444404",
+    "description": "Herpes zoster"
+  },
+  {
+    "key": "photo-bae021fe0ba0fe164386",
+    "names": [
+      "Vitiligo",
+      "Bạch biến"
+    ],
+    "src": "/assets/library/diseases/photo-bae021fe0ba0fe164386.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vitiligo2.JPG",
+    "creator": "James Heilman, MD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Mảng mất sắc tố ở bàn tay",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "a916aa02f34b2c04c4c913f33242270652da10d80eeedbd80c6c747df7ac5e38",
+    "description": "Vitiligo of the hand in a person with dark skin."
+  },
+  {
+    "key": "photo-17c1831156095fff76f0",
+    "names": [
+      "Warts and verrucas",
+      "Mụn cóc"
+    ],
+    "src": "/assets/library/diseases/photo-17c1831156095fff76f0.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dornwarzen.jpg",
+    "creator": "de:User:Raimar",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Mụn cóc ở lòng bàn chân",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "6e2a5bb7cb2f6ab0eff1036837bb14fb29d539236177ac48e420f0847de9d5a5",
+    "description": "Warts on the big toe"
+  },
+  {
+    "key": "photo-140fbe81576b32fee6e3",
+    "names": [
+      "Melasma",
+      "Nám da"
+    ],
+    "src": "/assets/library/diseases/photo-140fbe81576b32fee6e3.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melasmablemish.jpg",
+    "creator": "User:Elord from Wikidocs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Các mảng nám ở má",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "6150d2ef05febaf36659b6879dad3d8a130567025a4f9b30d8a53145019c6436",
+    "description": "Melasma on the face"
+  },
+  {
+    "key": "photo-3f66a6b6d23c56e7ea6c",
+    "names": [
+      "Milium (milia)",
+      "Hạt kê"
+    ],
+    "src": "/assets/library/diseases/photo-3f66a6b6d23c56e7ea6c.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milia_big.png",
+    "creator": "Original uploader was Silver442n at en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Hạt kê ở mí mắt",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "2b529443db541e789636ed40aad78a5f4046d938aa33e87c4043dec206c8888c",
+    "description": "Milia on the eyelid of an adult male"
+  },
+  {
+    "key": "photo-556a751e1db4a5131b0d",
+    "names": [
+      "Asthma",
+      "Hen phế quản"
+    ],
+    "src": "/assets/library/diseases/photo-556a751e1db4a5131b0d.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asthma_.jpg",
+    "creator": "Yale Rosen",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "Phế quản trong hen dưới kính hiển vi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "9e821a2c6afbde1afabb0b74bb1979950e944df700b3a9c298a6238b7eabc08b",
+    "description": "Asthma\n\nObstruction of the lumen of the bronchiole by mucoid exudate, goblet cell metaplasia, epithelial basement membrane thickening and severe inflammation of bronchiole."
+  },
+  {
+    "key": "photo-a723413943dcfbe4520d",
+    "names": [
+      "Type 1 diabetes",
+      "Đái tháo đường típ 1"
+    ],
+    "src": "/assets/library/diseases/photo-a723413943dcfbe4520d.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Insulin_pump_and_infusion_set.JPG",
+    "creator": "User:David-i98 at en.Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Bơm insulin và bộ truyền",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "cab9ae3a899494061711bc5032977d42fcac865fd123719620c345583c2caf08",
+    "description": "A picture I took of my Minimed Medtronic Paradigm 512 insulin pump, showing an infusion set attached to a reservoir. The blue object is a spring-loaded insertion device to insert the metal needle (which is surrounded by a plastic cannula) beneath the skin. The metal needle is then removed, leaving the cannula in place."
+  },
+  {
+    "key": "photo-281c03eacf5d931886f6",
+    "names": [
+      "Type 2 diabetes",
+      "Đái tháo đường típ 2"
+    ],
+    "src": "/assets/library/diseases/photo-281c03eacf5d931886f6.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glucose_test.JPG",
+    "creator": "Erik1980",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Máy đo đường huyết",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "d94880579355c89e374a194c8a472c8442c97cf315732410d55ccdd7f325b15a",
+    "description": "Testing the blood glucose level yourself"
+  },
+  {
+    "key": "photo-9eec2880d9fc132c6c03",
+    "names": [
+      "Cystitis",
+      "Viêm bàng quang"
+    ],
+    "src": "/assets/library/diseases/photo-9eec2880d9fc132c6c03.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyuria.JPG",
+    "creator": "Bobjgalindo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Bạch cầu trong nước tiểu dưới kính hiển vi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "1b9de868e688ed25bb97ef44e77f6948aff90396493222ca6e64f730cb30f002",
+    "description": "White blood cells seen under a microscope from a urine sample."
+  },
+  {
+    "key": "photo-27ff1a789b3a6b3a47db",
+    "names": [
+      "Kidney infection",
+      "Nhiễm trùng thận"
+    ],
+    "src": "/assets/library/diseases/photo-27ff1a789b3a6b3a47db.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rein_et_Vessie_Py%C3%A9lo-n%C3%A9phrite_55-o.apatho-1338a-reives.jpg",
+    "creator": "Denis Desaulniers / Bernard Têtu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Thận và bàng quang bị viêm thận bể thận (mẫu bệnh phẩm)",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "932356456b0939422f9bf50fc00baceba36ac651c069c4a39af605594196627f",
+    "description": "Diagnostic original\t: Pyelo-néphrite purulente chronique bilatérale avec cystite purulente et hémorragique. Diagnostic actualisé : Pyélonéphrite aiguë et chronique avec hydronéphrose et hydoruretère. Histoire : Femme de 18 ans avec malformations abdomino-périnéales. Description macroscopie : Vessie à paroi hypertrophique ainsi que deux diverticules de 3 cm de diamètre à la paroi latéro-supérieure gauche.  Les deux uretères ainsi que les cavités pyélocalicielles sont dilatées et le cortex rénal e"
+  },
+  {
+    "key": "photo-067ce9695d1c9360d8f5",
+    "names": [
+      "Sinusitis",
+      "Viêm xoang"
+    ],
+    "src": "/assets/library/diseases/photo-067ce9695d1c9360d8f5.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinusitis_maxillaris_Roe_001.jpg",
+    "creator": "Hellerhoff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Phim X-quang viêm xoang hàm",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "0805d2b2b8e9f8236680c42ff919c017a7e7b555baf62392f502eea663c5af39",
+    "description": "Sinusitis maxillaris (Kieferhöhlenentzündung) rechts also links im Röntgenbild. Man erkennt deutlich den Luft-Flüssigkeitsspiegel."
+  },
+  {
+    "key": "photo-361cb0757f9c8285fa4a",
+    "names": [
+      "Tonsillitis",
+      "Viêm amidan"
+    ],
+    "src": "/assets/library/diseases/photo-361cb0757f9c8285fa4a.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tonsillitis.jpg",
+    "creator": "Michaelbladon at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Amidan sưng có mủ trắng",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "678bf884ea816898b78f23992070d039dde128993571f3deb6e79383f746ddd6",
+    "description": "Taken by me, no usage restrictions. Image for tonsillitis page which does not have a photo yet."
+  },
+  {
+    "key": "photo-66473324b5ee75eb0a0d",
+    "names": [
+      "Ear infection",
+      "Nhiễm trùng tai"
+    ],
+    "src": "/assets/library/diseases/photo-66473324b5ee75eb0a0d.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otitis_media_incipient.jpg",
+    "creator": "B. Welleschik",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "Màng nhĩ đỏ trong viêm tai giữa",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "c3cffc1abe26cb7f547675c600b0167c9b834736a10c1e15e08be573ce0937a9",
+    "description": "incipiente Otitis media acuta - Hyperämie"
+  },
+  {
+    "key": "photo-b65bdb1710a376de1328",
+    "names": [
+      "Hay fever",
+      "Viêm mũi dị ứng theo mùa"
+    ],
+    "src": "/assets/library/diseases/photo-b65bdb1710a376de1328.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Misc_pollen_colorized.jpg",
+    "creator": "Dartmouth Electron Microscope Facility, Dartmouth College",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "caption": "Hạt phấn hoa dưới kính hiển vi",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "433b259bd33cd8d9802030865c68449e2f66f539fece72d2b000dcb9941fc6fc",
+    "description": "Pollen from a variety of common plants: sunflower (Helianthus annuus, small spiky sphericals, colorized pink), morning glory (Ipomoea purpurea, big sphericals with hexagonal cavities, colorized mint green), hollyhock (Sildalcea malviflora, big spiky sphericals, colorized yellow), lily (Lilium auratum, bean shaped, colorized dark green), primrose (Oenothera fruticosa, tripod shaped, colorized red) and castor bean (Ricinus communis, small smooth sphericals, colorized light green). The image is mag"
+  },
+  {
+    "key": "photo-f9ed99c9f7668450b986",
+    "names": [
+      "Urinary incontinence",
+      "Tiểu không tự chủ"
+    ],
+    "src": "/assets/library/diseases/photo-f9ed99c9f7668450b986.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incontinence_pad_for_women_1.jpg",
+    "creator": "Wetfinder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Miếng lót dùng khi tiểu không tự chủ",
+    "modifications": "Resized without cropping; converted to WebP",
+    "sha256": "61a87a657f6c5752c3d06d285c39a010c7b295d23e8767ad392cd6750cb78a98",
+    "description": "Incontinence pad for women."
   }
 ]
