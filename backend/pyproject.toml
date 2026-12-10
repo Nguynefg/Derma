@@ -11,5 +11,4 @@ target-version = "py311"
 select = ["F", "E9"]
 
 [tool.pytest.ini_options]
-cache_dir = "../storage/temporary/pytest-cache"
 testpaths = ["tests"]
