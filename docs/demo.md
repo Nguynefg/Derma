@@ -10,7 +10,7 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
    `frontend/public/assets/library/diseases/pityriasis-rosea.webp`.
 4. Kiểm tra nhanh: `.\.venv\Scripts\python.exe -m pytest backend\tests -q` phải qua hết.
 5. Máy demo phải có mô hình ảnh trong `backend/models/active/` (`best.pt`, `model-card.json`, `evaluation.json`). Thư mục này **không có trong git**: bản clone mới sẽ báo "mô hình AI chưa sẵn sàng" cho tới khi chép vào.
-6. Gemini có lúc quá tải (503) hoặc giới hạn lượt (429). Phần demo chính dùng mô hình cục bộ; chỉ bật "cho phép AI bên ngoài" khi đã thử được ngay trước buổi demo.
+6. Gemini có lúc quá tải (503) hoặc giới hạn lượt (429). Ô "Cho phép gửi ảnh này tới Google Gemini" mặc định tắt, nên phần demo chính dùng mô hình cục bộ; chỉ tích ô này khi đã thử được ngay trước buổi demo.
 
 ## 1. Trang chủ và Thư viện (2 phút)
 
@@ -35,9 +35,9 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 | Bước | Thao tác | Điều cần chỉ ra |
 |---|---|---|
 | 3.1 | Vào Kiểm tra ảnh, kéo thả ảnh đã chuẩn bị, khoanh vùng da | Xem trước và cắt vùng |
-| 3.2 | Không cho phép AI bên ngoài, bấm Phân tích | Mô hình cục bộ ConvNeXt-Tiny v3.1 trả 3 nhóm gợi ý kèm bài liên quan, hoặc "Chưa đủ tin cậy" khi điểm thấp |
+| 3.2 | Để trống ô "Cho phép gửi ảnh này tới Google Gemini", bấm "Phân tích ảnh bằng AI" | Mô hình cục bộ ConvNeXt-Tiny v3.1 trả 3 nhóm gợi ý kèm bài liên quan, hoặc "Chưa đủ tin cậy" khi điểm thấp |
 | 3.3 | Mở mục "Giới hạn của mô hình" | 23 nhóm, độ đúng 71,6%, trả lời 58,4% ảnh với độ đúng 90,9%; chưa thẩm định lâm sàng |
-| 3.4 | Thử một ảnh không phải da (ảnh chụp màn hình) với AI được phép | Hệ thống từ chối: ảnh không phù hợp |
+| 3.4 | Thử một ảnh không phải da (ảnh chụp màn hình) và tích ô cho phép gửi Gemini | Hệ thống từ chối: ảnh không phù hợp |
 | 3.5 | Bấm "Trao đổi với AI về kết quả này" | Chuyển sang Trợ lý kèm ngữ cảnh ảnh |
 
 ## 4. Trợ lý hỏi đáp (2 phút)
@@ -69,6 +69,6 @@ Nhắc lại phạm vi: Derma là thư viện tham khảo có dẫn nguồn, kh�
 
 | Sự cố | Cách xử lý |
 |---|---|
-| Phân tích ảnh báo "Tạm thời chưa xác minh được ảnh" | Gemini đang quá tải hoặc chưa có khóa: tắt "cho phép AI bên ngoài" để dùng mô hình cục bộ |
+| Phân tích ảnh báo "Tạm thời chưa xác minh được ảnh" | Gemini đang quá tải hoặc chưa có khóa: bỏ tích ô cho phép gửi Gemini để dùng mô hình cục bộ |
 | Trang báo "Frontend chưa build" | Chạy `npm run build` trong `frontend` |
 | Cổng 8000 đang bận | `set DERMA_PORT=8001` rồi chạy lại `start.cmd` |

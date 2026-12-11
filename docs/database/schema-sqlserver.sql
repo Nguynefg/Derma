@@ -1,5 +1,4 @@
 -- Generated from SQLAlchemy models. Initial schema, not a migration.
--- Google sign-in adds tblgoogle_identities; existing installations add it on startup.
 
 
 CREATE TABLE tbldiseases (
@@ -23,8 +22,8 @@ CREATE TABLE tbldiseases (
 
 ;
 
-
 CREATE INDEX ix_tbldiseases_name ON tbldiseases (name);
+
 
 CREATE TABLE tbllibrary_updates (
 	update_id NVARCHAR(100) NOT NULL, 
@@ -78,6 +77,17 @@ CREATE TABLE tbladmin_audit_logs (
 ;
 
 
+CREATE TABLE tblarticle_guides (
+	disease_id INTEGER NOT NULL, 
+	data NVARCHAR(max) NOT NULL, 
+	updated_at DATETIMEOFFSET NOT NULL, 
+	PRIMARY KEY (disease_id), 
+	FOREIGN KEY(disease_id) REFERENCES tbldiseases (disease_id) ON DELETE CASCADE
+)
+
+;
+
+
 CREATE TABLE tblbookmarks (
 	user_id INTEGER NOT NULL, 
 	disease_id INTEGER NOT NULL, 
@@ -101,10 +111,21 @@ CREATE TABLE tbldisease_symptoms (
 ;
 
 
+CREATE TABLE tblgoogle_identities (
+	subject NVARCHAR(255) NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	PRIMARY KEY (subject), 
+	UNIQUE (user_id), 
+	FOREIGN KEY(user_id) REFERENCES tblusers (user_id) ON DELETE CASCADE
+)
+
+;
+
+
 CREATE TABLE tblimage_records (
 	image_id INTEGER NOT NULL IDENTITY, 
 	file_uuid NVARCHAR(36) NOT NULL, 
-	user_id INTEGER NOT NULL, 
+	user_id INTEGER NULL, 
 	disease_id INTEGER NULL, 
 	pixel_sha256 NVARCHAR(64) NOT NULL, 
 	image_type NVARCHAR(20) NOT NULL, 
@@ -206,17 +227,6 @@ CREATE TABLE tbldocument_versions (
 	UNIQUE (legacy_id), 
 	FOREIGN KEY(document_id) REFERENCES tblmedical_documents (document_id) ON DELETE CASCADE, 
 	FOREIGN KEY(editor_id) REFERENCES tblusers (user_id)
-)
-
-;
-
-
-CREATE TABLE tblgoogle_identities (
-	subject NVARCHAR(255) NOT NULL, 
-	user_id INTEGER NOT NULL, 
-	PRIMARY KEY (subject), 
-	UNIQUE (user_id), 
-	FOREIGN KEY(user_id) REFERENCES tblusers (user_id) ON DELETE CASCADE
 )
 
 ;

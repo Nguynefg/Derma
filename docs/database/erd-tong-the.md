@@ -1,8 +1,8 @@
 # ERD tổng thể website Derma
 
-Một sơ đồ duy nhất gồm toàn bộ 13 bảng, gộp phần tài khoản, ảnh và nội dung thư viện. Mỗi bảng chỉ xuất hiện một lần.
+Một sơ đồ duy nhất gồm toàn bộ 15 bảng, gộp phần tài khoản, ảnh và nội dung thư viện. Mỗi bảng chỉ xuất hiện một lần.
 
-Đối chiếu với `backend/app/database/models.py` ngày 23/10/2026. Chưa đối chiếu schema trực tiếp trên SQL Server. Kiểu dữ liệu trong hình là kiểu model SQLAlchemy; SQL Server có thể dùng kiểu tương ứng như NVARCHAR và BIT.
+Đối chiếu với `backend/app/database/models.py` ngày 11/12/2026. Hình `erd-tong-the.png` chỉ ghi các cột chính; sơ đồ Mermaid dưới đây ghi đủ cột. Kiểu dữ liệu là kiểu model SQLAlchemy; SQL Server có thể dùng kiểu tương ứng như NVARCHAR và BIT.
 
 ## Sơ đồ
 
@@ -57,6 +57,15 @@ erDiagram
         integer disease_id PK,FK
         datetime created_at
     }
+    tblarticle_guides {
+        integer disease_id PK,FK
+        json data
+        datetime updated_at
+    }
+    tblgoogle_identities {
+        varchar subject PK
+        integer user_id FK,UK
+    }
     tbldisease_symptoms {
         integer disease_id PK,FK
         integer symptom_id PK,FK
@@ -64,7 +73,7 @@ erDiagram
     tblimage_records {
         integer image_id PK
         varchar file_uuid UK
-        integer user_id FK
+        integer user_id FK "NULL"
         integer disease_id FK "NULL"
         varchar pixel_sha256
         varchar image_type
@@ -131,11 +140,13 @@ erDiagram
     tbldiseases ||--o{ tblbookmarks : "disease_id"
     tbldiseases ||--o{ tbldisease_symptoms : "disease_id"
     tblsymptoms ||--o{ tbldisease_symptoms : "symptom_id"
-    tblusers ||--o{ tblimage_records : "user_id"
+    tblusers |o--o{ tblimage_records : "user_id"
     tbldiseases |o--o{ tblimage_records : "disease_id"
     tbldiseases ||--o{ tblmedical_documents : "disease_id"
     tbldiseases ||--o{ tblmedical_references : "disease_id"
     tblusers ||--o{ tblsearch_history : "user_id"
+    tbldiseases ||--o| tblarticle_guides : "disease_id"
+    tblusers ||--o| tblgoogle_identities : "user_id"
     tblusers ||--o{ tblsessions : "user_id"
     tblmedical_documents ||--o{ tbldocument_versions : "document_id"
     tblusers |o--o{ tbldocument_versions : "editor_id"
@@ -146,7 +157,8 @@ erDiagram
 - PK: khóa chính; FK: khóa ngoại; UK: giá trị duy nhất.
 - Hai cột PK trong `tblbookmarks` và `tbldisease_symptoms` tạo khóa chính ghép.
 - `||`: đúng một; `o|` hoặc `|o`: không hoặc một; `o{`: không hoặc nhiều.
-- `tblimage_records.disease_id` và `tbldocument_versions.editor_id` được phép NULL.
+- `tblimage_records.user_id`, `tblimage_records.disease_id` và `tbldocument_versions.editor_id` được phép NULL. Ảnh gửi vào hàng chờ duyệt không có `user_id`.
+- `tblarticle_guides` và `tblgoogle_identities` là quan hệ một – không hoặc một với bài viết và tài khoản.
 - Nhãn trên đường nối là cột khóa ngoại ở bảng con.
 - `tbllibrary_updates` đứng độc lập vì model không khai báo khóa ngoại.
 - `tbladmin_audit_logs.entity_id` là mã đối tượng được ghi nhật ký, không phải khóa ngoại cố định.

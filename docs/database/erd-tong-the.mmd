@@ -48,6 +48,15 @@ erDiagram
         integer disease_id PK,FK
         datetime created_at
     }
+    tblarticle_guides {
+        integer disease_id PK,FK
+        json data
+        datetime updated_at
+    }
+    tblgoogle_identities {
+        varchar subject PK
+        integer user_id FK,UK
+    }
     tbldisease_symptoms {
         integer disease_id PK,FK
         integer symptom_id PK,FK
@@ -55,7 +64,7 @@ erDiagram
     tblimage_records {
         integer image_id PK
         varchar file_uuid UK
-        integer user_id FK
+        integer user_id FK "NULL"
         integer disease_id FK "NULL"
         varchar pixel_sha256
         varchar image_type
@@ -122,11 +131,13 @@ erDiagram
     tbldiseases ||--o{ tblbookmarks : "disease_id"
     tbldiseases ||--o{ tbldisease_symptoms : "disease_id"
     tblsymptoms ||--o{ tbldisease_symptoms : "symptom_id"
-    tblusers ||--o{ tblimage_records : "user_id"
+    tblusers |o--o{ tblimage_records : "user_id"
     tbldiseases |o--o{ tblimage_records : "disease_id"
     tbldiseases ||--o{ tblmedical_documents : "disease_id"
     tbldiseases ||--o{ tblmedical_references : "disease_id"
     tblusers ||--o{ tblsearch_history : "user_id"
+    tbldiseases ||--o| tblarticle_guides : "disease_id"
+    tblusers ||--o| tblgoogle_identities : "user_id"
     tblusers ||--o{ tblsessions : "user_id"
     tblmedical_documents ||--o{ tbldocument_versions : "document_id"
     tblusers |o--o{ tbldocument_versions : "editor_id"
