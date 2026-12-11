@@ -281,6 +281,36 @@
   width: 17px;
   height: 17px;
 }
+.external-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-soft);
+  cursor: pointer;
+}
+.external-consent input {
+  accent-color: var(--purple);
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+}
+.external-consent strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.external-consent small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .crop-controls {
   padding: 18px;
   border: 1px solid var(--border);

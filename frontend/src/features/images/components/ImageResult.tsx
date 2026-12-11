@@ -122,6 +122,12 @@ export function ImageResult({
             {result.status === 'insufficient_confidence' && (
               <TopGroups groups={result.top_groups} open={open} possible />
             )}
+            {result.fallback?.status === 'consent_required' && (
+              <p className="muted">
+                Ảnh chưa được gửi cho Gemini vì bạn chưa cho phép. Muốn có thêm nhận xét, hãy bật ô
+                cho phép ở phía trên rồi phân tích lại.
+              </p>
+            )}
             {!!result.quality.issues.length && (
               <ul>
                 {result.quality.issues.map((issue) => (

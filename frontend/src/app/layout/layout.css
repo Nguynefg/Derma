@@ -937,6 +937,16 @@ main:not(.home-main) {
     border-radius: 0;
   }
 }
+/* Khung 900–1100 px vừa có menu ngang vừa có nút tài khoản: chỉ hiện chữ cái đầu, tên dài sẽ tràn. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .header-actions .profile-button {
+    gap: 0;
+    font-size: 0;
+  }
+  .header-actions .profile-button > span {
+    font-size: 14px;
+  }
+}
 /* ---------- Điện thoại: thanh điều hướng dưới đáy ---------- */
 @media (max-width: 899px) {
   .desktop-nav,

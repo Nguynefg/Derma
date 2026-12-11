@@ -36,6 +36,8 @@ export function ImagePage({
     [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [cropEnabled, setCropEnabled] = useState(false),
     [region, setRegion] = useState<Region>(defaultRegion);
+  // Ảnh da là dữ liệu nhạy cảm: chỉ gửi ra ngoài khi người dùng tự bật, hỏi lại với mỗi ảnh mới.
+  const [allowExternal, setAllowExternal] = useState(false);
   const [busy, setBusy] = useState(false),
     [drag, setDrag] = useState(false),
     [error, setError] = useState(''),
@@ -69,6 +71,7 @@ export function ImagePage({
     setFile(null);
     setDimensions({ width: 0, height: 0 });
     setCropEnabled(false);
+    setAllowExternal(false);
     setRegion(defaultRegion);
     if (input.current) input.current.value = '';
     if (!next) return;
@@ -126,8 +129,8 @@ export function ImagePage({
     data.append('image_type', 'clinical');
     data.append('save_image', String(saveImage));
     data.append('analysis_mode', 'ai');
-    // Thư viện không nhận ra ảnh thì máy chủ tự tra tiếp bằng Gemini.
-    data.append('allow_external_ai', 'true');
+    // Không được phép thì máy chủ chỉ dùng mô hình cục bộ, không gửi ảnh cho Gemini.
+    data.append('allow_external_ai', String(allowExternal));
     data.append('observations', JSON.stringify({ site: 'unspecified', label_ids: [] }));
     if (cropEnabled)
       data.append(
@@ -386,6 +389,28 @@ export function ImagePage({
                 </p>
               )}
             </>
+          )}
+          {file && (
+            <label className="external-consent">
+              <input
+                type="checkbox"
+                checked={allowExternal}
+                disabled={busy}
+                onChange={(e) => {
+                  setAllowExternal(e.target.checked);
+                  setResult(null);
+                }}
+              />
+              <span>
+                <strong>Cho phép gửi ảnh này tới Google Gemini (không bắt buộc)</strong>
+                <small>
+                  Gemini kiểm tra ảnh có phải ảnh da và nhận xét thêm khi mô hình của Derma chưa đủ
+                  cơ sở. Nếu Gemini nêu được tên bệnh, một bản ảnh được chuyển cho quản trị viên
+                  duyệt và tự xóa sau 30 ngày nếu không được duyệt. Không bật thì ảnh chỉ được xử lý
+                  trên máy chủ Derma.
+                </small>
+              </span>
+            </label>
           )}
           <button
             className={

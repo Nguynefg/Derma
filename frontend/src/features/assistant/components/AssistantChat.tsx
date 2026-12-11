@@ -30,7 +30,7 @@ export type ImageChatContext = {
 export type ChatTurn = {
   role: 'user' | 'assistant';
   content: string;
-  image?: { url: string; name: string; file?: File };
+  image?: { url: string; name: string; file?: File; allowExternal?: boolean };
   image_context?: ImageChatContext;
   passages?: Answer['passages'];
   external_sources?: Answer['external_sources'];
@@ -142,7 +142,12 @@ export function AssistantChat({
   open: (id: string) => void;
 }) {
   const [input, setInput] = useState('');
-  const [attachment, setAttachment] = useState<{ file: File; url: string } | null>(null);
+  const [attachment, setAttachment] = useState<{
+    file: File;
+    url: string;
+    /** Người dùng đã cho phép gửi ảnh này tới Gemini. */
+    allowExternal: boolean;
+  } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const reader = useRef<FileReader | null>(null);
   const [busy, setBusy] = useState(false);
@@ -220,7 +225,8 @@ export function AssistantChat({
     const next = new FileReader();
     reader.current = next;
     next.onload = () => {
-      if (reader.current === next) setAttachment({ file, url: String(next.result) });
+      if (reader.current === next)
+        setAttachment({ file, url: String(next.result), allowExternal: false });
     };
     next.onerror = () => {
       if (reader.current === next) setError('Không đọc được ảnh. Hãy chọn ảnh khác.');
@@ -244,7 +250,14 @@ export function AssistantChat({
       {
         role: 'user',
         content: question,
-        image: image ? { url: image.url, name: image.file.name, file: image.file } : undefined,
+        image: image
+          ? {
+              url: image.url,
+              name: image.file.name,
+              file: image.file,
+              allowExternal: image.allowExternal,
+            }
+          : undefined,
       },
     ];
     setTurns(pending);
@@ -252,7 +265,7 @@ export function AssistantChat({
       const imageContext =
         [...history].reverse().find((turn) => turn.image_context)?.image_context || context;
       const answer = image
-        ? await askImage(image.file, question, controller.signal)
+        ? await askImage(image.file, question, controller.signal, image.allowExternal)
         : await api<Answer & { image_context?: ImageChatContext }>('/chat', {
             method: 'POST',
             signal: controller.signal,
@@ -481,7 +494,11 @@ export function AssistantChat({
                           turns[index - 1].content,
                           turns.slice(0, index - 1),
                           previousImage?.file
-                            ? { file: previousImage.file, url: previousImage.url }
+                            ? {
+                                file: previousImage.file,
+                                url: previousImage.url,
+                                allowExternal: Boolean(previousImage.allowExternal),
+                              }
                             : null,
                         );
                       }}
@@ -557,6 +574,21 @@ export function AssistantChat({
               </button>
             </div>
           )}
+          {attachment && (
+            <label className="assistant-consent">
+              <input
+                type="checkbox"
+                checked={attachment.allowExternal}
+                disabled={busy}
+                onChange={(e) => setAttachment({ ...attachment, allowExternal: e.target.checked })}
+              />
+              <span>
+                Cho phép gửi ảnh này tới Google Gemini để nhận xét thêm (không bắt buộc). Nếu Gemini
+                nêu được tên bệnh, một bản ảnh được chuyển cho quản trị viên duyệt và tự xóa sau 30
+                ngày nếu không được duyệt.
+              </span>
+            </label>
+          )}
           <textarea
             ref={textarea}
             aria-label="Tin nhắn cho trợ lý"
@@ -615,7 +647,8 @@ export function AssistantChat({
             việc khám bệnh.
           </span>
           <small className="assistant-upload-notice">
-            Ảnh không tự lưu. Khi cần, nội dung được gửi tới dịch vụ AI để hỗ trợ trả lời.
+            Ảnh chỉ gửi tới Gemini khi bạn cho phép. Câu hỏi và nội dung trò chuyện được gửi tới
+            Gemini khi thư viện chưa có câu trả lời.
           </small>
         </div>
         {notice && (

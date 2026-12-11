@@ -81,6 +81,19 @@ def test_without_consent_runs_local_model_only(client, calls):
     assert data["fallback"]["status"] == "consent_required"
 
 
+@pytest.mark.parametrize("consent", [None, "false"])
+def test_chat_image_without_consent_stays_local(client, calls, consent):
+    client.cookies.clear()
+    response = client.post(
+        "/api/v1/chat/image",
+        files={"file": ("skin.png", skin_like_png(7), "image/png")},
+        data={"question": "Ảnh này là gì?", **({"allow_external_ai": consent} if consent else {})},
+    )
+    assert response.status_code == 200, response.text
+    assert calls["scope"] == 0 and calls["external"] == 0
+    assert response.json()["image_context"]["external"] is False
+
+
 def test_model_unavailable_falls_back_to_gemini(client, calls):
     client.cookies.clear()
     calls["model_status"] = "model_unavailable"

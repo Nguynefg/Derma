@@ -24,11 +24,12 @@ export async function askImage(
   file: File,
   question: string,
   signal: AbortSignal,
+  allowExternal: boolean,
 ): Promise<ImageAnswer> {
   const form = new FormData();
   form.append('file', file);
   form.append('question', question);
-  form.append('allow_external_ai', 'true');
+  form.append('allow_external_ai', String(allowExternal));
   try {
     return await api<ImageAnswer>('/chat/image', { method: 'POST', body: form, signal });
   } catch (error) {
