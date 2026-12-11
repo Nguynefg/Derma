@@ -224,41 +224,67 @@
   position: absolute;
   border: 2px solid #ffe69b;
   box-shadow: 0 0 0 1000px #10393367;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.crop-selection:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.crop-selection.disabled {
   pointer-events: none;
 }
-.crop-selection > span {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  border-radius: 5px;
-  background: #15403ad9;
-  color: #fff;
-  padding: 3px 7px;
-  font-size: 14px;
+/* Khi cắt, bỏ bo góc để tay nắm ở sát góc ảnh không bị che. */
+.image-preview-frame:has(.crop-selection),
+.image-preview-frame:has(.crop-selection) img {
+  border-radius: 0;
 }
 .crop-selection i {
   position: absolute;
-  width: 13px;
-  height: 13px;
+  width: 18px;
+  height: 18px;
   background: #ffda7f;
   border: 2px solid #fff;
   border-radius: 3px;
+  touch-action: none;
+}
+/* Vùng chạm rộng ra phía ngoài khung để kéo được bằng ngón tay mà không che phần giữa. */
+.crop-selection i::after {
+  content: '';
+  position: absolute;
 }
 .crop-selection i:nth-of-type(1) {
-  top: -7px;
-  left: -7px;
+  top: -2px;
+  left: -2px;
+  cursor: nwse-resize;
 }
 .crop-selection i:nth-of-type(2) {
-  top: -7px;
-  right: -7px;
+  top: -2px;
+  right: -2px;
+  cursor: nesw-resize;
 }
 .crop-selection i:nth-of-type(3) {
-  bottom: -7px;
-  left: -7px;
+  bottom: -2px;
+  right: -2px;
+  cursor: nwse-resize;
 }
 .crop-selection i:nth-of-type(4) {
-  bottom: -7px;
-  right: -7px;
+  bottom: -2px;
+  left: -2px;
+  cursor: nesw-resize;
+}
+.crop-selection i:nth-of-type(1)::after {
+  inset: -18px 0 0 -18px;
+}
+.crop-selection i:nth-of-type(2)::after {
+  inset: -18px -18px 0 0;
+}
+.crop-selection i:nth-of-type(3)::after {
+  inset: 0 -18px -18px 0;
+}
+.crop-selection i:nth-of-type(4)::after {
+  inset: 0 0 -18px -18px;
 }
 .crop-toggle {
   display: flex;
@@ -321,30 +347,6 @@
   font-size: 14px;
   color: var(--muted);
   margin-bottom: 16px;
-}
-.crop-controls > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 20px;
-}
-.crop-controls label {
-  min-width: 0;
-}
-.crop-controls label > span {
-  display: flex;
-  justify-content: space-between;
-  gap: 7px;
-  font-size: 14px;
-}
-.crop-controls strong {
-  font-weight: 500;
-  color: var(--purple);
-}
-.crop-controls input {
-  display: block;
-  width: 100%;
-  accent-color: var(--purple);
-  margin: 10px 0 4px;
 }
 .crop-controls small {
   display: block;
@@ -462,9 +464,6 @@
   .image-flow i {
     width: 21px;
     height: 21px;
-  }
-  .crop-controls > div {
-    gap: 14px;
   }
   .crop-toggle {
     flex-wrap: wrap;

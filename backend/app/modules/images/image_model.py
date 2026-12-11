@@ -12,6 +12,11 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 
+# Dưới mức này web không nêu tên nhóm bệnh nào. Đo trên validation của v3.1: ảnh có điểm cao nhất
+# dưới 0,30 thì gợi ý đầu sai nhiều hơn đúng (đúng khoảng 35%). Đổi mô hình thì phải đo lại.
+MINIMUM_HINT_SCORE = 0.30
+
+
 class Label(BaseModel):
     label: str = Field(min_length=1, max_length=80)
     disease_id: str | None = Field(default=None, min_length=1, max_length=80)
@@ -322,6 +327,12 @@ def analyze_with_model(image, image_type, quality, db):
             scores[ranked[0]] < card.minimum_score
             or scores[ranked[0]] - scores[ranked[1]] < card.minimum_margin
         ):
+            if group_model and scores[ranked[0]] < MINIMUM_HINT_SCORE:
+                return response(
+                    "insufficient_confidence",
+                    "Mô hình chưa nhận ra dấu hiệu rõ ràng trong ảnh này nên không nêu tên nhóm bệnh.",
+                    model_version=card.version,
+                )
             extra = {"top_groups": top_groups} if top_groups else {}
             return response(
                 "insufficient_confidence",

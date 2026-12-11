@@ -17,6 +17,7 @@ import type { User } from '../../shared/types/index';
 import { ImageArchive } from './components/ImageArchive';
 import { defaultRegion, type Region, type Result } from './types';
 import { ImageResult } from './components/ImageResult';
+import { CropBox } from './components/CropBox';
 
 export function ImagePage({
   discuss,
@@ -100,13 +101,17 @@ export function ImagePage({
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
   }, []);
-  const updateRegion = (key: keyof Region, value: number) => {
-    const next = { ...region, [key]: value };
-    if (key === 'x') next.width = Math.min(next.width, 100 - value);
-    if (key === 'y') next.height = Math.min(next.height, 100 - value);
+  const changeRegion = (next: Region) => {
     setRegion(next);
     setResult(null);
     setError('');
+  };
+  const startCrop = () => {
+    setCropEnabled(true);
+    setResult(null);
+    requestAnimationFrame(() =>
+      document.querySelector('.image-preview-stage')?.scrollIntoView({ block: 'center' }),
+    );
   };
   const selectedWidth = cropEnabled
     ? Math.round((dimensions.width * region.width) / 100)
@@ -279,23 +284,13 @@ export function ImagePage({
                       </div>
                     </div>
                   )}
-                  {cropEnabled && (
-                    <div
-                      className="crop-selection"
-                      aria-hidden="true"
-                      style={{
-                        left: region.x + '%',
-                        top: region.y + '%',
-                        width: region.width + '%',
-                        height: region.height + '%',
-                      }}
-                    >
-                      <span>Vùng kiểm tra</span>
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                    </div>
+                  {cropEnabled && !!dimensions.width && (
+                    <CropBox
+                      region={region}
+                      dimensions={dimensions}
+                      disabled={busy}
+                      onChange={changeRegion}
+                    />
                   )}
                 </div>
               </div>
@@ -328,7 +323,7 @@ export function ImagePage({
                     }}
                   />
                   <Crop size={17} />
-                  Chọn vùng cần kiểm tra
+                  Cắt sát vùng da (nên bật khi ảnh chụp từ xa)
                 </label>
                 <button
                   className="text-button"
@@ -340,39 +335,10 @@ export function ImagePage({
               </div>
               {cropEnabled && (
                 <div className="crop-controls">
-                  <p>Điều chỉnh khung để giữ vùng bạn quan tâm và một ít da xung quanh.</p>
-                  <div>
-                    {(
-                      [
-                        ['x', 'Vị trí ngang'],
-                        ['y', 'Vị trí dọc'],
-                        ['width', 'Chiều rộng'],
-                        ['height', 'Chiều cao'],
-                      ] as const
-                    ).map(([key, label]) => (
-                      <label key={key}>
-                        <span>
-                          {label}
-                          <strong>{region[key]}%</strong>
-                        </span>
-                        <input
-                          type="range"
-                          aria-label={label}
-                          min={key === 'width' || key === 'height' ? 5 : 0}
-                          max={
-                            key === 'width'
-                              ? 100 - region.x
-                              : key === 'height'
-                                ? 100 - region.y
-                                : 95
-                          }
-                          value={region[key]}
-                          disabled={busy}
-                          onChange={(e) => updateRegion(key, Number(e.target.value))}
-                        />
-                      </label>
-                    ))}
-                  </div>
+                  <p>
+                    Kéo khung tới vùng da cần xem, kéo 4 góc để chỉnh cỡ. Nên để vùng đó chiếm phần
+                    lớn khung và chừa một ít da xung quanh.
+                  </p>
                   <small>
                     Vùng chọn: {selectedWidth} × {selectedHeight} px
                   </small>
@@ -448,6 +414,7 @@ export function ImagePage({
           discuss={discuss}
           symptoms={symptoms}
           chooseAnother={() => input.current?.click()}
+          cropImage={startCrop}
         />
       )}
       {user && <ImageArchive userId={user.id} refreshKey={String(result?.image_record_id || '')} />}

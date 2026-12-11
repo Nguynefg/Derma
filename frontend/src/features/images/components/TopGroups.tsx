@@ -45,8 +45,10 @@ export function TopGroups({
         ))}
       </ol>
       <small>
-        Khi kiểm thử, khoảng 87% ảnh có nhóm đúng nằm trong 3 gợi ý này. Điểm chỉ để so sánh giữa
-        các nhóm, không phải xác suất bạn mắc bệnh.
+        {possible
+          ? 'Khi mô hình còn phân vân như ảnh này, gợi ý đầu sai khoảng 4 trên 10 ảnh kiểm thử.'
+          : 'Khi kiểm thử, khoảng 87% ảnh có nhóm đúng nằm trong 3 gợi ý này.'}{' '}
+        Điểm chỉ để so sánh giữa các nhóm, không phải xác suất bạn mắc bệnh.
       </small>
     </div>
   );

@@ -185,3 +185,31 @@ def test_confirmed_reference_image_matches_without_gemini(client, user, calls):
     assert result["method"] == "exact-reference-v1"
     assert str(result["candidates"][0]["disease_id"]) == str(disease.id)
     assert calls["external"] == 0 and calls["scope"] == 0
+
+
+@pytest.mark.parametrize(
+    "best, status, names_shown",
+    [(0.27, "insufficient_confidence", False), (0.35, "insufficient_confidence", True), (0.6, "group_result", True)],
+)
+def test_very_low_scores_never_name_a_group(monkeypatch, best, status, names_shown):
+    """Điểm quá thấp thì không nêu tên nhóm bệnh nào, kể cả dạng "có thể là"."""
+    from types import SimpleNamespace
+
+    import app.modules.images.image_model as image_model
+
+    labels = [
+        SimpleNamespace(label=f"g{i}", display_name=f"Nhóm {i}", disease_id=None, related_disease_ids=[])
+        for i in range(10)
+    ]
+    card = SimpleNamespace(
+        version="test", architecture="convnext_tiny", image_type="clinical", labels=labels,
+        classification_unit="group", minimum_score=0.4, minimum_margin=0.0, usage_note="Chỉ để kiểm thử.",
+    )
+    monkeypatch.setattr(image_model, "read_configuration", lambda: (card, None))
+    monkeypatch.setattr(image_model, "score_image", lambda *_: [best] + [(1 - best) / 9] * 9)
+
+    result = image_model.analyze_with_model(None, "clinical", {"issues": []}, None)
+
+    assert result["status"] == status
+    assert bool(result.get("top_groups")) is names_shown
+    assert ("Nhóm 0" in str(result)) is names_shown

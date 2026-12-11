@@ -1,6 +1,6 @@
 import { openAtSection } from '../../../shared/utils/pendingSection';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Camera, Info } from 'lucide-react';
+import { ArrowRight, Camera, Crop, Info } from 'lucide-react';
 import { Reply, type ImageChatContext } from '../../assistant/components/AssistantChat';
 import type { User } from '../../../shared/types/index';
 import { SaveButton } from '../../profile/components/SaveButton';
@@ -19,6 +19,8 @@ type Props = {
   symptoms: () => void;
   /** Mở hộp chọn ảnh khác. */
   chooseAnother: () => void;
+  /** Bật khung cắt trên ảnh đang chọn. */
+  cropImage: () => void;
 };
 
 /** Phần kết quả phân tích ảnh: nhóm gợi ý, bài liên quan, nhận xét bổ sung và nút lưu. */
@@ -31,6 +33,7 @@ export function ImageResult({
   discuss,
   symptoms,
   chooseAnother,
+  cropImage,
 }: Props) {
   const [saveNotice, setSaveNotice] = useState('');
   useEffect(() => setSaveNotice(''), [result]);
@@ -115,8 +118,10 @@ export function ImageResult({
             </p>
             {result.status === 'insufficient_confidence' && (
               <p className="muted">
-                Kết quả này không khẳng định có hay không có bệnh. Hãy thử ảnh đủ sáng, lấy nét rõ
-                vùng da và giữ một ít da xung quanh.
+                Kết quả này không khẳng định có hay không có bệnh.{' '}
+                {result.crop
+                  ? 'Hãy thử chụp lại gần hơn, đủ sáng và lấy nét rõ vùng da.'
+                  : 'Nếu ảnh chụp từ xa, hãy cắt sát vùng da cần xem hoặc chụp lại gần hơn, đủ sáng và rõ nét.'}
               </p>
             )}
             {result.status === 'insufficient_confidence' && (
@@ -136,7 +141,16 @@ export function ImageResult({
               </ul>
             )}
             <div className="image-inconclusive-actions">
-              <button className="button primary" disabled={busy} onClick={chooseAnother}>
+              {!result.crop && (
+                <button className="button primary" disabled={busy} onClick={cropImage}>
+                  <Crop size={18} aria-hidden="true" /> Cắt sát vùng da
+                </button>
+              )}
+              <button
+                className={'button ' + (result.crop ? 'primary' : 'secondary')}
+                disabled={busy}
+                onClick={chooseAnother}
+              >
                 <Camera size={18} aria-hidden="true" /> Chọn ảnh khác
               </button>
               <button className="button secondary" onClick={symptoms}>

@@ -33,6 +33,7 @@ Ghi chú về các cột:
 - **Ảnh được trả lời**: mô hình chỉ đưa ra gợi ý khi đủ tự tin (ngưỡng điểm v1: 0,65; v2 và v3: 0,95; v3.1: 0,40 với nhiệt độ 1,5 và TTA; đều chọn tự động trên tập validation).
   Ảnh còn lại web báo "chưa đủ tin cậy" và vẫn hiện 3 nhóm có điểm cao nhất để tham khảo.
 - **Đúng trong số đã trả lời**: độ chính xác trên những ảnh mô hình dám trả lời.
+- **Không nêu tên nhóm khi điểm dưới 0,30**: trên validation của v3.1, các ảnh này chỉ đúng khoảng 35% ở gợi ý đầu (`MINIMUM_HINT_SCORE` trong `image_model.py`; đổi mô hình thì đo lại).
 - Top-3 trên tập validation: v2 80,9%; v3 86,3%. Top-3 trên tập test: v3 85,4%; v3.1 86,6%.
 - So với v2, v3 có F1 cao hơn ở cả 23 nhóm; tăng nhiều nhất ở rối loạn sắc tố (0,49 → 0,65), bệnh bóng nước (0,46 → 0,60), viêm mạch (0,55 → 0,70).
 - Thời gian chấm một ảnh trên CPU: v2 khoảng 0,03 giây, v3 khoảng 0,08 giây, v3.1 khoảng 0,26 giây (chấm 4 lần).
