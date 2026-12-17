@@ -192,10 +192,15 @@ def chat_image(
                            analysis_mode="ai", save_image=False, observations=None,
                            allow_external_ai=allow_external_ai, question=question, db=db)
     external = result.get("external_result") or {}
-    observation = external.get("reply") or result.get("observations") or result["message"]
+    # Khung chat chỉ hiện chữ: phải kể đủ ba nhóm gợi ý và lời khuyên đi khám ngay trong câu trả lời.
+    names = [g["name"] for g in result.get("top_groups") or []]
+    local = "\n".join([result["message"], *("- " + name for name in names)])
+    observation = external.get("reply") or result.get("observations") or local
+    if advice := result.get("see_doctor"):
+        observation = f"**{advice['title']}.** {advice['message']}\n\n{observation}"
     ids = list(dict.fromkeys(str(item['disease_id']) for item in
                             [*(result.get('candidates') or []), *(result.get('related_articles') or [])]))[:3]
-    context = {"observations": str(result.get('observations') or (result.get('group') or {}).get('name') or '')[:2000],
+    context = {"observations": str(result.get('observations') or '; '.join(names) or (result.get('group') or {}).get('name') or '')[:2000],
                "explanation": observation[:3000], "disease_ids": ids,
                "external": bool(external)}
     passages = []

@@ -1,4 +1,4 @@
-"""Optional local ResNet-18 adapter. Never downloads weights or accepts user checkpoints."""
+"""Optional local image model (one network, or several averaged). Never downloads weights or accepts user checkpoints."""
 
 import hashlib
 import importlib.util
@@ -12,8 +12,8 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 
-# Dưới mức này web không nêu tên nhóm bệnh nào. Đo trên validation của v3.1: ảnh có điểm cao nhất
-# dưới 0,30 thì gợi ý đầu sai nhiều hơn đúng (đúng khoảng 35%). Đổi mô hình thì phải đo lại.
+# Dưới mức này web không nêu tên nhóm bệnh nào. Đo trên validation của v6+v7: ảnh người dùng chụp có điểm
+# cao nhất dưới 0,30 thì nhóm đúng nằm trong 3 gợi ý chưa tới một nửa. Đổi mô hình thì phải đo lại.
 MINIMUM_HINT_SCORE = 0.30
 
 
@@ -24,9 +24,18 @@ class Label(BaseModel):
     related_disease_ids: list[str] = Field(default_factory=list, max_length=50)
 
 
+class Companion(BaseModel):
+    """Mạng đoán chung với mạng chính: xác suất của các mạng được lấy trung bình đều."""
+
+    checkpoint: str
+    checkpoint_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    architecture: Literal["convnext_tiny", "convnext_small", "convnext_base"]
+    temperature: float = Field(gt=0, le=100)
+
+
 class ModelCard(BaseModel):
     version: str = Field(min_length=1, max_length=80)
-    architecture: Literal["resnet18", "efficientnet_b0", "efficientnet_b2", "convnext_tiny"]
+    architecture: Literal["resnet18", "efficientnet_b0", "efficientnet_b2", "convnext_tiny", "convnext_small", "convnext_base"]
     image_type: Literal["clinical", "dermoscopy"]
     input_size: Literal[224, 256, 288, 320]
     classification_unit: Literal["disease", "group"] = "disease"
@@ -40,6 +49,12 @@ class ModelCard(BaseModel):
     temperature: float = Field(gt=0, le=100)
     # "flip4": chấm ảnh gốc + 3 bản lật rồi lấy trung bình logits; ngưỡng phải được chọn với đúng cách chấm này.
     test_time_augmentation: Literal["none", "flip4"] = "none"
+    companions: list[Companion] = Field(default_factory=list, max_length=2)
+    # Tầng đầu ra thứ hai (bệnh cụ thể), chỉ dùng để khuyên đi khám: cộng điểm các bệnh trong
+    # `concern_diseases`, từ `concern_score` trở lên thì nhắc. Không nhắc KHÔNG có nghĩa là lành tính.
+    diseases: list[str] = Field(default_factory=list, max_length=200)
+    concern_diseases: list[str] = Field(default_factory=list, max_length=20)
+    concern_score: float | None = Field(default=None, gt=0, lt=1)
     evaluation_report: str
     evaluation_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     reviewed_for_research: bool
@@ -57,10 +72,21 @@ class ModelCard(BaseModel):
             raise ValueError("Ambiguous mapping")
         if self.classification_unit == "disease" and len(direct_ids) != len(self.labels):
             raise ValueError("Disease labels require explicit disease mapping")
+        if not set(self.concern_diseases) <= set(self.diseases) or (
+            bool(self.concern_diseases) != (self.concern_score is not None)
+        ):
+            raise ValueError("Invalid concern settings")
         return self
 
 
 def digest(path):
+    info = path.stat()
+    return _digest(path, info.st_mtime_ns, info.st_size)
+
+
+@lru_cache(maxsize=16)
+def _digest(path, _modified, _size):
+    """Nhớ kết quả theo thời điểm sửa và kích thước: tệp vài trăm MB không phải đọc lại ở mỗi yêu cầu."""
     h = hashlib.sha256()
     with path.open("rb") as f:
         for block in iter(lambda: f.read(1024 * 1024), b""):
@@ -88,12 +114,15 @@ def read_configuration(card_path=None):
 
     checkpoint = asset(card.checkpoint)
     report_path = asset(card.evaluation_report)
-    if checkpoint.stat().st_size > 160 * 1024 * 1024:
+    members = [(checkpoint, card.checkpoint_sha256)] + [
+        (asset(x.checkpoint), x.checkpoint_sha256) for x in card.companions
+    ]
+    if any(path.stat().st_size > 200 * 1024 * 1024 for path, _ in members):
         raise ValueError("Checkpoint too large")
     if report_path.stat().st_size > 1024 * 1024:
         raise ValueError("Evaluation report too large")
     if (
-        digest(checkpoint) != card.checkpoint_sha256
+        any(digest(path) != sha for path, sha in members)
         or digest(report_path) != card.evaluation_sha256
     ):
         raise ValueError("Evidence checksum mismatch")
@@ -101,6 +130,7 @@ def read_configuration(card_path=None):
     if (
         report.get("checkpoint_sha256") != card.checkpoint_sha256
         or report.get("dataset_manifest_sha256") != card.dataset_manifest_sha256
+        or report.get("companion_sha256", []) != [x.checkpoint_sha256 for x in card.companions]
     ):
         raise ValueError("Evaluation and checkpoint mismatch")
     if (
@@ -120,6 +150,10 @@ def read_configuration(card_path=None):
         "minimum_margin": card.minimum_margin,
         "temperature": card.temperature,
     }
+    if card.companions:
+        expected["companion_temperatures"] = [x.temperature for x in card.companions]
+    if card.concern_score is not None:
+        expected["concern_score"] = card.concern_score
     if (
         report.get("validation_policy") != expected
         or report.get("policy_selected_on") != "validation"
@@ -175,16 +209,16 @@ def build_model(architecture, classes):
     elif architecture in ("efficientnet_b0", "efficientnet_b2"):
         model = getattr(models, architecture)(weights=None)
         model.classifier[1] = torch.nn.Linear(model.classifier[1].in_features, classes)
-    elif architecture == "convnext_tiny":
-        model = models.convnext_tiny(weights=None)
+    elif architecture in ("convnext_tiny", "convnext_small", "convnext_base"):
+        model = getattr(models, architecture)(weights=None)
         model.classifier[2] = torch.nn.Linear(model.classifier[2].in_features, classes)
     else:
         raise ValueError("Unsupported architecture")
     return model
 
 
-@lru_cache(maxsize=1)
-def load_runtime(path, sha, labels, manifest, architecture="resnet18", input_size=224):
+@lru_cache(maxsize=3)
+def load_runtime(path, sha, labels, manifest, architecture="resnet18", input_size=224, diseases=()):
     import torch
     from torchvision import transforms
 
@@ -198,10 +232,11 @@ def load_runtime(path, sha, labels, manifest, architecture="resnet18", input_siz
         checkpoint.get("architecture") != architecture
         or checkpoint.get("input_size", 224) != input_size
         or checkpoint.get("labels") != list(labels)
+        or checkpoint.get("diseases", []) != list(diseases)
         or checkpoint.get("manifest_sha256") != manifest
     ):
         raise ValueError("Checkpoint metadata mismatch")
-    model = build_model(architecture, len(labels))
+    model = build_model(architecture, len(labels) + len(diseases))
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     model.eval()
     transform = transforms.Compose(
@@ -214,15 +249,24 @@ def load_runtime(path, sha, labels, manifest, architecture="resnet18", input_siz
     return model, transform
 
 
-def runtime_for(card, checkpoint):
-    return load_runtime(
-        str(checkpoint),
-        card.checkpoint_sha256,
-        tuple(x.label for x in card.labels),
-        card.dataset_manifest_sha256,
-        card.architecture,
-        card.input_size,
-    )
+def runtimes_for(card, checkpoint):
+    """[(mạng, phép biến đổi ảnh, nhiệt độ)] của mạng chính và các mạng đoán chung."""
+    members = [(checkpoint, card)] + [(checkpoint.parent / x.checkpoint, x) for x in card.companions]
+    return [
+        (
+            *load_runtime(
+                str(path),
+                member.checkpoint_sha256,
+                tuple(x.label for x in card.labels),
+                card.dataset_manifest_sha256,
+                member.architecture,
+                card.input_size,
+                tuple(card.diseases),
+            ),
+            member.temperature,
+        )
+        for path, member in members
+    ]
 
 
 def warm_up_image_model():
@@ -232,24 +276,32 @@ def warm_up_image_model():
         config = read_configuration()
         if not config or importlib.util.find_spec("torch") is None:
             return
-        runtime_for(*config)
+        runtimes_for(*config)
         log.info("Image model ready: %s", config[0].version)
     except Exception:
         log.exception("Image model warm-up failed")
 
 
 def score_image(image, card, checkpoint):
+    """(điểm từng nhóm, tổng điểm các bệnh cần đi khám sớm hoặc None)."""
     import torch
 
-    model, transform = runtime_for(card, checkpoint)
+    runtimes = runtimes_for(card, checkpoint)
+    groups, concern = 0, 0
+    picked = [card.diseases.index(d) for d in card.concern_diseases]
     with torch.inference_mode():
-        x = transform(image).unsqueeze(0)
-        if getattr(card, "test_time_augmentation", "none") == "flip4":
+        x = runtimes[0][1](image).unsqueeze(0)
+        if card.test_time_augmentation == "flip4":
             x = torch.cat([x, x.flip(3), x.flip(2), x.flip(2).flip(3)])
-        logits = model(x).mean(0)
-        if not torch.isfinite(logits).all():
-            raise ValueError("Nonfinite output")
-        return torch.softmax(logits / card.temperature, dim=0).tolist()
+        for model, _, temperature in runtimes:
+            logits = model(x).mean(0)
+            if not torch.isfinite(logits).all():
+                raise ValueError("Nonfinite output")
+            split = len(card.labels)
+            groups = groups + torch.softmax(logits[:split] / temperature, dim=0) / len(runtimes)
+            if picked:
+                concern += torch.softmax(logits[split:], dim=0)[picked].sum().item() / len(runtimes)
+    return groups.tolist(), concern if picked else None
 
 
 def analyze_with_model(image, image_type, quality, db):
@@ -291,7 +343,7 @@ def analyze_with_model(image, image_type, quality, db):
             return response(
                 "model_unavailable", "Ánh xạ chủ đề của mô hình chưa hợp lệ hoặc có bài đã ẩn."
             )
-        scores = score_image(image, card, checkpoint)
+        scores, concern = score_image(image, card, checkpoint)
         if (
             len(scores) != len(card.labels)
             or any(not math.isfinite(v) or not 0 <= v <= 1 for v in scores)
@@ -299,6 +351,20 @@ def analyze_with_model(image, image_type, quality, db):
         ):
             raise ValueError("Invalid scores")
         ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+        advice = (
+            {
+                "see_doctor": {
+                    "title": "Nên đi khám da liễu sớm",
+                    "message": (
+                        "Ảnh có nét giống một số tổn thương cần bác sĩ kiểm tra, trong đó có tiền ung thư và "
+                        "ung thư da. Điều này không có nghĩa là bạn bị ung thư: mô hình đôi khi nhắc "
+                        "nhầm ở ảnh bệnh khác. Chỉ bác sĩ khám trực tiếp, đôi khi cần sinh thiết, mới kết luận được."
+                    ),
+                }
+            }
+            if concern is not None and concern >= card.concern_score
+            else {}
+        )
 
         def related_for(label):
             items = []
@@ -332,6 +398,7 @@ def analyze_with_model(image, image_type, quality, db):
                     "insufficient_confidence",
                     "Mô hình chưa nhận ra dấu hiệu rõ ràng trong ảnh này nên không nêu tên nhóm bệnh.",
                     model_version=card.version,
+                    **advice,
                 )
             extra = {"top_groups": top_groups} if top_groups else {}
             return response(
@@ -343,13 +410,14 @@ def analyze_with_model(image, image_type, quality, db):
                 ),
                 model_version=card.version,
                 **extra,
+                **advice,
             )
         if group_model:
             label = card.labels[ranked[0]]
             related = related_for(label)
             return response(
                 "group_result",
-                "Mô hình gợi ý một nhóm nhãn gộp từ tập huấn luyện, không xác định riêng bệnh và không phải chẩn đoán.",
+                "Mô hình nghiêng nhiều về nhóm đầu tiên dưới đây, nhưng vẫn có thể nhầm. Hãy xem cả ba khả năng.",
                 model_version=card.version,
                 usage_note=card.usage_note,
                 group={
@@ -360,6 +428,7 @@ def analyze_with_model(image, image_type, quality, db):
                 related_articles=related,
                 top_groups=top_groups,
                 score_notice="Điểm phân loại nhóm không phải xác suất mắc từng bệnh trong nhóm.",
+                **advice,
             )
         return response(
             "research_result",

@@ -1,6 +1,6 @@
 import { openAtSection } from '../../../shared/utils/pendingSection';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Camera, Crop, Info } from 'lucide-react';
+import { ArrowRight, Camera, Crop, Info, Sparkles, Stethoscope } from 'lucide-react';
 import { Reply, type ImageChatContext } from '../../assistant/components/AssistantChat';
 import type { User } from '../../../shared/types/index';
 import { SaveButton } from '../../profile/components/SaveButton';
@@ -21,6 +21,8 @@ type Props = {
   chooseAnother: () => void;
   /** Bật khung cắt trên ảnh đang chọn. */
   cropImage: () => void;
+  /** Gửi ảnh đang xem tới Gemini để nhận xét thêm; chỉ gọi khi người dùng bấm nút. */
+  askGemini: () => void;
 };
 
 /** Phần kết quả phân tích ảnh: nhóm gợi ý, bài liên quan, nhận xét bổ sung và nút lưu. */
@@ -34,6 +36,7 @@ export function ImageResult({
   symptoms,
   chooseAnother,
   cropImage,
+  askGemini,
 }: Props) {
   const [saveNotice, setSaveNotice] = useState('');
   useEffect(() => setSaveNotice(''), [result]);
@@ -71,6 +74,15 @@ export function ImageResult({
             : 'Ảnh không được lưu.'}
       </p>
       <div className="panel image-unified-report">
+        {result.see_doctor && (
+          <div className="image-see-doctor" role="alert">
+            <Stethoscope size={24} aria-hidden="true" />
+            <div>
+              <h3>{result.see_doctor.title}</h3>
+              <p>{result.see_doctor.message}</p>
+            </div>
+          </div>
+        )}
         {result.disease_proposal?.status === 'pending_review' && (
           <p className="inline-note">
             Đã gửi chủ đề “{result.disease_proposal.name}” vào hàng chờ biên tập
@@ -125,13 +137,7 @@ export function ImageResult({
               </p>
             )}
             {result.status === 'insufficient_confidence' && (
-              <TopGroups groups={result.top_groups} open={open} possible />
-            )}
-            {result.fallback?.status === 'consent_required' && (
-              <p className="muted">
-                Ảnh chưa được gửi cho Gemini vì bạn chưa cho phép. Muốn có thêm nhận xét, hãy bật ô
-                cho phép ở phía trên rồi phân tích lại.
-              </p>
+              <TopGroups groups={result.top_groups} open={open} />
             )}
             {!!result.quality.issues.length && (
               <ul>
@@ -161,28 +167,14 @@ export function ImageResult({
         )}
         {result.group && !hasSupplement && (
           <div>
-            <span className="section-kicker">KHẢ NĂNG CAO NHẤT</span>
-            <h3>{result.group.name}</h3>
+            <span className="section-kicker">GỢI Ý THAM KHẢO</span>
+            <h3>Các nhóm bệnh có thể phù hợp</h3>
             {result.external_sources?.length ? (
               <Reply text={result.message} sources={result.external_sources} />
             ) : (
               <p>{result.message}</p>
             )}
-            <p className="muted">
-              Điểm nhóm: {result.group.score.toFixed(3)}. {result.score_notice}
-            </p>
-            <TopGroups groups={result.top_groups} />
-            <div className="chips">
-              {result.related_articles?.map((article) => (
-                <button
-                  className="filter-chip"
-                  key={article.disease_id}
-                  onClick={() => open(article.disease_id)}
-                >
-                  Đọc thêm: {article.name}
-                </button>
-              ))}
-            </div>
+            <TopGroups groups={result.top_groups} open={open} />
           </div>
         )}
         {hasSupplement && result.external_result && (
@@ -205,7 +197,7 @@ export function ImageResult({
           </article>
         )}
         {hasSupplement && result.status === 'insufficient_confidence' && (
-          <TopGroups groups={result.top_groups} open={open} possible />
+          <TopGroups groups={result.top_groups} open={open} />
         )}
         <WebSources
           sources={result.external_sources}
@@ -228,6 +220,18 @@ export function ImageResult({
             <small className="muted">{result.usage_note}</small>
           </article>
         )}
+        {result.fallback?.status === 'consent_required' && (
+          <div className="image-ask-gemini">
+            <button className="button secondary" disabled={busy} onClick={askGemini}>
+              <Sparkles size={18} aria-hidden="true" />
+              {busy ? 'Đang hỏi Gemini…' : 'Hỏi thêm Gemini'}
+            </button>
+            <small className="muted">
+              Bấm nút là đồng ý gửi ảnh này tới Google. Nếu Gemini nêu được tên bệnh, quản trị viên
+              nhận một bản ảnh để duyệt, tự xóa sau 30 ngày nếu không duyệt.
+            </small>
+          </div>
+        )}
         {(hasFindings || hasSupplement) && (
           <p className="inline-note image-doctor-advice">
             Đây là gợi ý tham khảo, không phải chẩn đoán. Nên đi khám bác sĩ da liễu để được chẩn
@@ -243,7 +247,12 @@ export function ImageResult({
             className="button primary explain-image-button"
             onClick={() =>
               discuss({
-                observations: (result.observations || result.group?.name || '').slice(0, 2000),
+                observations: (
+                  result.observations ||
+                  result.top_groups?.map((g) => g.name).join('; ') ||
+                  result.group?.name ||
+                  ''
+                ).slice(0, 2000),
                 explanation: (result.external_result?.reply || result.message).slice(0, 3000),
                 external:
                   ['external_result', 'external_observation'].includes(
@@ -273,7 +282,7 @@ export function ImageResult({
               {result.external_sources?.length ? (
                 <Reply text={result.message} sources={result.external_sources} />
               ) : (
-                <p>{result.message}</p>
+                !result.group && <p>{result.message}</p>
               )}
             </div>
             {result.candidates && (
@@ -340,7 +349,7 @@ export function ImageResult({
           auth={auth}
           toast={setSaveNotice}
           mode="image"
-          query={`Phân tích ảnh: ${result.group?.name || result.external_result?.reply || result.observations || result.message}`}
+          query={`Phân tích ảnh: ${(result.group && 'Có thể là ' + (result.top_groups?.map((g) => g.name).join('; ') || result.group.name)) || result.external_result?.reply || result.observations || result.message}`}
           items={[...(result.candidates || []), ...(result.related_articles || [])].map((item) => ({
             id: item.disease_id,
           }))}

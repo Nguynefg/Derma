@@ -206,10 +206,99 @@ def test_very_low_scores_never_name_a_group(monkeypatch, best, status, names_sho
         classification_unit="group", minimum_score=0.4, minimum_margin=0.0, usage_note="Chỉ để kiểm thử.",
     )
     monkeypatch.setattr(image_model, "read_configuration", lambda: (card, None))
-    monkeypatch.setattr(image_model, "score_image", lambda *_: [best] + [(1 - best) / 9] * 9)
+    monkeypatch.setattr(image_model, "score_image", lambda *_: ([best] + [(1 - best) / 9] * 9, None))
 
     result = image_model.analyze_with_model(None, "clinical", {"issues": []}, None)
 
     assert result["status"] == status
     assert bool(result.get("top_groups")) is names_shown
     assert ("Nhóm 0" in str(result)) is names_shown
+
+
+@pytest.mark.parametrize("best, concern, shown", [(0.2, 0.5, True), (0.35, 0.5, True), (0.6, 0.5, True), (0.6, 0.1, False), (0.6, None, False)])
+def test_doctor_advice_shown_at_every_confidence(monkeypatch, best, concern, shown):
+    """Nghi tổn thương cần khám thì luôn nhắc, kể cả khi điểm quá thấp để nêu tên nhóm."""
+    from types import SimpleNamespace
+
+    import app.modules.images.image_model as image_model
+
+    labels = [
+        SimpleNamespace(label=f"g{i}", display_name=f"Nhóm {i}", disease_id=None, related_disease_ids=[])
+        for i in range(10)
+    ]
+    card = SimpleNamespace(
+        version="test", architecture="convnext_small", image_type="clinical", labels=labels,
+        classification_unit="group", minimum_score=0.5, minimum_margin=0.0, usage_note="Chỉ để kiểm thử.",
+        concern_score=0.13,
+    )
+    monkeypatch.setattr(image_model, "read_configuration", lambda: (card, None))
+    monkeypatch.setattr(image_model, "score_image", lambda *_: ([best] + [(1 - best) / 9] * 9, concern))
+
+    result = image_model.analyze_with_model(None, "clinical", {"issues": []}, None)
+
+    assert ("see_doctor" in result) is shown
+
+
+def test_two_networks_are_averaged_and_verified(tmp_path):
+    """Hai mạng đoán chung: điểm là trung bình xác suất; tệp mạng thứ hai bị đổi thì không chạy."""
+    torch = pytest.importorskip("torch")
+    import hashlib
+    import json
+
+    import app.modules.images.image_model as image_model
+
+    labels, diseases, manifest = ["a", "b", "c"], ["bcc", "acne"], "0" * 64
+    sha = {}
+    for name in ("best.pt", "second.pt"):
+        torch.manual_seed(len(name))
+        net = image_model.build_model("convnext_tiny", 5)
+        torch.save({"state_dict": net.state_dict(), "labels": labels, "diseases": diseases, "input_size": 224,
+                    "architecture": "convnext_tiny", "manifest_sha256": manifest}, tmp_path / name)
+        sha[name] = hashlib.sha256((tmp_path / name).read_bytes()).hexdigest()
+    report = {
+        "labels": labels, "image_type": "clinical", "classification_unit": "group", "checkpoint_sha256": sha["best.pt"],
+        "companion_sha256": [sha["second.pt"]], "dataset_manifest_sha256": manifest, "held_out_groups": 5,
+        "macro_f1": 0.5, "balanced_accuracy": 0.5, "policy_selected_on": "validation",
+        "validation_policy": {"minimum_score": 0.5, "minimum_margin": 0.0, "temperature": 1.0,
+                              "companion_temperatures": [2.0], "concern_score": 0.2},
+    }
+    (tmp_path / "evaluation.json").write_text(json.dumps(report), encoding="utf-8")
+    card = {
+        "version": "two", "architecture": "convnext_tiny", "image_type": "clinical", "input_size": 224,
+        "classification_unit": "group", "checkpoint": "best.pt", "checkpoint_sha256": sha["best.pt"],
+        "dataset_manifest_sha256": manifest, "labels": [{"label": x} for x in labels], "minimum_score": 0.5,
+        "minimum_margin": 0.0, "temperature": 1.0, "diseases": diseases, "concern_diseases": ["bcc"], "concern_score": 0.2,
+        "companions": [{"checkpoint": "second.pt", "checkpoint_sha256": sha["second.pt"],
+                        "architecture": "convnext_tiny", "temperature": 2.0}],
+        "evaluation_report": "evaluation.json",
+        "evaluation_sha256": hashlib.sha256((tmp_path / "evaluation.json").read_bytes()).hexdigest(),
+        "reviewed_for_research": True, "reviewed_by": "test", "usage_note": "Chỉ để kiểm thử tự động.",
+    }
+    (tmp_path / "model-card.json").write_text(json.dumps(card), encoding="utf-8")
+    config = image_model.read_configuration(tmp_path / "model-card.json")
+    image = Image.open(io.BytesIO(skin_like_png(3)))
+
+    groups, concern = image_model.score_image(image, *config)
+
+    expected, expected_concern = 0, 0
+    with torch.inference_mode():
+        for net, transform, temperature in image_model.runtimes_for(*config):
+            logits = net(transform(image).unsqueeze(0))[0]
+            expected = expected + torch.softmax(logits[:3] / temperature, 0) / 2
+            expected_concern += torch.softmax(logits[3:], 0)[0].item() / 2
+    assert groups == pytest.approx(expected.tolist(), abs=1e-5) and sum(groups) == pytest.approx(1)
+    assert concern == pytest.approx(expected_concern, abs=1e-5)
+
+    (tmp_path / "second.pt").write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        image_model.read_configuration(tmp_path / "model-card.json")
+    image_model.load_runtime.cache_clear()
+
+
+def test_chat_reply_lists_groups_and_doctor_advice(client, calls, monkeypatch):
+    monkeypatch.setattr(routes, "analyze_with_model", lambda *_: {
+        "status": "insufficient_confidence", "message": "Có thể là:",
+        "top_groups": [{"label": x, "name": x, "score": 0.3, "related_articles": []} for x in ("Nhóm A", "Nhóm B")],
+        "see_doctor": {"title": "Nên đi khám da liễu sớm", "message": "Lý do."}})
+    reply = client.post("/api/v1/chat/image", files={"file": ("a.png", skin_like_png(9), "image/png")}).json()["reply"]
+    assert "Nên đi khám da liễu sớm" in reply and "- Nhóm A" in reply and "- Nhóm B" in reply

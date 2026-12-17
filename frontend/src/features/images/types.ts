@@ -35,6 +35,8 @@ export type Result = {
   method?: string;
   group?: { label: string; name: string; score: number };
   top_groups?: TopGroup[];
+  /** Lời khuyên đi khám sớm khi ảnh có nét giống tổn thương tiền ung thư hoặc ung thư da. */
+  see_doctor?: { title: string; message: string };
   related_articles?: { disease_id: string; name: string }[];
   stored: boolean;
   submitted_for_review?: boolean;

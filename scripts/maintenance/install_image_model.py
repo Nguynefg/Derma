@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 def install(card_path):
     from app.modules.library.identifiers import find_record
-    from app.modules.images.image_model import read_configuration, load_runtime
+    from app.modules.images.image_model import read_configuration, runtimes_for
     from app.database.connection import SessionLocal, engine
     from app.database.models import Disease
 
@@ -34,12 +34,7 @@ def install(card_path):
     card_path = Path(card_path).resolve()
     card, checkpoint = read_configuration(card_path)
     # Loading is CPU-only, strict and weights_only; this verifies tensor shapes and runtime.
-    load_runtime(
-        str(checkpoint),
-        card.checkpoint_sha256,
-        tuple(label.label for label in card.labels),
-        card.dataset_manifest_sha256,
-    )
+    runtimes_for(card, checkpoint)
     if card.classification_unit == "disease":
         try:
             with SessionLocal() as db:
@@ -60,11 +55,15 @@ def install(card_path):
     staging = active.parent / ("staging-" + uuid4().hex)
     staging.mkdir()
     shutil.copyfile(checkpoint, staging / "best.pt")
+    for member in card.companions:
+        shutil.copyfile(checkpoint.parent / member.checkpoint, staging / Path(member.checkpoint).name)
     shutil.copyfile(
         (card_path.parent / card.evaluation_report).resolve(), staging / "evaluation.json"
     )
     prepared = card.model_dump()
     prepared.update(checkpoint="best.pt", evaluation_report="evaluation.json")
+    for member in prepared["companions"]:
+        member["checkpoint"] = Path(member["checkpoint"]).name
     (staging / "model-card.json").write_text(json.dumps(prepared, indent=2), encoding="utf-8")
     read_configuration(staging / "model-card.json")
     staging.rename(active)

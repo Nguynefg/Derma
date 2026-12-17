@@ -38,7 +38,6 @@ export function ImagePage({
   const [cropEnabled, setCropEnabled] = useState(false),
     [region, setRegion] = useState<Region>(defaultRegion);
   // Ảnh da là dữ liệu nhạy cảm: chỉ gửi ra ngoài khi người dùng tự bật, hỏi lại với mỗi ảnh mới.
-  const [allowExternal, setAllowExternal] = useState(false);
   const [busy, setBusy] = useState(false),
     [drag, setDrag] = useState(false),
     [error, setError] = useState(''),
@@ -72,7 +71,6 @@ export function ImagePage({
     setFile(null);
     setDimensions({ width: 0, height: 0 });
     setCropEnabled(false);
-    setAllowExternal(false);
     setRegion(defaultRegion);
     if (input.current) input.current.value = '';
     if (!next) return;
@@ -121,21 +119,23 @@ export function ImagePage({
     : dimensions.height;
   const tooSmall = Boolean(dimensions.width) && (selectedWidth < 224 || selectedHeight < 224);
   const tooLarge = dimensions.width * dimensions.height > 12_000_000;
-  const analyze = async () => {
+  /** `askGemini`: người dùng vừa bấm "Hỏi thêm Gemini" ở phần kết quả, tức là đồng ý gửi ảnh này một lần. */
+  const analyze = async (askGemini = false) => {
     if (!file || busy || tooSmall || tooLarge) return;
     setBusy(true);
     setError('');
-    setResult(null);
+    const earlier = askGemini ? result : null;
+    setResult(earlier);
     const controller = new AbortController();
     request.current = controller;
     const timer = setTimeout(() => controller.abort('timeout'), 90000);
     const data = new FormData();
     data.append('file', file);
     data.append('image_type', 'clinical');
-    data.append('save_image', String(saveImage));
+    data.append('save_image', String(saveImage && !earlier?.stored));
     data.append('analysis_mode', 'ai');
     // Không được phép thì máy chủ chỉ dùng mô hình cục bộ, không gửi ảnh cho Gemini.
-    data.append('allow_external_ai', String(allowExternal));
+    data.append('allow_external_ai', String(askGemini));
     data.append('observations', JSON.stringify({ site: 'unspecified', label_ids: [] }));
     if (cropEnabled)
       data.append(
@@ -151,7 +151,12 @@ export function ImagePage({
         signal: controller.signal,
       });
       if (mounted.current) {
-        setResult(value);
+        // Ảnh đã lưu ở lần phân tích trước thì không lưu thêm bản nữa.
+        setResult(
+          earlier?.stored
+            ? { ...value, stored: true, image_record_id: earlier.image_record_id }
+            : value,
+        );
       }
     } catch (e) {
       if (mounted.current) {
@@ -356,28 +361,6 @@ export function ImagePage({
               )}
             </>
           )}
-          {file && (
-            <label className="external-consent">
-              <input
-                type="checkbox"
-                checked={allowExternal}
-                disabled={busy}
-                onChange={(e) => {
-                  setAllowExternal(e.target.checked);
-                  setResult(null);
-                }}
-              />
-              <span>
-                <strong>Cho phép gửi ảnh này tới Google Gemini (không bắt buộc)</strong>
-                <small>
-                  Gemini kiểm tra ảnh có phải ảnh da và nhận xét thêm khi mô hình của Derma chưa đủ
-                  cơ sở. Nếu Gemini nêu được tên bệnh, một bản ảnh được chuyển cho quản trị viên
-                  duyệt và tự xóa sau 30 ngày nếu không được duyệt. Không bật thì ảnh chỉ được xử lý
-                  trên máy chủ Derma.
-                </small>
-              </span>
-            </label>
-          )}
           <button
             className={
               'button primary full image-analyze-button image-analyze-motion ' +
@@ -415,6 +398,7 @@ export function ImagePage({
           symptoms={symptoms}
           chooseAnother={() => input.current?.click()}
           cropImage={startCrop}
+          askGemini={() => analyze(true)}
         />
       )}
       {user && <ImageArchive userId={user.id} refreshKey={String(result?.image_record_id || '')} />}

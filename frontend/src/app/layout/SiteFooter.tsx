@@ -96,7 +96,7 @@ export function SiteFooter({
       </div>
       <div className="footer-bottom">
         <span>© {__BUILD_MONTH__.split('/')[1]} Derma</span>
-        <span>Phiên bản 3.1 · Mô hình ảnh v3.1 · Cập nhật {__BUILD_MONTH__}</span>
+        <span>Phiên bản 3.1 · Mô hình ảnh v6+v7 · Cập nhật {__BUILD_MONTH__}</span>
       </div>
     </footer>
   );
