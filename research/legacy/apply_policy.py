@@ -3,8 +3,8 @@
 Trọng số giữ nguyên. Ngưỡng được chọn CHỈ trên validation theo mục tiêu độ đúng; số liệu test tính lại
 với đúng cách chấm mà web dùng (có hoặc không có TTA), rồi ghi vào evaluation.json và model-card.json mới.
 
-Chạy: python apply_policy.py --source ../backend/models/active --curve artifacts/selective-curve-v3 \
-          --tta flip4 --target 0.90 --version folder-groups-v3.1 --out artifacts/folder-package-v3.1
+Chạy: python legacy/apply_policy.py --source ../backend/models/active --curve artifacts/v3/selective-curve \
+          --tta flip4 --target 0.90 --version folder-groups-v3.1 --out artifacts/v3/package-3.1
 """
 
 import argparse

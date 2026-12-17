@@ -4,13 +4,16 @@ Không train lại, không sửa mô hình. Bước 1 tính logits cho tập val
 (gốc, lật ngang, lật dọc, lật cả hai) rồi lưu vào logits.npz. Bước 2 chọn ngưỡng CHỈ trên validation
 cho từng mức độ đúng mục tiêu, rồi báo kết quả trên test với ngưỡng đã cố định.
 
-Chạy: python selective_curve.py --manifest artifacts/folder-audit-v1/manifest.csv \
-          --card ../backend/models/active/model-card.json --out artifacts/selective-curve-v3
+Chạy: python legacy/selective_curve.py --manifest artifacts/data/folder-audit-v1/manifest.csv \
+          --card ../backend/models/active/model-card.json --out artifacts/v3/selective-curve
 """
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # các mô-đun dùng chung ở research/
 
 import numpy as np
 

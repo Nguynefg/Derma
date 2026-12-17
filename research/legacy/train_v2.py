@@ -10,16 +10,10 @@ So với train_frozen.py / train.py:
 Chỉ chọn mô hình theo tập validation; KHÔNG đọc tập test. Đánh giá test do package_model.py làm.
 Tiền xử lý lúc đánh giá giống hệt lúc web chạy: Resize((224, 224)) + chuẩn hóa ImageNet.
 
-Chạy: python train_v2.py --manifest artifacts/folder-audit-v1/manifest.csv --out artifacts/folder-run-v2
+Chạy: python legacy/train_v2.py --manifest artifacts/data/folder-audit-v1/manifest.csv --out artifacts/v2/run
 """
 
-# Script cũ, giữ lại để tái lập kết quả v2 (ResNet-18 tinh chỉnh toàn bộ, GPU) (xem research/README.md). Script đang dùng: research/train_v3.py.
-# Cho phép `from train import Images` khi tệp nằm trong research/legacy/.
-import sys as _sys
-from pathlib import Path as _Path
-
-_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
-
+# Script cũ, giữ lại để tái lập kết quả v2 (ResNet-18 tinh chỉnh toàn bộ, GPU) (xem research/README.md). Script đang dùng: research/train_v6.py.
 
 import argparse
 import hashlib

@@ -5,9 +5,9 @@ chcp 65001 >nul
 setlocal
 cd /d "%~dp0..\.."
 set "PY=.venv-research\Scripts\python.exe"
-set "MANIFEST=research\artifacts\folder-audit-v1\manifest.csv"
-set "RUN=research\artifacts\folder-run-v2"
-set "PKG=research\artifacts\folder-package-v2"
+set "MANIFEST=research\artifacts\data\folder-audit-v1\manifest.csv"
+set "RUN=research\artifacts\v2\run"
+set "PKG=research\artifacts\v2\package"
 
 if not exist "%PY%" (
   echo Không thấy môi trường .venv-research. Tạo bằng: py -3.12 -m venv .venv-research
@@ -51,7 +51,7 @@ if exist "%PKG%\model-card.json" (
   echo [3/4] Đã có gói %PKG%, bỏ qua bước đóng gói.
 ) else (
   echo [3/4] Đánh giá trên tập test và đóng gói...
-  "%PY%" research\package_model.py --manifest "%MANIFEST%" --checkpoint "%RUN%\best.pt" --mapping research\folder-label-map.json --image-type clinical --version folder-groups-v2 --output "%PKG%" --reviewed-for-research --reviewed-by "Automated technical evaluation; no clinician review"
+  "%PY%" research\legacy\package_model.py --manifest "%MANIFEST%" --checkpoint "%RUN%\best.pt" --mapping research\folder-label-map.json --image-type clinical --version folder-groups-v2 --output "%PKG%" --reviewed-for-research --reviewed-by "Automated technical evaluation; no clinician review"
   if errorlevel 1 goto :fail
 )
 

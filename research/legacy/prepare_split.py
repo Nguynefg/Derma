@@ -1,5 +1,5 @@
 """Create a grouped HAM10000 split; never download restricted data automatically.
-python prepare_split.py --metadata data/HAM10000_metadata.csv --images data/images --output artifacts/split.csv
+python legacy/prepare_split.py --metadata data/HAM10000_metadata.csv --images data/images --output artifacts/split.csv
 """
 
 import argparse

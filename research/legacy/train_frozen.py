@@ -4,13 +4,7 @@ Extracts train/validation features once; never reads test images or labels for
 model selection. This is a research baseline, not clinical validation.
 """
 
-# Script cũ, giữ lại để tái lập kết quả v1 (ResNet-18 khóa mạng nền, CPU) (xem research/README.md). Script đang dùng: research/train_v3.py.
-# Cho phép `from train import Images` khi tệp nằm trong research/legacy/.
-import sys as _sys
-from pathlib import Path as _Path
-
-_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
-
+# Script cũ, giữ lại để tái lập kết quả v1 (ResNet-18 khóa mạng nền, CPU) (xem research/README.md). Script đang dùng: research/train_v6.py.
 
 import argparse
 import hashlib

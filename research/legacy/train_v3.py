@@ -10,7 +10,7 @@ Khác train_v2.py:
 Chỉ chọn mô hình theo validation, KHÔNG đọc tập test. package_model.py đánh giá test trên ảnh gốc
 với đúng tiền xử lý của web: Resize((size, size)) + chuẩn hóa ImageNet.
 
-Chạy: python train_v3.py --manifest artifacts/folder-audit-v1/manifest.csv --out artifacts/folder-run-v3
+Chạy: python legacy/train_v3.py --manifest artifacts/data/folder-audit-v1/manifest.csv --out artifacts/v3/run
 """
 
 import argparse
@@ -19,8 +19,11 @@ import hashlib
 import json
 import math
 import random
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # các mô-đun dùng chung ở research/
 
 from torch.utils.data import Dataset
 
@@ -309,7 +312,7 @@ if __name__ == "__main__":
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--ema", type=float, default=0.998)
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--cache", default=str(Path(__file__).resolve().parent / "cache"))
+    parser.add_argument("--cache", default=str(Path(__file__).resolve().parent.parent / "cache"))
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--allow-cpu", action="store_true")
     main(parser.parse_args())

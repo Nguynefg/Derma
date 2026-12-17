@@ -1,6 +1,6 @@
 """Offline ResNet-18 baseline. No deployment or clinical performance claim.
-Train: python train.py --manifest artifacts/split.csv --out artifacts/run-01 --epochs 10
-Test (after model selection): python train.py --manifest artifacts/split.csv --out artifacts/run-01 --evaluate-test
+Train: python legacy/train.py --manifest artifacts/split.csv --out artifacts/run-01 --epochs 10
+Test (after model selection): python legacy/train.py --manifest artifacts/split.csv --out artifacts/run-01 --evaluate-test
 """
 
 import argparse
