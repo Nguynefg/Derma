@@ -26,14 +26,25 @@ Khách dùng được mọi chức năng tra cứu mà không cần tài khoản
 
 ## Mô hình ảnh
 
-Mô hình phân ảnh vào **23 nhóm** bệnh da, huấn luyện bằng PyTorch trên bộ ảnh DermNet (19.559 ảnh; tập test 3.779 ảnh). Khi điểm chưa đủ ngưỡng, web báo **Chưa đủ tin cậy** và vẫn hiện 3 nhóm cao nhất để tham khảo.
+Web đang dùng **v6+v7**: hai mạng ConvNeXt (Small và Base) đoán chung, phân ảnh vào 23 nhóm bệnh da và một nhóm da bình thường, huấn luyện bằng PyTorch trên 50.650 ảnh từ nhiều nguồn. Web luôn hiện **3 nhóm để tham khảo**, không kết luận một bệnh; nhắc đi khám khi ảnh có nét giống tổn thương tiền ung thư hoặc ung thư da; điểm quá thấp thì không nêu tên nhóm nào.
+
+| Cùng 7.436 ảnh test nhiều nguồn | v3.1 (bản cũ) | **v6+v7 (đang dùng)** |
+|---|---|---|
+| Nhóm đúng đứng đầu | 26,2% | **57,7%** |
+| Nhóm đúng nằm trong 3 gợi ý | 44,3% | **80,4%** |
+| Riêng ảnh người dùng tự chụp (đứng đầu / trong 3 gợi ý) | 14,3% / 30,8% | **38,7% / 71,6%** |
+| Ảnh mô hình thấy chắc / đúng trong số đó | 18,0% / 58,7% | **21,2% / 93,7%** |
+
+v3.1 chỉ học ảnh DermNet nên kém trên các nguồn ảnh khác. Lời nhắc đi khám chỉ bắt được 2/14 ảnh ung thư do người dùng tự chụp: không có lời nhắc **không** có nghĩa là lành tính.
+
+Các bản cũ, chấm trên tập test DermNet riêng (3.779 ảnh, không so thẳng được với bảng trên):
 
 | Phiên bản | Kiến trúc | Đúng nhóm (top-1) | Ảnh được trả lời | Đúng trong số đã trả lời |
 |---|---|---|---|---|
 | v1 | ResNet-18, chỉ học lớp cuối | 34,6% | 28,0% | 64,2% |
 | v2 | ResNet-18, học toàn bộ | 61,4% | 26,7% | 92,4% |
 | v3 | ConvNeXt-Tiny, EMA | 71,2% | 39,1% | 95,3% |
-| **v3.1 (đang dùng)** | Trọng số v3 + chấm 4 góc nhìn (TTA) + ngưỡng mới | **71,6%** | **58,4%** | **90,9%** |
+| v3.1 (lưu trữ) | Trọng số v3 + chấm 4 góc nhìn (TTA) + ngưỡng mới | 71,6% | 58,4% | 90,9% |
 
 Chi tiết chỉ số và cách đổi mô hình: [backend/models/README.md](backend/models/README.md). Huấn luyện lại: [research/README.md](research/README.md). Mô hình chưa được thẩm định lâm sàng.
 
