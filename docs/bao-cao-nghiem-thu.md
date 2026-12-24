@@ -14,7 +14,7 @@ Kết quả chính:
 | Mô hình ảnh | v6+v7 (hai mạng ConvNeXt đoán chung), 23 nhóm bệnh da và da bình thường. Trên 7.436 ảnh test nhiều nguồn: top-1 57,7%, top-3 80,4%; thấy chắc ở 21,2% số ảnh, đúng 93,7% trong số đó |
 | Kiểm thử | 154 test tự động (pytest) qua 100%, chạy trong CI mỗi lần push |
 | Hiệu năng | Tìm kiếm 0,1–0,2 s; FCP trang chủ 152 ms (localhost); bundle chính 137 KB gzip |
-| Bảo mật | pip-audit và npm audit: 0 lỗ hổng đã biết |
+| Bảo mật | npm audit: 0 lỗ hổng đã biết. pip-audit: còn 1 lỗ hổng của Pillow (CVE-2026-137940, chưa có bản vá); Derma không dùng hàm bị lỗi nên không bị ảnh hưởng, CI bỏ qua riêng mã này |
 | Kế hoạch | 23/23 issue trên GitHub đã đóng, 5 sprint |
 
 ## 2. Phạm vi và yêu cầu

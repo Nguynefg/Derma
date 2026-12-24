@@ -28,7 +28,9 @@ jobs:
       - run: python -m pip check
       - run: python -m ruff check backend/app backend/tests
       - run: python -m pytest backend/tests -q
-      - run: python -m pip install pip-audit && python -m pip_audit -r backend/requirements/base.txt -r backend/requirements/dev.txt
+      # CVE-2026-137940: lỗi chia trong ImageMath của Pillow, Derma không dùng ImageMath.
+      # Chưa có bản vá (24/12/2026). Khi Pillow ra bản mới: nâng cấp rồi bỏ --ignore-vuln.
+      - run: python -m pip install pip-audit && python -m pip_audit -r backend/requirements/base.txt -r backend/requirements/dev.txt --ignore-vuln CVE-2026-137940
 
   frontend:
     runs-on: ubuntu-latest
