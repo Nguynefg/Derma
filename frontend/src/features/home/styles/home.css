@@ -880,28 +880,19 @@
     transition: none !important;
   }
 }
-/* ---------- Hai dải chạy ngược chiều (dừng khi rê chuột hoặc chọn bằng bàn phím) ---------- */
+/* ---------- Hàng tên bệnh chữ lớn, chạy chậm (dừng khi rê chuột hoặc chọn bằng bàn phím) ---------- */
 .home4-ribbon {
-  display: grid;
-  gap: 14px;
-  padding: 28px 0;
+  padding: 30px 0;
   background: var(--night-2);
   border-block: 1px solid #ffffff12;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.home4-ribbon-row {
-  overflow: hidden;
-}
 .home4-ribbon-track {
   display: flex;
   width: max-content;
-  animation: home4-ribbon 48s linear infinite;
-}
-.home4-ribbon-row.reverse .home4-ribbon-track {
-  animation-direction: reverse;
-  animation-duration: 64s;
+  animation: home4-ribbon 90s linear infinite;
 }
 .home4-ribbon:hover .home4-ribbon-track,
 .home4-ribbon:focus-within .home4-ribbon-track {
@@ -909,78 +900,45 @@
 }
 .home4-ribbon-set {
   display: flex;
-  gap: 12px;
-  padding-right: 12px;
 }
-.home4-pill {
+.home4-ribbon-name {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid #ffffff1f;
-  border-radius: 999px;
-  background: #ffffff08;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--night-ink);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    color 0.25s,
-    transform 0.25s var(--ease-out);
+  transition: color 0.2s;
 }
-.home4-pill:hover,
-.home4-pill:focus-visible {
-  background: var(--teal-bright);
-  border-color: var(--teal-bright);
-  color: #042f2e;
-  transform: translateY(-2px);
+.home4-ribbon-name::after {
+  content: '/';
+  margin: 0 0.7em;
+  color: var(--amber);
+  font-weight: 500;
 }
-.home4-pill.spec {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  min-height: 48px;
-  padding: 0 24px;
+.home4-ribbon-name:hover,
+.home4-ribbon-name:focus-visible {
+  color: var(--teal-bright);
 }
-.home4-pill.spec i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--amber);
-}
-.home4-pill small {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #ffffff14;
-  color: var(--night-muted);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-.home4-pill:hover small {
-  background: #042f2e22;
-  color: #042f2e;
-}
-.home4-pill svg {
-  opacity: 0.6;
+.home4-ribbon-name:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 @keyframes home4-ribbon {
   to {
     transform: translateX(-50%);
   }
 }
-@media (max-width: 760px) {
-  .home4-pill.spec {
-    font-size: 15px;
-    min-height: 44px;
-  }
-  .home4-pill {
-    font-size: 14px;
-    min-height: 42px;
+@media (prefers-reduced-motion: reduce) {
+  .home4-ribbon {
+    overflow-x: auto;
   }
 }
 /* ---------- Giao diện sáng của trang chủ ----------
@@ -1042,24 +1000,15 @@
   background: #e3f6f2;
   border-color: #0f766e1a;
 }
-:root:not([data-theme='dark']) .home4-pill {
-  border-color: #0f766e26;
-  background: #fff;
+:root:not([data-theme='dark']) .home4-ribbon-name {
   color: #134e4a;
 }
-:root:not([data-theme='dark']) .home4-pill small {
-  background: #effaf8;
-  color: #3f625e;
+:root:not([data-theme='dark']) .home4-ribbon-name:hover,
+:root:not([data-theme='dark']) .home4-ribbon-name:focus-visible {
+  color: #0f766e;
 }
-:root:not([data-theme='dark']) .home4-pill:hover,
-:root:not([data-theme='dark']) .home4-pill:focus-visible {
-  background: #0f766e;
-  border-color: #0f766e;
-  color: #fff;
-}
-:root:not([data-theme='dark']) .home4-pill:hover small {
-  background: #ffffff26;
-  color: #fff;
+:root:not([data-theme='dark']) .home4-ribbon-name::after {
+  color: #d97706;
 }
 /* ---------- Khối "Ba lối vào" ở giao diện sáng ----------
    Ô xanh đậm và ô đen nặng trên nền trắng, nên ở giao diện sáng đổi sang nền ngọc lam nhạt / trắng,

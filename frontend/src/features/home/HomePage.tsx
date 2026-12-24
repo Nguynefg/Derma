@@ -4,7 +4,6 @@ import { useGSAP } from '@gsap/react';
 import {
   ArrowRight,
   ArrowUp,
-  ArrowUpRight,
   BookOpen,
   Check,
   ImagePlus,
@@ -110,6 +109,11 @@ export function HomePage({
   const popular = POPULAR.map((slug) => diseases.find((d) => d.slug === slug))
     .filter((d): d is Disease => Boolean(d))
     .slice(0, 6);
+  // Hàng chữ chạy: mỗi chuyên khoa góp hai bài tên ngắn, xếp xen kẽ để không dồn một chuyên khoa.
+  const bySpecialty = specialties.map(([name]) =>
+    diseases.filter((d) => d.specialty === name && d.name.length <= 18).slice(0, 2),
+  );
+  const ribbon = [0, 1].flatMap((i) => bySpecialty.flatMap((list) => list[i] || []));
   const scanSample = diseases.find((d) => d.slug === 'psoriasis') || sample;
   const shortPublisher = (d: Disease) =>
     (d.references?.[0]?.publisher || 'Thư viện Derma').split(' · ')[0];
@@ -312,47 +316,24 @@ export function HomePage({
         )}
       </section>
 
-      {/* ---------- Hai dải chạy ngược chiều: chuyên khoa và bài viết ---------- */}
-      {specialties.length > 0 && (
-        <section className="home4-ribbon" aria-label="Khám phá nhanh">
-          <div className="home4-ribbon-row">
-            <div className="home4-ribbon-track">
-              {[0, 1].map((copy) => (
-                <div className="home4-ribbon-set" key={copy} aria-hidden={copy === 1}>
-                  {specialties.map(([name, count]) => (
-                    <button
-                      key={name}
-                      tabIndex={copy === 1 ? -1 : 0}
-                      className="home4-pill spec"
-                      onClick={() => browse(name)}
-                    >
-                      <i aria-hidden="true" />
-                      {name}
-                      <small>{count} bài</small>
-                    </button>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="home4-ribbon-row reverse">
-            <div className="home4-ribbon-track">
-              {[0, 1].map((copy) => (
-                <div className="home4-ribbon-set" key={copy} aria-hidden={copy === 1}>
-                  {diseases.slice(0, 16).map((d) => (
-                    <button
-                      key={d.id}
-                      tabIndex={copy === 1 ? -1 : 0}
-                      className="home4-pill"
-                      onClick={() => open(d)}
-                    >
-                      {d.name}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
-              ))}
-            </div>
+      {/* ---------- Một hàng tên bệnh chữ lớn, chạy chậm ---------- */}
+      {ribbon.length > 0 && (
+        <section className="home4-ribbon" aria-label="Bệnh trong thư viện">
+          <div className="home4-ribbon-track">
+            {[0, 1].map((copy) => (
+              <div className="home4-ribbon-set" key={copy} aria-hidden={copy === 1}>
+                {ribbon.map((d) => (
+                  <button
+                    key={d.id}
+                    tabIndex={copy === 1 ? -1 : 0}
+                    className="home4-ribbon-name"
+                    onClick={() => open(d)}
+                  >
+                    {d.name}
+                  </button>
+                ))}
+              </div>
+            ))}
           </div>
         </section>
       )}

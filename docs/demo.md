@@ -6,8 +6,8 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 
 1. Chạy `.\start.cmd`, đợi dòng `Derma: http://127.0.0.1:8000`, mở trang trong trình duyệt.
 2. Đăng xuất (bắt đầu với vai trò khách).
-3. Chuẩn bị một ảnh da để thử, ví dụ tải về ảnh vảy phấn hồng có trong thư viện:
-   `frontend/public/assets/library/diseases/pityriasis-rosea.webp`.
+3. Chuẩn bị một ảnh da để thử, ví dụ tải về ảnh bạch biến có trong thư viện:
+   `frontend/public/assets/library/diseases/vitiligo.webp`.
 4. Kiểm tra nhanh: `.\.venv\Scripts\python.exe -m pytest backend\tests -q` phải qua hết.
 5. Máy demo phải có mô hình ảnh trong `backend/models/active/` (`best.pt`, `model-card.json`, `evaluation.json`). Thư mục này **không có trong git**: bản clone mới sẽ báo "mô hình AI chưa sẵn sàng" cho tới khi chép vào.
 6. Gemini có lúc quá tải (503) hoặc giới hạn lượt (429). Ảnh chỉ gửi tới Gemini khi bấm nút "Hỏi thêm Gemini" ở phần kết quả, nên phần demo chính dùng mô hình cục bộ; chỉ bấm nút này khi đã thử được ngay trước buổi demo.
