@@ -11,6 +11,7 @@ import {
 import type { Disease } from '../../../shared/types/index';
 import { useEffect } from 'react';
 import { DiseaseCover } from '../../../shared/components/DiseaseCover';
+import { hasLibraryContent } from '../../../shared/utils/libraryPresentation';
 import { openAtSection, takePendingSection } from '../../../shared/utils/pendingSection';
 import { ArticleShell, type ArticleSection } from './ArticleShell';
 
@@ -98,11 +99,16 @@ export function DiseaseArticle({
     contagion: Boolean(guide?.contagion),
     confused: Boolean(guide?.confused.length),
     handling: Boolean(guide?.care),
+    symptoms: disease.symptoms.length > 0,
+    // Câu giữ chỗ của các bài chưa biên soạn phần này.
+    care:
+      hasLibraryContent(disease.prevention) &&
+      !disease.prevention.includes('chưa cung cấp hướng dẫn phòng ngừa'),
   };
   const sections = [
     baseSections[0],
     ...guideSections.filter((s) => filled[s.id]),
-    ...baseSections.slice(1),
+    ...baseSections.slice(1).filter((s) => filled[s.id] ?? true),
   ];
   const lookalikes = (guide?.confused ?? []).map((c) => {
     const target = all.find((d) => d.english_name === c.english_name);
@@ -209,7 +215,7 @@ export function DiseaseArticle({
             </div>
             <div>
               <dt>Tên trong nguồn tham khảo</dt>
-              <dd>{disease.icd.title}</dd>
+              <dd>{disease.icd.original_title || disease.icd.title}</dd>
             </div>
           </dl>
         )}
@@ -263,24 +269,28 @@ export function DiseaseArticle({
           )}
         </>
       )}
-      <section className="article-section" id="article-symptoms">
-        <h2>Dấu hiệu được đề cập</h2>
-        <div className="chips">
-          {disease.symptoms.map((s) => (
-            <span key={s.id} className="chip">
-              {s.name}
-            </span>
-          ))}
-        </div>
-      </section>
+      {filled.symptoms && (
+        <section className="article-section" id="article-symptoms">
+          <h2>Dấu hiệu được đề cập</h2>
+          <div className="chips">
+            {disease.symptoms.map((s) => (
+              <span key={s.id} className="chip">
+                {s.name}
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="article-section" id="article-risk">
         <h2>Yếu tố liên quan</h2>
         <p>{disease.risk_factors}</p>
       </section>
-      <section className="article-section" id="article-care">
-        <h2>Phòng ngừa & chăm sóc</h2>
-        <p>{disease.prevention}</p>
-      </section>
+      {filled.care && (
+        <section className="article-section" id="article-care">
+          <h2>Phòng ngừa & chăm sóc</h2>
+          <p>{disease.prevention}</p>
+        </section>
+      )}
       <section className="article-section sources-box" id="article-sources">
         <h2>
           <ShieldCheck size={18} aria-hidden="true" />
@@ -300,7 +310,7 @@ export function DiseaseArticle({
         {disease.icd && (
           <a href={disease.icd.source_url} target="_blank" rel="noreferrer">
             <span>
-              <strong>{disease.icd.title}</strong>
+              <strong>{disease.icd.original_title || disease.icd.title}</strong>
               <small>World Health Organization · Tài liệu nguồn</small>
             </span>
             <ExternalLink size={17} aria-hidden="true" />

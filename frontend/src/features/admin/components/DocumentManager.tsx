@@ -62,6 +62,11 @@ export function DocumentManager({
       requestId.current += 1;
     };
   }, [load]);
+  // Lịch sử phiên bản nằm dưới bảng: cuộn tới để thấy ngay sau khi bấm.
+  const versionPanel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (historyId) versionPanel.current?.scrollIntoView({ block: 'center' });
+  }, [historyId]);
   const edit = (doc?: Doc) => {
     setError('');
     setHistoryId('');
@@ -287,7 +292,7 @@ export function DocumentManager({
         </nav>
       )}
       {historyId && (
-        <div className="panel document-versions">
+        <div className="panel document-versions" ref={versionPanel}>
           <div className="section-title">
             <h2>Lịch sử nội dung</h2>
             <button

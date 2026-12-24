@@ -97,7 +97,7 @@ body[data-page='home'] .site-footer {
   gap: 8px;
   font-size: 14px;
   font-weight: 500;
-  max-width: 150px;
+  max-width: 190px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -109,6 +109,12 @@ body[data-page='home'] .site-footer {
   height: 34px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+.profile-name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
 }
 .mobile-menu {
   display: none;

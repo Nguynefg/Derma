@@ -14,6 +14,8 @@ export type Disease = {
   icd?: {
     id: string;
     title: string;
+    /** Tên gốc tiếng Anh trong ICD-11. */
+    original_title?: string;
     code: string | null;
     chapter: string;
     source_url: string;

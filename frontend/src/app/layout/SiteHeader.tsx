@@ -99,7 +99,7 @@ export function SiteHeader({
                   aria-label="Tài khoản cá nhân"
                 >
                   <span>{user.name[0].toUpperCase()}</span>
-                  {user.name}
+                  <b className="profile-name">{user.name}</b>
                 </button>
                 <button className="icon-button" aria-label="Đăng xuất" onClick={logout}>
                   <LogOut size={18} />

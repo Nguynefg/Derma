@@ -150,9 +150,6 @@
     flex-wrap: wrap;
     align-items: flex-start;
   }
-  .table-wrap table {
-    min-width: 650px;
-  }
   .form-grid {
     grid-template-columns: 1fr;
   }
@@ -552,5 +549,52 @@
   }
   .guide-confused-row input {
     grid-column: 1;
+  }
+}
+/* Điện thoại: mỗi dòng của bảng thành một thẻ, để nút Sửa luôn nhìn thấy mà không phải kéo ngang. */
+@media (max-width: 760px) {
+  .table-wrap {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .table-wrap table,
+  .table-wrap tbody {
+    display: block;
+    width: 100%;
+  }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-wrap tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .table-wrap td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .table-wrap td:first-child {
+    flex-basis: 100%;
+  }
+  .table-wrap td:last-child:not(:first-child) {
+    margin-left: auto;
+  }
+  .table-wrap td .text-button {
+    min-height: 40px;
   }
 }

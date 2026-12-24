@@ -79,7 +79,10 @@ export function App() {
   // Chờ biết người dùng là ai rồi mới chặn trang quản trị, để F5 ở /quan-tri không bị đẩy về trang chủ.
   const [authChecked, setAuthChecked] = useState(false);
   useEffect(() => {
-    if (authChecked && !isAdmin && page === 'admin') setPage('home');
+    if (authChecked && !isAdmin && page === 'admin') {
+      setPage('home');
+      setToast('Trang quản trị chỉ dành cho tài khoản quản trị viên.');
+    }
   }, [authChecked, isAdmin, page]);
   const [initialQuery, setInitialQuery] = useState('');
   const [initialSpecialty, setInitialSpecialty] = useState('');

@@ -1436,10 +1436,11 @@
 @media (min-width: 1360px) {
   .home4-hero {
     display: grid;
-    grid-template-columns: minmax(0, 600px) minmax(0, 640px);
+    /* Cộng lại đúng bằng bề ngang nội dung các phần dưới (1216px) để lề trái, phải thẳng hàng. */
+    grid-template-columns: minmax(0, 556px) minmax(0, 596px);
     justify-content: center;
     align-items: center;
-    column-gap: 72px;
+    column-gap: 64px;
     padding: 72px 40px 96px;
     text-align: left;
   }
@@ -1452,7 +1453,7 @@
     align-items: flex-start;
   }
   .home4-hero h1 {
-    font-size: clamp(56px, 4.4vw, 72px);
+    font-size: clamp(56px, 4.4vw, 68px);
   }
   .home4-lead {
     margin-left: 0;

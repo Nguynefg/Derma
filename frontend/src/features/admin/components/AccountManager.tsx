@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../../../shared/api/api';
 import type { User } from '../../../shared/types/index';
 
@@ -26,6 +26,11 @@ export function AccountManager({
   useEffect(() => {
     void load();
   }, []);
+  // Form nằm dưới bảng: cuộn tới để người dùng thấy ngay sau khi bấm Chỉnh sửa.
+  const editor = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (editing?.id) editor.current?.scrollIntoView({ block: 'center' });
+  }, [editing?.id]);
   const visible = users.filter(
     (u) =>
       (!role || u.role === role) && `${u.name} ${u.email}`.toLowerCase().includes(q.toLowerCase()),
@@ -94,6 +99,7 @@ export function AccountManager({
       {!visible.length && <p className="muted">Không có tài khoản phù hợp.</p>}
       {editing && (
         <form
+          ref={editor}
           className="account-editor auth-form"
           onSubmit={async (e) => {
             e.preventDefault();

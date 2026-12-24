@@ -19,6 +19,8 @@ import type { Disease, Symptom, User, SearchResult } from '../../shared/types/in
 import { SaveButton } from '../profile/components/SaveButton';
 import { DiseaseCard } from '../library/components/DiseaseCard';
 
+const PAGE = 12;
+
 export function SymptomPage({
   symptoms,
   open,
@@ -39,6 +41,8 @@ export function SymptomPage({
     [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [lastQuery, setLastQuery] = useState('');
+  // Vài dấu hiệu phổ biến có thể ra hơn 60 bài: hiện từng đợt, bài trùng nhiều dấu hiệu đứng trước.
+  const [shown, setShown] = useState(PAGE);
   const [specialty, setSpecialty] = useState('');
   const [filter, setFilter] = useState('');
   const specialties = [...new Set(symptoms.flatMap((s) => s.specialties || []))].sort((a, b) =>
@@ -76,6 +80,7 @@ export function SymptomPage({
         }),
       });
       setItems(r.items);
+      setShown(PAGE);
       setLastQuery(
         symptoms
           .filter((s) => chosen.includes(s.id))
@@ -365,11 +370,20 @@ export function SymptomPage({
             />
           </div>
           {items.length ? (
-            <div className="disease-grid">
-              {items.map((d, i) => (
-                <DiseaseCard key={d.id} disease={d} index={i} open={() => open(d)} />
-              ))}
-            </div>
+            <>
+              <div className="disease-grid">
+                {items.slice(0, shown).map((d, i) => (
+                  <DiseaseCard key={d.id} disease={d} index={i} open={() => open(d)} />
+                ))}
+              </div>
+              {items.length > shown && (
+                <div className="symptom-more">
+                  <button className="button secondary" onClick={() => setShown((n) => n + PAGE)}>
+                    Xem thêm {Math.min(PAGE, items.length - shown)} bài (còn {items.length - shown})
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="empty">
               <p>Kho dữ liệu hiện tại chưa có chủ đề khớp.</p>
