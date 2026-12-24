@@ -15,7 +15,7 @@ from app.modules.assistant.knowledge import normalize
 # (loại, nhãn hiển thị, id phần trong trang bài, mẫu câu hỏi có dấu). Thứ tự = ưu tiên.
 # Gõ có dấu thì so có dấu ("chưa" ≠ "chữa", "vị trí" ≠ "trị"); gõ không dấu thì so bản bỏ dấu.
 INTENTS = [
-    ("contagion", "Có lây không", "overview",
+    ("contagion", "Có lây không", "contagion",
      r"\blây\b|truyền nhiễm"),
     ("doctor", "Khi nào cần đi khám", "doctor",
      r"khi nào (?:cần |nên |phải )?(?:đi )?khám|nguy hiểm|nghiêm trọng|có sao không|có làm sao không|có ảnh hưởng gì|đi viện|đi khám|gặp bác sĩ|cấp cứu"),
@@ -33,7 +33,7 @@ INTENTS = [
 ]
 LABELS = {key: label for key, label, _, _ in INTENTS}
 # Tên mục đúng như trong trang bài, cho nút "Đọc phần … trong bài".
-SECTION_LABELS = {"overview": "Tổng quan", "doctor": "Khi nào cần đi khám", "confused": "Dễ nhầm với",
+SECTION_LABELS = {"overview": "Tổng quan", "contagion": "Có lây không", "doctor": "Khi nào cần đi khám", "confused": "Dễ nhầm với",
                   "handling": "Hướng xử trí thường gặp", "care": "Phòng ngừa & chăm sóc",
                   "risk": "Yếu tố liên quan", "symptoms": "Dấu hiệu"}
 
@@ -130,6 +130,7 @@ def section_answer(disease, intent, symptom_names=(), names=None):
             found = [s for s in re.split(r"(?<=[.!?])\s+", " ".join(
                 filter(None, [disease.summary, disease.details, disease.risk_factors]))) if "lây" in s.lower()]
             text = sentences(" ".join(found))
+            section = "overview"  # trang bài không có mục "Có lây không", câu này nằm ở Tổng quan
     elif intent == "doctor":
         text = guide.get("doctor", "")
         if not text:
@@ -176,36 +177,50 @@ def compose(disease, intent, part, question=""):
 
 # --- Dấu hiệu nguy hiểm -------------------------------------------------------------
 
+# (nhãn, mẫu có dấu, mẫu không dấu nếu bỏ dấu máy móc sẽ trùng từ thường). Mẫu không dấu được đổi
+# sang chữ thường, nên không dùng \\S, \\W… trong mẫu.
 RED_FLAGS = [
-    ("khó thở", r"khó thở|thở gấp|thở rít|ngạt thở|tức thở"),
-    ("đau ngực", r"đau ngực|tức ngực|đau thắt ngực"),
-    ("lơ mơ, ngất hoặc co giật", r"ngất|bất tỉnh|lơ mơ|co giật|lú lẫn"),
-    ("dấu hiệu đột quỵ", r"yếu nửa người|liệt nửa người|méo miệng|nói ngọng đột ngột|tê nửa người"),
-    ("sưng môi, mặt hoặc họng", r"sưng môi|sưng mặt|sưng lưỡi|sưng họng|phù môi|phù mặt|phù mí mắt"),
+    ("khó thở", r"khó thở|thở khó|thở gấp|thở rít|ngạt thở|tức thở|hụt hơi"
+                r"|\b(?:không|chẳng|ko|k) (?:thể )?thở (?:được|nổi)"
+                r"|\bthở (?:không|chẳng|ko|k) (?:được|nổi|kịp|ra hơi)"),
+    ("đau ngực", r"\b(?:đau|tức|nhói|thắt)(?: (?:tức|thắt|nhói|ở|vùng|bên|lồng))* ngực"
+                 r"|\bngực (?:bị |rất |đang )?(?:đau|tức|nhói)"),
+    ("lơ mơ, ngất hoặc co giật", r"\bngất\b|bất tỉnh|lơ mơ|co giật|lú lẫn"),
+    ("dấu hiệu đột quỵ", r"yếu nửa người|liệt nửa người|méo miệng|miệng (?:bị )?méo|nói ngọng đột ngột|tê nửa người"),
+    ("sưng môi, mặt hoặc họng",
+     r"\b(?:sưng|phù)(?: (?:to|phù|nề|tấy|húp|vùng|cả|mắt))* (?:môi|mặt|lưỡi|họng|mí mắt)"
+     r"|\b(?:môi|mặt|lưỡi|họng|mí mắt) (?:(?:bị|đang|đã|hơi) )?(?:sưng|phù(?! hợp))"),
     ("sốt cao kèm ban xuất huyết", r"(?:sốt cao|sốt).*(?:chấm xuất huyết|ban xuất huyết|chấm đỏ không mất)"
                                  r"|(?:chấm xuất huyết|ban xuất huyết).*sốt"),
     ("bong da, loét miệng sau dùng thuốc", r"bong da|tróc da (?:từng|cả) mảng|phồng rộp khắp người"
                                         r"|(?:loét miệng|loét môi).*thuốc|thuốc.*(?:bong da|loét miệng)"),
-    ("zona hoặc mụn nước gần mắt", r"(?:zona|giời leo|mụn nước).*(?:mắt)|mắt.*(?:zona|giời leo)"),
+    ("zona hoặc mụn nước gần mắt", r"(?:zona|giời leo|mụn nước).*\bmắt\b(?! cá)|\bmắt\b(?! cá).*(?:zona|giời leo)"),
     ("đau đầu dữ dội đột ngột", r"đau đầu dữ dội|đau đầu như búa bổ|đau đầu đột ngột"),
-    ("chảy máu nhiều", r"chảy máu (?:nhiều|không cầm)|nôn ra máu|đi ngoài ra máu|ho ra máu"),
+    ("chảy máu nhiều", r"chảy máu (?:nhiều|(?:không|ko|k) (?:cầm|ngừng|dứt))|máu chảy (?:nhiều|(?:không|ko|k) (?:cầm|ngừng|dứt))"
+                       r"|\b(?:nôn|ói|ho) (?:ra )?máu\b|\b(?:ngoài|cầu|tiêu) ra máu\b"),
     ("vùng da sưng nóng lan nhanh, sốt", r"(?:sưng|đỏ).*(?:lan nhanh|lan rộng nhanh).*|(?:lan nhanh).*sốt"),
-    ("ý nghĩ tự làm hại bản thân", r"tự tử|tự sát|muốn chết|không muốn sống|tự làm hại"),
+    # "Ngứa muốn chết" là cách nói quá; "tu tu" gõ không dấu thường là "từ từ" nên cần từ đi kèm.
+    ("ý nghĩ tự làm hại bản thân",
+     r"tự tử|tự sát|(?<!ngứa )(?<!ngứa quá )(?<!rát )(?<!xót )muốn chết|không muốn sống|chán sống|tự làm hại|kết liễu",
+     r"(?:muon|dinh|nghi|y|doi|cach|tung) (?:den |toi |ve |chuyen |viec )?tu tu\b|^tu tu$|tu sat"
+     r"|(?<!ngua )(?<!ngua qua )(?<!rat )(?<!xot )muon chet|khong muon song|chan song|tu lam hai|ket lieu"),
 ]
-NEGATION = re.compile(r"(?:không|chưa|hết|ko|k)\s+(?:\S+\s+){0,1}$")
-
-
-def _folded_patterns():
-    return [(label, pattern, normalize(pattern)) for label, pattern in RED_FLAGS]
-
-
-FOLDED = _folded_patterns()
+# Phủ định chỉ tính khi đứng ngay trước dấu hiệu ("không khó thở", "chưa từng bị ngất"). Các từ khác
+# hoặc dấu câu chen giữa là ý khác: "uống thuốc không đỡ, khó thở" vẫn phải cảnh báo.
+# "Chưa hết khó thở" nghĩa là vẫn còn, nên không tính là phủ định.
+NEGATION = re.compile(
+    r"\b(?:không|chưa|chẳng|ko|k|(?<!không )(?<!chưa )(?<!chẳng )(?<!ko )(?<!k )hết)\s+"
+    r"(?:(?:bị|còn|có|thấy|hề|từng|phải|cảm|dấu|hiệu|triệu|chứng|bao|giờ)\s+){0,5}$"
+)
+FOLDED_NEGATION = re.compile(normalize(NEGATION.pattern))
+FOLDED = [(label, pattern, folded[0] if folded else normalize(pattern)) for label, pattern, *folded in RED_FLAGS]
 
 
 def red_flags(question):
     """Dấu hiệu cần đi khám ngay có trong câu hỏi (bỏ qua câu phủ định "không khó thở")."""
     value, accented = _accent_aware(question)
-    negation = NEGATION if accented else re.compile(normalize(NEGATION.pattern))
+    value = re.sub(r"\s+", " ", value).strip()
+    negation = NEGATION if accented else FOLDED_NEGATION
     found = []
     for label, pattern, folded in FOLDED:
         for match in re.finditer(pattern if accented else folded, value):

@@ -3,6 +3,13 @@
 import pytest
 
 
+@pytest.mark.parametrize("question", ["ho", "a", "🙂"])
+def test_chat_accepts_very_short_question(client, question):
+    response = client.post("/api/v1/chat", json={"question": question})
+    assert response.status_code == 200, response.text
+    assert response.json()["reply"]
+
+
 @pytest.mark.parametrize("question", [
     "Viêm da cơ địa là gì?",
     "Triệu chứng của mụn trứng cá",
@@ -103,3 +110,10 @@ def test_chat_rate_limit(client):
     codes = [client.post("/api/v1/chat", json={"question": "Xin chào"}).status_code
              for _ in range(11)]
     assert codes[-1] == 429
+
+
+def test_contagion_answer_opens_matching_section(client):
+    data = client.post("/api/v1/chat", json={"question": "Vảy nến có lây không?"}).json()
+    assert data["answer"]["section"] == "contagion" and data["answer"]["label"] == "Có lây không"
+    article = client.get(f"/api/v1/diseases/{data['answer']['slug']}").json()
+    assert article["guide"]["contagion"] in data["reply"]

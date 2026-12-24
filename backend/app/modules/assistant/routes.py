@@ -105,9 +105,10 @@ def answer_chat(body, request, db):
                     "reply": "Ảnh này chưa có kết quả đủ cơ sở để giải thích theo một bệnh cụ thể. Bạn có thể mô tả điều đang lo lắng; tôi sẽ giúp tìm hiểu thêm và gợi ý khi nào nên đi khám."}
         # Mọi câu không phải lời chào đều được tra trong thư viện; knowledge.retrieve có
         # điều kiện chấp nhận chặt nên câu ngoài phạm vi không nhận đoạn trích lạc đề.
+        # ChatInput đã kiểm tra câu hỏi; tin ngắn như "ho" vẫn hợp lệ nên không áp mức tối thiểu 3 ký tự.
         names = [t.name for t in published if t.id in focus]
         query = " ".join(names + [body.question])[:300]
-        evidence = retrieve_answer(QuestionInput(question=query), request, db,
+        evidence = retrieve_answer(QuestionInput.model_construct(question=query), request, db,
                                    focus_ids=focus, allow_personal=True)
         result.update(passages=evidence["passages"])
         if evidence["passages"]:
