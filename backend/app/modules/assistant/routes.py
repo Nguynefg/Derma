@@ -14,6 +14,7 @@ from app.modules.assistant.knowledge import extract_symptoms, retrieve, has_acce
 from app.core.schemas import QuestionInput, ChatInput
 from app.modules.library.catalog import normalize
 from app.modules.assistant.chat import generate_answer
+from app.modules.assistant.coverage import missing_disease
 from app.modules.assistant.external import external_answer
 from app.modules.assistant.intents import SECTION_LABELS, compose, detect_intent, red_flags, section_answer, urgent_notice
 from app.data.article_guides import GUIDES
@@ -122,6 +123,9 @@ def answer_chat(body, request, db):
                               message="Trả lời từ phần tương ứng của bài trong thư viện.")
                 return result
     result["reply"] = generate_answer(body.question, result["passages"], history, image_context)
+    if not social and evidence.get("missing_disease"):
+        result["reply"] = ("Thư viện Derma chưa có bài về bệnh bạn hỏi, nên tôi không trích bài của bệnh khác để tránh "
+                           "nhầm lẫn. Bạn có thể xem trang của Bộ Y tế, WHO hoặc hỏi bác sĩ.")
     result["method"] = "bm25-extractive-v1"
     if not social and not result["passages"]:
         result.update(status="insufficient_evidence", message="Chưa tìm thấy tài liệu phù hợp trong thư viện.")
@@ -250,6 +254,15 @@ def retrieve_answer(body, request, db, *, focus_ids=None, allow_personal=False):
             "method": "bm25-extractive-v1",
             "passages": [],
             "message": "Câu hỏi yêu cầu kết luận hoặc điều trị cá nhân nằm ngoài phạm vi thư viện. Bạn có thể hỏi thông tin tổng quan về một chủ đề.",
+        }
+    # Hỏi về bệnh chưa có bài thì không trích bài khác chỉ vì trùng vài từ hoặc một dấu hiệu.
+    if not focus_ids and missing_disease(body.question, db):
+        return {
+            "status": "insufficient_evidence",
+            "method": "bm25-extractive-v1",
+            "passages": [],
+            "message": "Thư viện chưa có bài về bệnh này.",
+            "missing_disease": True,
         }
     query = (
         select(MedicalDocument, DocumentVersion, Disease)

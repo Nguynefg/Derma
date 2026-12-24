@@ -171,8 +171,13 @@ export function AssistantChat({
     [],
   );
   useEffect(() => {
-    if (follow.current && thread.current)
-      thread.current.scrollTop = turns.length || busy ? thread.current.scrollHeight : 0;
+    const el = thread.current;
+    if (!follow.current || !el) return;
+    const answer = [...el.querySelectorAll<HTMLElement>('.assistant-turn.assistant')].at(-1);
+    if (!busy && answer && turns.at(-1)?.role === 'assistant') {
+      // Câu trả lời dài: đưa phần đầu vào tầm mắt, vì khung "Cần đi khám ngay" nằm ở đó.
+      el.scrollTop += answer.getBoundingClientRect().top - el.getBoundingClientRect().top - 12;
+    } else el.scrollTop = turns.length || busy ? el.scrollHeight : 0;
   }, [turns, busy]);
   useEffect(() => {
     if (textarea.current) {

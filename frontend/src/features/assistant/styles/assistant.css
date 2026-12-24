@@ -1496,3 +1496,10 @@
 .assistant-section-link:hover {
   background: var(--surface-soft);
 }
+/* Biểu tượng trợ lý: nền đậm thì nét phải sáng, trước đây trùng màu nên trông như ô trống. */
+.assistant-page .assistant-avatar {
+  color: #fff;
+}
+:root[data-theme='dark'] .assistant-page .assistant-avatar {
+  color: #042f2e;
+}

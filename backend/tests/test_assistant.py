@@ -117,3 +117,33 @@ def test_contagion_answer_opens_matching_section(client):
     assert data["answer"]["section"] == "contagion" and data["answer"]["label"] == "Có lây không"
     article = client.get(f"/api/v1/diseases/{data['answer']['slug']}").json()
     assert article["guide"]["contagion"] in data["reply"]
+
+
+@pytest.mark.parametrize("question", [
+    "Bệnh sốt xuất huyết lây qua đường nào?",  # từng trả bài Cúm vì trùng dấu hiệu "sốt"
+    "bệnh sởi có lây không",  # từng trả bài Chấy đầu
+    "ung thư phổi có chữa được không",  # từng trả bài Bỏng nắng
+    "sot xuat huyet lay qua duong nao",
+])
+def test_uncovered_disease_gets_no_other_article(client, question):
+    data = client.post("/api/v1/chat", json={"question": question}).json()
+    assert data["status"] == "insufficient_evidence", data
+    assert data["passages"] == []
+    assert "chưa có bài về bệnh bạn hỏi" in data["reply"]
+
+
+@pytest.mark.parametrize("question", [
+    "vảy nến và sởi khác gì nhau", "bị sốt và ho mấy ngày nay", "ung thư da là gì", "da khô nên làm gì", "chàm là gì",
+])
+def test_covered_topics_still_answered(client, question):
+    assert client.post("/api/v1/chat", json={"question": question}).json()["passages"], question
+
+
+def test_library_names_are_never_blocked(client):
+    from app.database.connection import SessionLocal
+    from app.modules.assistant.coverage import missing_disease
+
+    with SessionLocal() as db:
+        for item in client.get("/api/v1/diseases").json()["items"]:
+            for name in [item["name"], *(item["guide"] or {}).get("aka", [])]:
+                assert missing_disease(f"{name} có lây không", db) is None, name
