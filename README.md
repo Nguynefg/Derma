@@ -131,7 +131,7 @@ Không đưa `.env`, `database.local.json`, ảnh người dùng, dữ liệu hu
 
 ## Chạy bằng Docker
 
-> Cấu hình Docker có sẵn nhưng **chưa được chạy thử**, và ảnh Docker chưa kèm PyTorch nên không có chức năng nhận diện ảnh bằng mô hình cục bộ.
+> Bản Docker có đủ 140 bài viết nhưng **không kèm mô hình ảnh cục bộ** (chưa cài PyTorch) và chưa có dữ liệu ICD. Phân tích ảnh dùng được qua Gemini nếu có `GEMINI_API_KEY` trong `.env`.
 
 `compose.yaml` dùng PostgreSQL thay cho SQL Server. Đặt `POSTGRES_PASSWORD` trong `.env`, rồi:
 

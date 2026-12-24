@@ -1,12 +1,14 @@
 """Persist unpublished AI topics, never clinical diagnoses or training labels."""
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
+from app.data.article_guides import GUIDES
 from app.database.models import Disease, MedicalDocument, DocumentVersion
 from app.modules.assistant.external import ProposedDisease
 from app.modules.images.article_draft import start_draft
@@ -18,6 +20,36 @@ PREFIX = 'ai-image-proposal-'
 
 def canonical(value):
     return ' '.join(normalize(value).split()).strip(' .,-;')
+
+
+def name_parts(value):
+    """Tên đầy đủ, cùng phần ngoài và trong ngoặc: "Nodular prurigo (Sẩn ngứa cục)".
+
+    Phần chỉ có một từ ("chân", "eczema") quá chung nên không dùng để so khớp."""
+    parts = re.split(r'[()]', value or '')
+    loose = {canonical(part) for part in parts} if len(parts) > 1 else set()
+    return {canonical(value)} | {part for part in loose if ' ' in part}
+
+
+def find_existing(candidate, db):
+    """Chủ đề đã có trong thư viện: khớp đúng tên trước, rồi mới tới tên gọi khác nếu chỉ một bài khớp."""
+    names = {canonical(candidate.name), canonical(candidate.english_name)}
+    wide = name_parts(candidate.name) | name_parts(candidate.english_name)
+    loose = []
+    # Match all names and non-metadata aliases, including unpublished proposals.
+    for row in db.execute(select(
+        Disease.id, Disease.name, Disease.english_name, Disease.aliases, Disease.review_status
+    )).all():
+        existing = {canonical(row.name), canonical(row.english_name)}
+        existing.update(canonical(a.removeprefix('vi:')) for a in (row.aliases or [])
+                        if isinstance(a, str) and (':' not in a or a.startswith('vi:')))
+        if names & existing:
+            return row
+        existing |= name_parts(row.name) | name_parts(row.english_name)
+        existing.update(canonical(a) for a in (GUIDES.get(row.english_name) or {}).get('aka', []))
+        if wide & existing:
+            loose.append(row)
+    return loose[0] if len(loose) == 1 else None
 
 
 def save_disease_proposal(result, db, record=None):
@@ -36,23 +68,16 @@ def save_disease_proposal(result, db, record=None):
     names = {canonical(candidate.name), canonical(candidate.english_name)}
     if not all(names):
         return {'status': 'not_created', 'reason': 'invalid_proposal'}
-    # Match all names and non-metadata aliases, including unpublished proposals.
-    for identity, name, english, aliases, review in db.execute(select(
-        Disease.id, Disease.name, Disease.english_name, Disease.aliases, Disease.review_status
-    )).all():
-        existing = {canonical(name), canonical(english)}
-        existing.update(canonical(a.removeprefix('vi:')) for a in (aliases or [])
-                        if isinstance(a, str) and (':' not in a or a.startswith('vi:')))
-        if names & existing:
-            # Ảnh lưu từ trước có thể đã được admin duyệt làm ảnh mẫu: giữ nguyên nhãn đó.
-            if record and not record.is_reference:
-                record.disease_id = identity
-                record.is_reference = False
-                db.commit()
-            if review == STATUS:
-                start_draft(identity)  # Bỏ qua nếu đã có bài nháp.
-            return {'status': 'already_exists', 'disease_id': identity, 'name': name,
-                    'pending_review': review == STATUS, 'image_labeled': record is not None}
+    if found := find_existing(candidate, db):
+        # Ảnh lưu từ trước có thể đã được admin duyệt làm ảnh mẫu: giữ nguyên nhãn đó.
+        if record and not record.is_reference:
+            record.disease_id = found.id
+            record.is_reference = False
+            db.commit()
+        if found.review_status == STATUS:
+            start_draft(found.id)  # Bỏ qua nếu đã có bài nháp.
+        return {'status': 'already_exists', 'disease_id': found.id, 'name': found.name,
+                'pending_review': found.review_status == STATUS, 'image_labeled': record is not None}
     slug = PREFIX + hashlib.sha256(canonical(candidate.english_name).encode()).hexdigest()[:40]
     disease = Disease(slug=slug, name=candidate.name.strip(), english_name=candidate.english_name.strip(),
         category='Da liễu', summary=candidate.summary.strip(),

@@ -12,7 +12,7 @@ Kết quả chính:
 |---|---|
 | Thư viện | 140 bài đã xuất bản có nguồn, 7.982 mục phân loại ICD-11 tiếng Việt, 80 dấu hiệu, 370 nguồn tham khảo |
 | Mô hình ảnh | v6+v7 (hai mạng ConvNeXt đoán chung), 23 nhóm bệnh da và da bình thường. Trên 7.436 ảnh test nhiều nguồn: top-1 57,7%, top-3 80,4%; thấy chắc ở 21,2% số ảnh, đúng 93,7% trong số đó |
-| Kiểm thử | 210 test tự động (pytest) qua 100%, chạy trong CI mỗi lần push |
+| Kiểm thử | 211 test tự động (pytest) qua 100%, chạy trong CI mỗi lần push |
 | Hiệu năng | Tìm kiếm 0,1–0,2 s; FCP trang chủ 152 ms (localhost); bundle chính 137 KB gzip |
 | Bảo mật | npm audit: 0 lỗ hổng đã biết. pip-audit: còn 1 lỗ hổng của Pillow (CVE-2026-137940, chưa có bản vá); Derma không dùng hàm bị lỗi nên không bị ảnh hưởng, CI bỏ qua riêng mã này |
 | Kế hoạch | 23/23 issue trên GitHub đã đóng, 5 sprint |
@@ -80,7 +80,7 @@ Ngưỡng luôn chọn trên validation. Tập test mới đã đọc hai lần:
 
 ## 6. Kiểm thử
 
-- **Tự động:** 210 test pytest (`backend/tests`), chạy trên SQLite và thư mục ảnh tạm; Gemini và mô hình được thay bằng bản giả. Phủ: tra cứu, triệu chứng, đăng nhập, CSRF, phân quyền, ảnh, hàng chờ duyệt, bài nháp AI, trợ lý, cảnh báo cấp cứu, bộ nhớ đệm tìm kiếm, lỗi 500. Mã lỗi được kiểm tra: 400, 401, 403, 404, 413, 422, 429, 500, 502, 503.
+- **Tự động:** 211 test pytest (`backend/tests`), chạy trên SQLite và thư mục ảnh tạm; Gemini và mô hình được thay bằng bản giả. Phủ: tra cứu, triệu chứng, đăng nhập, CSRF, phân quyền, ảnh, hàng chờ duyệt, bài nháp AI, trợ lý, cảnh báo cấp cứu, bộ nhớ đệm tìm kiếm, lỗi 500. Mã lỗi được kiểm tra: 400, 401, 403, 404, 413, 422, 429, 500, 502, 503.
 - **CI (GitHub Actions):** Ruff, pytest, pip-audit; frontend: npm audit, ESLint, kiểm tra kiểu và build.
 - **Thủ công (11/12/2026):** duyệt ảnh, xóa ảnh, "Xóa tất cả" trên trang quản trị; cài đặt từ bản clone sạch bằng `start.cmd`; diễn tập kịch bản demo (tìm kiếm, triệu chứng, trợ lý, cảnh báo cấp cứu); phân tích ảnh bằng Gemini thật. Chạy 16 bước trên trình duyệt thật bằng Playwright (tìm kiếm, đọc bài, triệu chứng, trợ lý, tải ảnh có và không cho phép Gemini, đăng ký, lưu bài, chặn trang quản trị, độ rộng 390–1280 px): 16/16 đạt; chạy lại ngày 24/12/2026 với mô hình v6+v7, 16/16 đạt.
 
@@ -102,7 +102,7 @@ Mật khẩu băm scrypt; phiên cookie HttpOnly hết hạn sau 12 giờ; token
 - Mô hình yếu với ảnh người dùng tự chụp: đúng ngay gợi ý đầu 38,7%, và lời nhắc đi khám chỉ bắt được 2/14 ảnh ung thư loại này. Không có lời nhắc không có nghĩa là lành tính.
 - Phần lớn nguồn ảnh không có mã người bệnh, nên có thể còn ảnh của cùng một người nằm ở hai tập.
 - Nhận diện bằng Gemini phụ thuộc dịch vụ bên ngoài (có thể quá tải hoặc giới hạn lượt).
-- Cấu hình Docker (`Dockerfile`, `compose.yaml`) chưa được chạy thử và nằm ngoài phạm vi nghiệm thu; ảnh Docker không kèm PyTorch và mô hình ảnh.
+- Cấu hình Docker (`Dockerfile`, `compose.yaml`) đã chạy thử với PostgreSQL ngày 25/12/2026 (tra cứu, tài khoản, lưu ảnh, khởi động lại vẫn giữ dữ liệu), nhưng không kèm PyTorch, mô hình ảnh và dữ liệu ICD.
 - FCP đo trên localhost, chưa giả lập mạng chậm.
 
 ## 10. Hướng phát triển

@@ -146,3 +146,21 @@ def test_stale_review_images_are_purged():
         assert purge_stale_review_images(db) >= 1
     assert not exists(stale) and not image_path(stale_file).exists()
     assert exists(fresh)
+
+
+def test_proposal_reuses_article_known_by_another_name():
+    """Gemini ghi "Nodular prurigo (Sẩn ngứa cục)" phải về bài có sẵn, không tạo chủ đề trùng."""
+    from app.modules.assistant.external import ProposedDisease
+    from app.modules.images.disease_proposals import find_existing
+
+    def found(name, english):
+        candidate = ProposedDisease(name=name, english_name=english, summary="Mô tả kiến thức chung về bệnh.")
+        with SessionLocal() as db:
+            row = find_existing(candidate, db)
+            return row.english_name if row else None
+
+    assert found("Nodular prurigo (Sẩn ngứa cục)", "Prurigo nodularis") == "Nodular prurigo"
+    assert found("Sẩn ngứa cục", "Prurigo nodularis") == "Nodular prurigo"
+    assert found("Vảy nến", "Psoriasis") == "Psoriasis"
+    # Phần một từ trong ngoặc quá chung, và bệnh chưa có bài: vẫn là chủ đề mới.
+    assert found("Bệnh hiếm gặp (chàm)", "Rare imaginary disease") is None
