@@ -42,6 +42,8 @@ type EditForm = {
   symptom_ids: string[];
   source_title: string;
   source_url: string;
+  /** Phiên bản lúc mở form; máy chủ từ chối lưu nếu bài đã bị người khác sửa. */
+  expected_version?: number;
 };
 const blank: EditForm = {
   name: '',
@@ -200,6 +202,7 @@ export function AdminPage({
       symptom_ids: d.symptoms.map((s) => s.id),
       source_title: r?.title || '',
       source_url: r?.url || '',
+      expected_version: d.version,
     });
     setGuide(d.review_status === 'icd_classification' ? null : guideForm(d.guide));
     setEditing(d.id);

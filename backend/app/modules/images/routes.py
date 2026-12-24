@@ -17,7 +17,7 @@ from app.modules.images.image_analysis import Crop, decode_image, inspect_qualit
 from app.modules.images.image_model import public_status, analyze_with_model
 from app.modules.images.image_catalog import catalog_coverage, match_model_result
 from app.modules.images.image_store import (
-    store_image, reference_result, image_path, discard_image, review_queue_full,
+    ImageStoreFull, store_image, reference_result, image_path, discard_image, review_queue_full,
     purge_stale_review_images,
 )
 from app.modules.images.image_gemini import analyze_with_gemini
@@ -246,7 +246,12 @@ def analyze_image(
                                   'error_kind': getattr(error, 'error_kind', None)}}
         # Bước 4: lưu ảnh vào tài khoản nếu người dùng chọn. Khi thư viện chưa có bệnh và
         # Gemini nêu được chủ đề, ảnh và nhãn mới luôn được gửi admin duyệt, kể cả với khách.
-        record = store_image(image, image_type, user, db) if user else None
+        record, storage_full = None, False
+        if user:
+            try:
+                record = store_image(image, image_type, user, db)
+            except ImageStoreFull:
+                storage_full = True  # Vẫn trả kết quả; giao diện báo cần xóa bớt ảnh cũ.
         review_record = None
         if (result.get('external_result') or result).get('proposed_disease'):
             from sqlalchemy.exc import SQLAlchemyError
@@ -276,6 +281,7 @@ def analyze_image(
             "image_type": image_type,
             "analysis_mode": analysis_mode,
             "stored": record is not None,
+            "storage_full": storage_full,
             "image_record_id": record.id if record else None,
             "submitted_for_review": bool(
                 (record or review_record) and result.get('disease_proposal', {}).get('image_labeled')
@@ -312,6 +318,13 @@ def record_json(record, db):
     }
 
 
+def can_access(record, user):
+    """Chủ ảnh, hoặc admin với ảnh cần duyệt. Ảnh riêng chưa có nhãn của người dùng thì admin cũng không mở được."""
+    if record.user_id == user.id:
+        return True
+    return user.role == "admin" and (record.user_id is None or record.disease_id is not None)
+
+
 @router.get("/api/v1/images/records")
 def my_images(db: Session = Depends(get_db), user: User = Depends(get_user)):
     return [
@@ -327,7 +340,7 @@ def my_images(db: Session = Depends(get_db), user: User = Depends(get_user)):
 @router.get("/api/v1/images/records/{record_id}/file")
 def private_image(record_id: str, db: Session = Depends(get_db), user: User = Depends(get_user)):
     record = find_record(db, ImageRecord, record_id)
-    if not record or (record.user_id != user.id and user.role != "admin"):
+    if not record or not can_access(record, user):
         raise HTTPException(404, "Không tìm thấy ảnh.")
     path = image_path(record.file_uuid)
     if not path.is_file():
@@ -338,7 +351,7 @@ def private_image(record_id: str, db: Session = Depends(get_db), user: User = De
 @router.delete("/api/v1/images/records/{record_id}", status_code=204)
 def delete_image(record_id: str, db: Session = Depends(get_db), user: User = Depends(get_user)):
     record = find_record(db, ImageRecord, record_id)
-    if not record or (record.user_id != user.id and user.role != "admin"):
+    if not record or not can_access(record, user):
         raise HTTPException(404, "Không tìm thấy ảnh.")
     path = image_path(record.file_uuid)
     # Remove bytes first: a file error leaves the database record available for retry.
@@ -416,7 +429,7 @@ def label_image(
     admin: User = Depends(get_admin),
 ):
     record = find_record(db, ImageRecord, record_id)
-    if not record:
+    if not record or not can_access(record, admin):
         raise HTTPException(404, "Không tìm thấy ảnh.")
     if body.is_reference:
         disease = find_record(db, Disease, body.disease_id) if body.disease_id else None

@@ -35,7 +35,7 @@ def edit_profile(body: ProfileEdit, db: Session = Depends(get_db), user: User = 
         raise HTTPException(422, "Vui lòng nhập tên của bạn.")
     user.name = name
     db.commit()
-    return {"user": public_user(user)}
+    return {"user": public_user(user, db)}
 
 
 @router.post("/api/v1/auth/password")

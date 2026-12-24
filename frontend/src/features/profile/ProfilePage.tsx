@@ -165,49 +165,58 @@ export function ProfilePage({
             <LockKeyhole size={21} />
             Bảo mật tài khoản
           </h2>
-          <p className="muted">Dùng mật khẩu riêng cho tài khoản Derma.</p>
-          <form className="auth-form" onSubmit={submitPassword}>
-            <label>
-              Mật khẩu hiện tại
-              <input
-                type="password"
-                autoComplete="current-password"
-                required
-                maxLength={128}
-                value={current}
-                onChange={(e) => setCurrent(e.target.value)}
-              />
-            </label>
-            <label>
-              Mật khẩu mới
-              <input
-                type="password"
-                autoComplete="new-password"
-                required
-                minLength={6}
-                maxLength={128}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <small>Ít nhất 6 ký tự.</small>
-            </label>
-            <label>
-              Xác nhận mật khẩu mới
-              <input
-                type="password"
-                autoComplete="new-password"
-                required
-                minLength={6}
-                maxLength={128}
-                value={repeat}
-                onChange={(e) => setRepeat(e.target.value)}
-              />
-            </label>
-            {feedback('password')}
-            <button className="button secondary" disabled={!!busy}>
-              {busy === 'password' ? 'Đang cập nhật…' : 'Đổi mật khẩu'}
-            </button>
-          </form>
+          {user.google ? (
+            <p className="muted">
+              Bạn đăng nhập bằng Google nên không có mật khẩu riêng ở Derma. Đổi mật khẩu trong tài
+              khoản Google của bạn.
+            </p>
+          ) : (
+            <>
+              <p className="muted">Dùng mật khẩu riêng cho tài khoản Derma.</p>
+              <form className="auth-form" onSubmit={submitPassword}>
+                <label>
+                  Mật khẩu hiện tại
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    required
+                    maxLength={128}
+                    value={current}
+                    onChange={(e) => setCurrent(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Mật khẩu mới
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    required
+                    minLength={6}
+                    maxLength={128}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <small>Ít nhất 6 ký tự.</small>
+                </label>
+                <label>
+                  Xác nhận mật khẩu mới
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    required
+                    minLength={6}
+                    maxLength={128}
+                    value={repeat}
+                    onChange={(e) => setRepeat(e.target.value)}
+                  />
+                </label>
+                {feedback('password')}
+                <button className="button secondary" disabled={!!busy}>
+                  {busy === 'password' ? 'Đang cập nhật…' : 'Đổi mật khẩu'}
+                </button>
+              </form>
+            </>
+          )}
         </section>
       </div>
       <section className="profile-bookmarks">

@@ -71,7 +71,9 @@ export function ImageResult({
           ? 'Đã lưu ảnh vào kho riêng; gợi ý AI chưa phải nhãn bệnh đã xác nhận.'
           : result.submitted_for_review
             ? 'Ảnh không lưu vào tài khoản; một bản đã gửi quản trị viên để duyệt nhãn mới và tự xóa sau 30 ngày nếu không được duyệt.'
-            : 'Ảnh không được lưu.'}
+            : result.storage_full
+              ? 'Kho ảnh riêng đã đủ 50 ảnh nên ảnh này không được lưu. Xóa bớt ảnh cũ ở cuối trang nếu muốn lưu thêm.'
+              : 'Ảnh không được lưu.'}
       </p>
       <div className="panel image-unified-report">
         {result.see_doctor && (

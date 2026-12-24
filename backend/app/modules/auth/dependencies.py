@@ -4,9 +4,10 @@ import secrets
 from datetime import timedelta, timezone
 from fastapi import Depends, HTTPException, Request
 from app.modules.library.identifiers import find_record
-from sqlalchemy import delete
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 from app.database.connection import get_db, now, User, LoginSession
+from app.database.models import GoogleIdentity
 from app.core.config import COOKIE, SECURE_COOKIE
 from app.core.security import digest
 
@@ -46,8 +47,10 @@ def get_admin(user: User = Depends(get_user)):
     return user
 
 
-def public_user(user):
-    return {"id": user.id, "name": user.name, "email": user.email, "role": user.role}
+def public_user(user, db):
+    # Tài khoản tạo bằng Google có mật khẩu ngẫu nhiên không ai biết: giao diện ẩn form đổi mật khẩu.
+    google = db.scalar(select(GoogleIdentity.subject).where(GoogleIdentity.user_id == user.id)) is not None
+    return {"id": user.id, "name": user.name, "email": user.email, "role": user.role, "google": google}
 
 
 def start_session(user, db, response, request):
@@ -68,4 +71,4 @@ def start_session(user, db, response, request):
     response.set_cookie(
         COOKIE, token, httponly=True, secure=SECURE_COOKIE, samesite="lax", max_age=43200, path="/"
     )
-    return {"user": public_user(user), "csrf": csrf}
+    return {"user": public_user(user, db), "csrf": csrf}

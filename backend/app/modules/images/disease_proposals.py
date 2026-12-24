@@ -44,7 +44,8 @@ def save_disease_proposal(result, db, record=None):
         existing.update(canonical(a.removeprefix('vi:')) for a in (aliases or [])
                         if isinstance(a, str) and (':' not in a or a.startswith('vi:')))
         if names & existing:
-            if record:
+            # Ảnh lưu từ trước có thể đã được admin duyệt làm ảnh mẫu: giữ nguyên nhãn đó.
+            if record and not record.is_reference:
                 record.disease_id = identity
                 record.is_reference = False
                 db.commit()
@@ -77,7 +78,7 @@ def save_disease_proposal(result, db, record=None):
         db.add(DocumentVersion(document_id=document.id, version=1, title=document.title,
             publisher=document.publisher, source_url=document.source_url, usage_note=document.usage_note,
             content=content, checksum=hashlib.sha256(content.encode()).hexdigest(), editor_id=None))
-        if record:
+        if record and not record.is_reference:
             record.disease_id = disease.id
             record.is_reference = False
         db.commit()

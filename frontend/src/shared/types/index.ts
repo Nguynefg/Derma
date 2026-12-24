@@ -48,7 +48,14 @@ export type Disease = {
     contagion?: string;
   } | null;
 };
-export type User = { id: string; name: string; email: string; role: string };
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  /** Tài khoản tạo bằng Google, không có mật khẩu riêng ở Derma. */
+  google?: boolean;
+};
 export type HistoryItem = {
   id: string;
   mode: string;

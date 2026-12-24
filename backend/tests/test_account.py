@@ -111,3 +111,18 @@ def test_cannot_delete_other_users_history(client, user):
     response = client.delete(f"/api/v1/history/{history_id}",
                              headers={"X-CSRF-Token": other["csrf"]})
     assert response.status_code == 404
+
+
+def test_google_account_is_marked(client, user):
+    """Giao diện dựa vào cờ này để ẩn form đổi mật khẩu của tài khoản tạo bằng Google."""
+    from sqlalchemy import select
+
+    from app.database.connection import SessionLocal
+    from app.database.models import GoogleIdentity, User
+
+    assert client.get("/api/v1/auth/me").json()["user"]["google"] is False
+    with SessionLocal() as db:
+        owner = db.scalar(select(User.id).where(User.email == user[0]))
+        db.add(GoogleIdentity(subject="google-" + user[0], user_id=owner))
+        db.commit()
+    assert client.get("/api/v1/auth/me").json()["user"]["google"] is True

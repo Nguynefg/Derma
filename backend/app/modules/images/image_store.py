@@ -43,6 +43,13 @@ def image_path(record_id):
 # Trần số ảnh hệ thống tự gửi đang chờ duyệt; vượt trần thì vẫn trả kết quả nhưng không lưu ảnh.
 REVIEW_QUEUE_LIMIT = 500
 
+# Trần số ảnh riêng của một tài khoản.
+ACCOUNT_IMAGE_LIMIT = 50
+
+
+class ImageStoreFull(Exception):
+    """Kho ảnh riêng đã đủ; nơi gọi vẫn trả kết quả phân tích, chỉ không lưu ảnh."""
+
 
 # Ảnh hệ thống tự gửi mà admin chưa duyệt sau ngần này ngày thì tự xóa (ảnh y tế, không giữ lâu).
 REVIEW_RETENTION_DAYS = 30
@@ -72,15 +79,19 @@ def review_queue_full(db):
 
 
 def store_image(image, image_type, user, db):
-    """Lưu ảnh đã chuẩn hóa. user=None: bản gửi admin duyệt, không vào thư viện ảnh của ai."""
-    if user is not None and (
-        db.scalar(
-            select(func.count()).select_from(ImageRecord).where(ImageRecord.user_id == user.id)
-        )
-        >= 50
-    ):
-        raise HTTPException(409, "Tài khoản đã lưu 50 ảnh. Xóa ảnh cũ trước khi lưu thêm.")
+    """Lưu ảnh đã chuẩn hóa. user=None: bản gửi admin duyệt, không vào thư viện ảnh của ai.
+
+    Người dùng phân tích lại đúng ảnh đã lưu thì dùng lại bản cũ, không tạo bản trùng.
+    """
     normalized, pixel_hash = normalized_image(image)
+    if user is not None:
+        own = select(ImageRecord).where(ImageRecord.user_id == user.id)
+        for saved in db.scalars(own.where(ImageRecord.pixel_sha256 == pixel_hash,
+                                          ImageRecord.image_type == image_type)):
+            if image_path(saved.file_uuid).is_file():
+                return saved
+        if db.scalar(select(func.count()).select_from(own.subquery())) >= ACCOUNT_IMAGE_LIMIT:
+            raise ImageStoreFull
     stream = io.BytesIO()
     normalized.save(stream, format="PNG")
     payload = stream.getvalue()

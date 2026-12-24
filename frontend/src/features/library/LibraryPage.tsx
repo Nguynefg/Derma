@@ -283,6 +283,8 @@ export function LibraryPage({
                     setSpecialty(s);
                     setCategory('');
                     setSymptom('');
+                    // Bộ lọc vị trí chỉ hiện với Da liễu: bỏ chọn khi nó bị ẩn đi.
+                    if (s && s !== 'Da liễu') setSite('');
                     setPage(1);
                   }}
                 >

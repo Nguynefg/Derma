@@ -16,9 +16,9 @@ export function SourcesPage() {
         <div>
           <h2>Thư viện có dẫn nguồn</h2>
           <p>
-            Nội dung thư viện được tóm tắt từ NIAMS thuộc Viện Y tế Quốc gia Hoa Kỳ (NIH) và NHS của
-            Anh. Các bản tiếng Việt chưa được chuyên gia y tế thẩm định. Kho tài liệu có phiên bản
-            để truy vết đoạn nội dung được dùng.
+            Nội dung thư viện được tóm tắt từ NHS của Anh, DermNet và NIAMS thuộc Viện Y tế Quốc gia
+            Hoa Kỳ (NIH). Các bản tiếng Việt chưa được chuyên gia y tế thẩm định. Kho tài liệu có
+            phiên bản để truy vết đoạn nội dung được dùng.
           </p>
         </div>
       </div>

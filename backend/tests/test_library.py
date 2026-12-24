@@ -89,3 +89,55 @@ def test_symptom_search_validation(client):
     assert client.post("/api/v1/search/symptoms", json=unknown).status_code == 422
     only_absent = {"symptoms": [{"id": sid, "presence": "absent"}]}
     assert client.post("/api/v1/search/symptoms", json=only_absent).status_code == 422
+
+
+def test_icd_draft_is_not_public(client, admin):
+    """Mục ICD: bản nháp của biên tập viên không hiện ở trang công khai; xuất bản thì hiện."""
+    import json
+
+    from app.database.connection import SessionLocal
+    from app.database.models import Disease, DocumentVersion, MedicalDocument
+
+    source = {"class_kind": "category", "title": "Draft leak entry", "chapter_no": "14", "code": "EZ01",
+              "linearization_uri": "", "browser_url": "https://icd.who.int/"}
+    with SessionLocal() as db:
+        row = Disease(name="Mục thử lộ nháp", english_name=source["title"], category="Bệnh da", summary="x",
+                      details="x", risk_factors="", prevention="", review_status="icd_classification",
+                      aliases=["article-columns:v1", "chapter:14", "kind:category"])
+        db.add(row)
+        db.flush()
+        document = MedicalDocument(slug=f"library-source-{row.id}", disease_id=row.id, title="x", publisher="WHO",
+                                   source_url="https://icd.who.int/", usage_note="x", published=False)
+        db.add(document)
+        db.flush()
+        content = json.dumps({"source": source})
+        db.add(DocumentVersion(document_id=document.id, version=1, title="x", publisher="WHO", source_url="",
+                               usage_note="x", content=content, checksum="0" * 64))
+        db.commit()
+        entry = row.id
+    article = {"name": "Tên bản nháp", "english_name": "Draft leak entry", "category": "Nhóm nháp",
+               "summary": "Nội dung nháp bí mật.", "details": "Nội dung nháp bí mật.", "risk_factors": "Không có",
+               "prevention": "Không có", "symptom_ids": [], "source_title": "Nguồn thử",
+               "source_url": "https://example.org/nguon"}
+
+    def store(published):
+        version = client.get(f"/api/v1/admin/library/{entry}").json()["version"]
+        saved = client.put(f"/api/v1/admin/diseases/{entry}", headers={"X-CSRF-Token": admin[1]},
+                           json={**article, "published": published, "expected_version": version})
+        assert saved.status_code == 200, saved.text
+        return client.get(f"/api/v1/icd/{entry}")
+
+    hidden = store(False)
+    assert hidden.status_code == 200
+    assert "nháp" not in hidden.text
+    assert client.get(f"/api/v1/admin/library/{entry}").json()["summary"] == article["summary"]
+    assert "Nội dung nháp bí mật." in store(True).text
+
+
+def test_icd_summary_is_cached(client, monkeypatch):
+    import app.modules.library.icd.routes as icd_routes
+
+    first = client.get("/api/v1/icd/summary")
+    assert first.status_code == 200
+    monkeypatch.setattr(icd_routes, "build_summary", lambda db: pytest.fail("không được dựng lại"))
+    assert client.get("/api/v1/icd/summary").json() == first.json()

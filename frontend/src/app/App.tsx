@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { ChevronRight, CircleHelp, RefreshCw } from 'lucide-react';
 import type { ChatTurn, ImageChatContext } from '../features/assistant/components/AssistantChat';
-import { api, setCsrf } from '../shared/api/api';
+import { api, ApiError, setCsrf } from '../shared/api/api';
 import { isKnownPath } from './routes';
 import { useRoute } from './useRoute';
 import { useBookmarks } from '../features/profile/hooks/useBookmarks';
@@ -49,7 +49,11 @@ export function App() {
   const [user, setUser] = useState<User | null>(null);
   const isAdmin = user?.role === 'admin';
   const [authOpen, setAuthOpen] = useState(false);
-  const [toast, setToast] = useState('');
+  // Mở một đường dẫn không có trong trang web: báo cho người dùng rồi hiện trang chủ. Phải xét ngay lúc
+  // dựng trang, vì useRoute đổi địa chỉ về trang chủ ở lần hiện đầu tiên.
+  const [toast, setToast] = useState(() =>
+    isKnownPath() ? '' : 'Không tìm thấy trang bạn mở, đã đưa bạn về trang chủ.',
+  );
   const {
     page,
     setPage,
@@ -77,10 +81,6 @@ export function App() {
   useEffect(() => {
     if (authChecked && !isAdmin && page === 'admin') setPage('home');
   }, [authChecked, isAdmin, page]);
-  // Mở một đường dẫn không có trong trang web: báo cho người dùng rồi hiện trang chủ.
-  useEffect(() => {
-    if (!isKnownPath()) setToast('Không tìm thấy trang bạn mở, đã đưa bạn về trang chủ.');
-  }, []);
   const [initialQuery, setInitialQuery] = useState('');
   const [initialSpecialty, setInitialSpecialty] = useState('');
   // Dấu hiệu chọn sẵn từ trang chủ; xóa khi rời trang Triệu chứng để lần sau mở trang trống.
@@ -127,15 +127,19 @@ export function App() {
   const logout = async () => {
     try {
       await api('/auth/logout', { method: 'POST' });
-      setUser(null);
-      setChatTurns([]);
-      setImageContext(null);
-      setCsrf('');
-      setToast('Bạn đã đăng xuất.');
-      go('home');
     } catch (e) {
-      setToast((e as Error).message);
+      // 401: phiên đã hết hạn, tức là đã đăng xuất trên máy chủ; chỉ còn dọn giao diện.
+      if (!(e instanceof ApiError && e.status === 401)) {
+        setToast((e as Error).message);
+        return;
+      }
     }
+    setUser(null);
+    setChatTurns([]);
+    setImageContext(null);
+    setCsrf('');
+    setToast('Bạn đã đăng xuất.');
+    go('home');
   };
 
   useEffect(() => {

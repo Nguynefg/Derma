@@ -7,9 +7,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from app.database.connection import get_db, Disease, MedicalDocument, DocumentVersion
-from app.modules.library.icd.links import article_icd_links
 from app.modules.library.icd.chapters import CHAPTER_TITLES_VI
-from app.modules.library.icd.translation import translated_title
+from app.modules.library.icd.terminology import medical_title
+from app.modules.library.icd.translation import packaged_title, translated_title
 from app.modules.library.library_groups import specific_group, group_title
 from app.modules.library.library_editorial import editorials
 from app.modules.library.library_order import alphabetical
@@ -57,10 +57,14 @@ def item(row, edit=None):
         "source_url": data["browser_url"],
     }
     if 'article-columns:v1' in (row.aliases or []) or any(a.startswith('merged-id:') for a in (row.aliases or [])):
-        from app.modules.library.icd.terminology import medical_title
         result.update(title=medical_title(data['title'], next((a[3:] for a in row.aliases if a.startswith('vi:')), row.name)),
             group_name=specific_group(data) or group_title(row.category),
             article_content={key: getattr(row, key) for key in ['summary', 'details', 'risk_factors', 'prevention']})
+    if edit and not edit["published"]:
+        # Bản nháp của biên tập viên nằm ngay trong các cột của mục: không đưa ra trang công khai.
+        result.pop("article_content", None)
+        result["title"] = medical_title(data["title"], packaged_title(data["title"]))
+        result["group_name"] = specific_group(data) or group_name(data["chapter_no"])
     if edit and edit["published"]:
         result.update(
             title=edit["name"],
@@ -75,6 +79,15 @@ def item(row, edit=None):
 
 @router.get("/summary")
 def summary(db: Session = Depends(get_db)):
+    """Trang Thư viện gọi mỗi lần mở; dựng mất vài giây trên SQL Server nên dùng bản nhớ sẵn."""
+    from app.modules.library.search_index import cached_list
+
+    return cached_list(db, "icd-summary", build_summary)
+
+
+def build_summary(db):
+    from app.modules.library.search_index import cached_icd_links
+
     total = db.scalar(select(func.count()).select_from(base_query().subquery()))
     chapters = []
     rows = db.scalars(
@@ -97,7 +110,7 @@ def summary(db: Session = Depends(get_db)):
     )
     return {
         "total": total,
-        "merged_articles": len(article_icd_links(db)),
+        "merged_articles": len(cached_icd_links(db)),
         "chapters": chapters,
         "language": "en",
         "chapter_language": "vi",

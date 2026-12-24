@@ -35,6 +35,7 @@ const baseSections: ArticleSection[] = [
 ];
 const guideSections: ArticleSection[] = [
   { id: 'doctor', label: 'Khi nào cần đi khám' },
+  { id: 'contagion', label: 'Có lây không' },
   { id: 'confused', label: 'Dễ nhầm với' },
   { id: 'handling', label: 'Hướng xử trí thường gặp' },
 ];
@@ -91,9 +92,18 @@ export function DiseaseArticle({
       if (!done) openAtSection(id);
     };
   }, []);
-  const sections = guide
-    ? [baseSections[0], ...guideSections, ...baseSections.slice(1)]
-    : baseSections;
+  // Mục nào biên tập viên để trống thì không hiện, cả trong bài lẫn mục lục.
+  const filled: Record<string, boolean> = {
+    doctor: Boolean(guide?.doctor),
+    contagion: Boolean(guide?.contagion),
+    confused: Boolean(guide?.confused.length),
+    handling: Boolean(guide?.care),
+  };
+  const sections = [
+    baseSections[0],
+    ...guideSections.filter((s) => filled[s.id]),
+    ...baseSections.slice(1),
+  ];
   const lookalikes = (guide?.confused ?? []).map((c) => {
     const target = all.find((d) => d.english_name === c.english_name);
     return { ...c, target, hint: target ? withoutName(c.hint, target.name) : c.hint };
@@ -206,39 +216,51 @@ export function DiseaseArticle({
       </section>
       {guide && (
         <>
-          <section className="article-section article-warning" id="article-doctor">
-            <h2>
-              <Stethoscope size={19} aria-hidden="true" />
-              Khi nào cần đi khám
-            </h2>
-            <p>{guide.doctor}</p>
-          </section>
-          <section className="article-section" id="article-confused">
-            <h2>Dễ nhầm với</h2>
-            <div className="lookalike-grid">
-              {lookalikes.map((c) =>
-                c.target ? (
-                  <button key={c.english_name} onClick={() => open(c.target!)}>
-                    <strong>{c.target.name}</strong>
-                    <span>{c.hint}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
-                ) : (
-                  <div key={c.english_name}>
-                    <strong>{c.english_name}</strong>
-                    <span>{c.hint}</span>
-                  </div>
-                ),
-              )}
-            </div>
-          </section>
-          <section className="article-section" id="article-handling">
-            <h2>Hướng xử trí thường gặp</h2>
-            <p>{guide.care}</p>
-            <small className="muted">
-              Thông tin chung, không thay thế chỉ định của bác sĩ. Không tự dùng thuốc kê đơn.
-            </small>
-          </section>
+          {filled.doctor && (
+            <section className="article-section article-warning" id="article-doctor">
+              <h2>
+                <Stethoscope size={19} aria-hidden="true" />
+                Khi nào cần đi khám
+              </h2>
+              <p>{guide.doctor}</p>
+            </section>
+          )}
+          {filled.contagion && (
+            <section className="article-section" id="article-contagion">
+              <h2>Có lây không</h2>
+              <p>{guide.contagion}</p>
+            </section>
+          )}
+          {filled.confused && (
+            <section className="article-section" id="article-confused">
+              <h2>Dễ nhầm với</h2>
+              <div className="lookalike-grid">
+                {lookalikes.map((c) =>
+                  c.target ? (
+                    <button key={c.english_name} onClick={() => open(c.target!)}>
+                      <strong>{c.target.name}</strong>
+                      <span>{c.hint}</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <div key={c.english_name}>
+                      <strong>{c.english_name}</strong>
+                      <span>{c.hint}</span>
+                    </div>
+                  ),
+                )}
+              </div>
+            </section>
+          )}
+          {filled.handling && (
+            <section className="article-section" id="article-handling">
+              <h2>Hướng xử trí thường gặp</h2>
+              <p>{guide.care}</p>
+              <small className="muted">
+                Thông tin chung, không thay thế chỉ định của bác sĩ. Không tự dùng thuốc kê đơn.
+              </small>
+            </section>
+          )}
         </>
       )}
       <section className="article-section" id="article-symptoms">

@@ -240,6 +240,19 @@ def apply_edit(row, body, db, admin, action):
     }
     if not set(body.symptom_ids) <= valid_ids:
         raise HTTPException(422, "Triệu chứng không hợp lệ.")
+    if action == "update":
+        if body.expected_version is None:
+            raise HTTPException(422, "Cần gửi phiên bản đang biên tập.")
+        icd = row.review_status == "icd_classification"
+        current = imported_form(row, db)["version"] if icd else row.version
+        # Tăng version ngay trong CSDL: hai người lưu cùng lúc thì chỉ một người khớp phiên bản.
+        changed = current == body.expected_version and db.execute(
+            update(Disease).where(Disease.id == row.id, Disease.version == row.version)
+            .values(version=Disease.version + 1).execution_options(synchronize_session=False)
+        ).rowcount == 1
+        if not changed:
+            db.rollback()
+            raise HTTPException(409, "Bài đã được người khác thay đổi. Đóng form và mở lại bài để tránh ghi đè.")
     if row.review_status == "icd_classification":
         return save_editorial(row, body, db, admin)
     before = serialize_disease(row, db) if action == "update" else None

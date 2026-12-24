@@ -39,7 +39,7 @@ WRITE = (
     "summary: 1-2 câu bệnh là gì. details: dấu hiệu và diễn tiến, 3-6 câu. risk_factors: nguyên nhân "
     "và yếu tố liên quan. prevention: phòng ngừa và chăm sóc chung. aka: tên gọi khác tiếng Việt "
     "(tối đa 6). sites: vị trí hay gặp, chỉ dùng các khóa " + ", ".join(SITES) + ". doctor: dấu hiệu "
-    "nên đi khám. care: xử trí chung tại nhà. contagion: có lây không, một câu; nếu không lây ghi "
+    "nên đi khám, tối đa 600 ký tự. care: xử trí chung tại nhà, tối đa 800 ký tự. contagion: có lây không, một câu; nếu không lây ghi "
     "đúng 'Không lây từ người sang người.'. Không kê thuốc, không ghi liều, không chẩn đoán ai."
 )
 
@@ -54,6 +54,16 @@ class DraftArticle(BaseModel):
     doctor: str = Field(default="", max_length=1500)
     care: str = Field(default="", max_length=1500)
     contagion: str = Field(default="", max_length=300)
+
+
+def clip(text, limit):
+    """Cắt ở cuối câu cho vừa ô nhập của trang biên tập (GuideEdit); quá ô thì admin không lưu được."""
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    end = max(head.rfind(mark) for mark in (". ", "! ", "? ", ".\n"))
+    return head[:end + 1] if end > 0 else head[:limit - 1].rsplit(" ", 1)[0] + "…"
 
 
 def publisher(source):
@@ -98,9 +108,9 @@ def write_draft(disease_id):
         guide = {
             "aka": [a.strip()[:60] for a in draft.aka if a.strip()],
             "sites": [s for s in dict.fromkeys(draft.sites) if s in SITES],
-            "doctor": draft.doctor.strip(),
+            "doctor": clip(draft.doctor, 600),
             "confused": [],
-            "care": draft.care.strip(),
+            "care": clip(draft.care, 800),
             "contagion": draft.contagion.strip(),
         }
         stored = db.get(ArticleGuide, disease.id) or ArticleGuide(disease_id=disease.id)

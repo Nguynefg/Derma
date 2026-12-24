@@ -54,7 +54,7 @@ def login(body: Credentials, request: Request, response: Response, db: Session =
 
 @router.get("/api/v1/auth/me")
 def me(request: Request, db: Session = Depends(get_db), user: User = Depends(get_user)):
-    return {"user": public_user(user), "csrf": current_session(request, db).csrf}
+    return {"user": public_user(user, db), "csrf": current_session(request, db).csrf}
 
 
 @router.post("/api/v1/auth/logout", status_code=204)

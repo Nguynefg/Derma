@@ -28,7 +28,12 @@ const LEGACY_PARAM = 'bai';
 
 export function parseLocation(location: Location = window.location): Route {
   const path = location.pathname.replace(/\/+$/, '') || '/';
-  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  let parts: string[];
+  try {
+    parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  } catch {
+    parts = []; // Mã % sai trong địa chỉ: coi như đường dẫn không tồn tại.
+  }
   if (parts[0] === PAGE_PATHS.library.slice(1) && parts.length > 1) {
     const entry = parts[1] === ENTRY_SEGMENT && parts.length === 3;
     const key = entry ? parts[2] : parts.length === 2 ? parts[1] : '';

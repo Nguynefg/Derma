@@ -1,6 +1,7 @@
 """Quản trị: tài khoản, bài viết, tài liệu và phiên bản, nhãn ảnh, thống kê, nhật ký."""
 
 import io
+import json
 import random
 
 from PIL import Image
@@ -45,13 +46,55 @@ def test_create_edit_publish_article(client, admin):
     assert client.get(f"/api/v1/diseases/{disease_id}").status_code == 404
     symptom = client.get("/api/v1/symptoms").json()[0]["id"]
     edited = client.put(f"/api/v1/admin/diseases/{disease_id}", headers=headers,
-                        json={**ARTICLE, "published": True, "symptom_ids": [symptom]})
+                        json={**ARTICLE, "published": True, "symptom_ids": [symptom],
+                              "expected_version": created.json()["version"]})
     assert edited.status_code == 200, edited.text
     public = client.get(f"/api/v1/diseases/{disease_id}")
     assert public.status_code == 200
     assert public.json()["name"] == ARTICLE["name"]
     actions = [log["action"] for log in client.get("/api/v1/admin/audit-logs").json()]
     assert actions  # every editorial action is logged
+
+
+def test_article_edit_conflict(client, admin):
+    """Hai quản trị viên mở cùng một bài: người lưu sau bị báo, không ghi đè bản vừa lưu."""
+    headers = {"X-CSRF-Token": admin[1]}
+    created = client.post("/api/v1/admin/diseases", json=ARTICLE, headers=headers).json()
+    url, opened = f"/api/v1/admin/diseases/{created['id']}", created["version"]
+    first = client.put(url, headers=headers, json={**ARTICLE, "summary": "Bản của người lưu trước.",
+                                                   "expected_version": opened})
+    assert first.status_code == 200 and first.json()["version"] == opened + 1
+    second = client.put(url, headers=headers, json={**ARTICLE, "summary": "Bản của người lưu sau.",
+                                                    "expected_version": opened})
+    assert second.status_code == 409
+    current = client.get(f"/api/v1/admin/library/{created['id']}").json()
+    assert current["summary"] == "Bản của người lưu trước."
+    assert client.put(url, headers=headers, json=ARTICLE).status_code == 422  # thiếu phiên bản
+
+
+def test_icd_entry_edit_conflict(client, admin):
+    """Mục ICD có phiên bản riêng của phần biên tập: lưu hai lần liên tiếp được, bản cũ bị từ chối."""
+    from app.database.connection import SessionLocal
+    from app.database.models import Disease
+
+    headers = {"X-CSRF-Token": admin[1]}
+    source = {"class_kind": "category", "title": "ICD test entry", "chapter_no": "14",
+              "linearization_uri": "", "browser_url": "https://icd.who.int/"}
+    with SessionLocal() as db:
+        row = Disease(name="Mục ICD kiểm thử", english_name="ICD test entry", category="ICD", summary="",
+                      details=json.dumps(source), risk_factors="", prevention="", aliases=[], review_status="icd_classification")
+        db.add(row)
+        db.commit()
+        entry = row.id
+    opened = client.get(f"/api/v1/admin/library/{entry}").json()["version"]
+    for _ in range(2):
+        version = client.get(f"/api/v1/admin/library/{entry}").json()["version"]
+        saved = client.put(f"/api/v1/admin/diseases/{entry}", headers=headers,
+                           json={**ARTICLE, "expected_version": version})
+        assert saved.status_code == 200, saved.text
+    stale = client.put(f"/api/v1/admin/diseases/{entry}", headers=headers,
+                       json={**ARTICLE, "expected_version": opened})
+    assert stale.status_code == 409
 
 
 def test_article_validation(client, admin):

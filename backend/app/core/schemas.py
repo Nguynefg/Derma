@@ -72,6 +72,8 @@ class DiseaseEdit(BaseModel):
     source_title: str = Field(min_length=3, max_length=200)
     source_url: str = Field(max_length=1000)
     guide: GuideEdit | None = None
+    # Phiên bản bài lúc mở form, để không ghi đè bản người khác vừa lưu. Không thuộc nội dung bài.
+    expected_version: int | None = Field(default=None, ge=1, exclude=True)
 
     @field_validator("source_url")
     @classmethod

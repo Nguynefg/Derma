@@ -47,6 +47,33 @@ def test_other_user_cannot_view_image(client, user):
     assert client.get(f"/api/v1/images/records/{record_id}/file").status_code == 404
 
 
+def test_admin_cannot_open_private_image(client, admin):
+    """Ảnh riêng chưa có nhãn: admin không xem, xóa hay gắn nhãn được. Có nhãn chờ duyệt thì được."""
+    from app.database.connection import SessionLocal
+    from app.database.models import Disease, ImageRecord
+    from sqlalchemy import select
+
+    admin_cookies = dict(client.cookies)
+    client.cookies.clear()
+    other = client.post("/api/v1/auth/register",
+                        json={"email": "chu-anh@example.com", "password": PASSWORD}).json()
+    record_id = save(client, other["csrf"], noisy_png(12)).json()["image_record_id"]
+    client.cookies.clear()
+    client.cookies.update(admin_cookies)
+    headers = {"X-CSRF-Token": admin[1]}
+    url = f"/api/v1/images/records/{record_id}"
+    with SessionLocal() as db:
+        topic = db.scalar(select(Disease.id).where(Disease.published == True))  # noqa: E712
+    label = {"disease_id": str(topic), "is_reference": True}
+    assert client.get(url + "/file").status_code == 404
+    assert client.delete(url, headers=headers).status_code == 404
+    assert client.put(f"/api/v1/admin/image-records/{record_id}", headers=headers, json=label).status_code == 404
+    with SessionLocal() as db:
+        db.get(ImageRecord, int(record_id)).disease_id = topic
+        db.commit()
+    assert client.get(url + "/file").status_code == 200
+
+
 def test_save_requires_login(client):
     client.cookies.clear()
     response = client.post("/api/v1/images/analyze",
@@ -93,3 +120,29 @@ def test_model_catalog_endpoints(client):
     assert client.get("/api/v1/images/labels").status_code == 200
     catalog = client.get("/api/v1/images/catalog").json()
     assert catalog["catalog"]["published_topics"] > 0
+
+
+def test_same_image_is_saved_once(client, user):
+    """Phân tích lại cùng ảnh thì dùng lại bản đã lưu; ảnh khác vẫn lưu riêng."""
+    _, csrf = user
+    first = save(client, csrf, noisy_png(20)).json()
+    again = save(client, csrf, noisy_png(20)).json()
+    other = save(client, csrf, noisy_png(21)).json()
+    assert again["stored"] is True and again["image_record_id"] == first["image_record_id"]
+    assert other["image_record_id"] != first["image_record_id"]
+    assert len(client.get("/api/v1/images/records").json()) == 2
+
+
+def test_full_store_still_returns_result(client, user, monkeypatch):
+    """Kho đã đủ ảnh: vẫn có kết quả phân tích, chỉ báo là không lưu được."""
+    import app.modules.images.image_store as image_store
+
+    monkeypatch.setattr(image_store, "ACCOUNT_IMAGE_LIMIT", 1)
+    _, csrf = user
+    saved = save(client, csrf, noisy_png(22)).json()
+    response = save(client, csrf, noisy_png(23))
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["stored"] is False and data["storage_full"] is True and data["message"]
+    # Ảnh đã lưu từ trước vẫn nhận ra khi kho đầy.
+    assert save(client, csrf, noisy_png(22)).json()["image_record_id"] == saved["image_record_id"]

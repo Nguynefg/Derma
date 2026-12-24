@@ -162,7 +162,13 @@ def _build_snapshot(db):
 
 def warm_up(engine):
     """Dựng sẵn chỉ mục tìm kiếm khi khởi động, để lượt tìm đầu tiên không phải chờ."""
-    _refresh_later(engine, (engine, "snapshot"), _store_snapshot)
+    def build(db):
+        from app.modules.library.icd.routes import build_summary
+
+        _store_snapshot(db)
+        _store_list(db, "icd-summary", build_summary)
+
+    _refresh_later(engine, (engine, "snapshot"), build)
 
 
 def matching_ids(db, ids):

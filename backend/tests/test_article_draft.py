@@ -111,3 +111,24 @@ def test_no_sources_no_draft(monkeypatch):
     assert article_draft.write_draft(topic) is False
     with SessionLocal() as db:
         assert article_draft.DRAFT_TAG not in db.get(Disease, topic).aliases
+
+
+def test_long_draft_fits_editor_form(monkeypatch):
+    """AI viết dài hơn ô nhập của trang biên tập thì được cắt ở cuối câu, admin vẫn lưu được."""
+    from app.core.schemas import GuideEdit
+
+    long = {**DRAFT, "doctor": "Đi khám khi da lan rộng nhanh. " * 40, "care": "Giữ da sạch và khô ráo. " * 60}
+    monkeypatch.setattr(article_draft, "generate", lambda *a, grounding=False, **k: (
+        {"reply": "Ghi chú.", "external_sources": list(SOURCES)} if grounding
+        else json.dumps(long, ensure_ascii=False)))
+    topic = make_topic()
+    assert article_draft.write_draft(topic) is True
+    with SessionLocal() as db:
+        data = db.get(ArticleGuide, topic).data
+    assert data["doctor"].endswith("nhanh.") and data["care"].endswith("ráo.")
+    GuideEdit(**{**data, "confused": []})
+
+
+def test_clip_text_without_sentence_end():
+    assert article_draft.clip("ngắn", 10) == "ngắn"
+    assert len(article_draft.clip("từ " * 300, 600)) <= 600

@@ -39,6 +39,8 @@ export type Result = {
   see_doctor?: { title: string; message: string };
   related_articles?: { disease_id: string; name: string }[];
   stored: boolean;
+  /** Kho ảnh riêng đã đủ 50 ảnh nên ảnh này không được lưu. */
+  storage_full?: boolean;
   submitted_for_review?: boolean;
   image_record_id?: string | null;
   database_match?: {

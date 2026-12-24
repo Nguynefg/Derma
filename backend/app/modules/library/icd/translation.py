@@ -3,6 +3,7 @@
 from app.modules.library.library_source import source_data, preload_sources
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from sqlalchemy import select, or_, and_
 from sqlalchemy.orm import Session
@@ -11,6 +12,17 @@ from app.modules.library.icd.terminology import medical_title
 
 TRANSLATION_FILE = Path(__file__).resolve().parents[5] / "storage/imports/icd-import/titles-vi.json"
 PACKAGED_TRANSLATIONS = Path(__file__).resolve().parents[3] / "data/icd_titles_vi.json"
+
+
+@lru_cache(maxsize=1)
+def _packaged():
+    return json.loads(PACKAGED_TRANSLATIONS.read_text(encoding="utf-8"))["translations"]
+
+
+def packaged_title(source):
+    """Tên tiếng Việt trong bộ dịch kèm mã nguồn, không phụ thuộc bản biên tập trong CSDL."""
+    title = _packaged().get(source)
+    return title if isinstance(title, str) and title.strip() else source
 
 
 def translated_title(row, source):
