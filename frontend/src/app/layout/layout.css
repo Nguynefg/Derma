@@ -1349,6 +1349,19 @@ main:not(.home-main) {
   line-height: 1.6;
   color: var(--night-muted);
 }
+.derma-footer .footer-notice p {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.6;
+  color: inherit;
+}
+.derma-footer .footer-notice .footer-emergency {
+  color: #fff;
+}
+.derma-footer .footer-notice .footer-emergency b {
+  color: var(--amber);
+}
 .derma-footer .footer-notice strong {
   flex: none;
   padding: 2px 10px;
@@ -1360,7 +1373,10 @@ main:not(.home-main) {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+/* Dồn sang trái: góc phải dưới là chỗ của nút lên đầu trang. */
 .derma-footer .footer-bottom {
+  justify-content: flex-start;
+  gap: 8px 24px;
   margin-top: 24px !important;
   padding: 18px 0 28px;
   border-top: 1px solid #ffffff14 !important;

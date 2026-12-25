@@ -88,15 +88,17 @@ export function SiteFooter({
       </div>
       <div className="footer-notice" role="note">
         <strong>Lưu ý y tế</strong>
-        <span>
-          Thông tin trên Derma chỉ để tham khảo, không thay thế chẩn đoán hay điều trị của bác sĩ.
-          Khi có dấu hiệu nguy hiểm (khó thở, đau ngực, sốt cao kéo dài...), hãy đến cơ sở y tế gần
-          nhất hoặc gọi 115.
-        </span>
+        <div>
+          <p>Thông tin trên Derma chỉ để tham khảo, không thay thế việc khám bệnh.</p>
+          <p className="footer-emergency">
+            Nếu khó thở, đau ngực hoặc có dấu hiệu nguy hiểm khác, hãy gọi <b>115</b> hoặc đến cơ sở
+            y tế gần nhất ngay.
+          </p>
+        </div>
       </div>
       <div className="footer-bottom">
         <span>© {__BUILD_MONTH__.split('/')[1]} Derma</span>
-        <span>Phiên bản 3.1 · Mô hình ảnh v6+v7 · Cập nhật {__BUILD_MONTH__}</span>
+        <span>Cập nhật tháng {__BUILD_MONTH__}</span>
       </div>
     </footer>
   );
