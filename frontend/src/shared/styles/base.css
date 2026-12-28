@@ -1,26 +1,10 @@
 /* Nền chung: thẻ HTML, chữ, nút, ô nhập, thẻ, nhãn và các lớp tiện ích dùng nhiều nơi. */
 
-:root[data-theme='dark'] body[data-page='home'] .site-header .theme-toggle {
-  background: transparent;
-  border-color: #ffffff26;
-  color: var(--night-ink);
-}
-@keyframes home4-dot {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateY(-4px);
-    opacity: 1;
-  }
-}
 /* Single design system: MONA-inspired composition, original Derma content. */
 :root {
   font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
   font-synthesis: none;
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.65;
   font-weight: 400;
   color-scheme: light;
@@ -102,16 +86,16 @@ h4 {
   line-height: 1.4;
 }
 h1 {
-  font-size: 34px;
+  font-size: var(--fs-5);
 }
 h2 {
-  font-size: 26px;
+  font-size: var(--fs-4);
 }
 h3 {
-  font-size: 20px;
+  font-size: var(--fs-4);
 }
 h4 {
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 p {
   line-height: 1.8;
@@ -138,13 +122,6 @@ main {
   margin: auto;
   min-height: 65vh;
 }
-.eyebrow {
-  display: block;
-  font-weight: 700;
-  color: var(--purple);
-  line-height: 1.7;
-  margin-bottom: 12px;
-}
 .state-badge {
   display: inline-flex;
   align-items: center;
@@ -153,7 +130,7 @@ main {
   border-radius: 7px;
   color: #408a7f;
   background: var(--purple-soft);
-  font-size: 14px;
+  font-size: var(--fs-1);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -170,7 +147,7 @@ main {
   align-items: center;
   margin-top: 18px;
   color: #acd5cf;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .suggestions button {
   display: flex;
@@ -179,14 +156,14 @@ main {
   border-bottom: 1px solid #6eaaa1;
   padding: 3px 0;
   color: #d6f2ee;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .suggestions button:hover {
   color: #ffda89;
   border-color: #ffda89;
 }
 .category-badge {
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--muted);
 }
 .matched {
@@ -194,7 +171,7 @@ main {
   gap: 7px;
   align-items: flex-start;
   color: #509288;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.7;
   margin: 0 0 18px;
 }
@@ -230,7 +207,7 @@ main {
 }
 .button.small {
   min-height: 40px;
-  font-size: 14px;
+  font-size: var(--fs-1);
   padding: 8px 13px;
 }
 .full {
@@ -242,7 +219,7 @@ main {
   gap: 8px;
   padding: 0;
   color: var(--purple);
-  font-size: 14px;
+  font-size: var(--fs-1);
   font-weight: 600;
   line-height: 1.6;
 }
@@ -277,10 +254,10 @@ main {
   margin-top: 26px;
 }
 .results-heading h2 {
-  font-size: 23px;
+  font-size: var(--fs-4);
 }
 .results-heading > p {
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--muted);
 }
 .panel {
@@ -290,7 +267,7 @@ main {
 }
 .muted {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.8;
 }
 .inline-note {
@@ -311,7 +288,7 @@ main {
   background: #fff0ed;
   border: 1px solid #f0d0c8;
   color: #aa5647;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.7;
   border-radius: 8px;
   padding: 13px 15px;
@@ -328,12 +305,12 @@ main {
   margin-bottom: 17px;
 }
 .empty h2 {
-  font-size: 24px;
+  font-size: var(--fs-4);
   color: var(--ink);
   margin-bottom: 13px;
 }
 .empty p {
-  font-size: 15px;
+  font-size: var(--fs-2);
   color: var(--muted);
   margin-bottom: 23px;
 }
@@ -344,7 +321,7 @@ main {
   align-items: center;
   padding: 70px 20px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .spin {
   animation: spin 1s linear infinite;
@@ -360,7 +337,7 @@ main {
   white-space: nowrap;
 }
 .auth-form select {
-  font-size: 14px;
+  font-size: var(--fs-1);
   padding: 9px;
   color: var(--ink);
   background: var(--surface-soft);
@@ -373,7 +350,7 @@ table {
   text-align: left;
 }
 th {
-  font-size: 14px;
+  font-size: var(--fs-1);
   font-weight: 600;
   padding: 17px 20px;
   background: var(--surface-soft);
@@ -381,14 +358,14 @@ th {
   white-space: nowrap;
 }
 td {
-  font-size: 14px;
+  font-size: var(--fs-1);
   padding: 19px 20px;
   border-top: 1px solid var(--border);
   color: var(--muted);
   vertical-align: middle;
 }
 td strong {
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--ink);
   font-weight: 600;
   display: block;
@@ -396,7 +373,7 @@ td strong {
 }
 td small {
   display: block;
-  font-size: 14px;
+  font-size: var(--fs-1);
   margin-top: 4px;
   color: var(--muted);
 }
@@ -405,13 +382,13 @@ td .text-button {
 }
 .checksum {
   display: block;
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--muted);
   word-break: break-all;
   margin-top: 13px;
 }
 .chip {
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.5;
   padding: 8px 11px;
   border-radius: 6px;
@@ -435,13 +412,13 @@ td .text-button {
   padding: 12px 14px;
   background: var(--surface-soft);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-2);
   width: 100%;
   line-height: 1.7;
 }
 .auth-form label small {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
   font-weight: 400;
 }
 .modal-actions {
@@ -454,21 +431,7 @@ td .text-button {
   color: #b6574c;
 }
 /* Centered notification, dismissed automatically after five seconds. */
-@keyframes toast-countdown {
-  to {
-    transform: scaleX(0);
-  }
-}
-@keyframes toast-appear {
-  from {
-    opacity: 0;
-    margin-top: 10px;
-  }
-  to {
-    opacity: 1;
-    margin-top: 0;
-  }
-}
+
 .home-main .loading-skeleton {
   max-width: 1176px;
   margin: auto;
@@ -479,19 +442,7 @@ td .text-button {
     transform: rotate(360deg);
   }
 }
-@keyframes ribbon-move {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes star-breathe {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.85;
-  }
-}
+
 /* Dark surfaces keep the same type scale and reading contrast. */
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -529,7 +480,7 @@ td .text-button {
 }
 @media (max-width: 760px) {
   h1 {
-    font-size: 30px;
+    font-size: var(--fs-6);
   }
   main {
     padding: 28px 22px 50px;
@@ -545,58 +496,54 @@ td .text-button {
 @media (max-width: 520px) {
   .suggestions {
     gap: 9px;
-    font-size: 14px;
+    font-size: var(--fs-1);
     margin-top: 17px;
   }
   .suggestions button {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .category-badge {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   main {
     padding-inline: 19px;
   }
   h1 {
-    font-size: 28px;
+    font-size: var(--fs-5);
     line-height: 1.45;
-  }
-  .eyebrow {
-    font-size: 14px;
-    margin-bottom: 10px;
   }
   .button {
     min-height: 45px;
     padding: 11px 16px;
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .text-button {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .filter-chip {
-    font-size: 14px;
+    font-size: var(--fs-1);
     padding: 8px 13px;
   }
   .results-heading h2 {
-    font-size: 21px;
+    font-size: var(--fs-4);
   }
   .results-heading > p {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .panel {
     padding: 21px;
     border-radius: 12px;
   }
   .muted {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .inline-note {
-    font-size: 14px;
+    font-size: var(--fs-1);
     padding: 14px;
   }
   .auth-form input,
   .auth-form textarea {
-    font-size: 16px;
+    font-size: var(--fs-2);
   }
 }
 .empty {
@@ -652,7 +599,7 @@ tbody tr:hover {
 .management-toolbar label {
   display: grid;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--muted);
 }
 @media (max-width: 700px) {
@@ -672,111 +619,23 @@ tbody tr:hover {
   flex: 1;
   width: 100%;
 }
-.disease-cover-credit {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: left;
-}
-.disease-cover-credit span {
-  overflow-wrap: anywhere;
-}
-.disease-cover-credit a {
-  text-decoration: underline;
-}
-.disease-cover-placeholder {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: center;
-}
-.disease-cover-placeholder > span {
-  font-size: 14px;
-  font-weight: 600;
-}
-.disease-cover-placeholder > small {
-  max-width: 90%;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.disease-cover-credit > span {
-  display: block;
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .panel {
   border-color: var(--border);
   box-shadow: var(--shadow);
 }
-.eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.13em;
-}
-.disease-cover-placeholder > svg {
-  opacity: 0.5;
-}
-.disease-cover-placeholder small {
-  font-size: 14px;
-  max-width: 240px;
-}
-.disease-cover-credit {
-  color: var(--muted);
-}
-.disease-cover-credit a {
-  color: var(--purple);
-}
 /* Expressive discovery blocks: three genuinely different visual identities. */
-@keyframes sculpture-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(15px) rotate(3deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes mosaic-turn {
-  50% {
-    transform: translateY(-5px) rotate(7deg);
-  }
-}
+
 input,
 textarea,
 select {
-  font-size: 16px;
-}
-.disease-cover-credit,
-.disease-cover-credit small {
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: var(--fs-2);
 }
 .button {
-  font-size: 15px;
-}
-.disease-cover-credit {
-  padding: 10px 14px;
-}
-@media (max-width: 520px) {
-  .eyebrow {
-    font-size: 13px;
-    line-height: 1.65;
-    letter-spacing: 0.04em;
-  }
-}
-.disease-cover-placeholder {
-  min-height: 200px;
+  font-size: var(--fs-2);
 }
 .button {
   border-radius: 30px;
-  font-size: 14px;
+  font-size: var(--fs-1);
   min-height: 42px;
 }
 .button.primary {
@@ -805,10 +664,6 @@ select {
 .filter-chip.selected {
   box-shadow: none;
 }
-.disease-cover-placeholder {
-  background: var(--scene);
-  color: var(--muted);
-}
 input:not([type='checkbox']):not([type='radio']),
 select,
 textarea {
@@ -830,7 +685,7 @@ textarea:focus-visible {
 }
 @media (max-width: 520px) {
   body {
-    font-size: 15px;
+    font-size: var(--fs-2);
   }
 }
 /* Restore contrast for artwork and links on light lavender surfaces. */
@@ -854,16 +709,10 @@ body {
   min-width: 40px;
   min-height: 40px;
 }
-.eyebrow {
-  color: var(--purple);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
 .button {
   padding: 10px 16px;
   min-height: 42px;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .button.primary {
   box-shadow: 0 4px 12px #50bdad20;
@@ -885,7 +734,7 @@ body {
   box-shadow: var(--shadow);
 }
 .filter-chip {
-  font-size: 13px;
+  font-size: var(--fs-1);
   padding: 8px 13px;
   border-radius: 10px;
 }
@@ -896,7 +745,7 @@ body {
 }
 .category-badge {
   border-radius: 7px;
-  font-size: 11px;
+  font-size: var(--fs-0);
   padding: 5px 9px;
 }
 .management-toolbar {
@@ -926,7 +775,7 @@ body {
   color: var(--ink);
   padding: 12px 14px;
   font-weight: 400;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.7;
   transition:
     background 0.18s,
@@ -958,7 +807,7 @@ textarea::placeholder {
 }
 .inline-note {
   border-radius: 12px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   line-height: 1.8;
 }
 .empty {
@@ -1006,17 +855,17 @@ h3 {
   text-wrap: balance;
 }
 .management-toolbar label {
-  font-size: 13px;
+  font-size: var(--fs-1);
   font-weight: 500;
 }
 .auth-form small {
   font-weight: 400;
-  font-size: 12px;
+  font-size: var(--fs-0);
   line-height: 1.7;
   color: var(--muted);
 }
 .auth-form label {
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 @media (max-width: 700px) {
   .auth-form input:not([type='checkbox']),
@@ -1024,11 +873,11 @@ h3 {
   .auth-form select,
   .management-toolbar input,
   .management-toolbar select {
-    font-size: 16px;
+    font-size: var(--fs-2);
   }
 }
 body {
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 .panel {
   border-radius: var(--catalog-radius);
@@ -1044,23 +893,18 @@ body {
   height: 100%;
   object-fit: cover;
 }
-.catalog-results .catalog-view-list .disease-cover {
-  height: 100%;
-  min-height: 178px;
-  border-radius: 0;
-}
 .management-toolbar,
 .empty {
   border-radius: 12px;
 }
 .image-report-observations > .assistant-reply {
   max-width: 1040px;
-  font-size: 15px;
+  font-size: var(--fs-2);
   line-height: 1.85;
 }
 .image-report-observations > .assistant-reply h3 {
   margin: 24px 0 8px;
-  font-size: 17px;
+  font-size: var(--fs-2);
   line-height: 1.5;
 }
 .image-report-observations > .assistant-reply h3:first-child {
@@ -1071,21 +915,10 @@ body {
   padding-top: 14px;
   border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-1);
 }
 /* Centered notification card; no backdrop or focus capture. */
-@keyframes notification-enter {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-    scale: 0.97;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-}
+
 /* ===== Gợi ý giao diện 12/2026: thẻ có ảnh minh họa, đầu trang gọn, nút lưu trên thanh công cụ ===== */
 /* Đầu trang thư viện gọn hơn để kết quả hiện sớm. */
 .catalog-library .page-banner {
@@ -1093,7 +926,7 @@ body {
   margin-bottom: 18px;
 }
 .catalog-library .page-banner h1 {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: var(--fs-5);
   margin: 6px 0 4px;
 }
 .catalog-library .page-banner p {
@@ -1157,7 +990,7 @@ body {
   border-radius: 999px;
   background: var(--purple-soft);
   color: var(--purple);
-  font-size: 11px;
+  font-size: var(--fs-0);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;

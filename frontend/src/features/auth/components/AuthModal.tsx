@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Sparkles } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { api, setCsrf } from '../../../shared/api/api';
 import type { User } from '../../../shared/types/index';
 import { Modal } from '../../../shared/components/Modal';
@@ -48,12 +48,6 @@ export function AuthModal({
   };
   return (
     <Modal title={register ? 'Tạo tài khoản' : 'Chào mừng bạn trở lại'} onClose={onClose}>
-      <div className="auth-emblem" aria-hidden="true">
-        <LockKeyhole size={30} />
-        <span>
-          <Sparkles size={16} />
-        </span>
-      </div>
       <p className="muted">
         Bạn có thể tra cứu, hỏi đáp và phân tích ảnh mà không cần tài khoản. Đăng nhập khi muốn lưu
         bài, lịch sử hoặc ảnh riêng.

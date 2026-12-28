@@ -6,8 +6,8 @@ import {
   Info,
   ListChecks,
   ShieldCheck,
-  Stethoscope,
 } from 'lucide-react';
+import { publisherVi } from '../../../shared/utils/publisher';
 import type { Disease } from '../../../shared/types/index';
 import { useEffect } from 'react';
 import { DiseaseCover } from '../../../shared/components/DiseaseCover';
@@ -35,7 +35,6 @@ const baseSections: ArticleSection[] = [
   { id: 'sources', label: 'Nguồn tham khảo' },
 ];
 const guideSections: ArticleSection[] = [
-  { id: 'doctor', label: 'Khi nào cần đi khám' },
   { id: 'contagion', label: 'Có lây không' },
   { id: 'confused', label: 'Dễ nhầm với' },
   { id: 'handling', label: 'Hướng xử trí thường gặp' },
@@ -106,6 +105,7 @@ export function DiseaseArticle({
       !disease.prevention.includes('chưa cung cấp hướng dẫn phòng ngừa'),
   };
   const sections = [
+    ...(filled.doctor ? [{ id: 'doctor', label: 'Khi nào cần đi khám' }] : []),
     baseSections[0],
     ...guideSections.filter((s) => filled[s.id]),
     ...baseSections.slice(1).filter((s) => filled[s.id] ?? true),
@@ -133,7 +133,6 @@ export function DiseaseArticle({
   return (
     <ArticleShell
       back={back}
-      kicker={[disease.specialty, disease.category].filter(Boolean)}
       title={disease.name}
       subtitle={
         aka.length ? `${disease.english_name} · còn gọi: ${aka.join(', ')}` : disease.english_name
@@ -146,7 +145,7 @@ export function DiseaseArticle({
               ? 'Đã được biên tập'
               : 'Tóm tắt từ tài liệu nguồn'}
           </span>
-          {publishers.length > 0 && <span>Nguồn: {publishers.join(', ')}</span>}
+          {publishers.length > 0 && <span>Nguồn: {publishers.map(publisherVi).join(', ')}</span>}
         </>
       }
       sections={sections}
@@ -183,17 +182,23 @@ export function DiseaseArticle({
         open: () => open(d),
       }))}
     >
+      <p className="article-summary">{disease.summary}</p>
+      <div className="inline-note">
+        <Info size={18} aria-hidden="true" />
+        <span>Bản tóm tắt tham khảo, chưa thẩm định lâm sàng. Không dùng để tự chẩn đoán.</span>
+      </div>
+      {filled.doctor && (
+        <section className="article-section article-warning" id="article-doctor">
+          <h2>Khi nào cần đi khám</h2>
+          <p>{guide?.doctor}</p>
+        </section>
+      )}
       <DiseaseCover
         name={disease.name}
         englishName={disease.english_name}
         diseaseId={disease.id}
         veil={disease.specialty === 'Da liễu'}
       />
-      <p className="article-summary">{disease.summary}</p>
-      <div className="inline-note">
-        <Info size={18} aria-hidden="true" />
-        <span>Bản tóm tắt tham khảo, chưa thẩm định lâm sàng. Không dùng để tự chẩn đoán.</span>
-      </div>
       <section className="article-section" id="article-overview">
         <h2>Tổng quan</h2>
         <p>{disease.details}</p>
@@ -222,15 +227,6 @@ export function DiseaseArticle({
       </section>
       {guide && (
         <>
-          {filled.doctor && (
-            <section className="article-section article-warning" id="article-doctor">
-              <h2>
-                <Stethoscope size={19} aria-hidden="true" />
-                Khi nào cần đi khám
-              </h2>
-              <p>{guide.doctor}</p>
-            </section>
-          )}
           {filled.contagion && (
             <section className="article-section" id="article-contagion">
               <h2>Có lây không</h2>
@@ -301,7 +297,7 @@ export function DiseaseArticle({
             <span>
               <strong>{r.title}</strong>
               <small>
-                {r.publisher} · Truy cập {r.accessed_at}
+                {publisherVi(r.publisher)} · Truy cập {r.accessed_at}
               </small>
             </span>
             <ExternalLink size={17} aria-hidden="true" />

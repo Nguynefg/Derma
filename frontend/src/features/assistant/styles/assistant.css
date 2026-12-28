@@ -1,4 +1,4 @@
-/* Trợ lý AI (features/assistant).
+/* Trợ lý (features/assistant).
    Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
    chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
 
@@ -24,8 +24,7 @@
   align-items: center;
   gap: 11px;
 }
-.assistant-brand > span,
-.assistant-avatar {
+.assistant-brand > span {
   display: grid;
   place-items: center;
   width: 38px;
@@ -71,19 +70,8 @@
 .assistant-welcome {
   margin: 0 auto;
 }
-.assistant-orb {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(140deg, var(--purple-soft), var(--surface));
-  color: var(--purple);
-  border: 1px solid var(--border);
-}
-.assistant-eyebrow {
-  font-weight: 700;
-  color: var(--purple);
-}
 .assistant-welcome h1 {
-  font-size: clamp(27px, 3vw, 38px);
+  font-size: var(--fs-5);
 }
 .assistant-welcome > p {
   max-width: 600px;
@@ -143,11 +131,11 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.85;
 }
 .assistant-reply {
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.95;
   overflow-wrap: anywhere;
   padding-top: 3px;
@@ -156,7 +144,7 @@
   margin: 0 0 15px;
 }
 .assistant-reply h3 {
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.6;
   margin: 19px 0 10px;
 }
@@ -211,7 +199,7 @@
   gap: 6px;
   color: var(--muted);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-1);
   background: none;
   border: 0;
   padding: 4px 0;
@@ -224,7 +212,7 @@
   border-top: 1px solid var(--border);
   padding-top: 13px;
   margin-top: 18px;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .assistant-references > span {
   display: flex;
@@ -289,11 +277,11 @@
   align-items: center;
   gap: 6px;
   color: var(--purple);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .assistant-input-bottom small {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .assistant-send {
   display: grid;
@@ -330,7 +318,7 @@
   max-width: 870px;
   margin: 15px auto;
   color: var(--purple);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .assistant-thinking svg {
   margin-right: 5px;
@@ -370,7 +358,7 @@
   background: var(--purple-soft);
   border-radius: 13px;
   color: var(--purple);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .assistant-image-context > div {
   flex: 1;
@@ -379,7 +367,7 @@
 .assistant-image-context p {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.6;
   max-height: 65px;
   overflow: auto;
@@ -398,7 +386,7 @@
   border-radius: 13px;
   color: var(--ink);
   background: var(--surface);
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .assistant-error p {
   margin: 0 0 9px;
@@ -416,7 +404,7 @@
 .assistant-notice {
   color: var(--muted);
   text-align: center;
-  font-size: 14px;
+  font-size: var(--fs-1);
   margin: 5px 0;
 }
 .assistant-studio button:focus-visible {
@@ -431,7 +419,7 @@
     padding-bottom: 15px;
   }
   .assistant-new span {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .assistant-thread {
     padding: 20px 2px 20px 0;
@@ -440,17 +428,7 @@
     letter-spacing: -1px;
   }
   .assistant-welcome > p {
-    font-size: 14px;
-  }
-  .assistant-orb {
-    width: 55px;
-    height: 55px;
-    border-radius: 18px;
-    margin-bottom: 22px;
-  }
-  .assistant-eyebrow {
-    font-size: 14px;
-    letter-spacing: 1.3px;
+    font-size: var(--fs-1);
   }
   .assistant-suggestions {
     gap: 8px;
@@ -467,15 +445,10 @@
     align-self: center;
   }
   .assistant-suggestions strong {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .assistant-suggestions button span {
-    font-size: 14px;
-  }
-  .assistant-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
+    font-size: var(--fs-1);
   }
   .assistant-turn {
     gap: 9px;
@@ -487,20 +460,20 @@
   }
   .assistant-reply,
   .assistant-user-text {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .assistant-input-box {
     padding: 10px 12px;
     border-radius: 19px;
   }
   .assistant-input-box textarea {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .assistant-footnote {
     padding: 9px 0 0;
   }
   .assistant-footnote small {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -533,15 +506,15 @@
 .assistant-reply,
 .assistant-user-text,
 .assistant-welcome > p {
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.85;
 }
 .assistant-suggestions button span {
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.65;
 }
 .assistant-suggestions strong {
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.5;
 }
 /* Conversation layout: welcome content must never be clipped by the composer. */
@@ -554,10 +527,10 @@
   flex-shrink: 0;
 }
 .assistant-brand strong {
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 .assistant-brand small {
-  font-size: 13px;
+  font-size: var(--fs-1);
 }
 .assistant-studio.is-welcome .assistant-thread {
   overflow: visible;
@@ -568,15 +541,8 @@
   max-width: 780px;
   text-align: center;
 }
-.assistant-orb {
-  margin: 0 auto 14px;
-  transform: none;
-}
-.assistant-eyebrow {
-  display: none;
-}
 .assistant-welcome h1 {
-  font-size: clamp(25px, 2.5vw, 32px);
+  font-size: var(--fs-5);
   line-height: 1.4;
   margin: 0 0 10px;
 }
@@ -585,7 +551,7 @@
 }
 .assistant-welcome > p {
   margin: 0 auto;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.7;
 }
 .assistant-suggestions svg {
@@ -594,11 +560,11 @@
   margin-bottom: 9px;
 }
 .assistant-suggestions strong {
-  font-size: 14px;
+  font-size: var(--fs-1);
   margin-bottom: 5px;
 }
 .assistant-suggestions button span {
-  font-size: 13px;
+  font-size: var(--fs-1);
   line-height: 1.6;
 }
 .assistant-input-area {
@@ -678,16 +644,14 @@
 :where(.page-questions) textarea:focus-visible {
   outline-color: var(--purple);
 }
-.assistant-brand > span,
-.assistant-orb,
-.assistant-avatar {
+.assistant-brand > span {
   background: var(--mint);
   color: var(--purple);
   box-shadow: none;
 }
 .assistant-welcome h1 {
   font-family: var(--display-font);
-  font-size: clamp(26px, 2.8vw, 36px);
+  font-size: var(--fs-5);
   letter-spacing: -0.6px;
 }
 .assistant-suggestions button:nth-child(2) {
@@ -721,27 +685,20 @@
   gap: 12px;
 }
 .assistant-new {
-  font-size: 12px;
+  font-size: var(--fs-0);
   border-radius: 10px;
   padding: 9px 12px;
 }
 .assistant-welcome h1 {
-  font-size: clamp(25px, 2.7vw, 34px);
+  font-size: var(--fs-5);
   font-weight: 600;
-}
-.assistant-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-}
-.assistant-orb {
-  border-radius: 15px;
 }
 .assistant-suggestions {
   margin-top: 20px;
 }
 .assistant-reply,
 .assistant-user-text {
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.9;
 }
 .assistant-turn.user .assistant-turn-body {
@@ -762,10 +719,10 @@
     border-radius: 18px;
   }
   .assistant-brand small {
-    font-size: 12px;
+    font-size: var(--fs-0);
   }
   .assistant-new {
-    font-size: 11px;
+    font-size: var(--fs-0);
     padding: 8px;
   }
   .assistant-suggestions {
@@ -789,20 +746,20 @@
     padding: 8px 0;
   }
   .assistant-welcome h1 {
-    font-size: 25px;
+    font-size: var(--fs-5);
   }
   .assistant-footnote {
-    font-size: 12px;
+    font-size: var(--fs-0);
   }
 }
 .assistant-new {
   min-height: 44px;
 }
 .assistant-footnote small {
-  font-size: 12px;
+  font-size: var(--fs-0);
 }
 .assistant-input-box textarea {
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 @media (max-width: 700px) {
   .assistant-studio {
@@ -845,18 +802,8 @@
   padding: 18px 8px;
 }
 .assistant-welcome h1 {
-  font-size: clamp(25px, 2.7vw, 34px);
+  font-size: var(--fs-5);
   max-width: 640px;
-}
-.assistant-orb {
-  width: 42px;
-  height: 42px;
-  margin-bottom: 14px;
-  box-shadow: none;
-}
-.assistant-orb svg {
-  width: 24px;
-  height: 24px;
 }
 .assistant-suggestions {
   gap: 10px;
@@ -868,7 +815,7 @@
   box-shadow: none;
 }
 .assistant-footnote {
-  font-size: 11px;
+  font-size: var(--fs-0);
   line-height: 1.7;
 }
 @media (max-width: 760px) {
@@ -878,7 +825,7 @@
     padding: 16px;
   }
   .assistant-welcome h1 {
-    font-size: 26px;
+    font-size: var(--fs-5);
   }
   .assistant-suggestions {
     grid-template-columns: minmax(0, 1fr);
@@ -926,16 +873,16 @@
   border-radius: 13px;
 }
 .assistant-page .assistant-brand strong {
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 .assistant-page .assistant-brand small {
-  font-size: 12px;
+  font-size: var(--fs-0);
   line-height: 1.5;
 }
 .assistant-page .assistant-new {
   min-height: 44px;
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   border-radius: 12px;
 }
 .assistant-page .assistant-thread {
@@ -959,29 +906,10 @@
   padding: 12px 0;
   text-align: center;
 }
-.assistant-page .assistant-orb {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 20px;
-  border-radius: 19px;
-  background: linear-gradient(145deg, #6fdfce, #48b9a8);
-  color: white;
-  border: none;
-  transform: none;
-  box-shadow: 0 8px 20px #50b8a826;
-}
-.assistant-page .assistant-orb svg {
-  width: 30px;
-  height: 30px;
-}
-.assistant-page .assistant-eyebrow {
-  font-size: 11px;
-  letter-spacing: 1.6px;
-}
 .assistant-page .assistant-welcome h1 {
   max-width: none;
   margin: 12px 0;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: var(--fs-5);
   line-height: 1.4;
   letter-spacing: -0.8px;
   color: var(--ink);
@@ -993,7 +921,7 @@
 .assistant-page .assistant-welcome > p {
   max-width: none;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.7;
 }
 .assistant-page .assistant-suggestions {
@@ -1021,12 +949,12 @@
 }
 .assistant-page .assistant-suggestions strong {
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-1);
   margin-bottom: 6px;
 }
 .assistant-page .assistant-suggestions button span {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-0);
   line-height: 1.7;
 }
 .assistant-page .assistant-turn {
@@ -1041,11 +969,6 @@
   border-radius: 4px 20px 20px 20px;
   overflow: hidden;
 }
-.assistant-page .assistant-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-}
 .assistant-page .assistant-turn.user .assistant-turn-body {
   flex: 0 1 auto;
   max-width: 75%;
@@ -1054,29 +977,6 @@
   padding: 14px 18px;
   background: var(--purple-soft);
   color: var(--ink);
-}
-.assistant-message-label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-bottom: 12px;
-}
-.assistant-message-label strong {
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-}
-.assistant-message-label > span {
-  color: var(--muted);
-  font-size: 11px;
-}
-.assistant-page .user .assistant-message-label {
-  margin-bottom: 6px;
-}
-.assistant-page .user .assistant-message-label strong {
-  color: var(--purple);
-  font-size: 12px;
 }
 .assistant-page .assistant-reply {
   max-width: 900px;
@@ -1087,7 +987,7 @@
 }
 .assistant-page .assistant-reply h3 {
   color: var(--ink);
-  font-size: 17px;
+  font-size: var(--fs-2);
   margin: 22px 0 10px;
 }
 .assistant-page .assistant-reply h3:first-child {
@@ -1103,7 +1003,7 @@
   border-top: 1px solid var(--border);
 }
 .assistant-page .assistant-references > span {
-  font-size: 12px;
+  font-size: var(--fs-0);
   color: var(--muted);
 }
 .assistant-page .assistant-references > div {
@@ -1114,13 +1014,13 @@
 }
 .assistant-page .assistant-references button {
   min-height: 36px;
-  font-size: 12px;
+  font-size: var(--fs-0);
   border-radius: 9px;
 }
 .assistant-page .assistant-references summary {
   min-height: 36px;
   padding-block: 8px;
-  font-size: 12px;
+  font-size: var(--fs-0);
   cursor: pointer;
 }
 .assistant-page .assistant-actions {
@@ -1135,7 +1035,7 @@
   gap: 7px;
   padding: 8px 10px;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: var(--fs-0);
 }
 .assistant-page .assistant-actions button:hover {
   background: var(--purple-soft);
@@ -1143,7 +1043,7 @@
 }
 .assistant-page .assistant-reply,
 .assistant-page .assistant-user-text {
-  font-size: 15px;
+  font-size: var(--fs-2);
   line-height: 1.85;
 }
 .assistant-page .assistant-input-area {
@@ -1174,7 +1074,7 @@
 .assistant-page .assistant-input-box textarea {
   min-height: 48px;
   max-height: 140px;
-  font-size: 15px;
+  font-size: var(--fs-2);
   line-height: 1.6;
   padding: 0;
 }
@@ -1183,7 +1083,7 @@
   padding-top: 4px;
 }
 .assistant-page .assistant-input-bottom > span {
-  font-size: 12px;
+  font-size: var(--fs-0);
   color: var(--muted);
 }
 .assistant-composer-tools {
@@ -1191,7 +1091,7 @@
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-0);
 }
 .assistant-page .assistant-attach,
 .assistant-attachment > button {
@@ -1227,7 +1127,7 @@
   align-items: flex-start;
   gap: 9px;
   margin-bottom: 12px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   line-height: 1.5;
   color: var(--ink);
   cursor: pointer;
@@ -1255,12 +1155,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--fs-1);
 }
 .assistant-attachment small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-0);
   margin-top: 4px;
 }
 .assistant-page .assistant-message-image {
@@ -1279,7 +1179,7 @@
 }
 .assistant-page .assistant-footnote {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: var(--fs-0);
   line-height: 1.6;
 }
 .assistant-page .assistant-footnote small {
@@ -1287,7 +1187,7 @@
 }
 .assistant-page .assistant-footnote .assistant-upload-notice {
   display: block;
-  font-size: 11px;
+  font-size: var(--fs-0);
   margin-top: 4px;
 }
 .assistant-page .assistant-image-context {
@@ -1323,7 +1223,7 @@
   }
   .assistant-page .assistant-new {
     padding-inline: 10px;
-    font-size: 12px;
+    font-size: var(--fs-0);
   }
   .assistant-page .assistant-new {
     min-width: 44px;
@@ -1335,15 +1235,6 @@
     gap: 8px;
     margin-bottom: 20px;
   }
-  .assistant-page .assistant-avatar {
-    width: 26px;
-    height: 26px;
-    border-radius: 9px;
-  }
-  .assistant-page .assistant-avatar svg {
-    width: 15px;
-    height: 15px;
-  }
   .assistant-page .assistant-turn.assistant .assistant-turn-body {
     padding: 16px 14px 8px;
     border-radius: 4px 16px 16px 16px;
@@ -1354,19 +1245,13 @@
   }
   .assistant-page .assistant-reply,
   .assistant-page .assistant-user-text {
-    font-size: 14px;
-  }
-  .assistant-page .assistant-orb {
-    width: 44px;
-    height: 44px;
-    margin-bottom: 14px;
-    border-radius: 15px;
+    font-size: var(--fs-1);
   }
   .assistant-page .assistant-welcome h1 {
-    font-size: 25px;
+    font-size: var(--fs-5);
   }
   .assistant-page .assistant-welcome > p {
-    font-size: 13px;
+    font-size: var(--fs-1);
   }
   .assistant-page .assistant-suggestions {
     grid-template-columns: 1fr;
@@ -1396,7 +1281,7 @@
     padding: 12px 12px 8px;
   }
   .assistant-page .assistant-input-box textarea {
-    font-size: 16px;
+    font-size: var(--fs-2);
     min-height: 40px;
   }
   .assistant-page .assistant-image-context {
@@ -1409,7 +1294,7 @@
     transform: none;
   }
 }
-/* ---------- Trợ lý AI ---------- */
+/* ---------- Trợ lý ---------- */
 .assistant-toolbar,
 .assistant-thread,
 .assistant-input-box {
@@ -1425,7 +1310,6 @@
   background: var(--purple);
   color: #fff;
 }
-.assistant-orb,
 .assistant-brand > span:first-child {
   background: var(--purple);
   color: #fff;
@@ -1473,7 +1357,7 @@
 }
 .assistant-urgent strong {
   display: block;
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 .assistant-urgent p {
   margin: 4px 0 0;
@@ -1490,16 +1374,10 @@
   background: var(--surface);
   color: var(--purple);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-1);
   cursor: pointer;
 }
 .assistant-section-link:hover {
   background: var(--surface-soft);
 }
 /* Biểu tượng trợ lý: nền đậm thì nét phải sáng, trước đây trùng màu nên trông như ô trống. */
-.assistant-page .assistant-avatar {
-  color: #fff;
-}
-:root[data-theme='dark'] .assistant-page .assistant-avatar {
-  color: #042f2e;
-}

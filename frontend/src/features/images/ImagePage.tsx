@@ -2,7 +2,6 @@ import type { ImageChatContext } from '../assistant/components/AssistantChat';
 import { useEffect, useRef, useState } from 'react';
 import {
   Camera,
-  Check,
   Crop,
   FileImage,
   Focus,
@@ -180,23 +179,9 @@ export function ImagePage({
     <>
       <PageHeading
         variant="images"
-        eyebrow="PHÂN TÍCH ẢNH · BẢN NGHIÊN CỨU"
-        title="Hiểu thêm từ hình ảnh."
-        description="Phân tích ảnh bằng AI và tham khảo bệnh lý trong thư viện."
+        title="Kiểm tra ảnh vùng da"
+        description="Gửi một ảnh rõ nét, Derma gợi ý ba nhóm bệnh có thể phù hợp để bạn đọc thêm."
       />
-      <div className="image-flow" aria-label="Các bước kiểm tra ảnh">
-        <span className={file ? 'done' : 'active'}>
-          <i>{file ? <Check size={15} /> : 1}</i>Chọn ảnh
-        </span>
-        <span className={file && !result ? 'active' : ''}>
-          <i>2</i>
-          <span className="image-flow-long">Kiểm tra vùng ảnh</span>
-          <span className="image-flow-short">Vùng ảnh</span>
-        </span>
-        <span className={result ? 'active' : ''}>
-          <i>3</i>Đọc kết quả
-        </span>
-      </div>
       <div className="image-workspace">
         <section className="panel image-editor">
           <div className="image-section-title">
@@ -370,7 +355,7 @@ export function ImagePage({
             onClick={() => void analyze()}
           >
             {busy ? <LoaderCircle size={18} className="spin" /> : <Focus size={18} />}{' '}
-            {busy ? 'Đang phân tích và tìm thông tin…' : 'Phân tích ảnh bằng AI'}
+            {busy ? 'Đang phân tích và tìm thông tin…' : 'Kiểm tra ảnh này'}
           </button>
           {busy && (
             <button

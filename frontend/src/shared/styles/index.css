@@ -1,20 +1,36 @@
 /*
  * Điểm nạp CSS duy nhất của trang web (app/main.tsx).
- * Thứ tự: biến giao diện → nền chung → thành phần dùng chung → khung trang → từng tính năng.
- * CSS của một tính năng nằm trong features/<tính năng>/styles/ và chỉ dùng class của tính năng đó;
- * class dùng ở nhiều nơi đặt trong base.css hoặc components.css.
+ *
+ * Hai lớp:
+ * - `nen`: CSS nền có từ các bản trước (bố cục, trạng thái, trang quản trị…).
+ * - Không thuộc lớp nào: các file theme.css của giao diện 4.0. CSS ngoài lớp luôn thắng CSS trong
+ *   lớp, nên theme.css không cần !important hay selector dài.
+ *
+ * Mỗi tính năng giữ CSS của mình trong features/<tính năng>/styles/ và chỉ dùng class của tính năng
+ * đó; class dùng ở nhiều nơi đặt trong shared/styles/.
  */
 @import './tokens.css';
-@import './base.css';
-@import './components.css';
-@import '../../app/layout/layout.css';
+@import './base.css' layer(nen);
+@import './components.css' layer(nen);
+@import '../../app/layout/layout.css' layer(nen);
+@import '../../features/library/styles/library.css' layer(nen);
+@import '../../features/symptoms/styles/symptoms.css' layer(nen);
+@import '../../features/images/styles/images.css' layer(nen);
+@import '../../features/assistant/styles/assistant.css' layer(nen);
+@import '../../features/history/styles/history.css' layer(nen);
+@import '../../features/sources/styles/sources.css' layer(nen);
+@import '../../features/profile/styles/profile.css' layer(nen);
+@import '../../features/admin/styles/admin.css' layer(nen);
+@import '../../features/auth/styles/auth.css' layer(nen);
+@import './theme.css';
+@import '../../app/layout/theme.css';
 @import '../../features/home/styles/home.css';
-@import '../../features/library/styles/library.css';
-@import '../../features/symptoms/styles/symptoms.css';
-@import '../../features/images/styles/images.css';
-@import '../../features/assistant/styles/assistant.css';
-@import '../../features/history/styles/history.css';
-@import '../../features/sources/styles/sources.css';
-@import '../../features/profile/styles/profile.css';
-@import '../../features/admin/styles/admin.css';
-@import '../../features/auth/styles/auth.css';
+@import '../../features/library/styles/theme.css';
+@import '../../features/symptoms/styles/theme.css';
+@import '../../features/images/styles/theme.css';
+@import '../../features/assistant/styles/theme.css';
+@import '../../features/history/styles/theme.css';
+@import '../../features/sources/styles/theme.css';
+@import '../../features/profile/styles/theme.css';
+@import '../../features/admin/styles/theme.css';
+@import '../../features/auth/styles/theme.css';

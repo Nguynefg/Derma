@@ -15,6 +15,7 @@ import {
   Square,
   X,
 } from 'lucide-react';
+import { publisherVi } from '../../../shared/utils/publisher';
 import { api } from '../../../shared/api/api';
 import type { Answer, ChatSectionAnswer, ChatUrgent } from '../../../shared/types/documents';
 import { openAtSection } from '../../../shared/utils/pendingSection';
@@ -325,11 +326,8 @@ export function AssistantChat({
     >
       <header className="assistant-toolbar">
         <div className="assistant-brand">
-          <span>
-            <Sparkles size={19} />
-          </span>
           <div>
-            <strong>Derma AI</strong>
+            <strong>Trợ lý Derma</strong>
             <small>Hỏi đáp sức khỏe có nguồn tham khảo</small>
           </div>
         </div>
@@ -368,13 +366,7 @@ export function AssistantChat({
       >
         {!turns.length && (
           <div className="assistant-welcome">
-            <div className="assistant-orb">
-              <Sparkles size={35} strokeWidth={1.5} />
-            </div>
-            <span className="assistant-eyebrow">TRỢ LÝ SỨC KHỎE</span>
-            <h1>
-              Bạn muốn <span>tìm hiểu điều gì?</span>
-            </h1>
+            <h1>Bạn muốn tìm hiểu điều gì?</h1>
             <p>Hỏi về bệnh lý, dấu hiệu hoặc cách chăm sóc sức khỏe.</p>
             <div className="assistant-suggestions">
               {(context
@@ -401,18 +393,9 @@ export function AssistantChat({
           <article
             className={'assistant-turn ' + turn.role}
             key={index}
-            aria-label={turn.role === 'user' ? 'Tin nhắn của bạn' : 'Câu trả lời của Derma AI'}
+            aria-label={turn.role === 'user' ? 'Tin nhắn của bạn' : 'Câu trả lời của trợ lý Derma'}
           >
-            {turn.role === 'assistant' && (
-              <div className="assistant-avatar" aria-label="Derma AI">
-                <Sparkles size={18} />
-              </div>
-            )}
             <div className="assistant-turn-body">
-              <div className="assistant-message-label">
-                <strong>{turn.role === 'user' ? 'Bạn' : 'Derma AI'}</strong>
-                {turn.role === 'assistant' && <span>Thông tin tham khảo</span>}
-              </div>
               {turn.role === 'user' ? (
                 <>
                   {turn.image && (
@@ -468,7 +451,7 @@ export function AssistantChat({
                     <summary>Nguồn tham khảo ({turn.passages.length})</summary>
                     {turn.passages.map((p) => (
                       <a key={p.document_id} href={p.source_url} target="_blank" rel="noreferrer">
-                        {p.publisher} · {p.title}
+                        {publisherVi(p.publisher)} · {p.title}
                       </a>
                     ))}
                   </details>

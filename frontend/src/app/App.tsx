@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { ChevronRight, CircleHelp, RefreshCw } from 'lucide-react';
+import { CircleHelp, RefreshCw } from 'lucide-react';
 import type { ChatTurn, ImageChatContext } from '../features/assistant/components/AssistantChat';
 import { api, ApiError, setCsrf } from '../shared/api/api';
 import { isKnownPath } from './routes';
 import { useRoute } from './useRoute';
 import { useBookmarks } from '../features/profile/hooks/useBookmarks';
-import { pageNames } from './navigation';
+import {} from './navigation';
 import { SiteHeader } from './layout/SiteHeader';
 import { SiteFooter } from './layout/SiteFooter';
 import { MobileTabBar } from './layout/MobileTabBar';
@@ -58,7 +58,6 @@ export function App() {
     page,
     setPage,
     article,
-    articleTitle,
     keepLibrary,
     mobile,
     setMobile,
@@ -174,21 +173,6 @@ export function App() {
         openAuth={() => setAuthOpen(true)}
         logout={logout}
       />
-      {page !== 'home' && (
-        <nav className="subnav" aria-label="Vị trí trang">
-          <button onClick={() => go('home')}>Trang chủ</button>
-          <ChevronRight size={14} aria-hidden="true" />
-          {article ? (
-            <>
-              <button onClick={() => go('library')}>{pageNames.library}</button>
-              <ChevronRight size={14} aria-hidden="true" />
-              <strong aria-current="page">{articleTitle || 'Đang mở…'}</strong>
-            </>
-          ) : (
-            <strong aria-current="page">{pageNames[page]}</strong>
-          )}
-        </nav>
-      )}
       <main id="main-content" className={page === 'home' ? 'home-main' : ''}>
         <div className={'page-content page-' + page} key={page}>
           {loadError && needsLibrary ? (
@@ -208,7 +192,6 @@ export function App() {
               {page === 'home' && (
                 <HomePage
                   diseases={all}
-                  symptomCount={symptoms.length}
                   browse={(specialty) => {
                     setInitialQuery('');
                     setInitialSpecialty(specialty);
@@ -216,12 +199,7 @@ export function App() {
                   }}
                   search={search}
                   navigate={go}
-                  findSymptoms={(ids) => {
-                    setInitialSymptoms(ids);
-                    go('symptoms');
-                  }}
                   open={openArticle}
-                  loading={loading}
                   loadError={loadError}
                   retry={load}
                 />
@@ -334,19 +312,7 @@ export function App() {
         openPage={openPage}
         openMenu={() => setMobile(true)}
       />
-      <SiteFooter
-        current={article ? null : page}
-        diseases={all}
-        user={user}
-        isAdmin={isAdmin}
-        openPage={go}
-        openLibrary={() => search('')}
-        browseSpecialty={(name) => {
-          setInitialQuery('');
-          setInitialSpecialty(name);
-          go('library');
-        }}
-      />
+      <SiteFooter openPage={go} />
       {authOpen && (
         <AuthModal
           onClose={() => setAuthOpen(false)}

@@ -72,7 +72,7 @@ derma/
 ├── frontend/   Giao diện React
 │   ├── src/app/        Khung ứng dụng: định tuyến, header, footer, thanh tab mobile
 │   ├── src/features/   Mỗi thư mục một trang (home, library, symptoms, images, assistant, admin…)
-│   ├── src/shared/     Dùng chung: gọi API, component, kiểu dữ liệu, tiện ích, CSS nền
+│   ├── src/shared/     Dùng chung: gọi API, component, kiểu dữ liệu, tiện ích, CSS dùng chung
 │   └── public/assets/  Logo, ảnh lâm sàng, tranh minh họa
 ├── backend/    API FastAPI
 │   ├── app/core/       Cấu hình, middleware bảo mật, schema chung

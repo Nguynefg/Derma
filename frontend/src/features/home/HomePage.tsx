@@ -1,425 +1,166 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import {
-  ArrowRight,
-  ArrowUp,
-  BookOpen,
-  Check,
-  ImagePlus,
-  MessageSquareText,
-  ScanLine,
-  Search,
-} from 'lucide-react';
+import { useState, type FormEvent } from 'react';
 import type { Disease } from '../../shared/types/index';
-import { findDiseaseCover } from '../../shared/components/DiseaseCover';
-import { cardImageProps, coverFor } from '../../shared/utils/specialtyArtwork';
 
-import { SignsTile } from './components/SignsTile';
-import { SpecialtyIndex } from './components/SpecialtyIndex';
-import { FeaturedArticles } from './components/FeaturedArticles';
+/** Bài nổi bật ở trang chủ. */
+const FEATURED = 'psoriasis';
 
-gsap.registerPlugin(useGSAP);
+// Gợi ý phân biệt trong dữ liệu mở đầu bằng tên bệnh; ở đây tên đã đứng trước nên bỏ phần lặp.
+const hintOnly = (hint: string, name: string) => {
+  const short = name.replace(/\s*\(.*\)/, '').toLowerCase();
+  const text = hint.toLowerCase().startsWith(short) ? hint.slice(short.length).trim() : hint;
+  return text.charAt(0).toUpperCase() + text.slice(1) + (text.endsWith('.') ? '' : '.');
+};
 
-type Destination = 'questions' | 'symptoms' | 'images' | 'sources' | 'library';
+/** Nhãn lây / không lây, chỉ khi câu trong bài nói rõ; các câu lưng chừng thì không gắn nhãn. */
+const contagionLabel = (text = '') =>
+  /^(lây|có thể lây)/i.test(text) ? 'Có lây' : /^không lây từ/i.test(text) ? 'Không lây' : '';
+
 type Props = {
   diseases: Disease[];
-  symptomCount?: number;
   browse: (specialty: string) => void;
   search: (query: string) => void;
-  navigate: (page: Destination) => void;
-  findSymptoms: (ids: string[]) => void;
+  navigate: (page: 'symptoms' | 'images') => void;
   open: (disease: Disease) => void;
-  loading?: boolean;
   loadError?: string;
   retry?: () => void;
 };
 
-const FEATURED = [
-  'atopic-dermatitis',
-  'vitiligo',
-  'hand-foot-and-mouth-disease',
-  'psoriasis',
-  'asthma',
-  'type-2-diabetes',
-];
-const MODES = [
-  { label: 'Tên bệnh', hint: 'Tên bệnh, ví dụ: viêm da cơ địa' },
-  { label: 'Triệu chứng', hint: 'Chọn các dấu hiệu bạn đang gặp' },
-  { label: 'Hình ảnh', hint: 'Tải ảnh vùng da cần xem' },
-] as const;
-
-function Counter({ value }: { value: number }) {
-  return (
-    <span className="home4-count" data-value={value}>
-      {value}
-    </span>
-  );
-}
-
-export function HomePage({
-  diseases,
-  symptomCount,
-  search,
-  browse,
-  navigate,
-  findSymptoms,
-  open,
-  loading,
-  loadError,
-  retry,
-}: Props) {
+export function HomePage({ diseases, browse, search, navigate, open, loadError, retry }: Props) {
   const [query, setQuery] = useState('');
-  const [mode, setMode] = useState(0);
-  const root = useRef<HTMLDivElement>(null);
-
-  // Đầu trang trong suốt trên nền tối chỉ ở trang chủ.
-  useEffect(() => {
-    document.body.dataset.page = 'home';
-    return () => {
-      delete document.body.dataset.page;
-    };
-  }, []);
+  const featured = diseases.find((d) => d.slug === FEATURED);
+  const similar = (featured?.guide?.confused ?? []).flatMap((c) => {
+    const disease = diseases.find((d) => d.english_name === c.english_name);
+    if (!disease) return [];
+    const contagion = disease.guide?.contagion;
+    const label = contagionLabel(contagion);
+    const hint = hintOnly(c.hint, disease.name);
+    return [{ disease, label, text: label === 'Có lây' ? `${hint} ${contagion}` : hint }];
+  });
+  // Bệnh dễ nhầm mà có lây thì xếp trước.
+  similar.sort((a, b) => Number(b.label === 'Có lây') - Number(a.label === 'Có lây'));
 
   const counts = new Map<string, number>();
   for (const d of diseases)
     if (d.specialty) counts.set(d.specialty, (counts.get(d.specialty) || 0) + 1);
-  const specialties = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  const featured = FEATURED.map((slug) => diseases.find((d) => d.slug === slug))
-    .filter((d): d is Disease => Boolean(d))
-    .slice(0, 3);
-  const topics = featured.length === 3 ? featured : diseases.slice(0, 3);
-  const sample = featured[0] || diseases[0];
-  // Ba bài ở phần đầu lấy từ ba chuyên khoa khác nhau để thấy thư viện không chỉ có da liễu.
-  const heroPicks = ['atopic-dermatitis', 'asthma', 'type-2-diabetes']
-    .map((slug) => diseases.find((d) => d.slug === slug))
-    .filter((d): d is Disease => Boolean(d));
-  const heroDocs = heroPicks.length === 3 ? heroPicks : topics;
-  // Gợi ý "Hay được tìm": các bài nổi bật có sẵn trong thư viện, ưu tiên nhiều chuyên khoa khác nhau.
-  const POPULAR = [
-    'psoriasis',
-    'acne',
-    'atopic-dermatitis',
-    'type-2-diabetes',
-    'asthma',
-    'gout',
-    'migraine',
-    'hypertension',
-  ];
-  const popular = POPULAR.map((slug) => diseases.find((d) => d.slug === slug))
-    .filter((d): d is Disease => Boolean(d))
-    .slice(0, 6);
-  // Hàng chữ chạy: mỗi chuyên khoa góp hai bài tên ngắn, xếp xen kẽ để không dồn một chuyên khoa.
-  const bySpecialty = specialties.map(([name]) =>
-    diseases.filter((d) => d.specialty === name && d.name.length <= 18).slice(0, 2),
-  );
-  const ribbon = [0, 1].flatMap((i) => bySpecialty.flatMap((list) => list[i] || []));
-  const scanSample = diseases.find((d) => d.slug === 'psoriasis') || sample;
-  const shortPublisher = (d: Disease) =>
-    (d.references?.[0]?.publisher || 'Thư viện Derma').split(' · ')[0];
+  const specialties = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'vi'));
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.from('[data-enter]', { y: 32, autoAlpha: 0, duration: 0.9, stagger: 0.08 }).from(
-          '.home4-show-card',
-          { y: 60, autoAlpha: 0, duration: 1, stagger: 0.12 },
-          '-=0.5',
-        );
-      });
-    },
-    { scope: root },
-  );
-
-  useGSAP(
-    () => {
-      if (!diseases.length) return;
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray<HTMLElement>('.home4-count').forEach((el) => {
-          const target = Number(el.dataset.value || 0);
-          const box = { n: 0 };
-          gsap.to(box, {
-            n: target,
-            duration: 1.6,
-            ease: 'power3.out',
-            onUpdate: () => {
-              el.textContent = String(Math.round(box.n));
-            },
-            onComplete: () => {
-              el.textContent = String(target);
-            },
-          });
-        });
-      });
-    },
-    {
-      scope: root,
-      dependencies: [diseases.length, symptomCount, specialties.length],
-      revertOnUpdate: true,
-    },
-  );
-
-  const submit = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (mode === 0) search(query.trim());
-    else navigate(mode === 1 ? 'symptoms' : 'images');
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    search(query.trim());
   };
 
   return (
-    <div className="home4" ref={root}>
-      {/* ---------- Phần đầu: chữ lớn ở giữa, giao diện thật của Derma bên dưới ---------- */}
-      <section className="home4-hero">
-        <div className="home4-glow" aria-hidden="true" />
-        <div className="home4-wrap home4-hero-copy">
-          <p className="home4-badge" data-enter>
-            <span aria-hidden="true" />
-            Thư viện sức khỏe tiếng Việt, có dẫn nguồn
+    <div className="home">
+      <section className="home-top">
+        <img
+          src="/assets/photos/street.webp"
+          width={1200}
+          height={800}
+          alt="Người đội nón lá gánh hàng dưới nắng"
+          fetchPriority="high"
+        />
+        <div className="home-lead">
+          <h1>Tra bệnh bằng tiếng Việt, có nguồn để đối chiếu</h1>
+          <p>
+            {diseases.length > 0 ? `${diseases.length} bài tóm tắt` : 'Tóm tắt'} từ tài liệu y tế
+            của Anh, Mỹ và New Zealand.
           </p>
-          <h1 data-enter>
-            Hiểu cơ thể mình,
-            <br />
-            <em>từ một câu hỏi.</em>
-          </h1>
-          <p className="home4-lead" data-enter>
-            Tra bệnh theo tên, theo dấu hiệu hoặc từ một bức ảnh. Mỗi câu trả lời dẫn về tài liệu
-            gốc để bạn tự đối chiếu.
-          </p>
-
-          <div className="home4-finder" data-enter>
-            <div className="home4-modes" role="tablist" aria-label="Cách tra cứu">
-              <span
-                className="home4-mode-pill"
-                aria-hidden="true"
-                style={{ transform: `translateX(${mode * 100}%)` }}
-              />
-              {MODES.map((m, i) => (
-                <button
-                  key={m.label}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === i}
-                  className={mode === i ? 'active' : ''}
-                  onClick={() => setMode(i)}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-            <form className="home4-search" role="search" onSubmit={submit}>
-              {mode === 2 ? (
-                <ImagePlus size={22} aria-hidden="true" />
-              ) : (
-                <Search size={22} aria-hidden="true" />
-              )}
-              {mode === 0 ? (
-                <>
-                  <label className="visually-hidden" htmlFor="home-search">
-                    Tìm bệnh
-                  </label>
-                  <input
-                    id="home-search"
-                    value={query}
-                    maxLength={300}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder={MODES[0].hint}
-                  />
-                </>
-              ) : (
-                <span className="home4-search-hint">{MODES[mode].hint}</span>
-              )}
-              <button className="home4-search-button">
-                {mode === 0 ? 'Tìm' : mode === 1 ? 'Chọn dấu hiệu' : 'Mở kiểm tra ảnh'}
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            </form>
-          </div>
-
-          {popular.length > 0 && (
-            <div className="home4-popular" data-enter>
-              <span>Hay được tìm:</span>
-              {popular.map((d) => (
-                <button key={d.id} type="button" onClick={() => open(d)}>
-                  {d.name}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {diseases.length > 0 && (
-            <p className="home4-stats-line" data-enter>
-              <strong>
-                <Counter value={diseases.length} />
-              </strong>{' '}
-              bài có nguồn
-              {symptomCount ? (
-                <>
-                  <i aria-hidden="true">·</i>
-                  <strong>
-                    <Counter value={symptomCount} />
-                  </strong>{' '}
-                  dấu hiệu
-                </>
-              ) : null}
-              <i aria-hidden="true">·</i>
-              <strong>
-                <Counter value={specialties.length} />
-              </strong>{' '}
-              chuyên khoa
+          <form role="search" onSubmit={submit}>
+            <input
+              aria-label="Tên bệnh"
+              value={query}
+              maxLength={300}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Nhập tên bệnh, ví dụ: viêm da cơ địa"
+            />
+            <button>Tìm bệnh</button>
+          </form>
+          {loadError && (
+            <p className="home-error" role="alert">
+              Chưa tải được thư viện. {loadError} <button onClick={retry}>Thử lại</button>
             </p>
           )}
         </div>
-
-        {heroDocs.length > 0 && (
-          <div className="home4-wrap home4-show home4-docs">
-            {heroDocs.map((d, i) => (
-              <button
-                key={d.id}
-                type="button"
-                className={'home4-show-card home4-doc' + (i === 0 ? ' lead' : '')}
-                onClick={() => open(d)}
-              >
-                <img
-                  {...cardImageProps(
-                    coverFor(findDiseaseCover, d),
-                    i === 0 ? '(min-width: 1360px) 300px, 420px' : '320px',
-                  )}
-                  alt=""
-                  width={960}
-                  height={540}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchPriority={i === 0 ? 'high' : 'auto'}
-                  decoding="async"
-                />
-                <span className="home4-doc-body">
-                  <span className="home4-tag">{(d.specialty || d.category).toUpperCase()}</span>
-                  <strong>{d.name}</strong>
-                  <small>{d.english_name}</small>
-                  {i === 0 && (
-                    <span className="home4-doc-sum">
-                      {d.summary.length > 120 ? d.summary.slice(0, 118).trimEnd() + '…' : d.summary}
-                    </span>
-                  )}
-                  <span className="home4-doc-meta">
-                    <span>
-                      <BookOpen size={13} aria-hidden="true" /> {d.references?.length || 1} nguồn ·{' '}
-                      {shortPublisher(d)}
-                    </span>
-                    {i === 0 && <span>{d.symptoms?.length || 0} dấu hiệu</span>}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
       </section>
 
-      {/* ---------- Một hàng tên bệnh chữ lớn, chạy chậm ---------- */}
-      {ribbon.length > 0 && (
-        <section className="home4-ribbon" aria-label="Bệnh trong thư viện">
-          <div className="home4-ribbon-track">
-            {[0, 1].map((copy) => (
-              <div className="home4-ribbon-set" key={copy} aria-hidden={copy === 1}>
-                {ribbon.map((d) => (
-                  <button
-                    key={d.id}
-                    tabIndex={copy === 1 ? -1 : 0}
-                    className="home4-ribbon-name"
-                    onClick={() => open(d)}
-                  >
-                    {d.name}
-                  </button>
+      {featured && (
+        <section className="home-feature">
+          <article>
+            <img
+              src="/assets/photos/hands-1200.webp"
+              srcSet="/assets/photos/hands-720.webp 720w, /assets/photos/hands-1200.webp 1200w"
+              sizes="(max-width: 900px) 100vw, 710px"
+              width={1200}
+              height={1800}
+              decoding="async"
+              alt="Đôi bàn tay lớn tuổi xòe ra dưới ánh sáng"
+            />
+            <h2>{featured.name} có lây không?</h2>
+            <p>
+              {featured.guide?.contagion} {featured.summary}
+            </p>
+            <button className="home-link" onClick={() => open(featured)}>
+              Đọc bài {featured.name}
+            </button>
+          </article>
+          {similar.length > 0 && (
+            <div className="home-similar">
+              <h2>Dễ nhầm với {featured.name.toLowerCase()}</h2>
+              <ul>
+                {similar.map(({ disease, label, text }) => (
+                  <li key={disease.id}>
+                    {label && (
+                      <small className={label === 'Có lây' ? 'spreads' : ''}>{label}</small>
+                    )}
+                    <h3>
+                      <button onClick={() => open(disease)}>{disease.name}</button>
+                    </h3>
+                    <p>{text}</p>
+                  </li>
                 ))}
-              </div>
-            ))}
-          </div>
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
-      {/* ---------- Ba lối vào dạng ô bento ---------- */}
-      <section className="home4-band" aria-labelledby="home-paths">
-        <div className="home4-wrap">
-          <div className="home4-head">
-            <h2 id="home-paths">
-              Ba lối vào,
-              <br />
-              một thư viện có nguồn.
-            </h2>
-            <p>Bắt đầu từ thứ bạn đang có: một cái tên, vài dấu hiệu, hay một bức ảnh.</p>
-          </div>
-          <div className="home4-bento">
-            <SignsTile
-              diseases={diseases}
-              findSymptoms={findSymptoms}
-              open={open}
-              navigate={navigate}
-            />
-            <button className="home4-tile home4-tile-chat" onClick={() => navigate('questions')}>
-              <span className="home4-tile-icon">
-                <MessageSquareText size={22} aria-hidden="true" />
-              </span>
-              <span className="home4-bubbles" aria-hidden="true">
-                <span className="me">Nấm da có lây không?</span>
-                <span className="bot">
-                  Có thể lây qua tiếp xúc trực tiếp… <sup>[1]</sup>
-                </span>
-              </span>
-              <span className="home4-fake-input" aria-hidden="true">
-                <span>Hỏi về một bệnh, ví dụ: chàm có tái phát không?</span>
-                <i>
-                  <ArrowUp size={16} />
-                </i>
-              </span>
-              <span className="home4-tile-text">
-                <strong>Hỏi trợ lý AI</strong>
-                <small>Câu trả lời trích từ thư viện, đánh số nguồn.</small>
-              </span>
+      <section className="home-ways" aria-label="Cách tra cứu khác">
+        <div>
+          <img src="/assets/photos/palm.webp" alt="" loading="lazy" decoding="async" />
+          <div>
+            <h3>Tra theo dấu hiệu</h3>
+            <p>Chọn dấu hiệu đang có, tìm bài nhắc tới chúng.</p>
+            <button className="home-link" onClick={() => navigate('symptoms')}>
+              Chọn dấu hiệu
             </button>
-            <button className="home4-tile home4-tile-scan" onClick={() => navigate('images')}>
-              <span className="home4-tile-icon">
-                <ScanLine size={22} aria-hidden="true" />
-              </span>
-              <span className="home4-scanbox" aria-hidden="true">
-                {scanSample && (
-                  <img
-                    {...cardImageProps(coverFor(findDiseaseCover, scanSample), '480px')}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <i />
-                <b>
-                  <Check size={14} /> Gợi ý: nhóm bệnh vảy
-                </b>
-              </span>
-              <span className="home4-tile-text">
-                <strong>Kiểm tra ảnh da</strong>
-                <small>Tham khảo nhóm bệnh từ ảnh, không thay chẩn đoán.</small>
-              </span>
+          </div>
+        </div>
+        <div>
+          <img src="/assets/photos/freckles.webp" alt="" loading="lazy" decoding="async" />
+          <div>
+            <h3>Kiểm tra ảnh vùng da</h3>
+            <p>Gửi ảnh, nhận ba nhóm bệnh có thể phù hợp để đọc thêm.</p>
+            <button className="home-link" onClick={() => navigate('images')}>
+              Gửi ảnh
             </button>
           </div>
         </div>
       </section>
 
-      {/* ---------- Chuyên khoa dạng danh sách chữ lớn ---------- */}
-      <SpecialtyIndex
-        diseases={diseases}
-        specialties={specialties}
-        browse={browse}
-        openLibrary={() => search('')}
-      />
-
-      <FeaturedArticles
-        topics={topics}
-        loading={loading}
-        loadError={loadError}
-        retry={retry}
-        open={open}
-        openLibrary={() => search('')}
-      />
+      <section className="home-all">
+        <h2>Tất cả chuyên khoa</h2>
+        <ul>
+          {specialties.map(([name, n]) => (
+            <li key={name}>
+              <button onClick={() => browse(name)}>
+                <span>{name}</span>
+                <small>{n} bài</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p>Ảnh chụp: René DeAnda, A. C., Di Nè!, Olga Thelavart (Unsplash).</p>
+      </section>
     </div>
   );
 }

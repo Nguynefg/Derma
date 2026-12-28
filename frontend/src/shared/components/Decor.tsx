@@ -1,53 +1,11 @@
 import { useEffect, useState } from 'react';
-import {
-  ArrowUp,
-  BookOpen,
-  FileText,
-  Layers3,
-  ScanLine,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
-export function PageArtwork({ variant = 'library' }: { variant?: string }) {
-  const Icon =
-    variant === 'images'
-      ? ScanLine
-      : variant === 'questions'
-        ? Sparkles
-        : variant === 'sources'
-          ? ShieldCheck
-          : variant === 'history'
-            ? FileText
-            : variant === 'symptoms'
-              ? Layers3
-              : BookOpen;
-  return (
-    <div className={'page-artwork art-' + variant} aria-hidden="true">
-      <span className="page-art-ring" />
-      <span className="page-art-ring outer" />
-      <span className="page-art-sheet back" />
-      <span className="page-art-sheet">
-        <Icon size={34} />
-        <span />
-        <span />
-        <span />
-      </span>
-      <span className="page-art-seal">
-        <Sparkles size={19} />
-      </span>
-      <span className="page-art-dot one" />
-      <span className="page-art-dot two" />
-    </div>
-  );
-}
 export function PageHeading({
-  eyebrow,
   title,
   description,
   variant = 'library',
 }: {
-  eyebrow: string;
   title: string;
   description: string;
   variant?: string;
@@ -55,14 +13,9 @@ export function PageHeading({
   return (
     <div className={'page-intro page-banner banner-' + variant}>
       <div className="page-banner-copy">
-        <div className="eyebrow">
-          <span />
-          {eyebrow}
-        </div>
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
-      <PageArtwork variant={variant} />
     </div>
   );
 }

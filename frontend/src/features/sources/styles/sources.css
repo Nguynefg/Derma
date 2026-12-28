@@ -14,16 +14,16 @@
   margin-top: 4px;
 }
 .source-intro h2 {
-  font-size: 23px;
+  font-size: var(--fs-4);
   margin-bottom: 14px;
 }
 .source-intro p {
-  font-size: 15px;
+  font-size: var(--fs-2);
   color: var(--muted);
 }
 .use-guide h2 {
   margin-bottom: 24px;
-  font-size: 23px;
+  font-size: var(--fs-4);
 }
 .use-guide > div {
   display: grid;
@@ -31,14 +31,14 @@
   gap: 25px;
 }
 .use-guide p {
-  font-size: 15px;
+  font-size: var(--fs-2);
   color: var(--muted);
 }
 .use-guide strong {
   display: block;
   color: var(--ink);
   margin-bottom: 10px;
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 @media (max-width: 760px) {
   .use-guide > div {
@@ -54,10 +54,10 @@
     width: 24px;
   }
   .source-intro h2 {
-    font-size: 20px;
+    font-size: var(--fs-4);
   }
   .source-intro p {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
 }
 .source-intro {
@@ -71,7 +71,7 @@
 }
 @media (max-width: 760px) {
   .use-guide > div p {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
 }
 .image-source-list {
@@ -84,7 +84,7 @@
 .image-source-list table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .image-source-list th,
 .image-source-list td {

@@ -115,7 +115,6 @@ export function useRoute({ canOpen }: { canOpen: (page: Page) => boolean }) {
     page,
     setPage,
     article,
-    articleTitle,
     keepLibrary,
     mobile,
     setMobile,

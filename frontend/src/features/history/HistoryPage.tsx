@@ -14,7 +14,7 @@ import { api } from '../../shared/api/api';
 import type { User, HistoryItem } from '../../shared/types/index';
 import { formatDate } from '../../shared/utils/date';
 import { Modal } from '../../shared/components/Modal';
-import { Heading } from '../../shared/components/Heading';
+import { PageHeading } from '../../shared/components/Decor';
 
 export function HistoryPage({
   user,
@@ -58,9 +58,9 @@ export function HistoryPage({
   };
   return (
     <>
-      <Heading
-        eyebrow="KHÔNG GIAN CỦA BẠN"
-        title="Những điều bạn đã lưu."
+      <PageHeading
+        variant="history"
+        title="Lịch sử tra cứu"
         description="Chỉ những lượt tra cứu bạn đồng ý lưu mới xuất hiện ở đây."
       />
       {!user ? (

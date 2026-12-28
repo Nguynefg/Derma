@@ -1,0 +1,169 @@
+/* Đầu trang và chân trang. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+.header-inner {
+  max-width: 1216px;
+  padding: 0 32px;
+  margin: 0 auto;
+  box-sizing: content-box;
+}
+.brand-icon {
+  background: none;
+  box-shadow: none;
+  color: var(--purple);
+  width: 32px;
+}
+.brand-icon * {
+  color: var(--purple);
+}
+.brand-word strong {
+  color: var(--ink);
+  font-size: var(--fs-4);
+}
+.brand-word small {
+  display: none;
+}
+.brand-dot {
+  color: var(--purple);
+}
+.desktop-nav {
+  gap: 30px;
+  margin-left: 48px;
+}
+.desktop-nav button:hover {
+  color: var(--ink);
+  background: none;
+}
+.desktop-nav button::before,
+.desktop-nav button::after {
+  display: none;
+}
+.site-header :is(.theme-toggle, .icon-button) {
+  background: none;
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  box-shadow: none;
+}
+.site-header .profile-button {
+  background: none;
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+.site-header {
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--ink);
+  background: var(--canvas);
+  border-bottom-color: var(--border);
+}
+.desktop-nav button {
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: var(--fs-2);
+  box-shadow: inset 0 0 0 transparent;
+  color: var(--ink);
+  font-weight: 500;
+}
+.desktop-nav button.active {
+  color: var(--ink);
+  background: none;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--purple);
+}
+.site-header :is(.brand-icon, .brand-icon *, .brand-dot) {
+  color: var(--purple);
+}
+.site-header .theme-toggle {
+  border-color: transparent;
+}
+.site-header .login-button {
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.foot {
+  padding: 28px max(32px, calc((100% - 1216px) / 2)) 26px;
+  background: var(--night);
+  color: #c4cecc;
+  font-size: var(--fs-1);
+}
+.foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+.foot button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #eef2f1;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.foot button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.foot button:focus-visible {
+  outline: 3px solid #f7b79d;
+  outline-offset: 3px;
+}
+.foot .foot-brand {
+  font-size: var(--fs-4);
+  font-weight: 700;
+  color: #fff;
+}
+.foot :is(.foot-brand span, strong) {
+  color: #f7b79d;
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.foot-note {
+  align-items: flex-end;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #33403e;
+}
+.foot p {
+  max-width: 92ch;
+  margin: 0;
+  line-height: 1.6;
+}
+.foot small {
+  flex: none;
+  font-size: inherit;
+}
+
+/* Màn hình nhỏ: để cuối file cho thắng các luật ở trên. */
+@media (max-width: 820px) {
+  .header-inner {
+    padding: 0 16px;
+  }
+  .foot {
+    padding: 22px 16px 96px;
+  }
+  .foot-row {
+    display: block;
+  }
+  .foot nav {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+  .foot small {
+    display: block;
+    margin-top: 10px;
+  }
+}

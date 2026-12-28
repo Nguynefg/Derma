@@ -121,7 +121,6 @@ export function ImageResult({
             <div className="image-inconclusive-heading">
               <Info size={24} aria-hidden="true" />
               <div>
-                <span className="section-kicker">TRẠNG THÁI PHÂN TÍCH</span>
                 <h3>{resultHeading}</h3>
               </div>
             </div>
@@ -169,7 +168,6 @@ export function ImageResult({
         )}
         {result.group && !hasSupplement && (
           <div>
-            <span className="section-kicker">GỢI Ý THAM KHẢO</span>
             <h3>Các nhóm bệnh có thể phù hợp</h3>
             {result.external_sources?.length ? (
               <Reply text={result.message} sources={result.external_sources} />
@@ -181,7 +179,6 @@ export function ImageResult({
         )}
         {hasSupplement && result.external_result && (
           <article className="image-report-observations">
-            <span className="section-kicker">BÁO CÁO THAM KHẢO</span>
             <Reply text={formatImageReport(result.external_result.reply)} />
             {result.external_result.source_reply && (
               <details className="image-report-more">
@@ -207,7 +204,6 @@ export function ImageResult({
         />
         {result.observations && !hasSupplement && (
           <article>
-            <span className="section-kicker">NHẬN XÉT TỪ HỆ THỐNG</span>
             <h3>Dấu hiệu quan sát được</h3>
             <p style={{ whiteSpace: 'pre-wrap' }}>{result.observations}</p>
             {!!result.observation_labels?.length && (
@@ -269,13 +265,12 @@ export function ImageResult({
               })
             }
           >
-            Trao đổi với AI về kết quả này <ArrowRight size={18} />
+            Hỏi trợ lý về kết quả này <ArrowRight size={18} />
           </button>
         )}
         {hasFindings && !hasSupplement && (
           <div className="image-next-step">
             <div>
-              <span className="section-kicker">BƯỚC TIẾP THEO</span>
               <h3>
                 {result.status === 'research_result'
                   ? 'Bệnh lý tham khảo có trong thư viện'

@@ -7,7 +7,6 @@ export function TopGroups({ groups, open }: { groups?: TopGroup[]; open: (id: st
   const max = Math.max(...groups.map((g) => g.score), 0.0001);
   return (
     <div className="image-top-groups possible">
-      <span className="section-kicker">CÓ THỂ LÀ MỘT TRONG CÁC NHÓM SAU</span>
       <ol>
         {groups.map((g, i) => (
           <li key={g.label} className={i === 0 ? 'first' : ''}>

@@ -116,7 +116,6 @@ export function EntryArticle({
   return (
     <ArticleShell
       back={back}
-      kicker={['Thư viện sức khỏe', groupName]}
       title={detail.title}
       subtitle={detail.original_title}
       sections={sections.length > 1 ? sections : []}

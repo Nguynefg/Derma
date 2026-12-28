@@ -6,7 +6,6 @@ export type RelatedLink = { key: string; title: string; caption?: string; open: 
 
 type Props = {
   back: () => void;
-  kicker: string[];
   title: string;
   subtitle?: string;
   meta?: ReactNode;
@@ -28,7 +27,6 @@ const jump = (id: string) =>
  */
 export function ArticleShell({
   back,
-  kicker,
   title,
   subtitle,
   meta,
@@ -43,13 +41,6 @@ export function ArticleShell({
         <ArrowLeft size={17} aria-hidden="true" /> Quay lại thư viện
       </button>
       <header className="article-head">
-        {kicker.length > 0 && (
-          <p className="article-kicker">
-            {kicker.map((k, i) => (
-              <span key={k + i}>{k}</span>
-            ))}
-          </p>
-        )}
         <h1>{title}</h1>
         {subtitle && subtitle !== title && <p className="article-subtitle">{subtitle}</p>}
         {meta && <p className="article-meta">{meta}</p>}

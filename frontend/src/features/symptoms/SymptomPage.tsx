@@ -1,23 +1,10 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
-import {
-  Activity,
-  ArrowDown,
-  ArrowUpRight,
-  Brain,
-  Check,
-  HeartPulse,
-  LoaderCircle,
-  Plus,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { HeartPulse, LoaderCircle, Search, ShieldCheck, X } from 'lucide-react';
 import { api } from '../../shared/api/api';
 import type { Disease, Symptom, User, SearchResult } from '../../shared/types/index';
 import { SaveButton } from '../profile/components/SaveButton';
-import { DiseaseCard } from '../library/components/DiseaseCard';
+import { TopicCard } from '../library/components/TopicCard';
 
 const PAGE = 12;
 
@@ -132,70 +119,13 @@ export function SymptomPage({
     <>
       <section className="symptom-studio-hero">
         <div className="symptom-hero-copy">
-          <span className="symptom-eyebrow">
-            <span /> KHÁM PHÁ TỪ TRIỆU CHỨNG
-          </span>
-          <h1>
-            Lắng nghe cơ thể.
-            <br />
-            <em>Tìm hiểu rõ hơn.</em>
-          </h1>
-          <p>
-            Từ những dấu hiệu nhỏ, tìm đến thông tin bạn cần. Chọn điều bạn đang cảm nhận để khám
-            phá các bài viết liên quan.
-          </p>
-          <a href="#symptom-explorer" className="symptom-hero-link">
-            Bắt đầu khám phá <ArrowDown size={17} />
-          </a>
-          <div className="symptom-hero-metrics">
-            <span>
-              <strong>{symptoms.length}</strong> dấu hiệu trong thư viện
-            </span>
-            <i />
-            <span>
-              <strong>{specialties.length}</strong> chuyên khoa
-            </span>
-          </div>
-        </div>
-        <div className="symptom-orbit" aria-hidden="true">
-          <div className="symptom-orbit-ring" />
-          <div className="symptom-orbit-ring inner" />
-          <div className="symptom-orbit-core">
-            <HeartPulse size={62} strokeWidth={1.3} />
-          </div>
-          <span className="symptom-orbit-badge brain">
-            <Brain size={25} />
-          </span>
-          <span className="symptom-orbit-badge activity">
-            <Activity size={25} />
-          </span>
-          <span className="symptom-orbit-badge spark">
-            <Sparkles size={23} />
-          </span>
-          <div className="symptom-orbit-caption">
-            <span /> Mỗi dấu hiệu, một điểm bắt đầu
-          </div>
+          <h1>Bạn đang có dấu hiệu gì?</h1>
+          <p>Chọn một hoặc nhiều dấu hiệu bên dưới, Derma tìm các bài viết có nhắc tới chúng.</p>
         </div>
       </section>
-      <div className="symptom-journey">
-        <span>
-          <b>01</b> Nhận biết dấu hiệu
-        </span>
-        <i />
-        <span>
-          <b>02</b> Tìm nội dung phù hợp
-        </span>
-        <i />
-        <span>
-          <b>03</b> Hiểu thêm về sức khỏe <ArrowUpRight size={16} />
-        </span>
-      </div>
       <div className="symptom-layout symptom-workspace">
         <section className="panel symptom-picker" id="symptom-explorer">
-          <div className="symptom-section-kicker">
-            <Activity size={15} /> BỘ KHÁM PHÁ TRIỆU CHỨNG
-          </div>
-          <div className="step-label">Bạn đang cảm thấy thế nào?</div>
+          <div className="step-label">Chọn dấu hiệu</div>
           <p className="muted">
             Chọn một hoặc nhiều dấu hiệu. Bạn có thể thay đổi lựa chọn bất cứ lúc nào.
           </p>
@@ -215,7 +145,6 @@ export function SymptomPage({
               )}
             </label>
           </div>
-          <div className="symptom-filter-caption">Lọc theo chuyên khoa</div>
           <div className="symptom-specialty-tabs" role="group" aria-label="Lọc theo chuyên khoa">
             <button
               disabled={busy}
@@ -250,15 +179,9 @@ export function SymptomPage({
                 aria-pressed={chosen.includes(s.id)}
                 onClick={() => toggle(s.id)}
               >
-                <span className="symptom-choice-icon" aria-hidden="true">
-                  {chosen.includes(s.id) ? <Check size={20} /> : <Activity size={20} />}
-                </span>
                 <span className="symptom-choice-copy">
                   <strong>{s.name}</strong>
                   <small>{s.specialties?.join(' · ') || 'Dấu hiệu sức khỏe'}</small>
-                </span>
-                <span className="symptom-choice-action" aria-hidden="true">
-                  {chosen.includes(s.id) ? <Check size={16} /> : <Plus size={16} />}
                 </span>
               </button>
             ))}
@@ -270,15 +193,11 @@ export function SymptomPage({
         </section>
         <aside className="symptom-summary panel">
           <div className="symptom-summary-masthead">
-            <span>
-              <Sparkles size={15} /> GÓC TRA CỨU CỦA BẠN
-            </span>
             <div className="symptom-selection-number">
               {chosen.length}
               <small>dấu hiệu đã chọn</small>
             </div>
           </div>
-          <div className="step-label">Lựa chọn của bạn</div>
           <div className="symptom-selection-heading">
             <span aria-live="polite">{chosen.length}/30 dấu hiệu</span>
             {!!chosen.length && (
@@ -372,8 +291,8 @@ export function SymptomPage({
           {items.length ? (
             <>
               <div className="disease-grid">
-                {items.slice(0, shown).map((d, i) => (
-                  <DiseaseCard key={d.id} disease={d} index={i} open={() => open(d)} />
+                {items.slice(0, shown).map((d) => (
+                  <TopicCard key={d.id} disease={d} open={() => open(d)} />
                 ))}
               </div>
               {items.length > shown && (

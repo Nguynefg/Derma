@@ -1,0 +1,62 @@
+/* Tài khoản. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+.profile-banner {
+  margin: 0;
+  padding: 48px 0;
+  border: 0;
+  border-radius: 0;
+}
+.profile-banner * {
+  color: var(--ink);
+}
+.profile-panel,
+.profile-bookmarks {
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding: 24px 0;
+}
+.profile-banner {
+  background: none;
+  box-shadow: none;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  box-shadow: none;
+  color: var(--purple);
+  font-size: var(--fs-4);
+}
+.profile-banner h2 {
+  overflow-wrap: anywhere;
+}
+:is(.profile-banner, .profile-panel, .profile-bookmarks) h2 {
+  font-family: var(--display-font);
+  font-weight: 700;
+}
+.profile-saved-item {
+  justify-content: space-between;
+  padding: 0 0 22px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+.profile-saved-item :is(.disease-card, .card-body) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.profile-saved-item .topic-name-button {
+  font-family: var(--display-font);
+  font-size: var(--fs-4);
+}
+.profile-saved-item > .button {
+  align-self: flex-start;
+}

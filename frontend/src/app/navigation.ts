@@ -5,7 +5,7 @@ import type { Page } from '../shared/types/index';
 export const pageNames: Record<Page, string> = {
   home: 'Tổng quan',
   library: 'Thư viện bệnh lý',
-  questions: 'Trợ lý AI',
+  questions: 'Trợ lý',
   symptoms: 'Tra cứu triệu chứng',
   images: 'Kiểm tra hình ảnh',
   history: 'Lịch sử tra cứu',
@@ -17,7 +17,7 @@ export const pageNames: Record<Page, string> = {
 export const navItems = [
   { id: 'library', label: 'Thư viện', icon: BookOpen },
   { id: 'symptoms', label: 'Triệu chứng', icon: Stethoscope },
-  { id: 'questions', label: 'Trợ lý AI', icon: Sparkles },
+  { id: 'questions', label: 'Trợ lý', icon: Sparkles },
   { id: 'images', label: 'Kiểm tra ảnh', icon: ScanLine },
 ] as const;
 // Thanh điều hướng dưới đáy trên điện thoại.

@@ -1,0 +1,8 @@
+/* Lịch sử. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+.history-item {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}

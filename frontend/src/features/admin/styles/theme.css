@@ -1,0 +1,29 @@
+/* Quản trị. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+.page-admin h1 {
+  font-family: var(--display-font);
+  font-size: var(--fs-5);
+  letter-spacing: -0.03em;
+}
+.page-admin .panel {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.page-admin .panel :is(h2, h3) {
+  font-weight: 700;
+}
+.stat-card {
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+}
+.stat-card strong {
+  color: var(--ink);
+}

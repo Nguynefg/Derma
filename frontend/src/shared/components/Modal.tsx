@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { PanelsTopLeft, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 const openDialogs: HTMLDivElement[] = [];
 
@@ -98,11 +98,7 @@ export function Modal({
         ref={ref}
       >
         <div className="modal-heading">
-          <span className="modal-symbol" aria-hidden="true">
-            <PanelsTopLeft size={20} />
-          </span>
           <div className="modal-title-block">
-            <span className="modal-kicker">DERMA LIBRARY</span>
             <h2 id={titleId}>{title}</h2>
           </div>
           <button className="icon-button" onClick={onClose} aria-label="Đóng">

@@ -16,7 +16,7 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 
 | Bước | Thao tác | Điều cần chỉ ra |
 |---|---|---|
-| 1.1 | Mở Trang chủ | Ba lối vào: tên bệnh, triệu chứng, hình ảnh; số bài có nguồn, số dấu hiệu, chuyên khoa |
+| 1.1 | Mở Trang chủ | Ô tìm tên bệnh, bài nổi bật kèm các bệnh dễ nhầm (có lây / không lây), lối vào tra dấu hiệu và kiểm tra ảnh, danh sách chuyên khoa |
 | 1.2 | Gõ `vay nen` (không dấu) rồi Tìm | Tìm không cần dấu, ra bài "Vảy nến" |
 | 1.3 | Mở bài Vảy nến | Ảnh lâm sàng che mờ, bấm mới xem, có ghi công Wikimedia; các mục Dấu hiệu, Khi nào cần đi khám, Có lây không, **Dễ nhầm với**, Nguồn tham khảo |
 | 1.4 | Bấm một bệnh trong "Dễ nhầm với" | Liên kết sang bài liên quan |
@@ -35,10 +35,10 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 | Bước | Thao tác | Điều cần chỉ ra |
 |---|---|---|
 | 3.1 | Vào Kiểm tra ảnh, kéo thả ảnh đã chuẩn bị, khoanh vùng da | Xem trước và cắt vùng |
-| 3.2 | Bấm "Phân tích ảnh bằng AI" | Mô hình cục bộ v6+v7 (khoảng 1,5 giây) trả 3 nhóm có thể phù hợp kèm bài đọc; điểm quá thấp thì không nêu tên nhóm; ảnh giống tổn thương tiền ung thư hoặc ung thư da thì có khung "Nên đi khám da liễu sớm" |
+| 3.2 | Bấm "Kiểm tra ảnh này" | Mô hình cục bộ v6+v7 (khoảng 1,5 giây) trả 3 nhóm có thể phù hợp kèm bài đọc; điểm quá thấp thì không nêu tên nhóm; ảnh giống tổn thương tiền ung thư hoặc ung thư da thì có khung "Nên đi khám da liễu sớm" |
 | 3.3 | Mở mục "Giới hạn của mô hình" | 24 nhóm, nhóm đúng đứng đầu 57,7%, nằm trong 3 gợi ý 80,4% (ảnh tự chụp: 38,7% và 71,6%); chưa thẩm định lâm sàng |
 | 3.4 | Thử một ảnh không phải da (ảnh chụp màn hình), rồi bấm "Hỏi thêm Gemini" ở phần kết quả | Hệ thống từ chối: ảnh không phù hợp |
-| 3.5 | Bấm "Trao đổi với AI về kết quả này" | Chuyển sang Trợ lý kèm ngữ cảnh ảnh |
+| 3.5 | Bấm "Hỏi trợ lý về kết quả này" | Chuyển sang Trợ lý kèm ngữ cảnh ảnh |
 
 ## 4. Trợ lý hỏi đáp (2 phút)
 
@@ -69,6 +69,6 @@ Nhắc lại phạm vi: Derma là thư viện tham khảo có dẫn nguồn, kh�
 
 | Sự cố | Cách xử lý |
 |---|---|
-| Phân tích ảnh báo "Tạm thời chưa xác minh được ảnh" | Gemini đang quá tải hoặc chưa có khóa: bấm "Phân tích ảnh bằng AI" lại để dùng mô hình cục bộ |
+| Phân tích ảnh báo "Tạm thời chưa xác minh được ảnh" | Gemini đang quá tải hoặc chưa có khóa: bấm "Kiểm tra ảnh này" lại để dùng mô hình cục bộ |
 | Trang báo "Frontend chưa build" | Chạy `npm run build` trong `frontend` |
 | Cổng 8000 đang bận | `set DERMA_PORT=8001` rồi chạy lại `start.cmd` |

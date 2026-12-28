@@ -17,7 +17,7 @@
   align-items: center;
   gap: 12px;
   margin: 20px 0;
-  font-size: 12px;
+  font-size: var(--fs-0);
   color: var(--muted);
 }
 .auth-divider::before,
@@ -34,7 +34,7 @@
 .auth-switch {
   display: block;
   margin: 23px auto 0;
-  font-size: 14px;
+  font-size: var(--fs-1);
   color: var(--purple);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -44,29 +44,6 @@
     min-height: 45px;
   }
 }
-.auth-emblem {
-  position: relative;
-  display: grid;
-  place-items: center;
-  background: var(--purple-soft);
-  color: var(--purple);
-  border: 1px solid var(--border);
-  border-radius: 21px;
-  transform: rotate(-5deg);
-}
-.auth-emblem > span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  bottom: -5px;
-  right: -9px;
-  width: 29px;
-  height: 29px;
-  background: #ffda81;
-  color: #429589;
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-}
 :where(.modal:has(.auth-form)) .button {
   min-height: 42px;
 }
@@ -81,15 +58,6 @@
 }
 :where(.modal:has(.auth-form)) .button {
   min-height: 42px;
-}
-.auth-emblem {
-  width: 50px;
-  height: 50px;
-  margin: 0 0 18px;
-}
-.auth-emblem > svg {
-  width: 24px;
-  height: 24px;
 }
 :where(.modal:has(.auth-form)) .button,
 :where(.modal:has(.auth-form)) .filter-chip {
@@ -140,15 +108,15 @@
   color: var(--danger-ink);
   padding: 14px 16px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .form-error-summary strong {
   display: block;
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .form-error-summary p {
   margin: 5px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-1);
 }
 .form-error-summary:focus {
   outline: 2px solid var(--danger-ink);

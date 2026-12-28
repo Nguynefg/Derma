@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Bookmark, History, LockKeyhole, UserRound, ArrowRight, Check } from 'lucide-react';
 import { api, setCsrf } from '../../shared/api/api';
 import type { Disease, User } from '../../shared/types/index';
-import { Heading } from '../../shared/components/Heading';
+import { PageHeading } from '../../shared/components/Decor';
 import { TopicCard } from '../library/components/TopicCard';
 
 export function ProfilePage({
@@ -103,21 +103,21 @@ export function ProfilePage({
   };
   return (
     <>
-      <Heading
-        eyebrow="KHÔNG GIAN CÁ NHÂN"
-        title="Góc nhỏ dành riêng cho bạn."
-        description="Quản lý tài khoản và giữ lại những thông tin bạn quan tâm."
+      <PageHeading
+        variant="profile"
+        title="Tài khoản của bạn"
+        description="Đổi tên, đổi mật khẩu và xem các bài đã lưu."
       />
       <section className="profile-banner">
         <span className="profile-avatar" aria-hidden="true">
           {user.name.charAt(0).toUpperCase()}
         </span>
         <div>
-          <span className="eyebrow">
-            {user.role === 'admin' ? 'QUẢN TRỊ VIÊN' : 'THÀNH VIÊN DERMA'}
-          </span>
           <h2>{user.name}</h2>
-          <p>{user.email}</p>
+          <p>
+            {user.email}
+            {user.role === 'admin' ? ', quản trị viên' : ''}
+          </p>
         </div>
         <button className="button secondary" onClick={history}>
           <History size={18} />
@@ -222,7 +222,6 @@ export function ProfilePage({
       <section className="profile-bookmarks">
         <div className="profile-section-heading">
           <div>
-            <span className="eyebrow">ĐỌC TIẾP BẤT CỨ LÚC NÀO</span>
             <h2>
               <Bookmark size={23} />
               Bài viết đã lưu <span className="category-badge">{saved.length}</span>
@@ -238,9 +237,9 @@ export function ProfilePage({
           </div>
         ) : saved.length ? (
           <div className="profile-saved-grid">
-            {saved.map((d, i) => (
+            {saved.map((d) => (
               <div key={d.id} className="profile-saved-item">
-                <TopicCard disease={d} index={i} open={() => open(d)} />
+                <TopicCard disease={d} open={() => open(d)} />
                 <button
                   className="button secondary"
                   disabled={!!busy}

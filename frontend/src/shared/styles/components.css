@@ -38,7 +38,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -53,7 +53,7 @@
 .notice-toast-action {
   padding: 8px;
   color: var(--purple);
-  font-size: 13px;
+  font-size: var(--fs-1);
   font-weight: 600;
 }
 .notice-toast-close {
@@ -129,14 +129,14 @@
 .page-intro p {
   color: var(--muted);
   max-width: 760px;
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 .button.light {
   background: #ffcf62;
   color: #164e46;
   position: relative;
   z-index: 2;
-  font-size: 15px;
+  font-size: var(--fs-2);
 }
 .button.light:hover {
   background: #ffdd89;
@@ -250,7 +250,7 @@
     margin-bottom: 26px;
   }
   .page-intro p {
-    font-size: 15px;
+    font-size: var(--fs-2);
   }
 }
 @media (max-width: 520px) {
@@ -260,7 +260,7 @@
     border-radius: 8px;
   }
   .page-intro p {
-    font-size: 14px;
+    font-size: var(--fs-1);
     line-height: 1.85;
   }
   .modal-backdrop {
@@ -271,7 +271,7 @@
     border-radius: 14px;
   }
   .modal-heading h2 {
-    font-size: 19px;
+    font-size: var(--fs-3);
   }
   .skeleton-heading {
     width: 83%;
@@ -296,16 +296,7 @@
 }
 .page-banner h1 {
   max-width: 780px;
-  font-size: clamp(27px, 2.8vw, 37px);
-}
-.page-banner .eyebrow {
-  align-items: center;
-}
-.page-banner .eyebrow > span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--purple);
+  font-size: var(--fs-5);
 }
 .banner-symptoms {
   background: radial-gradient(ellipse at 95% 0%, #bde7d077, transparent 65%), var(--surface-soft);
@@ -321,15 +312,6 @@
   color: #55bfaf;
   --art-tone: #55bfaf;
 }
-.art-symptoms,
-.art-sources {
-  color: #46997f;
-  --art-tone: #46997f;
-}
-.art-images {
-  color: #c59150;
-  --art-tone: #c59150;
-}
 .page-art-ring {
   position: absolute;
   width: 135px;
@@ -339,13 +321,6 @@
   top: 12px;
   left: 32px;
   border-radius: 50%;
-}
-.page-art-ring.outer {
-  width: 170px;
-  height: 170px;
-  left: 15px;
-  top: -5px;
-  border-style: dashed;
 }
 .page-art-sheet {
   position: absolute;
@@ -401,18 +376,6 @@
   background: var(--art-tone);
   opacity: 0.5;
 }
-.page-art-dot.one {
-  width: 7px;
-  height: 7px;
-  top: 20px;
-  right: 28px;
-}
-.page-art-dot.two {
-  width: 4px;
-  height: 4px;
-  bottom: 24px;
-  left: 18px;
-}
 .back-to-top {
   position: fixed;
   bottom: 23px;
@@ -462,14 +425,11 @@
 }
 @media (max-width: 520px) {
   .page-banner h1 {
-    font-size: 27px;
+    font-size: var(--fs-5);
     line-height: 1.4;
   }
   .page-banner p {
-    font-size: 14px;
-  }
-  .page-banner .eyebrow {
-    font-size: 14px;
+    font-size: var(--fs-1);
   }
   .back-to-top {
     right: 16px;
@@ -493,7 +453,7 @@
   box-shadow: var(--shadow);
 }
 .page-banner h1 {
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: var(--fs-5);
 }
 .disease-cover > img,
 .disease-cover > .clinical-photo-frame > img {
@@ -514,11 +474,11 @@
 }
 /* Readable type scale across navigation, controls and editorial content. */
 .page-banner p {
-  font-size: 16px;
+  font-size: var(--fs-2);
   line-height: 1.85;
 }
 .page-banner h1 {
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: var(--fs-5);
 }
 .disease-cover > img,
 .disease-cover > .clinical-photo-frame > img {
@@ -534,7 +494,7 @@
 }
 .page-banner h1 {
   font-family: var(--display-font);
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: var(--fs-6);
 }
 .modal {
   border: 1px solid var(--border);
@@ -543,7 +503,7 @@
   box-shadow: none;
 }
 .modal h2 {
-  font-size: 23px;
+  font-size: var(--fs-4);
   letter-spacing: -0.5px;
 }
 @media (max-width: 800px) {
@@ -557,7 +517,7 @@
     border-radius: 20px;
   }
   .page-banner h1 {
-    font-size: 32px;
+    font-size: var(--fs-6);
   }
 }
 :where(button, a, input, select, textarea):focus-visible {
@@ -581,7 +541,7 @@
 }
 .page-banner h1 {
   color: var(--ink);
-  font-size: clamp(25px, 2.4vw, 33px);
+  font-size: var(--fs-5);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.9px;
@@ -589,7 +549,7 @@
 }
 .page-banner p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-1);
   line-height: 1.8;
   max-width: 640px;
 }
@@ -616,27 +576,13 @@
   padding: 20px 24px;
   gap: 13px;
 }
-.modal-symbol {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-}
 .modal-title-block {
   flex: 1;
   min-width: 0;
 }
-.modal-kicker {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
 .modal-heading h2 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--fs-3);
   line-height: 1.45;
   letter-spacing: -0.5px;
   color: var(--ink);
@@ -662,10 +608,10 @@
   margin-top: 0;
 }
 .modal-content .muted {
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .modal-content h3 {
-  font-size: 17px;
+  font-size: var(--fs-2);
   line-height: 1.5;
 }
 .modal-content p {
@@ -684,7 +630,7 @@
     max-width: 100%;
   }
   .page-banner h1 {
-    font-size: 26px;
+    font-size: var(--fs-5);
   }
   .modal-backdrop {
     padding: 12px;
@@ -699,12 +645,7 @@
     gap: 10px;
   }
   .modal-heading h2 {
-    font-size: 17px;
-  }
-  .modal-symbol {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
+    font-size: var(--fs-2);
   }
   .modal-content {
     padding: 20px 16px;
@@ -725,14 +666,14 @@
 }
 .modal-content p,
 .modal-content li {
-  font-size: 15px;
+  font-size: var(--fs-2);
 }
 .modal-title-block {
   padding-block: 2px;
 }
 @media (max-width: 700px) {
   .page-banner p {
-    font-size: 15px;
+    font-size: var(--fs-2);
   }
   .modal-backdrop {
     padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
@@ -750,10 +691,10 @@
   margin: 18px 0;
 }
 .web-sources > strong {
-  font-size: 14px;
+  font-size: var(--fs-1);
 }
 .web-sources > p {
-  font-size: 12px;
+  font-size: var(--fs-0);
   color: var(--muted);
   margin: 6px 0 12px;
 }
@@ -765,7 +706,7 @@
   color: var(--purple);
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   overflow-wrap: anywhere;
   padding-block: 5px;
 }
@@ -791,7 +732,7 @@
     display: none;
   }
   .page-banner h1 {
-    font-size: 30px;
+    font-size: var(--fs-5);
     margin: 10px 0;
   }
 }
@@ -802,7 +743,7 @@
   max-width: 780px;
 }
 .page-banner h1 {
-  font-size: clamp(26px, 2.5vw, 34px);
+  font-size: var(--fs-5);
 }
 .page-banner p {
   line-height: 1.75;
@@ -826,7 +767,7 @@
   padding: 12px 16px;
   color: var(--muted);
   background: var(--surface);
-  font-size: 13px;
+  font-size: var(--fs-1);
   line-height: 1.7;
 }
 .disease-detail-figure figcaption a {
@@ -864,21 +805,9 @@
 .page-banner .page-artwork {
   display: none;
 }
-.page-banner .eyebrow {
-  display: inline-flex;
-  gap: 0;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-.page-banner .eyebrow span {
-  display: none;
-}
 .page-banner h1 {
   margin: 12px 0 6px;
-  font-size: clamp(30px, 3.4vw, 44px);
+  font-size: var(--fs-6);
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -888,7 +817,7 @@
   max-width: 64ch;
   margin: 0;
   color: var(--muted);
-  font-size: 16px;
+  font-size: var(--fs-2);
 }
 /* ---------- Cửa sổ chi tiết bài ---------- */
 .modal {
@@ -900,14 +829,6 @@
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
-.modal-symbol {
-  border-radius: 12px;
-  background: var(--purple-soft);
-  color: var(--purple);
-}
-.modal-kicker {
-  color: var(--coral-ink);
-}
 .modal .disease-detail-figure img {
   width: 100%;
   max-height: 320px;
@@ -915,16 +836,12 @@
   border-radius: 20px;
 }
 .modal .disease-detail-figure figcaption {
-  font-size: 12px;
+  font-size: var(--fs-0);
   color: var(--muted);
 }
 .modal h2,
 .modal-content > h2 {
   letter-spacing: -0.03em;
-}
-.page-banner .eyebrow {
-  background: var(--coral-soft);
-  color: var(--coral-ink);
 }
 :where(button, [role='button'], a, summary, select, .button):focus-visible {
   outline: 2px solid var(--teal-bright);

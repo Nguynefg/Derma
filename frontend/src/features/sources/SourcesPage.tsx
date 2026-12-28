@@ -1,14 +1,14 @@
 import covers from '../../shared/data/diseasePhotoCredits.json';
 import { ShieldCheck } from 'lucide-react';
-import { Heading } from '../../shared/components/Heading';
+import { PageHeading } from '../../shared/components/Decor';
 import { DocumentSources } from '../library/components/DocumentSources';
 
 export function SourcesPage() {
   return (
     <>
-      <Heading
-        eyebrow="MINH BẠCH TỪ NGUỒN"
-        title="Có cơ sở để tìm hiểu."
+      <PageHeading
+        variant="sources"
+        title="Nguồn tham khảo"
         description="Đọc bản tóm tắt, kiểm tra tài liệu gốc và nhận biết giới hạn của thông tin."
       />
       <div className="source-intro panel">
