@@ -41,21 +41,21 @@
 .image-preview-stage {
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: none;
   overflow: hidden;
 }
 .image-preview-frame {
   width: 100%;
   max-width: none;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 .image-preview-frame img {
   width: 100%;
   max-height: 460px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 .image-analyze-button {
   min-height: 58px;
@@ -126,7 +126,7 @@
   padding: 0;
 }
 .image-top-groups li.first .bar i {
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: var(--purple);
 }
 .image-upload-studio {
@@ -149,7 +149,7 @@
   background: var(--night);
   color: var(--surface-soft);
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   box-shadow: none;
   transform: none;
   rotate: none;
@@ -183,11 +183,11 @@
   border-radius: 0;
 }
 .image-top-groups li.first .bar {
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   height: 10px;
 }
 .image-top-groups .filter-chip {
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: none;
   font-size: var(--fs-2);
   font-weight: 700;
@@ -232,6 +232,19 @@
   }
   .page-images:not(:has(.image-analysis-result)) .banner-images::after {
     background: url('/assets/photos/freckles.webp') 50% 50% / cover;
+  }
+}
+
+/* Điện thoại không kéo thả hay dán bằng phím được nên dùng lời khác. */
+.touch-only {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch-only {
+    display: block;
+  }
+  .mouse-only {
+    display: none;
   }
 }
 

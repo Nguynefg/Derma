@@ -30,7 +30,7 @@
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  border-radius: 13px;
+  border-radius: var(--radius-card);
   color: var(--purple);
   background: var(--purple-soft);
 }
@@ -167,7 +167,7 @@
 }
 .assistant-code {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   margin: 15px 0;
   overflow: hidden;
@@ -230,7 +230,7 @@
   color: var(--purple);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   padding: 7px 10px;
   cursor: pointer;
   font: inherit;
@@ -356,7 +356,7 @@
   margin: 15px 0 0;
   border: 1px solid var(--border);
   background: var(--purple-soft);
-  border-radius: 13px;
+  border-radius: var(--radius-card);
   color: var(--purple);
   font-size: var(--fs-1);
 }
@@ -383,7 +383,7 @@
   margin: 14px auto;
   border: 1px solid #d15c5c66;
   padding: 15px;
-  border-radius: 13px;
+  border-radius: var(--radius-card);
   color: var(--ink);
   background: var(--surface);
   font-size: var(--fs-1);
@@ -438,7 +438,7 @@
     display: grid;
     grid-template-columns: 23px 1fr;
     column-gap: 9px;
-    border-radius: 13px;
+    border-radius: var(--radius-card);
   }
   .assistant-suggestions svg {
     grid-row: span 2;
@@ -464,7 +464,7 @@
   }
   .assistant-input-box {
     padding: 10px 12px;
-    border-radius: 19px;
+    border-radius: var(--radius-card);
   }
   .assistant-input-box textarea {
     font-size: var(--fs-1);
@@ -669,7 +669,7 @@
 }
 @media (max-width: 520px) {
   .assistant-studio {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
 }
 :root[data-theme='dark'] .assistant-send {
@@ -686,7 +686,7 @@
 }
 .assistant-new {
   font-size: var(--fs-0);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   padding: 9px 12px;
 }
 .assistant-welcome h1 {
@@ -716,7 +716,7 @@
     padding: 17px;
     min-height: 540px;
     height: calc(100dvh - 140px);
-    border-radius: 18px;
+    border-radius: var(--radius-card);
   }
   .assistant-brand small {
     font-size: var(--fs-0);
@@ -787,7 +787,7 @@
   }
 }
 .assistant-studio {
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: none;
   height: min(740px, calc(100dvh - 172px));
@@ -855,7 +855,7 @@
   max-height: none;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: 0 12px 40px #225a5208;
   overflow: hidden;
@@ -870,7 +870,7 @@
 .assistant-page .assistant-brand > span {
   width: 40px;
   height: 40px;
-  border-radius: 13px;
+  border-radius: var(--radius-card);
 }
 .assistant-page .assistant-brand strong {
   font-size: var(--fs-2);
@@ -883,7 +883,7 @@
   min-height: 44px;
   padding: 10px 14px;
   font-size: var(--fs-1);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 .assistant-page .assistant-thread {
   flex: 1 1 0%;
@@ -932,7 +932,7 @@
 .assistant-page .assistant-suggestions button {
   min-width: 0;
   padding: 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
 }
@@ -1015,7 +1015,7 @@
 .assistant-page .assistant-references button {
   min-height: 36px;
   font-size: var(--fs-0);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
 }
 .assistant-page .assistant-references summary {
   min-height: 36px;
@@ -1034,7 +1034,7 @@
   min-height: 44px;
   gap: 7px;
   padding: 8px 10px;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-0);
 }
 .assistant-page .assistant-actions button:hover {
@@ -1056,7 +1056,7 @@
 .assistant-page .assistant-input-box {
   margin-block: 0;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 14px 16px 10px;
   box-shadow: 0 4px 16px #225a5205;
 }
@@ -1100,7 +1100,7 @@
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--purple-soft);
   color: var(--purple);
   cursor: pointer;
@@ -1119,7 +1119,7 @@
   padding: 10px;
   margin-bottom: 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 .assistant-consent {
@@ -1143,7 +1143,7 @@
   width: 58px;
   height: 58px;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   flex: none;
 }
 .assistant-attachment > div {
@@ -1168,14 +1168,14 @@
   max-width: 100%;
   width: auto;
   max-height: 260px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   margin: 0 0 10px;
   object-fit: contain;
 }
 .assistant-page .assistant-send {
   width: 44px;
   height: 44px;
-  border-radius: 13px;
+  border-radius: var(--radius-card);
 }
 .assistant-page .assistant-footnote {
   margin-top: 10px;
@@ -1206,7 +1206,7 @@
 @media (max-width: 650px) {
   .assistant-page .assistant-studio {
     height: max(560px, calc(100dvh - 140px));
-    border-radius: 18px;
+    border-radius: var(--radius-card);
   }
   .assistant-page .assistant-studio.is-welcome {
     height: auto;
@@ -1302,11 +1302,11 @@
 }
 .assistant-input-box {
   border: 1.5px solid var(--purple-line);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 .assistant-send {
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--purple);
   color: #fff;
 }
@@ -1319,10 +1319,10 @@
 }
 .assistant-references a,
 .assistant-references button {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 .assistant-suggestions button {
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border-color: var(--border);
   background: var(--surface);
 }
@@ -1347,7 +1347,7 @@
   margin-bottom: 14px;
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--danger-ink) 30%, transparent);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--danger-surface);
   color: var(--danger-ink);
 }
@@ -1370,7 +1370,7 @@
   margin-top: 12px;
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--purple);
   font: inherit;

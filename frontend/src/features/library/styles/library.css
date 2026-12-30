@@ -113,7 +113,7 @@
 }
 .sources-box {
   padding: 21px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--surface-soft);
 }
 .sources-box a {
@@ -207,7 +207,7 @@
   }
 }
 .source-row {
-  border-radius: 17px;
+  border-radius: var(--radius-card);
 }
 .source-row:hover > svg {
   transform: translate(2px, -2px);
@@ -242,7 +242,7 @@
 .icd-detail-facts > div {
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface-soft);
   overflow-wrap: anywhere;
 }
@@ -273,7 +273,7 @@
   padding: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   min-width: 0;
   min-height: 450px;
@@ -425,7 +425,7 @@
 }
 .library-tools select {
   background: var(--canvas);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
 }
 .unified-library-card:hover,
 .disease-card:hover {
@@ -471,7 +471,7 @@
 .library-tools {
   border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 .library-search {
@@ -493,7 +493,7 @@
 .library-card-group {
   background: var(--scene);
   color: var(--purple);
-  border-radius: 30px;
+  border-radius: var(--radius-card);
   padding: 5px 10px;
 }
 :where(.page-library) .management-toolbar input,
@@ -502,7 +502,7 @@
 :where(.page-library) .auth-form textarea,
 :where(.page-library) .auth-form select {
   background: var(--canvas);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 @media (max-width: 520px) {
   .library-tools {
@@ -510,13 +510,13 @@
   }
 }
 .library-search {
-  border-radius: 15px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--border);
   padding: 8px 10px 8px 17px;
   box-shadow: var(--shadow);
 }
 .library-tools {
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 17px;
   background: var(--surface);
 }
@@ -526,7 +526,7 @@
 }
 .unified-library-card,
 .disease-card {
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   border-color: var(--border);
   box-shadow: var(--shadow);
 }
@@ -551,26 +551,26 @@
   color: var(--muted);
 }
 .library-card-group {
-  border-radius: 7px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-0);
   padding: 5px 9px;
 }
 :where(.page-library) .management-toolbar input,
 :where(.page-library) .management-toolbar select {
   background: var(--surface);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
 }
 :where(.page-library) .management-toolbar input,
 :where(.page-library) .management-toolbar select {
   background: var(--surface);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
 }
 :where(.page-library) .auth-form input:not([type='checkbox']),
 :where(.page-library) .auth-form select,
 :where(.page-library) .auth-form textarea {
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
 }
 :where(.page-library) .auth-form input:focus,
 :where(.page-library) .auth-form textarea:focus,
@@ -615,7 +615,7 @@
 }
 /* Home: editorial masthead and an actual specialty index. */
 .disease-card {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 .disease-card .card-body {
@@ -739,11 +739,11 @@
   font-size: var(--fs-2);
 }
 .catalog-library .library-search .button {
-  border-radius: 7px;
+  border-radius: var(--radius-card);
 }
 :where(.page-library) .management-toolbar,
 :where(.page-library) .empty {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 @media (min-width: 1600px) {
   .catalog-results .unified-library-grid:not(.catalog-view-list) {
@@ -813,7 +813,7 @@
 /* Compact, image-free entries for the large ICD catalog. */
 :where(.page-library) .disease-detail-figure {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 .catalog-pagination {
@@ -838,7 +838,7 @@
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -945,7 +945,7 @@
 /* ---------- Thư viện: chip lọc ngang + lưới thẻ có ảnh ---------- */
 .catalog-library .library-search {
   border: 1.5px solid var(--purple-line);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 .catalog-layout {
@@ -1030,7 +1030,7 @@
   margin-top: 0;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
   font-size: var(--fs-1);
@@ -1073,7 +1073,7 @@
     min-height: 44px;
     padding: 0 14px;
     border: 1px solid var(--purple-line);
-    border-radius: 12px;
+    border-radius: var(--radius-card);
     background: var(--surface);
     color: var(--purple);
     font-weight: 700;
@@ -1350,7 +1350,7 @@
   height: 32px;
   padding: 0 6px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -1450,7 +1450,7 @@
   gap: 10px;
   width: 100%;
   padding: 9px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   text-align: left;
   color: var(--ink);
   font-size: var(--fs-2);
@@ -1601,7 +1601,7 @@
   gap: 12px;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   color: var(--ink);
   text-decoration: none;
   transition:

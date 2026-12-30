@@ -220,8 +220,9 @@ export function ImagePage({
               <span className="upload-icon">
                 <UploadCloud size={36} />
               </span>
-              <h3>Thả ảnh vào đây</h3>
-              <p>
+              <h3 className="touch-only">Chọn hoặc chụp ảnh</h3>
+              <h3 className="mouse-only">Thả ảnh vào đây</h3>
+              <p className="mouse-only">
                 hoặc <span>chọn từ thiết bị</span> · dán ảnh bằng <kbd>Ctrl</kbd>+<kbd>V</kbd>
               </p>
               <small>JPEG, PNG, WebP · Tối đa 5 MB · Mỗi chiều từ 224 px</small>

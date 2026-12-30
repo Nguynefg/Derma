@@ -46,7 +46,7 @@
   background: none;
   color: var(--ink);
   border: 1.5px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
 }
 .site-header {
   border-bottom: 1px solid var(--border);

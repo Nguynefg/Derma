@@ -27,7 +27,7 @@ main {
 .button {
   min-height: 48px;
   padding: 0 22px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-2);
   font-weight: 700;
   box-shadow: none;

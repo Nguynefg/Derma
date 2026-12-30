@@ -121,7 +121,7 @@ td .text-button {
   background: var(--surface);
   color: var(--purple);
   border: 2px solid var(--purple);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
 }
 @keyframes content-in {
   from {
@@ -211,7 +211,7 @@ td .text-button {
     gap: 12px;
     padding: 13px;
     text-align: left;
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     font-size: var(--fs-2);
     font-weight: 500;
   }
@@ -237,7 +237,7 @@ td .text-button {
 }
 @media (max-width: 520px) {
   .brand-icon {
-    border-radius: 10px;
+    border-radius: var(--radius-card);
   }
   .brand-icon svg {
     width: 23px;
@@ -339,7 +339,7 @@ main:not(.home-main) {
 }
 .desktop-nav {
   padding: 5px;
-  border-radius: 40px;
+  border-radius: var(--radius-card);
 }
 .desktop-nav button {
   color: var(--ink);
@@ -351,7 +351,7 @@ main:not(.home-main) {
   background: color-mix(in srgb, var(--surface) 65%, transparent);
 }
 .login-button {
-  border-radius: 30px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-1);
   min-height: 42px;
 }
@@ -424,7 +424,7 @@ main:not(.home-main) {
   gap: 2px;
 }
 .desktop-nav button {
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   padding: 9px 12px;
 }
 .desktop-nav button.active {
@@ -542,7 +542,7 @@ main:not(.home-main) {
     bottom: 20px;
     width: 210px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: var(--radius-card);
     background: var(--surface);
     padding: 16px 10px;
     flex-direction: column;
@@ -564,7 +564,7 @@ main:not(.home-main) {
     width: 100%;
     min-height: 48px;
     padding: 12px;
-    border-radius: 11px;
+    border-radius: var(--radius-card);
     text-align: left;
     font-size: var(--fs-1);
   }
@@ -631,7 +631,7 @@ main:not(.home-main) {
   gap: 28px;
 }
 .brand-icon {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--purple);
   color: #fff;
   box-shadow: none;
@@ -789,7 +789,7 @@ main:not(.home-main) {
     min-height: 52px;
     padding: 6px 0;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-card);
     background: none;
     color: var(--muted);
     font-size: var(--fs-0);

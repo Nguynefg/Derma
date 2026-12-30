@@ -30,7 +30,7 @@
   width: 88px;
   height: 88px;
   flex-shrink: 0;
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-5);
   font-weight: 800;
   background: #44c7b3;
@@ -56,7 +56,7 @@
 .profile-panel {
   padding: clamp(20px, 3vw, 32px);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   min-width: 0;
 }
@@ -117,7 +117,7 @@
     width: 64px;
     height: 64px;
     font-size: var(--fs-5);
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
   .profile-saved-grid {
     grid-template-columns: 1fr;
@@ -126,14 +126,14 @@
 .profile-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 .profile-banner {
   background: linear-gradient(110deg, var(--surface), var(--hero-wash));
   color: var(--ink);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
 }
 .profile-banner h1,
 .profile-banner h2,
@@ -146,7 +146,7 @@
 .profile-saved-item {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: var(--radius-card);
   padding: 18px;
 }
 @media (max-width: 700px) {

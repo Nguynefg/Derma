@@ -68,6 +68,10 @@ type LibraryResults = {
   total_all: number;
   categories: { value: string; label: string }[];
 };
+/** Hàng mục vuốt ngang trên điện thoại: mục vừa chọn luôn nằm trong tầm nhìn. */
+const showTab = (el: HTMLButtonElement | null) =>
+  el?.scrollIntoView({ block: 'nearest', inline: 'center' });
+
 export function AdminPage({
   user,
   auth,
@@ -289,6 +293,7 @@ export function AdminPage({
             {TABS.map(([key, label]) => (
               <button
                 key={key}
+                ref={tab === key ? showTab : undefined}
                 role="tab"
                 aria-selected={tab === key}
                 className={tab === key ? 'active' : ''}

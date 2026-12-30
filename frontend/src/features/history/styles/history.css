@@ -7,7 +7,7 @@
   place-items: center;
   width: 51px;
   height: 51px;
-  border-radius: 13px;
+  border-radius: var(--radius-card);
   flex-shrink: 0;
 }
 .mint {
@@ -79,7 +79,7 @@
   }
 }
 .history-item {
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   border-left: 3px solid var(--purple);
 }
 .history-item:hover {

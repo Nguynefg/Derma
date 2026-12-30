@@ -127,7 +127,7 @@ main {
   align-items: center;
   gap: 7px;
   padding: 6px 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-card);
   color: #408a7f;
   background: var(--purple-soft);
   font-size: var(--fs-1);
@@ -290,7 +290,7 @@ main {
   color: #aa5647;
   font-size: var(--fs-1);
   line-height: 1.7;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   padding: 13px 15px;
 }
 .error-text {
@@ -408,7 +408,7 @@ td .text-button {
 .auth-form input,
 .auth-form textarea {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   padding: 12px 14px;
   background: var(--surface-soft);
   color: var(--ink);
@@ -532,7 +532,7 @@ td .text-button {
   }
   .panel {
     padding: 21px;
-    border-radius: 12px;
+    border-radius: var(--radius-card);
   }
   .muted {
     font-size: var(--fs-1);
@@ -557,7 +557,7 @@ td .text-button {
   padding: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   box-shadow: 0 9px 22px #27796d12;
 }
 .empty p {
@@ -588,7 +588,7 @@ tbody tr:hover {
 .management-toolbar select {
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -634,7 +634,7 @@ select {
   font-size: var(--fs-2);
 }
 .button {
-  border-radius: 30px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-1);
   min-height: 42px;
 }
@@ -653,7 +653,7 @@ select {
 .panel {
   border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 .filter-chip {
@@ -681,7 +681,7 @@ textarea:focus-visible {
 .auth-form textarea,
 .auth-form select {
   background: var(--canvas);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 @media (max-width: 520px) {
   body {
@@ -705,7 +705,7 @@ body {
   outline-offset: 3px;
 }
 .icon-button {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   min-width: 40px;
   min-height: 40px;
 }
@@ -730,13 +730,13 @@ body {
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 .filter-chip {
   font-size: var(--fs-1);
   padding: 8px 13px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
 }
 .filter-chip.selected {
   background: #50bdad;
@@ -744,7 +744,7 @@ body {
   border-color: #50bdad;
 }
 .category-badge {
-  border-radius: 7px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-0);
   padding: 5px 9px;
 }
@@ -756,7 +756,7 @@ body {
 .management-toolbar select {
   min-height: 44px;
   background: var(--surface);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
 }
 .auth-form {
   gap: 18px;
@@ -771,7 +771,7 @@ body {
 .auth-form textarea {
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   color: var(--ink);
   padding: 12px 14px;
   font-weight: 400;
@@ -806,13 +806,13 @@ textarea::placeholder {
   margin-top: 22px;
 }
 .inline-note {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-1);
   line-height: 1.8;
 }
 .empty {
   border: 1px dashed var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   background: var(--surface-soft);
   padding: 30px 20px;
 }
@@ -895,7 +895,7 @@ body {
 }
 .management-toolbar,
 .empty {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 .image-report-observations > .assistant-reply {
   max-width: 1040px;

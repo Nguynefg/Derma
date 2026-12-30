@@ -196,7 +196,7 @@
   max-width: 100%;
   padding: 8px 11px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--purple-soft);
   color: var(--purple);
   font-size: var(--fs-1);
@@ -212,7 +212,7 @@
   justify-items: center;
   text-align: center;
   gap: 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   color: var(--muted);
 }
 .symptom-selection-empty > svg {
@@ -318,7 +318,7 @@
   min-height: 38px;
   padding: 8px 13px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--muted);
   font-size: var(--fs-1);
@@ -355,7 +355,7 @@
   gap: 12px;
   padding: 0 15px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 .symptom-search-field > svg {
@@ -384,7 +384,7 @@
   gap: 11px;
   min-height: 84px;
   padding: 13px;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   border-color: var(--border);
   box-shadow: 0 3px 8px #10443c03;
 }
@@ -457,11 +457,11 @@
   padding: 12px;
   box-sizing: content-box;
   background: var(--surface);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 .symptom-summary .symptom-search-button {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   min-height: 50px;
   font-size: var(--fs-1);
   box-shadow: 0 6px 16px #38c9b31a;
@@ -491,7 +491,7 @@
     grid-template-columns: 1fr;
     min-height: auto;
     padding: 30px 25px;
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
   .symptom-hero-copy h1 {
     font-size: var(--fs-6);
@@ -545,7 +545,7 @@
   color: var(--muted);
 }
 .symptom-picker {
-  border-radius: 22px;
+  border-radius: var(--radius-card);
 }
 .symptom-option {
   background: var(--surface);
@@ -567,7 +567,7 @@
 }
 .symptom-search-field {
   background: var(--canvas);
-  border-radius: 13px;
+  border-radius: var(--radius-card);
 }
 @media (max-width: 520px) {
   .symptom-choice-copy strong {
@@ -607,7 +607,7 @@
 :where(.page-symptoms) .panel {
   border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 :where(.page-symptoms) input:not([type='checkbox']):not([type='radio']),
@@ -631,7 +631,7 @@
 @media (max-width: 520px) {
   .symptom-studio-hero {
     padding: 24px 20px;
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
   .symptom-hero-copy h1 {
     font-size: var(--fs-6);
@@ -643,7 +643,7 @@
 .symptom-studio-hero {
   background: linear-gradient(115deg, var(--surface) 25%, var(--hero-wash));
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   padding: 26px 30px;
   margin-bottom: 26px;
   min-height: 158px;
@@ -683,26 +683,26 @@
 }
 :where(.page-symptoms) .panel {
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 :where(.page-symptoms) .panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 :where(.page-symptoms) .panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 .symptom-picker,
 .symptom-summary {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
 }
 :where(.page-symptoms) .auth-form input:not([type='checkbox']),
@@ -723,7 +723,7 @@
   padding: 0;
 }
 .symptom-specialty-tabs button {
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-0);
   padding: 8px 11px;
 }
@@ -741,7 +741,7 @@
 @media (max-width: 700px) {
   .symptom-studio-hero {
     padding: 22px;
-    border-radius: 18px;
+    border-radius: var(--radius-card);
     min-height: 0;
   }
   .symptom-hero-copy h1 {
@@ -846,12 +846,12 @@
   gap: 10px;
 }
 .symptom-option {
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   min-height: 54px;
   box-shadow: none;
 }
 .symptom-summary {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   top: 96px;
   overflow: hidden;
 }
@@ -995,7 +995,7 @@
     gap: 12px;
     padding: 10px 10px 10px 18px;
     border: 1px solid var(--purple-line);
-    border-radius: 18px;
+    border-radius: var(--radius-card);
     background: var(--surface);
     box-shadow: 0 18px 40px -18px #06181a80;
     color: var(--ink);

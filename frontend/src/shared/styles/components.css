@@ -14,7 +14,7 @@
   max-width: min(540px, calc(100vw - 32px));
   padding: 12px 12px 12px 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 8px 32px #12463e18;
@@ -47,7 +47,7 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   flex-shrink: 0;
 }
 .notice-toast-action {
@@ -185,7 +185,7 @@
   background: linear-gradient(100deg, #e6f4f2 25%, #f0fbf9 45%, #e6f4f2 65%);
   background-size: 220% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
 }
 .skeleton-eyebrow {
   height: 11px;
@@ -204,7 +204,7 @@
 }
 .skeleton-hero {
   height: 330px;
-  border-radius: 15px;
+  border-radius: var(--radius-card);
   margin-bottom: 25px;
 }
 .skeleton-grid {
@@ -214,7 +214,7 @@
 }
 .skeleton-card {
   height: 120px;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 @keyframes fade-in {
   from {
@@ -257,7 +257,7 @@
   .theme-toggle {
     width: 34px;
     height: 35px;
-    border-radius: 8px;
+    border-radius: var(--radius-card);
   }
   .page-intro p {
     font-size: var(--fs-1);
@@ -268,7 +268,7 @@
   }
   .modal {
     padding: 23px;
-    border-radius: 14px;
+    border-radius: var(--radius-card);
   }
   .modal-heading h2 {
     font-size: var(--fs-3);
@@ -332,7 +332,7 @@
   top: 8px;
   left: 47px;
   padding: 18px;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: 0 12px 22px #16403a14;
@@ -385,7 +385,7 @@
   place-items: center;
   width: 45px;
   height: 45px;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 .back-to-top:hover {
   background: var(--purple);
@@ -469,7 +469,7 @@
 }
 @media (max-width: 520px) {
   .page-banner {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
 }
 /* Readable type scale across navigation, controls and editorial content. */
@@ -499,7 +499,7 @@
 .modal {
   border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   box-shadow: none;
 }
 .modal h2 {
@@ -514,7 +514,7 @@
 @media (max-width: 520px) {
   .page-banner {
     padding: 24px 20px;
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
   .page-banner h1 {
     font-size: var(--fs-6);
@@ -527,7 +527,7 @@
 .page-banner {
   background: linear-gradient(115deg, var(--surface) 25%, var(--hero-wash));
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   padding: 26px 30px;
   margin-bottom: 26px;
   min-height: 158px;
@@ -620,7 +620,7 @@
 @media (max-width: 700px) {
   .page-banner {
     padding: 22px;
-    border-radius: 18px;
+    border-radius: var(--radius-card);
     min-height: 0;
   }
   .page-artwork {
@@ -638,7 +638,7 @@
   .modal,
   .modal.wide {
     max-height: calc(100dvh - 24px);
-    border-radius: 19px;
+    border-radius: var(--radius-card);
   }
   .modal-heading {
     padding: 16px;
@@ -686,7 +686,7 @@
 .web-sources {
   border: 1px solid var(--border);
   background: var(--surface-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 18px;
   margin: 18px 0;
 }
@@ -715,7 +715,7 @@
   width: 100%;
   min-height: 160px;
   margin-top: 12px;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 @media (min-width: 1101px) {
@@ -751,7 +751,7 @@
 .disease-detail-figure {
   margin: 22px 0;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 .disease-detail-figure > img,
@@ -821,7 +821,7 @@
 }
 /* ---------- Cửa sổ chi tiết bài ---------- */
 .modal {
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--border);
   background: var(--surface);
 }
@@ -833,7 +833,7 @@
   width: 100%;
   max-height: 320px;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: var(--radius-card);
 }
 .modal .disease-detail-figure figcaption {
   font-size: var(--fs-0);

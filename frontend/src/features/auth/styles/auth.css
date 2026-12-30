@@ -95,7 +95,7 @@
   width: 44px;
   height: 44px;
   color: var(--muted);
-  border-radius: 9px;
+  border-radius: var(--radius-card);
 }
 .password-control button:hover {
   background: var(--purple-soft);
@@ -107,7 +107,7 @@
   background: var(--danger-surface);
   color: var(--danger-ink);
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   font-size: var(--fs-1);
 }
 .form-error-summary strong {
