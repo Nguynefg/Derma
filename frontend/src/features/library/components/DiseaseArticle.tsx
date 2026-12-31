@@ -1,19 +1,21 @@
 import {
+  Activity,
   ArrowRight,
   Bookmark,
   Camera,
   ExternalLink,
-  Info,
+  Layers,
   ListChecks,
-  ShieldCheck,
+  MapPin,
+  UsersRound,
 } from 'lucide-react';
 import { publisherVi } from '../../../shared/utils/publisher';
 import type { Disease } from '../../../shared/types/index';
 import { useEffect } from 'react';
-import { DiseaseCover } from '../../../shared/components/DiseaseCover';
-import { hasLibraryContent } from '../../../shared/utils/libraryPresentation';
+import { DiseaseCover, hasDiseaseCover } from '../../../shared/components/DiseaseCover';
+import { hasLibraryContent, isGenericText } from '../../../shared/utils/libraryPresentation';
 import { openAtSection, takePendingSection } from '../../../shared/utils/pendingSection';
-import { ArticleShell, type ArticleSection } from './ArticleShell';
+import { ArticleShell, type ArticleSection, type Fact } from './ArticleShell';
 
 type Props = {
   disease: Disease;
@@ -26,19 +28,6 @@ type Props = {
   checkSymptoms: (ids: string[]) => void;
   checkImage: () => void;
 };
-
-const baseSections: ArticleSection[] = [
-  { id: 'overview', label: 'Tổng quan' },
-  { id: 'symptoms', label: 'Dấu hiệu' },
-  { id: 'risk', label: 'Yếu tố liên quan' },
-  { id: 'care', label: 'Phòng ngừa & chăm sóc' },
-  { id: 'sources', label: 'Nguồn tham khảo' },
-];
-const guideSections: ArticleSection[] = [
-  { id: 'contagion', label: 'Có lây không' },
-  { id: 'confused', label: 'Dễ nhầm với' },
-  { id: 'handling', label: 'Hướng xử trí thường gặp' },
-];
 
 /** "bạch biến trắng hẳn" dưới tiêu đề "Bạch biến" → "Trắng hẳn". */
 // Bỏ phần tên bệnh lặp ở đầu chú thích, kể cả tên rút gọn (các chữ theo đúng thứ tự trong tên):
@@ -92,29 +81,48 @@ export function DiseaseArticle({
       if (!done) openAtSection(id);
     };
   }, []);
-  // Mục nào biên tập viên để trống thì không hiện, cả trong bài lẫn mục lục.
-  const filled: Record<string, boolean> = {
-    doctor: Boolean(guide?.doctor),
-    contagion: Boolean(guide?.contagion),
-    confused: Boolean(guide?.confused.length),
-    handling: Boolean(guide?.care),
-    symptoms: disease.symptoms.length > 0,
-    // Câu giữ chỗ của các bài chưa biên soạn phần này.
-    care:
-      hasLibraryContent(disease.prevention) &&
-      !disease.prevention.includes('chưa cung cấp hướng dẫn phòng ngừa'),
-  };
+  // Mục để trống, hoặc chỉ có câu chung lặp lại ở hàng loạt bài, thì không hiện.
+  const care =
+    hasLibraryContent(disease.prevention) && !isGenericText(disease.prevention)
+      ? disease.prevention
+      : '';
+  const risk = isGenericText(disease.risk_factors) ? '' : disease.risk_factors;
   const sections = [
-    ...(filled.doctor ? [{ id: 'doctor', label: 'Khi nào cần đi khám' }] : []),
-    baseSections[0],
-    ...guideSections.filter((s) => filled[s.id]),
-    ...baseSections.slice(1).filter((s) => filled[s.id] ?? true),
-  ];
+    guide?.doctor && { id: 'doctor', label: 'Khi nào cần đi khám' },
+    { id: 'overview', label: 'Tổng quan' },
+    guide?.confused.length && { id: 'confused', label: 'Dễ nhầm với' },
+    guide?.care && { id: 'handling', label: 'Hướng xử trí thường gặp' },
+    risk && { id: 'risk', label: 'Yếu tố liên quan' },
+    care && { id: 'care', label: 'Phòng ngừa & chăm sóc' },
+    { id: 'sources', label: 'Nguồn tham khảo' },
+  ].filter(Boolean) as ArticleSection[];
+  const facts = [
+    disease.symptoms.length > 0 && {
+      id: 'symptoms',
+      icon: Activity,
+      label: 'Dấu hiệu',
+      value: disease.symptoms.map((s) => s.name).join(', '),
+    },
+    guide?.sites.length && {
+      id: 'sites',
+      icon: MapPin,
+      label: 'Hay gặp ở',
+      value: guide.sites.map((s) => s.label).join('; '),
+    },
+    guide?.contagion && {
+      id: 'contagion',
+      icon: UsersRound,
+      label: 'Có lây không',
+      value: guide.contagion,
+    },
+    { id: 'group', icon: Layers, label: 'Nhóm bệnh', value: disease.category },
+  ].filter(Boolean) as Fact[];
   const lookalikes = (guide?.confused ?? []).map((c) => {
     const target = all.find((d) => d.english_name === c.english_name);
     return { ...c, target, hint: target ? withoutName(c.hint, target.name) : c.hint };
   });
-  const aka = (guide?.aka ?? []).filter((a) => a.toLowerCase() !== disease.name.toLowerCase());
+  const plain = (name: string) => name.toLowerCase().replace(/^bệnh /, '');
+  const aka = (guide?.aka ?? []).filter((a) => plain(a) !== plain(disease.name));
   const publishers = [...new Set(disease.references.map((r) => r.publisher).filter(Boolean))];
   const updated = new Date(disease.updated_at);
   const related = all
@@ -137,43 +145,55 @@ export function DiseaseArticle({
       subtitle={
         aka.length ? `${disease.english_name} · còn gọi: ${aka.join(', ')}` : disease.english_name
       }
+      summary={disease.summary}
       meta={
         <>
-          {!Number.isNaN(updated.getTime()) && <span>Cập nhật {dateFormat.format(updated)}</span>}
-          <span>
-            {disease.review_status === 'editor_reviewed'
-              ? 'Đã được biên tập'
-              : 'Tóm tắt từ tài liệu nguồn'}
-          </span>
           {publishers.length > 0 && <span>Nguồn: {publishers.map(publisherVi).join(', ')}</span>}
+          {!Number.isNaN(updated.getTime()) && <span>Cập nhật {dateFormat.format(updated)}</span>}
+          <span>Chưa thẩm định lâm sàng, không dùng để tự chẩn đoán</span>
         </>
+      }
+      save={
+        <button
+          className="button article-save"
+          disabled={bookmarkBusy}
+          onClick={toggleBookmark}
+          aria-pressed={saved}
+        >
+          <Bookmark size={18} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
+          {bookmarkBusy ? 'Đang lưu…' : saved ? 'Đã lưu · Bỏ lưu' : 'Lưu bài viết'}
+        </button>
+      }
+      facts={facts}
+      cover={
+        hasDiseaseCover(disease.english_name, disease.name, disease.id) && (
+          <DiseaseCover
+            name={disease.name}
+            englishName={disease.english_name}
+            diseaseId={disease.id}
+            veil={disease.specialty === 'Da liễu'}
+          />
+        )
       }
       sections={sections}
       actions={
-        <>
-          <button
-            className="button secondary article-save"
-            disabled={bookmarkBusy}
-            onClick={toggleBookmark}
-            aria-pressed={saved}
-          >
-            <Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />
-            {bookmarkBusy ? 'Đang lưu…' : saved ? 'Đã lưu · Bỏ lưu' : 'Lưu bài viết'}
-          </button>
-          {disease.symptoms.length > 0 && (
-            <button
-              className="button secondary"
-              onClick={() => checkSymptoms(disease.symptoms.map((s) => s.id))}
-            >
-              <ListChecks size={18} aria-hidden="true" /> Kiểm tra triệu chứng này
-            </button>
-          )}
-          {disease.photo_supported && (
-            <button className="button secondary" onClick={checkImage}>
-              <Camera size={18} aria-hidden="true" /> Kiểm tra ảnh của bạn
-            </button>
-          )}
-        </>
+        (disease.symptoms.length > 0 || disease.photo_supported) && (
+          <>
+            {disease.symptoms.length > 0 && (
+              <button
+                className="button secondary"
+                onClick={() => checkSymptoms(disease.symptoms.map((s) => s.id))}
+              >
+                <ListChecks size={18} aria-hidden="true" /> Kiểm tra triệu chứng này
+              </button>
+            )}
+            {disease.photo_supported && (
+              <button className="button secondary" onClick={checkImage}>
+                <Camera size={18} aria-hidden="true" /> Kiểm tra ảnh của bạn
+              </button>
+            )}
+          </>
+        )
       }
       related={related.map((d) => ({
         key: d.id,
@@ -182,58 +202,19 @@ export function DiseaseArticle({
         open: () => open(d),
       }))}
     >
-      <p className="article-summary">{disease.summary}</p>
-      <div className="inline-note">
-        <Info size={18} aria-hidden="true" />
-        <span>Bản tóm tắt tham khảo, chưa thẩm định lâm sàng. Không dùng để tự chẩn đoán.</span>
-      </div>
-      {filled.doctor && (
+      {guide?.doctor && (
         <section className="article-section article-warning" id="article-doctor">
           <h2>Khi nào cần đi khám</h2>
-          <p>{guide?.doctor}</p>
+          <p>{guide.doctor}</p>
         </section>
       )}
-      <DiseaseCover
-        name={disease.name}
-        englishName={disease.english_name}
-        diseaseId={disease.id}
-        veil={disease.specialty === 'Da liễu'}
-      />
       <section className="article-section" id="article-overview">
         <h2>Tổng quan</h2>
         <p>{disease.details}</p>
-        {guide && guide.sites.length > 0 && (
-          <p className="article-sites">
-            <span>Hay gặp ở:</span>
-            {guide.sites.map((s) => (
-              <span key={s.key} className="chip">
-                {s.label}
-              </span>
-            ))}
-          </p>
-        )}
-        {disease.icd && (
-          <dl className="icd-detail-facts">
-            <div>
-              <dt>Nhóm bệnh</dt>
-              <dd>{disease.category}</dd>
-            </div>
-            <div>
-              <dt>Tên trong nguồn tham khảo</dt>
-              <dd>{disease.icd.original_title || disease.icd.title}</dd>
-            </div>
-          </dl>
-        )}
       </section>
       {guide && (
         <>
-          {filled.contagion && (
-            <section className="article-section" id="article-contagion">
-              <h2>Có lây không</h2>
-              <p>{guide.contagion}</p>
-            </section>
-          )}
-          {filled.confused && (
+          {guide.confused.length > 0 && (
             <section className="article-section" id="article-confused">
               <h2>Dễ nhầm với</h2>
               <div className="lookalike-grid">
@@ -254,7 +235,7 @@ export function DiseaseArticle({
               </div>
             </section>
           )}
-          {filled.handling && (
+          {guide.care && (
             <section className="article-section" id="article-handling">
               <h2>Hướng xử trí thường gặp</h2>
               <p>{guide.care}</p>
@@ -265,39 +246,26 @@ export function DiseaseArticle({
           )}
         </>
       )}
-      {filled.symptoms && (
-        <section className="article-section" id="article-symptoms">
-          <h2>Dấu hiệu được đề cập</h2>
-          <div className="chips">
-            {disease.symptoms.map((s) => (
-              <span key={s.id} className="chip">
-                {s.name}
-              </span>
-            ))}
-          </div>
+      {risk && (
+        <section className="article-section" id="article-risk">
+          <h2>Yếu tố liên quan</h2>
+          <p>{risk}</p>
         </section>
       )}
-      <section className="article-section" id="article-risk">
-        <h2>Yếu tố liên quan</h2>
-        <p>{disease.risk_factors}</p>
-      </section>
-      {filled.care && (
+      {care && (
         <section className="article-section" id="article-care">
           <h2>Phòng ngừa & chăm sóc</h2>
-          <p>{disease.prevention}</p>
+          <p>{care}</p>
         </section>
       )}
       <section className="article-section sources-box" id="article-sources">
-        <h2>
-          <ShieldCheck size={18} aria-hidden="true" />
-          Nguồn tham khảo
-        </h2>
+        <h2>Nguồn tham khảo</h2>
         {disease.references.map((r) => (
           <a key={r.id} href={r.url} target="_blank" rel="noreferrer">
             <span>
               <strong>{r.title}</strong>
               <small>
-                {publisherVi(r.publisher)} · Truy cập {r.accessed_at}
+                {publisherVi(r.publisher)} · Truy cập {r.accessed_at.split('-').reverse().join('/')}
               </small>
             </span>
             <ExternalLink size={17} aria-hidden="true" />
@@ -307,13 +275,18 @@ export function DiseaseArticle({
           <a href={disease.icd.source_url} target="_blank" rel="noreferrer">
             <span>
               <strong>{disease.icd.original_title || disease.icd.title}</strong>
-              <small>World Health Organization · Tài liệu nguồn</small>
+              <small>Tổ chức Y tế Thế giới · Mục trong danh mục ICD-11</small>
             </span>
             <ExternalLink size={17} aria-hidden="true" />
           </a>
         )}
       </section>
-      <small className="muted article-version">Phiên bản nội dung {disease.version}</small>
+      <small className="muted article-version">
+        {disease.review_status === 'editor_reviewed'
+          ? 'Bài đã được biên tập'
+          : 'Tóm tắt từ tài liệu nguồn'}{' '}
+        · Phiên bản {disease.version}
+      </small>
     </ArticleShell>
   );
 }

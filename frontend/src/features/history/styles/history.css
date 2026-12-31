@@ -11,8 +11,8 @@
   flex-shrink: 0;
 }
 .mint {
-  background: #e7f3ef;
-  color: #397760;
+  background: #e7ecf3;
+  color: #395277;
 }
 .history-list {
   display: grid;
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 5px;
   background: var(--purple-soft);
-  color: #52958b;
+  color: #526d95;
   font-size: var(--fs-1);
   border-radius: 6px;
   padding: 7px 10px;
@@ -58,11 +58,11 @@
   color: #fff;
 }
 [data-theme='dark'] .mint {
-  background: #283b33;
-  color: #94c5b0;
+  background: var(--surface-soft);
+  color: var(--muted);
 }
 [data-theme='dark'] .history-links button {
-  color: #a9e0d8;
+  color: var(--purple);
 }
 @media (max-width: 520px) {
   .history-item {
@@ -83,7 +83,7 @@
   border-left: 3px solid var(--purple);
 }
 .history-item:hover {
-  box-shadow: 0 8px 24px #27796d0b;
+  box-shadow: 0 8px 24px #2748790b;
 }
 :where(.page-history) :where(select):hover:not(:disabled) {
   border-color: var(--purple);

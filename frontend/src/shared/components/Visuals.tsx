@@ -11,6 +11,9 @@ export function ThemeToggle() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', dark ? '#1b1e23' : '#0a2a5e');
     try {
       localStorage.setItem('derma-theme', dark ? 'dark' : 'light');
     } catch {

@@ -150,8 +150,3 @@ def visible_icd():
 def top_level_icd():
     """Điều kiện SQL loại các thể con (dùng khi duyệt; tìm kiếm vẫn ra thể con)."""
     return or_(Disease.aliases.is_(None), ~_aliases_contain('"' + PARENT_PREFIX))
-
-
-def children_of(code):
-    """Điều kiện SQL chọn các thể con trực tiếp của một mã."""
-    return _aliases_contain('"' + PARENT_PREFIX + (code or "").strip().upper() + '"')

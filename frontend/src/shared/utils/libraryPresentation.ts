@@ -22,6 +22,16 @@ export function hasLibraryContent(value?: string) {
   );
 }
 
+// Câu giữ chỗ giống hệt nhau ở hàng loạt bài (chỉ khuyên xem nguồn, không có thông tin về bệnh).
+const GENERIC = [
+  'Xem tài liệu nguồn và trao đổi với nhân viên y tế',
+  'Bản tóm tắt này chưa cung cấp hướng dẫn phòng ngừa',
+  'Nguyên nhân và yếu tố liên quan khác nhau theo từng bệnh.',
+  'Yếu tố liên quan phụ thuộc tuổi, tiền sử, thuốc và bệnh nền.',
+];
+export const isGenericText = (value: string) =>
+  !value.trim() || GENERIC.some((start) => value.trim().startsWith(start));
+
 // Explain the source entry's scope without inventing a clinical definition.
 export function libraryScope(chapter: string | undefined, category: string) {
   if (chapter === 'X') {

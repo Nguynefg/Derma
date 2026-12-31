@@ -2,11 +2,9 @@
 
 from app.modules.library.library_source import source_filter, preload_sources
 
-import hashlib
 import re
 import unicodedata
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from fastapi.encoders import jsonable_encoder
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from typing import Literal
 from app.modules.library.identifiers import find_record
 from sqlalchemy import select, func, or_, and_, false, case
@@ -14,7 +12,6 @@ from app.data.article_guides import GUIDES
 from app.database.models import MedicalDocument
 from sqlalchemy.orm import Session
 from app.database.connection import get_db, Disease, Symptom, DiseaseSymptom
-from app.core.responses import PublicJSONResponse
 from app.modules.library.catalog import normalize, serialize_disease, preload_disease_relations
 from app.modules.library.specialties import specialty_for, DERMATOLOGY_CATEGORIES, GENERAL_SPECIALTIES
 from app.modules.library.icd.routes import item as icd_item
@@ -22,7 +19,9 @@ from app.modules.library.icd.visibility import top_level_icd, visible_icd
 from app.modules.library.library_editorial import editorials, PREFIX
 from app.modules.library.library_order import alphabetical
 from app.modules.library.library_pagination import article_page
-from app.modules.library.search_index import cached_icd_links, cached_list, snapshot, matching_ids, source_code_ids
+from app.modules.library.search_index import (
+    cached_icd_links, cached_json, cached_list, encoded, matching_ids, snapshot, source_code_ids,
+)
 
 router = APIRouter()
 
@@ -53,6 +52,7 @@ ICD_SPECIALTIES = {
 
 @router.get("/api/v1/library/search")
 def combined_library(
+    request: Request,
     q: str = Query("", max_length=300),
     content_type: Literal["all", "article", "icd"] = "all",
     specialty: str = Query("", max_length=60),
@@ -66,10 +66,45 @@ def combined_library(
     page_size: int = Query(12, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
+    filters = {
+        "content_type": content_type, "specialty": specialty, "category": category, "symptom": symptom,
+        "chapter": chapter, "site": site, "letter": letter, "sort": sort, "page": page,
+        "page_size": page_size,
+    }
+    # Từ khóa người dùng gõ có thể nói về sức khỏe của họ: chỉ giữ sẵn các trang duyệt, không giữ lượt tìm.
+    if q.strip():
+        return search_library(db, q, **filters)
+    return cached_json(
+        request, db, browse_key(filters), lambda session: search_library(session, "", **filters)
+    )
+
+
+def browse_key(filters):
+    return ("browse", *filters.values())
+
+
+def warm_up_browse(db):
+    """Dựng sẵn trang đầu của thư viện và của từng chuyên khoa (mỗi trang mất 0,2-0,5 s trên SQL Server)."""
+    for specialty in ("", *ICD_SPECIALTIES):
+        filters = {
+            "content_type": "all", "specialty": specialty, "category": "", "symptom": "", "chapter": "",
+            "site": "", "letter": "", "sort": "name", "page": 1, "page_size": 12,
+        }
+        cached_list(
+            db,
+            browse_key(filters),
+            lambda session, filters=filters: encoded(search_library(session, "", **filters)),
+        )
+
+
+def search_library(
+    db, q, *, content_type, specialty, category, symptom, chapter, site, letter, sort, page, page_size
+):
     is_icd = and_(Disease.review_status == "icd_classification", visible_icd())
     is_article = and_(Disease.published == True, Disease.review_status != "icd_classification")
-    index = snapshot(db)
-    links = index.links
+    # Duyệt không cần chỉ mục từ khóa (dựng mất ~0,4 s sau mỗi lần sửa thư viện), chỉ cần liên kết ICD.
+    index = snapshot(db) if q.strip() else None
+    links = index.links if index else cached_icd_links(db)
     linked_ids = [value["id"] for value in links.values()]
     query = select(Disease).where(or_(is_icd, is_article))
     if linked_ids:
@@ -228,19 +263,8 @@ def diseases(request: Request, q: str = "", category: str = "", specialty: str =
         raise HTTPException(422, "Từ khóa quá dài.")
     if q or category or specialty:
         return _disease_list(db, q, category, specialty)
-    # Danh sách đầy đủ được mọi trang tải lúc mở web: giữ sẵn bản đã dựng và gửi kèm ETag,
-    # trình duyệt hỏi lại thì trả 304 (không gửi lại khoảng 200 KB, không truy vấn lại SQL Server).
-    body, etag = cached_list(db, "diseases", lambda session: _encoded(_disease_list(session)))
-    headers = {"ETag": etag}
-    if etag in request.headers.get("if-none-match", ""):
-        return Response(status_code=304, headers=headers)
-    return Response(body, media_type="application/json", headers=headers)
-
-
-def _encoded(payload):
-    # Same bytes the default response class would send (numeric ids as strings).
-    body = PublicJSONResponse(None).render(jsonable_encoder(payload))
-    return body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"'
+    # Danh sách đầy đủ được mọi trang tải lúc mở web (khoảng 320 KB).
+    return cached_json(request, db, "diseases", _disease_list)
 
 
 def _disease_list(db, q="", category="", specialty=""):

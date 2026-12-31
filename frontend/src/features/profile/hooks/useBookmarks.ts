@@ -13,12 +13,15 @@ export function useBookmarks({
   requireAuth: () => void;
 }) {
   const [saved, setSaved] = useState<Disease[]>([]);
+  // Đã tải xong danh sách của tài khoản nào; so với user.id để biết ngay là đang chờ, không trễ một nhịp.
+  const [loadedFor, setLoadedFor] = useState('');
   const [savedError, setSavedError] = useState('');
   const [reload, setReload] = useState(0);
   const [bookmarkBusy, setBookmarkBusy] = useState(false);
   useEffect(() => {
     setSaved([]);
     setSavedError('');
+    setLoadedFor('');
     if (!user) return;
     const controller = new AbortController();
     api<Disease[]>('/bookmarks', { signal: controller.signal })
@@ -27,6 +30,9 @@ export function useBookmarks({
       })
       .catch((e) => {
         if (!controller.signal.aborted) setSavedError((e as Error).message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadedFor(user.id);
       });
     return () => controller.abort();
   }, [user?.id, reload]);
@@ -59,6 +65,7 @@ export function useBookmarks({
   };
   return {
     saved,
+    savedLoading: Boolean(user) && loadedFor !== user?.id,
     savedError,
     retrySaved: () => setReload((n) => n + 1),
     isSaved: (id: string) => saved.some((d) => d.id === id),

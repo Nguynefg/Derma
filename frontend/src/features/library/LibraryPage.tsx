@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, LoaderCircle, Search, SlidersHorizontal } from 'lucide-react';
-import { api } from '../../shared/api/api';
+import { cachedGet, cachedValue, prefetch } from '../../shared/api/cached';
 import { libraryPresentation } from '../../shared/utils/libraryPresentation';
 import { libraryArtwork } from '../../shared/utils/libraryArtwork';
 import type { Disease, User } from '../../shared/types/index';
 import { PageHeading } from '../../shared/components/Decor';
 import { LibraryPagination } from './components/LibraryPagination';
+import { SpecialtyIcon } from '../../shared/components/SpecialtyIcon';
 import { SaveButton } from '../profile/components/SaveButton';
+import { libraryPath, PAGE_SIZE, type LibraryResults } from './librarySearch';
 
-const PAGE_SIZE = 12;
+const scrollMode = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
 /** Vị trí trên cơ thể (khớp SITES ở backend/app/data/article_guides.py). */
 const BODY_SITES = [
@@ -29,24 +32,6 @@ const firstLetter = (name: string) => {
   return /\p{L}/u.test(head) ? head : '#';
 };
 
-type Entry = {
-  id: string;
-  type: 'article' | 'icd';
-  title: string;
-  code: string | null;
-  category: string;
-  summary: string;
-  article?: Disease;
-  icd?: { chapter?: string; chapter_title?: string; group_name?: string; original_title?: string };
-};
-type Results = {
-  items: Entry[];
-  total: number;
-  article_count: number;
-  icd_count: number;
-  /** Chỉ có khi danh sách mặc định gồm bài viết: số mục tra cứu tìm/lọc được thêm. */
-  searchable_icd?: number | null;
-};
 export function LibraryPage({
   initialQuery,
   initialSpecialty = '',
@@ -70,124 +55,72 @@ export function LibraryPage({
     () => typeof window === 'undefined' || window.matchMedia('(min-width: 761px)').matches,
   );
   const [q, setQ] = useState(initialQuery),
-    [submitted, setSubmitted] = useState(initialQuery);
+    [submitted, setSubmitted] = useState(initialQuery.trim());
   const [specialty, setSpecialty] = useState(initialSpecialty),
-    [category, setCategory] = useState(''),
-    [symptom, setSymptom] = useState(''),
     [site, setSite] = useState(''),
     [letter, setLetter] = useState(''),
     [sort, setSort] = useState('name');
-  // Máy tính: lưới thẻ có ảnh; điện thoại: danh sách có ảnh nhỏ.
   const [page, setPage] = useState(1),
     [retry, setRetry] = useState(0),
-    [busy, setBusy] = useState(true),
     [error, setError] = useState('');
-  const [data, setData] = useState<Results>({
-    items: [],
-    total: 0,
-    article_count: 0,
-    icd_count: 0,
-  });
-  const [chapters, setChapters] = useState<{ code: string; title: string }[]>([]);
+  const path = libraryPath({ q: submitted, specialty, site, letter, sort, page });
+  const ready = cachedValue<LibraryResults>(path);
+  // Đổi bộ lọc hay sang trang: giữ danh sách cũ (mờ đi) cho tới khi có kết quả, không chớp khung chờ.
+  const [previous, setPrevious] = useState<LibraryResults>();
+  const data = ready ?? previous;
+  const busy = !ready && !error;
   const resultRef = useRef<HTMLDivElement>(null);
+  // Bộ lọc có thể nằm thấp hơn kết quả: chọn xong mà đầu danh sách đã trôi lên trên thì cuộn về đó,
+  // nếu không người dùng tưởng bộ lọc không có tác dụng.
+  const filterKey = [specialty, site, sort].join('|');
+  const lastFilter = useRef(filterKey);
   useEffect(() => {
-    setQ(initialQuery);
-    setSubmitted(initialQuery.trim());
-    setPage(1);
-  }, [initialQuery]);
+    if (lastFilter.current === filterKey) return;
+    lastFilter.current = filterKey;
+    const top = resultRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 72) window.scrollBy({ top: top - 96, behavior: scrollMode() });
+  }, [filterKey]);
+  // Ngừng gõ một chút mới tìm. Từ khóa chưa đổi thì không làm gì: hẹn giờ lúc mới mở trang từng kéo
+  // người vừa bấm sang trang 2 về lại trang 1.
   useEffect(() => {
+    if (q.trim() === submitted) return;
     const timer = window.setTimeout(() => {
       setSubmitted(q.trim());
       setPage(1);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [q]);
-  const chapter = category.startsWith('chapter:')
-    ? category.slice('chapter:'.length)
-    : symptom === 'chapter:21'
-      ? '21'
-      : '';
-  const categoryFilter = category.startsWith('chapter:') ? '' : category;
-  const symptomFilter = symptom.startsWith('chapter:') ? '' : symptom;
+  }, [q, submitted]);
   const specialties = [...new Set(all.map((d) => d.specialty).filter(Boolean))].sort((a, b) =>
     a.localeCompare(b, 'vi'),
   );
-  const categories = [
-    ...new Set(all.filter((d) => !specialty || d.specialty === specialty).map((d) => d.category)),
-  ].sort((a, b) => a.localeCompare(b, 'vi'));
   const letters = [...new Set(all.map((d) => firstLetter(d.name)))].sort((a, b) =>
     a.localeCompare(b, 'vi'),
   );
-  const symptoms = [...new Map(all.flatMap((d) => d.symptoms).map((s) => [s.id, s])).values()].sort(
-    (a, b) => a.name.localeCompare(b.name, 'vi'),
-  );
   useEffect(() => {
-    const c = new AbortController();
-    api<{ chapters: { code: string; title: string }[] }>('/icd/summary', { signal: c.signal })
-      .then((r) => {
-        if (!c.signal.aborted) setChapters(r.chapters);
-      })
-      .catch(() => {});
-    return () => c.abort();
-  }, []);
-  useEffect(() => {
-    const c = new AbortController();
-    setBusy(true);
+    let active = true;
     setError('');
-    api<Results>(
-      '/library/search?' +
-        new URLSearchParams({
-          q: submitted,
-          content_type: 'all',
-          specialty,
-          category: categoryFilter,
-          symptom: symptomFilter,
-          chapter,
-          site,
-          letter,
-          sort,
-          page: String(page),
-          page_size: String(PAGE_SIZE),
-        }),
-      { signal: c.signal },
-    )
-      .then((r) => {
-        if (!c.signal.aborted) setData(r);
+    cachedGet<LibraryResults>(path)
+      .then((results) => {
+        if (!active) return;
+        setPrevious(results);
+        if (page * PAGE_SIZE < results.total)
+          prefetch(libraryPath({ q: submitted, specialty, site, letter, sort, page: page + 1 }));
       })
       .catch((e) => {
-        if (!c.signal.aborted)
-          setError(
-            e.message === 'Not Found'
-              ? 'Máy chủ chưa tải thư viện mới. Vui lòng khởi động lại web.'
-              : e.message,
-          );
-      })
-      .finally(() => {
-        if (!c.signal.aborted) setBusy(false);
+        if (active) setError((e as Error).message);
       });
-    return () => c.abort();
-  }, [
-    submitted,
-    specialty,
-    categoryFilter,
-    symptomFilter,
-    chapter,
-    site,
-    letter,
-    sort,
-    page,
-    retry,
-  ]);
+    return () => {
+      active = false;
+    };
+    // path đã gồm từ khóa, bộ lọc và số trang.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path, retry]);
   const siteLabel = BODY_SITES.find(([key]) => key === site)?.[1] ?? '';
-  const savedQuery = [submitted, specialty, category, symptom, siteLabel, letter]
-    .filter(Boolean)
-    .join(' · ');
+  const savedQuery = [submitted, specialty, siteLabel, letter].filter(Boolean).join(' · ');
   const reset = () => {
     setQ('');
     setSubmitted('');
     setSpecialty('');
-    setCategory('');
-    setSymptom('');
     setSite('');
     setLetter('');
     setSort('name');
@@ -197,9 +130,7 @@ export function LibraryPage({
     setPage(next);
     resultRef.current?.scrollIntoView({
       block: 'start',
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
+      behavior: scrollMode(),
     });
   };
   return (
@@ -245,10 +176,8 @@ export function LibraryPage({
                   aria-pressed={specialty === s}
                   onClick={() => {
                     setSpecialty(s);
-                    setCategory('');
-                    setSymptom('');
-                    // Bộ lọc vị trí chỉ hiện với Da liễu: bỏ chọn khi nó bị ẩn đi.
-                    if (s && s !== 'Da liễu') setSite('');
+                    // Vị trí trên cơ thể chỉ hiện với Da liễu: bỏ chọn khi nó bị ẩn đi.
+                    if (s !== 'Da liễu') setSite('');
                     setPage(1);
                   }}
                 >
@@ -256,7 +185,7 @@ export function LibraryPage({
                 </button>
               ))}
             </div>
-            {(!specialty || specialty === 'Da liễu') && (
+            {specialty === 'Da liễu' && (
               <>
                 <p className="catalog-filter-caption">VỊ TRÍ TRÊN CƠ THỂ</p>
                 <div className="filter-row">
@@ -276,84 +205,11 @@ export function LibraryPage({
                 </div>
               </>
             )}
-            <div className="management-toolbar library-tools">
-              <label>
-                Nhóm bệnh
-                <select
-                  value={category.startsWith('chapter:') ? '' : category}
-                  onChange={(e) => {
-                    setCategory(e.target.value);
-                    setPage(1);
-                  }}
-                >
-                  <option value="">Tất cả nhóm</option>
-                  {categories.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Chương ICD-11
-                <select
-                  value={category.startsWith('chapter:') ? category : ''}
-                  onChange={(e) => {
-                    setCategory(e.target.value);
-                    if (symptom === 'chapter:21') setSymptom('');
-                    setPage(1);
-                  }}
-                >
-                  <option value="">Tất cả chương</option>
-                  {chapters
-                    .filter((c) => c.code !== '21')
-                    .map((c) => (
-                      <option key={c.code} value={'chapter:' + c.code}>
-                        {c.title}
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <label>
-                Dấu hiệu được đề cập
-                <select
-                  value={symptom}
-                  onChange={(e) => {
-                    setSymptom(e.target.value);
-                    if (e.target.value === 'chapter:21') setCategory('');
-                    setPage(1);
-                  }}
-                >
-                  <option value="">Tất cả dấu hiệu</option>
-                  {chapters.some((c) => c.code === '21') && (
-                    <option value="chapter:21">
-                      {chapters.find((c) => c.code === '21')?.title}
-                    </option>
-                  )}
-                  {symptoms.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Sắp xếp
-                <select
-                  value={sort}
-                  onChange={(e) => {
-                    setSort(e.target.value);
-                    setPage(1);
-                  }}
-                >
-                  <option value="name">Tên A–Z</option>
-                  <option value="updated">Cập nhật gần nhất</option>
-                </select>
-              </label>
+            {savedQuery && (
               <button className="text-button" onClick={reset}>
                 Xóa bộ lọc
               </button>
-            </div>
+            )}
           </details>
         </aside>
         <section className="catalog-results" aria-label="Nội dung thư viện">
@@ -365,10 +221,10 @@ export function LibraryPage({
             aria-atomic="true"
           >
             <p>
-              {busy ? (
-                'Đang tìm…'
-              ) : error ? (
+              {error ? (
                 'Tra cứu chưa hoàn tất'
+              ) : !data ? (
+                'Đang tìm…'
               ) : (
                 <>
                   <strong>{data.total.toLocaleString('vi-VN')}</strong>{' '}
@@ -382,13 +238,26 @@ export function LibraryPage({
                   )}
                 </>
               )}
-              {!busy && !error && data.searchable_icd ? (
+              {!error && data?.searchable_icd ? (
                 <small className="library-icd-hint">
-                  Tìm tên bệnh hoặc chọn bộ lọc để tra thêm{' '}
-                  {data.searchable_icd.toLocaleString('vi-VN')} mục theo danh mục ICD-11.
+                  Tìm theo tên bệnh để tra thêm {data.searchable_icd.toLocaleString('vi-VN')} mục
+                  theo danh mục ICD-11.
                 </small>
               ) : null}
             </p>
+            <label className="library-sort">
+              Sắp xếp
+              <select
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="name">Tên A–Z</option>
+                <option value="updated">Mới cập nhật</option>
+              </select>
+            </label>
           </div>
           <nav className="library-letters" aria-label="Mục lục bài viết theo chữ cái">
             {letters.map((l) => (
@@ -411,14 +280,14 @@ export function LibraryPage({
                 Thử lại
               </button>
             </div>
-          ) : busy ? (
+          ) : !data ? (
             <div className="loading-state">
               <LoaderCircle className="spin" />
               Đang tìm trong thư viện…
             </div>
           ) : data.items.length ? (
             <>
-              <div className="unified-library-grid">
+              <div className="unified-library-grid" aria-busy={busy}>
                 {data.items.map((d) => {
                   const presentation = libraryPresentation(d);
                   const artwork = libraryArtwork(d, presentation.category);
@@ -428,6 +297,7 @@ export function LibraryPage({
                       key={d.id}
                       aria-labelledby={`library-title-${d.id}`}
                     >
+                      <SpecialtyIcon name={artwork.label} />
                       <div className="library-card-body">
                         <span className="library-card-group" title={artwork.groupTitle}>
                           {presentation.supplemental ? presentation.label : artwork.label}

@@ -1,6 +1,6 @@
 """Symptom search endpoints."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from app.modules.library.identifiers import find_record
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -8,7 +8,7 @@ from app.database.connection import get_db, Disease, Symptom, DiseaseSymptom
 from app.core.schemas import SymptomSearch
 from app.modules.library.catalog import serialize_disease, preload_disease_relations
 from app.modules.library.specialties import specialty_for
-from app.modules.library.search_index import cached_icd_links
+from app.modules.library.search_index import cached_icd_links, cached_json
 
 router = APIRouter()
 
@@ -26,7 +26,11 @@ ICD_SPECIALTIES = {
 
 
 @router.get("/api/v1/symptoms")
-def symptoms(db: Session = Depends(get_db)):
+def symptoms(request: Request, db: Session = Depends(get_db)):
+    return cached_json(request, db, "symptoms", symptom_list)
+
+
+def symptom_list(db):
     groups = {}
     for symptom_id, category in db.execute(
         select(DiseaseSymptom.symptom_id, Disease.category)

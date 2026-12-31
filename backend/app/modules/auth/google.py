@@ -1,8 +1,9 @@
-"""Google Identity Services: verify signed tokens, bind nonce, keep local sessions."""
+"""Google Identity Services: check the access token was issued to this app, bind state, keep local sessions."""
 import os
 import re
 import secrets
 
+import requests
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -35,29 +36,35 @@ def providers(response: Response):
     return {'google': {'client_id': identity, 'nonce': nonce}}
 
 
-class GoogleCredential(BaseModel):
-    credential: str = Field(min_length=20, max_length=10000)
+class GoogleToken(BaseModel):
+    access_token: str = Field(min_length=20, max_length=4096)
+    state: str = Field(min_length=20, max_length=200)
 
 
-def google_transport():
-    from google.auth.transport.requests import Request as GoogleRequest
-    transport = GoogleRequest()
-    return lambda *args, **kwargs: transport(*args, timeout=10, **kwargs)
-
-
-def verified_identity(credential, audience):
-    from google.auth.exceptions import GoogleAuthError, TransportError
-    from google.oauth2.id_token import verify_oauth2_token
-    try:
-        return verify_oauth2_token(credential, google_transport(), audience=audience)
-    except TransportError:
-        raise
-    except GoogleAuthError as error:
-        raise ValueError('Invalid identity token') from error
+def verified_identity(token, audience):
+    """Hỏi Google token này cấp cho ai; ValueError nếu token sai hoặc cấp cho ứng dụng khác."""
+    # Token nằm trong thân POST / header, không nằm trên URL để khỏi lọt vào nhật ký.
+    checked = requests.post('https://oauth2.googleapis.com/tokeninfo',
+                            data={'access_token': token}, timeout=10)
+    if 400 <= checked.status_code < 500 and checked.status_code != 429:
+        raise ValueError('Invalid access token')
+    checked.raise_for_status()
+    # Bắt buộc: thiếu bước này thì token lấy từ một trang khác cũng đăng nhập được vào đây.
+    if checked.json().get('aud') != audience:
+        raise ValueError('Token issued to another client')
+    profile = requests.get('https://openidconnect.googleapis.com/v1/userinfo',
+                           headers={'Authorization': f'Bearer {token}'}, timeout=10)
+    if profile.status_code in (401, 403):
+        raise ValueError('Access token rejected')
+    profile.raise_for_status()
+    claims = profile.json()
+    if not claims.get('sub') or claims['sub'] != checked.json().get('sub'):
+        raise ValueError('Identity mismatch')
+    return claims
 
 
 @router.post('/api/v1/auth/google')
-def google_login(body: GoogleCredential, request: Request, response: Response,
+def google_login(body: GoogleToken, request: Request, response: Response,
                  db: Session = Depends(get_db)):
     rate_limit(request, 'auth', 15)
     audience = client_id()
@@ -66,14 +73,14 @@ def google_login(body: GoogleCredential, request: Request, response: Response,
     nonce = request.cookies.get(NONCE_COOKIE, '')
     if not nonce:
         raise HTTPException(403, 'Phiên đăng nhập Google đã hết hạn. Hãy mở lại cửa sổ đăng nhập.')
+    if not secrets.compare_digest(body.state.encode(), nonce.encode()):
+        raise HTTPException(403, 'Phiên đăng nhập không hợp lệ. Hãy mở lại cửa sổ đăng nhập.')
     try:
-        claims = verified_identity(body.credential, audience)
+        claims = verified_identity(body.access_token, audience)
     except ValueError:
         raise HTTPException(401, 'Không xác thực được tài khoản Google. Vui lòng thử lại.') from None
     except Exception:
         raise HTTPException(503, 'Chưa kết nối được dịch vụ đăng nhập. Vui lòng thử lại sau.') from None
-    if not isinstance(claims.get('nonce'), str) or not secrets.compare_digest(claims['nonce'], nonce):
-        raise HTTPException(403, 'Phiên đăng nhập không hợp lệ. Hãy mở lại cửa sổ đăng nhập.')
     subject = claims.get('sub', '')
     email = str(claims.get('email', '')).strip().lower()
     if (claims.get('email_verified') is not True or not isinstance(subject, str)

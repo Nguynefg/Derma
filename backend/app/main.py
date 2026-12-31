@@ -20,7 +20,7 @@ from PIL import Image
 from app.database.connection import Base, engine
 from app.core.responses import PublicJSONResponse
 from app.database.migrations.numeric_ids import upgrade
-from app.database.migrations.disease_name_index import ensure_name_index
+from app.database.migrations.indexes import ensure_indexes
 from app.database.migrations.image_review_uploads import ensure_nullable_image_owner
 from app.data.seed import seed
 from app.data.library_expansion import seed_expansion
@@ -33,7 +33,7 @@ from app.modules.library.icd.chapters import translate_chapter_titles
 from app.modules.library.icd.translation import apply_translated_titles
 from app.modules.library.icd.visibility import sync_hidden_markers
 from app.modules.library.documents import seed_documents
-from app.core.middleware import BoundedBody, PublicCompression, safeguards
+from app.core.middleware import BoundedBody, PublicCompression, Safeguards
 import app.modules.auth.routes as auth
 import app.modules.auth.google as google_auth
 import app.modules.library.routes as library
@@ -82,7 +82,7 @@ async def lifespan(_):
     )
     if result.get("backup"):
         logging.getLogger("uvicorn.error").info("Database backup: %s", result["backup"])
-    logging.getLogger("uvicorn.error").info("Disease name index: %s", ensure_name_index(engine))
+    logging.getLogger("uvicorn.error").info("Database indexes created: %s", ensure_indexes(engine) or "none missing")
     logging.getLogger("uvicorn.error").info(
         "Image review uploads: %s", ensure_nullable_image_owner(engine)
     )
@@ -157,7 +157,7 @@ async def invalid_request(_request, error):
 
 app.add_middleware(BoundedBody)
 app.add_middleware(PublicCompression)
-app.middleware("http")(safeguards)
+app.add_middleware(Safeguards)
 for module in (auth, google_auth, profile, library, symptoms, history, images, knowledge, admin, icd):
     app.include_router(module.router)
 

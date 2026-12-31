@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Bookmark, Eye, EyeOff, History, Images } from 'lucide-react';
 import { api, setCsrf } from '../../../shared/api/api';
 import type { User } from '../../../shared/types/index';
 import { Modal } from '../../../shared/components/Modal';
@@ -46,12 +46,42 @@ export function AuthModal({
       setBusy(false);
     }
   };
+  const switchTo = (next: boolean) => {
+    setRegister(next);
+    setError('');
+    setShowPassword(false);
+  };
   return (
-    <Modal title={register ? 'Tạo tài khoản' : 'Chào mừng bạn trở lại'} onClose={onClose}>
-      <p className="muted">
-        Bạn có thể tra cứu, hỏi đáp và phân tích ảnh mà không cần tài khoản. Đăng nhập khi muốn lưu
-        bài, lịch sử hoặc ảnh riêng.
-      </p>
+    <Modal
+      className="auth-modal"
+      title={register ? 'Tạo tài khoản Derma' : 'Đăng nhập Derma'}
+      onClose={onClose}
+      aside={
+        <aside className="auth-aside">
+          <strong>Có tài khoản để làm gì?</strong>
+          <ul>
+            <li>
+              <Bookmark size={20} aria-hidden="true" /> Lưu bài để đọc lại
+            </li>
+            <li>
+              <History size={20} aria-hidden="true" /> Xem lại lịch sử tra cứu
+            </li>
+            <li>
+              <Images size={20} aria-hidden="true" /> Giữ ảnh da trong kho riêng
+            </li>
+          </ul>
+          <p>Tra cứu, hỏi trợ lý và kiểm tra ảnh đều dùng được mà không cần tài khoản.</p>
+        </aside>
+      }
+    >
+      <div className="auth-tabs" role="group" aria-label="Chọn đăng nhập hoặc tạo tài khoản">
+        <button type="button" aria-pressed={!register} onClick={() => switchTo(false)}>
+          Đã có tài khoản
+        </button>
+        <button type="button" aria-pressed={register} onClick={() => switchTo(true)}>
+          Tạo mới
+        </button>
+      </div>
       <GoogleSignIn onSuccess={onSuccess} onError={setError} />
       <form onSubmit={submit} className="auth-form">
         {error && (
@@ -75,6 +105,7 @@ export function AuthModal({
               required
               maxLength={80}
               autoComplete="name"
+              placeholder="Tên hiển thị"
             />
           </label>
         )}
@@ -120,21 +151,10 @@ export function AuthModal({
         </label>
         <button className="button primary full" disabled={busy} aria-busy={busy}>
           {busy ? 'Đang xử lý…' : register ? 'Tạo tài khoản' : 'Đăng nhập'}
-          <ArrowRight size={17} />
         </button>
       </form>
-      <button
-        className="auth-switch"
-        onClick={() => {
-          setRegister(!register);
-          setError('');
-          setShowPassword(false);
-        }}
-      >
-        {register ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}
-      </button>
-      <button className="button secondary full auth-guest" onClick={onClose}>
-        Tiếp tục không đăng nhập
+      <button className="auth-guest" onClick={onClose}>
+        Để sau, tiếp tục xem
       </button>
     </Modal>
   );

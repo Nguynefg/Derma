@@ -15,12 +15,15 @@ export function AccountManager({
   const [editing, setEditing] = useState<User | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
   async function load() {
     try {
       setUsers(await api<User[]>('/admin/users'));
       setError('');
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setLoading(false);
     }
   }
   useEffect(() => {
@@ -96,7 +99,9 @@ export function AccountManager({
           </tbody>
         </table>
       </div>
-      {!visible.length && <p className="muted">Không có tài khoản phù hợp.</p>}
+      {!visible.length && (
+        <p className="muted">{loading ? 'Đang tải…' : 'Không có tài khoản phù hợp.'}</p>
+      )}
       {editing && (
         <form
           ref={editor}

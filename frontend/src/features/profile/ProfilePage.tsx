@@ -1,14 +1,29 @@
-import { useState } from 'react';
-import { Bookmark, History, LockKeyhole, UserRound, ArrowRight, Check } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Bookmark,
+  Camera,
+  Check,
+  ChevronRight,
+  History,
+  LoaderCircle,
+  LockKeyhole,
+  Trash2,
+  UserRound,
+} from 'lucide-react';
 import { api, setCsrf } from '../../shared/api/api';
 import type { Disease, User } from '../../shared/types/index';
-import { PageHeading } from '../../shared/components/Decor';
-import { TopicCard } from '../library/components/TopicCard';
+import { Avatar } from '../../shared/components/Avatar';
+import { SpecialtyIcon } from '../../shared/components/SpecialtyIcon';
+import { squareImage } from '../../shared/utils/resizeImage';
+
+type Tab = 'saved' | 'info' | 'password';
 
 export function ProfilePage({
   user,
   updateUser,
   saved,
+  savedLoading,
   savedError,
   retrySaved,
   open,
@@ -19,6 +34,7 @@ export function ProfilePage({
   user: User | null;
   updateUser: (u: User) => void;
   saved: Disease[];
+  savedLoading: boolean;
   savedError: string;
   retrySaved: () => void;
   open: (d: Disease) => void;
@@ -31,6 +47,8 @@ export function ProfilePage({
   const [password, setPassword] = useState('');
   const [repeat, setRepeat] = useState('');
   const [busy, setBusy] = useState('');
+  const [tab, setTab] = useState<Tab>('saved');
+  const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState({ area: '', text: '', error: false });
   const notify = (area: string, text: string, error = false) => setMessage({ area, text, error });
   const feedback = (area: string) =>
@@ -101,173 +119,247 @@ export function ProfilePage({
       setBusy('');
     }
   };
+  const changeAvatar = async (file?: File) => {
+    if (busy || (file === undefined && !user.avatar)) return;
+    setBusy('avatar');
+    try {
+      let options: RequestInit = { method: 'DELETE' };
+      if (file) {
+        const body = new FormData();
+        body.append('file', await squareImage(file));
+        options = { method: 'PUT', body };
+      }
+      const r = await api<{ user: User }>('/auth/avatar', options);
+      updateUser(r.user);
+      notify('avatar', file ? 'Đã đổi ảnh đại diện.' : 'Đã xóa ảnh đại diện.');
+    } catch (e) {
+      notify('avatar', (e as Error).message, true);
+    } finally {
+      setBusy('');
+    }
+  };
+  const joined = user.created_at ? new Date(user.created_at) : null;
+  const tabs = [
+    ['saved', Bookmark, 'Bài đã lưu'],
+    ['info', UserRound, 'Thông tin cá nhân'],
+    ['password', LockKeyhole, 'Mật khẩu'],
+  ] as const;
   return (
     <>
-      <PageHeading
-        variant="profile"
-        title="Tài khoản của bạn"
-        description="Đổi tên, đổi mật khẩu và xem các bài đã lưu."
-      />
-      <section className="profile-banner">
-        <span className="profile-avatar" aria-hidden="true">
-          {user.name.charAt(0).toUpperCase()}
-        </span>
-        <div>
-          <h2>{user.name}</h2>
-          <p>
-            {user.email}
-            {user.role === 'admin' ? ', quản trị viên' : ''}
-          </p>
+      <section className="page-intro page-banner profile-hero">
+        <div className="profile-photo">
+          <Avatar user={user} />
+          <button
+            className="profile-photo-edit"
+            aria-label="Đổi ảnh đại diện"
+            title="Đổi ảnh đại diện"
+            disabled={!!busy}
+            onClick={() => fileInput.current?.click()}
+          >
+            {busy === 'avatar' ? (
+              <LoaderCircle className="spin" size={19} />
+            ) : (
+              <Camera size={19} aria-hidden="true" />
+            )}
+          </button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            aria-label="Chọn ảnh đại diện"
+            className="visually-hidden"
+            tabIndex={-1}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (file) void changeAvatar(file);
+            }}
+          />
         </div>
-        <button className="button secondary" onClick={history}>
-          <History size={18} />
-          Lịch sử tra cứu <ArrowRight size={17} />
-        </button>
+        <div className="profile-who">
+          <h1>{user.name}</h1>
+          <p>{user.email}</p>
+          <ul>
+            {user.role === 'admin' && <li>Quản trị viên</li>}
+            {user.google && <li>Đăng nhập bằng Google</li>}
+            {joined && !Number.isNaN(joined.getTime()) && (
+              <li>
+                Tham gia từ tháng {joined.getMonth() + 1}/{joined.getFullYear()}
+              </li>
+            )}
+          </ul>
+        </div>
       </section>
-      <div className="profile-settings">
-        <section className="profile-panel">
-          <h2>
-            <UserRound size={21} />
-            Thông tin cá nhân
-          </h2>
-          <p className="muted">Tên hiển thị giúp bạn dễ nhận biết tài khoản của mình.</p>
-          <form className="auth-form" onSubmit={submitName}>
-            <label>
-              Họ tên
-              <input
-                autoComplete="name"
-                required
-                maxLength={80}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-            <label>
-              Email đăng nhập
-              <input
-                type="email"
-                value={user.email}
-                readOnly
-                aria-describedby="profile-email-note"
-              />
-            </label>
-            <small id="profile-email-note" className="muted">
-              Email được giữ cố định để bảo vệ thông tin đăng nhập.
-            </small>
-            {feedback('info')}
-            <button className="button primary" disabled={!!busy}>
-              {busy === 'info' ? 'Đang lưu…' : 'Lưu thay đổi'}
+      <div className="profile-layout">
+        <nav className="profile-nav" aria-label="Mục tài khoản">
+          {tabs.map(([key, Icon, label]) => (
+            <button
+              key={key}
+              aria-current={tab === key ? 'true' : undefined}
+              onClick={() => setTab(key)}
+            >
+              <Icon size={20} aria-hidden="true" />
+              {label}
+              {key === 'saved' && <small>{saved.length}</small>}
             </button>
-          </form>
-        </section>
-        <section className="profile-panel">
-          <h2>
-            <LockKeyhole size={21} />
-            Bảo mật tài khoản
-          </h2>
-          {user.google ? (
-            <p className="muted">
-              Bạn đăng nhập bằng Google nên không có mật khẩu riêng ở Derma. Đổi mật khẩu trong tài
-              khoản Google của bạn.
-            </p>
-          ) : (
-            <>
-              <p className="muted">Dùng mật khẩu riêng cho tài khoản Derma.</p>
-              <form className="auth-form" onSubmit={submitPassword}>
+          ))}
+          <button onClick={history}>
+            <History size={20} aria-hidden="true" />
+            Lịch sử tra cứu
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+          {user.avatar && (
+            <button disabled={!!busy} onClick={() => void changeAvatar()}>
+              <Trash2 size={20} aria-hidden="true" />
+              Xóa ảnh đại diện
+            </button>
+          )}
+        </nav>
+        <div className="profile-pane">
+          {feedback('avatar')}
+          {tab === 'saved' && (
+            <section>
+              <h2>Bài viết đã lưu</h2>
+              {savedError ? (
+                <div className="inline-note error" role="alert">
+                  {savedError}
+                  <button className="button secondary" onClick={retrySaved}>
+                    Thử lại
+                  </button>
+                </div>
+              ) : saved.length ? (
+                <div className="profile-saved-grid">
+                  {saved.map((d) => (
+                    <article key={d.id} className="profile-saved-item">
+                      <SpecialtyIcon name={d.specialty} />
+                      <div>
+                        <h3>
+                          <button onClick={() => open(d)}>{d.name}</button>
+                        </h3>
+                        <p>{d.summary}</p>
+                      </div>
+                      <button
+                        className="profile-unsave"
+                        aria-label={'Bỏ lưu ' + d.name}
+                        title="Bỏ lưu"
+                        disabled={!!busy}
+                        onClick={async () => {
+                          setBusy(d.id);
+                          try {
+                            await unsave(d.id);
+                          } catch (e) {
+                            notify('saved', (e as Error).message, true);
+                          } finally {
+                            setBusy('');
+                          }
+                        }}
+                      >
+                        <Bookmark size={20} fill="currentColor" aria-hidden="true" />
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <p className="muted">
+                  {savedLoading
+                    ? 'Đang tải…'
+                    : 'Chưa có bài nào. Mở một bài trong thư viện và chọn “Lưu bài viết” để thêm vào đây.'}
+                </p>
+              )}
+              {feedback('saved')}
+            </section>
+          )}
+          {tab === 'info' && (
+            <section className="profile-form">
+              <h2>Thông tin cá nhân</h2>
+              <form className="auth-form" onSubmit={submitName}>
                 <label>
-                  Mật khẩu hiện tại
+                  Họ tên
                   <input
-                    type="password"
-                    autoComplete="current-password"
+                    autoComplete="name"
                     required
-                    maxLength={128}
-                    value={current}
-                    onChange={(e) => setCurrent(e.target.value)}
+                    maxLength={80}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                   />
                 </label>
                 <label>
-                  Mật khẩu mới
+                  Email đăng nhập
                   <input
-                    type="password"
-                    autoComplete="new-password"
-                    required
-                    minLength={6}
-                    maxLength={128}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                  <small>Ít nhất 6 ký tự.</small>
-                </label>
-                <label>
-                  Xác nhận mật khẩu mới
-                  <input
-                    type="password"
-                    autoComplete="new-password"
-                    required
-                    minLength={6}
-                    maxLength={128}
-                    value={repeat}
-                    onChange={(e) => setRepeat(e.target.value)}
+                    type="email"
+                    value={user.email}
+                    readOnly
+                    aria-describedby="profile-email-note"
                   />
                 </label>
-                {feedback('password')}
-                <button className="button secondary" disabled={!!busy}>
-                  {busy === 'password' ? 'Đang cập nhật…' : 'Đổi mật khẩu'}
+                <small id="profile-email-note" className="muted">
+                  Email được giữ cố định để bảo vệ thông tin đăng nhập.
+                </small>
+                {feedback('info')}
+                <button className="button primary" disabled={!!busy}>
+                  {busy === 'info' ? 'Đang lưu…' : 'Lưu thay đổi'}
                 </button>
               </form>
-            </>
+            </section>
           )}
-        </section>
-      </div>
-      <section className="profile-bookmarks">
-        <div className="profile-section-heading">
-          <div>
-            <h2>
-              <Bookmark size={23} />
-              Bài viết đã lưu <span className="category-badge">{saved.length}</span>
-            </h2>
-          </div>
+          {tab === 'password' && (
+            <section className="profile-form">
+              <h2>Đổi mật khẩu</h2>
+              {user.google ? (
+                <p className="muted">
+                  Bạn đăng nhập bằng Google nên không có mật khẩu riêng ở Derma. Đổi mật khẩu trong
+                  tài khoản Google của bạn.
+                </p>
+              ) : (
+                <>
+                  <form className="auth-form" onSubmit={submitPassword}>
+                    <label>
+                      Mật khẩu hiện tại
+                      <input
+                        type="password"
+                        autoComplete="current-password"
+                        required
+                        maxLength={128}
+                        value={current}
+                        onChange={(e) => setCurrent(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Mật khẩu mới
+                      <input
+                        type="password"
+                        autoComplete="new-password"
+                        required
+                        minLength={6}
+                        maxLength={128}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                      />
+                      <small>Ít nhất 6 ký tự.</small>
+                    </label>
+                    <label>
+                      Xác nhận mật khẩu mới
+                      <input
+                        type="password"
+                        autoComplete="new-password"
+                        required
+                        minLength={6}
+                        maxLength={128}
+                        value={repeat}
+                        onChange={(e) => setRepeat(e.target.value)}
+                      />
+                    </label>
+                    {feedback('password')}
+                    <button className="button secondary" disabled={!!busy}>
+                      {busy === 'password' ? 'Đang cập nhật…' : 'Đổi mật khẩu'}
+                    </button>
+                  </form>
+                </>
+              )}
+            </section>
+          )}
         </div>
-        {savedError ? (
-          <div className="inline-note error" role="alert">
-            {savedError}
-            <button className="button secondary" onClick={retrySaved}>
-              Thử lại
-            </button>
-          </div>
-        ) : saved.length ? (
-          <div className="profile-saved-grid">
-            {saved.map((d) => (
-              <div key={d.id} className="profile-saved-item">
-                <TopicCard disease={d} open={() => open(d)} />
-                <button
-                  className="button secondary"
-                  disabled={!!busy}
-                  onClick={async () => {
-                    setBusy(d.id);
-                    try {
-                      await unsave(d.id);
-                    } catch (e) {
-                      notify('saved', (e as Error).message, true);
-                    } finally {
-                      setBusy('');
-                    }
-                  }}
-                >
-                  Bỏ lưu bài viết
-                </button>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="empty">
-            <Bookmark size={32} />
-            <h3>Chưa có bài viết đã lưu</h3>
-            <p>Mở một bài trong thư viện và chọn “Lưu bài viết” để thêm vào đây.</p>
-          </div>
-        )}
-        {feedback('saved')}
-      </section>
+      </div>
     </>
   );
 }

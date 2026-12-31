@@ -57,6 +57,9 @@ export type User = {
   role: string;
   /** Tài khoản tạo bằng Google, không có mật khẩu riêng ở Derma. */
   google?: boolean;
+  /** Địa chỉ ảnh đại diện, null nếu chưa đặt. */
+  avatar?: string | null;
+  created_at?: string | null;
 };
 export type HistoryItem = {
   id: string;

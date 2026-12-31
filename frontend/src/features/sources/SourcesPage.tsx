@@ -76,6 +76,10 @@ export function SourcesPage() {
             <strong>03 · Trao đổi khi cần</strong>Thông tin tham khảo không xác nhận tình trạng sức
             khỏe của bạn.
           </p>
+          <p>
+            <strong>04 · Khi nào dùng Gemini</strong>Câu hỏi và nội dung trò chuyện chỉ được gửi tới
+            Google Gemini khi thư viện chưa có câu trả lời. Ảnh chỉ được gửi khi bạn cho phép.
+          </p>
         </div>
       </div>
     </>

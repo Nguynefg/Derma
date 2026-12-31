@@ -1,7 +1,6 @@
-/* Nguồn tham khảo. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+/* Nguồn tham khảo. Giao diện 5.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
 .source-intro {
   margin: 40px 0 0;
-  padding: 0;
 }
 .source-intro > svg {
   display: none;
@@ -9,7 +8,7 @@
 .source-intro h2,
 .use-guide h2 {
   font-size: var(--fs-5);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 .source-intro p {
@@ -19,12 +18,9 @@
 .source-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 56px;
   margin: 28px 0 0;
-  border-top: 2px solid var(--ink);
 }
 .source-row {
-  padding: 18px 0;
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
@@ -40,17 +36,40 @@
   display: none;
 }
 .source-row strong {
-  font-size: var(--fs-3);
   font-weight: 700;
 }
 .source-row:hover strong {
   color: var(--purple);
-  text-decoration: underline;
   text-underline-offset: 5px;
 }
 .use-guide {
   margin: 64px 0 0;
-  padding: 0;
+}
+
+.source-intro {
+  margin-top: 28px;
+  padding: 26px 28px;
+}
+.source-list {
+  gap: 14px;
+  margin-top: 18px;
+  border-top: 0;
+}
+.source-row {
+  padding: 16px 20px;
+}
+.source-row:hover {
+  border-color: var(--purple);
+}
+.source-row:hover strong {
+  text-decoration: none;
+}
+.source-row strong {
+  font-size: var(--fs-2);
+}
+.use-guide {
+  margin-top: 28px;
+  padding: 28px;
 }
 
 /* Màn hình nhỏ: để cuối file cho thắng các luật ở trên. */

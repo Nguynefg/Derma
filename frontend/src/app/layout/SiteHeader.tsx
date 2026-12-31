@@ -1,21 +1,15 @@
 import type { Dispatch, SetStateAction } from 'react';
-import {
-  History,
-  Layers3,
-  LogOut,
-  Menu,
-  ShieldCheck,
-  SlidersHorizontal,
-  UserRound,
-  X,
-} from 'lucide-react';
+import { History, Layers3, Menu, ShieldCheck, SlidersHorizontal, UserRound, X } from 'lucide-react';
 import type { Page, User } from '../../shared/types/index';
 import { ThemeToggle } from '../../shared/components/Visuals';
 import { navItems } from '../navigation';
+import { AccountMenu } from './AccountMenu';
 
 type Props = {
   page: Page;
   user: User | null;
+  /** Đã biết người dùng đăng nhập hay chưa; chưa biết thì giấu nút Đăng nhập cho khỏi chớp. */
+  checked: boolean;
   isAdmin: boolean;
   mobile: boolean;
   setMobile: Dispatch<SetStateAction<boolean>>;
@@ -28,6 +22,7 @@ type Props = {
 export function SiteHeader({
   page,
   user,
+  checked,
   isAdmin,
   mobile,
   setMobile,
@@ -81,33 +76,12 @@ export function SiteHeader({
           </nav>
           <div className="header-actions">
             <ThemeToggle />
-            {isAdmin && (
-              <button
-                className="icon-button admin-shortcut"
-                aria-label="Quản trị"
-                title="Quản trị"
-                onClick={() => openPage('admin')}
-              >
-                <SlidersHorizontal size={19} />
-              </button>
-            )}
             {user ? (
-              <>
-                <button
-                  className="profile-button"
-                  onClick={() => openPage('profile')}
-                  aria-label="Tài khoản cá nhân"
-                >
-                  <span>{user.name[0].toUpperCase()}</span>
-                  <b className="profile-name">{user.name}</b>
-                </button>
-                <button className="icon-button" aria-label="Đăng xuất" onClick={logout}>
-                  <LogOut size={18} />
-                </button>
-              </>
+              <AccountMenu user={user} isAdmin={isAdmin} openPage={openPage} logout={logout} />
             ) : (
               <button
                 className="login-button"
+                style={checked ? undefined : { visibility: 'hidden' }}
                 onClick={() => {
                   setMobile(false);
                   openAuth();

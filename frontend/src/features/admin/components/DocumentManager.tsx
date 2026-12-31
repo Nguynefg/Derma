@@ -228,8 +228,8 @@ export function DocumentManager({
                 <th>Thao tác</th>
               </tr>
             </thead>
-            <tbody>
-              {loading ? (
+            <tbody aria-busy={loading}>
+              {loading && !docs.length ? (
                 <tr>
                   <td colSpan={4}>Đang tải tài liệu…</td>
                 </tr>

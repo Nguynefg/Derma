@@ -154,8 +154,10 @@ class MedicalDocument(Base):
     __tablename__ = "tblmedical_documents"
     id: Mapped[int] = mapped_column("document_id", Integer, Identity(), primary_key=True)
     slug: Mapped[str] = mapped_column(String(80), unique=True, default=lambda: str(uuid4()))
+    # Hai cột nối bài -> tài liệu -> phiên bản có chỉ mục: thiếu nó, mỗi lượt tìm quét cả bảng phiên bản
+    # (70 MB) và mất tới 5 giây khi SQL Server phải đọc lại từ ổ đĩa.
     disease_id: Mapped[int] = mapped_column(
-        ForeignKey("tbldiseases.disease_id", ondelete="CASCADE")
+        ForeignKey("tbldiseases.disease_id", ondelete="CASCADE"), index=True
     )
     title: Mapped[str] = mapped_column(String(200))
     publisher: Mapped[str] = mapped_column(String(150))
@@ -171,7 +173,7 @@ class DocumentVersion(Base):
     id: Mapped[int] = mapped_column("document_version_id", Integer, Identity(), primary_key=True)
     legacy_id: Mapped[str] = mapped_column(String(36), unique=True, default=lambda: str(uuid4()))
     document_id: Mapped[int] = mapped_column(
-        ForeignKey("tblmedical_documents.document_id", ondelete="CASCADE")
+        ForeignKey("tblmedical_documents.document_id", ondelete="CASCADE"), index=True
     )
     version: Mapped[int] = mapped_column(Integer)
     title: Mapped[str] = mapped_column(String(200))

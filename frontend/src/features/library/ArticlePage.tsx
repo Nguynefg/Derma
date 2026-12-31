@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LoaderCircle, RefreshCw } from 'lucide-react';
-import { api } from '../../shared/api/api';
+import { cachedGet } from '../../shared/api/cached';
 import type { Disease } from '../../shared/types/index';
 import type { Article } from '../../app/routes';
 import { DiseaseArticle } from './components/DiseaseArticle';
@@ -57,18 +57,20 @@ function DiseaseArticlePage({
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   useEffect(() => {
-    const c = new AbortController();
+    let active = true;
     setError('');
-    api<Disease>('/diseases/' + encodeURIComponent(slug), { signal: c.signal })
+    cachedGet<Disease>('/diseases/' + slug)
       .then((d) => {
-        if (c.signal.aborted) return;
+        if (!active) return;
         setDisease(d);
         loaded(d.name, d.slug && d.slug !== slug ? d.slug : undefined);
       })
       .catch((e) => {
-        if (!c.signal.aborted && !cached) setError((e as Error).message);
+        if (active && !cached) setError((e as Error).message);
       });
-    return () => c.abort();
+    return () => {
+      active = false;
+    };
   }, [slug, retry]);
 
   if (disease)

@@ -53,10 +53,26 @@ def document_checksums(db, docs):
     return {doc_id: checksum for doc_id, version, checksum in rows if (doc_id, version) in wanted}
 
 
-def serialize_document(doc, db, include_content=False, checksums=None):
-    # Danh sách công khai truyền sẵn checksums để tránh một truy vấn cho mỗi tài liệu.
-    version = None
-    if include_content or checksums is None:
+def serialize_documents(docs, db):
+    """Nhiều tài liệu kèm nội dung: đọc các phiên bản hiện hành trong một truy vấn thay vì từng cái."""
+    docs = list(docs)
+    versions = {}
+    for offset in range(0, len(docs), 500):
+        for version in db.scalars(
+            select(DocumentVersion)
+            .join(MedicalDocument, MedicalDocument.id == DocumentVersion.document_id)
+            .where(
+                DocumentVersion.document_id.in_([doc.id for doc in docs[offset : offset + 500]]),
+                DocumentVersion.version == MedicalDocument.version,
+            )
+        ):
+            versions[version.document_id] = version
+    return [serialize_document(doc, db, True, version=versions.get(doc.id)) for doc in docs]
+
+
+def serialize_document(doc, db, include_content=False, checksums=None, version=None):
+    # Danh sách truyền sẵn checksums hoặc version để tránh một truy vấn cho mỗi tài liệu.
+    if version is None and (include_content or checksums is None):
         version = db.scalar(
             select(DocumentVersion).where(
                 DocumentVersion.document_id == doc.id, DocumentVersion.version == doc.version

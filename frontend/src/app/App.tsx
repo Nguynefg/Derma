@@ -1,11 +1,13 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CircleHelp, RefreshCw } from 'lucide-react';
 import type { ChatTurn, ImageChatContext } from '../features/assistant/components/AssistantChat';
 import { api, ApiError, setCsrf } from '../shared/api/api';
-import { isKnownPath } from './routes';
+import { clearCached, prefetch } from '../shared/api/cached';
+import { libraryPath } from '../features/library/librarySearch';
+import { isKnownPath, parseLocation } from './routes';
+import { lazyPage } from './lazyPage';
 import { useRoute } from './useRoute';
 import { useBookmarks } from '../features/profile/hooks/useBookmarks';
-import {} from './navigation';
 import { SiteHeader } from './layout/SiteHeader';
 import { SiteFooter } from './layout/SiteFooter';
 import { MobileTabBar } from './layout/MobileTabBar';
@@ -17,33 +19,56 @@ import { HomePage } from '../features/home/HomePage';
 import { AuthModal } from '../features/auth/components/AuthModal';
 
 // Các trang ít dùng hơn được tải riêng khi mở lần đầu.
-const ImagePage = lazy(() =>
-  import('../features/images/ImagePage').then((module) => ({ default: module.ImagePage })),
+const ImagePage = lazyPage(() =>
+  import('../features/images/ImagePage').then((module) => module.ImagePage),
 );
-const QuestionPage = lazy(() =>
-  import('../features/assistant/QuestionPage').then((module) => ({ default: module.QuestionPage })),
+const QuestionPage = lazyPage(() =>
+  import('../features/assistant/QuestionPage').then((module) => module.QuestionPage),
 );
-const LibraryPage = lazy(() =>
-  import('../features/library/LibraryPage').then((module) => ({ default: module.LibraryPage })),
+const LibraryPage = lazyPage(() =>
+  import('../features/library/LibraryPage').then((module) => module.LibraryPage),
 );
-const SymptomPage = lazy(() =>
-  import('../features/symptoms/SymptomPage').then((module) => ({ default: module.SymptomPage })),
+const SymptomPage = lazyPage(() =>
+  import('../features/symptoms/SymptomPage').then((module) => module.SymptomPage),
 );
-const HistoryPage = lazy(() =>
-  import('../features/history/HistoryPage').then((module) => ({ default: module.HistoryPage })),
+const HistoryPage = lazyPage(() =>
+  import('../features/history/HistoryPage').then((module) => module.HistoryPage),
 );
-const SourcesPage = lazy(() =>
-  import('../features/sources/SourcesPage').then((module) => ({ default: module.SourcesPage })),
+const SourcesPage = lazyPage(() =>
+  import('../features/sources/SourcesPage').then((module) => module.SourcesPage),
 );
-const ArticlePage = lazy(() =>
-  import('../features/library/ArticlePage').then((module) => ({ default: module.ArticlePage })),
+const ArticlePage = lazyPage(() =>
+  import('../features/library/ArticlePage').then((module) => module.ArticlePage),
 );
-const AdminPage = lazy(() =>
-  import('../features/admin/AdminPage').then((module) => ({ default: module.AdminPage })),
+const AdminPage = lazyPage(() =>
+  import('../features/admin/AdminPage').then((module) => module.AdminPage),
 );
-const ProfilePage = lazy(() =>
-  import('../features/profile/ProfilePage').then((module) => ({ default: module.ProfilePage })),
+const ProfilePage = lazyPage(() =>
+  import('../features/profile/ProfilePage').then((module) => module.ProfilePage),
 );
+
+const PAGES: Partial<Record<Page, { preload: () => Promise<void> }>> = {
+  images: ImagePage,
+  questions: QuestionPage,
+  library: LibraryPage,
+  symptoms: SymptomPage,
+  history: HistoryPage,
+  sources: SourcesPage,
+  admin: AdminPage,
+  profile: ProfilePage,
+};
+const preload = (page?: { preload: () => Promise<void> }) => void page?.preload().catch(() => {});
+
+// Chạy ngay khi tệp chính vừa về: code và dữ liệu của trang đang mở tải cùng lúc, không chờ nhau.
+const start = parseLocation();
+if (start.article) {
+  preload(ArticlePage);
+  prefetch((start.article.kind === 'entry' ? '/icd/' : '/diseases/') + start.article.key);
+} else {
+  preload(PAGES[start.page]);
+  if (start.page === 'library') prefetch(libraryPath());
+  if (start.page === 'sources') prefetch('/documents');
+}
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -74,7 +99,9 @@ export function App() {
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
-  const needsLibrary = ['library', 'symptoms', 'sources', 'admin'].includes(page) && !article;
+  const needsLibrary = ['library', 'symptoms', 'admin'].includes(page) && !article;
+  // Trang riêng của tài khoản: chờ biết đã đăng nhập chưa, để F5 không chớp lời mời đăng nhập.
+  const needsAccount = ['history', 'profile', 'admin'].includes(page);
   // Chờ biết người dùng là ai rồi mới chặn trang quản trị, để F5 ở /quan-tri không bị đẩy về trang chủ.
   const [authChecked, setAuthChecked] = useState(false);
   useEffect(() => {
@@ -85,6 +112,7 @@ export function App() {
   }, [authChecked, isAdmin, page]);
   const [initialQuery, setInitialQuery] = useState('');
   const [initialSpecialty, setInitialSpecialty] = useState('');
+  const [libraryVisit, setLibraryVisit] = useState(0);
   // Dấu hiệu chọn sẵn từ trang chủ; xóa khi rời trang Triệu chứng để lần sau mở trang trống.
   const [initialSymptoms, setInitialSymptoms] = useState<string[]>([]);
   useEffect(() => {
@@ -116,16 +144,23 @@ export function App() {
       .catch(() => {})
       .finally(() => setAuthChecked(true));
   }, []);
-  // Mở trang từ menu: vào Thư viện từ menu luôn bắt đầu với ô tìm trống.
-  const openPage = (p: Page) => {
-    if (p === 'library') setInitialQuery('');
-    go(p);
-  };
-  const search = (value: string) => {
-    setInitialQuery(value);
-    setInitialSpecialty('');
+  // Trang đầu hiện xong thì tải trước các trang hay mở tiếp, để bấm vào là có ngay.
+  useEffect(() => {
+    if (loading) return;
+    const timer = window.setTimeout(() => {
+      [LibraryPage, ArticlePage, SymptomPage, QuestionPage, ImagePage].forEach(preload);
+      prefetch(libraryPath());
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
+  const openLibrary = (query = '', specialty = '') => {
+    setInitialQuery(query);
+    setInitialSpecialty(specialty);
+    setLibraryVisit((n) => n + 1);
     go('library');
   };
+  // Mở Thư viện từ menu hay nút ở trang chủ luôn bắt đầu mới: không dính từ khóa, bộ lọc của lần trước.
+  const openPage = (p: Page) => (p === 'library' ? openLibrary() : go(p));
   const logout = async () => {
     try {
       await api('/auth/logout', { method: 'POST' });
@@ -166,6 +201,7 @@ export function App() {
       <SiteHeader
         page={page}
         user={user}
+        checked={authChecked}
         isAdmin={isAdmin}
         mobile={mobile}
         setMobile={setMobile}
@@ -185,20 +221,16 @@ export function App() {
                 Thử lại
               </button>
             </div>
-          ) : loading && needsLibrary ? (
+          ) : (loading && needsLibrary) || (!authChecked && needsAccount) ? (
             <LoadingSkeleton />
           ) : (
-            <Suspense fallback={<LoadingSkeleton />}>
+            <>
               {page === 'home' && (
                 <HomePage
                   diseases={all}
-                  browse={(specialty) => {
-                    setInitialQuery('');
-                    setInitialSpecialty(specialty);
-                    go('library');
-                  }}
-                  search={search}
-                  navigate={go}
+                  browse={(specialty) => openLibrary('', specialty)}
+                  search={openLibrary}
+                  navigate={openPage}
                   open={openArticle}
                   loadError={loadError}
                   retry={load}
@@ -207,7 +239,7 @@ export function App() {
               {page === 'library' && (keepLibrary || !article) && (
                 <div hidden={Boolean(article)}>
                   <LibraryPage
-                    key={initialQuery + initialSpecialty}
+                    key={libraryVisit}
                     initialQuery={initialQuery}
                     initialSpecialty={initialSpecialty}
                     all={all}
@@ -241,6 +273,7 @@ export function App() {
                 <SymptomPage
                   key={initialSymptoms.join(',')}
                   symptoms={symptoms}
+                  diseases={all}
                   initialChosen={initialSymptoms}
                   open={openArticle}
                   user={user}
@@ -284,6 +317,7 @@ export function App() {
                   user={user}
                   updateUser={setUser}
                   saved={bookmarks.saved}
+                  savedLoading={bookmarks.savedLoading}
                   savedError={bookmarks.savedError}
                   retrySaved={bookmarks.retrySaved}
                   open={openArticle}
@@ -297,11 +331,14 @@ export function App() {
                   user={user}
                   auth={() => setAuthOpen(true)}
                   symptoms={symptoms}
-                  refresh={load}
+                  refresh={() => {
+                    clearCached();
+                    return load();
+                  }}
                   toast={setToast}
                 />
               )}
-            </Suspense>
+            </>
           )}
         </div>
       </main>

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { publisherVi } from '../../../shared/utils/publisher';
 import { api } from '../../../shared/api/api';
+import { fitImage } from '../../../shared/utils/resizeImage';
 import type { Answer, ChatSectionAnswer, ChatUrgent } from '../../../shared/types/documents';
 import { openAtSection } from '../../../shared/utils/pendingSection';
 import { WebSources } from '../../../shared/components/WebSources';
@@ -135,12 +136,15 @@ export function AssistantChat({
   context,
   clearContext,
   open,
+  side,
 }: {
   turns: ChatTurn[];
   setTurns: (turns: ChatTurn[]) => void;
   context: ImageChatContext | null;
   clearContext: () => void;
   open: (id: string) => void;
+  /** Cột bên cạnh khung chat; nhận hàm gửi câu hỏi. */
+  side?: (ask: (question: string) => void, busy: boolean) => ReactNode;
 }) {
   const [input, setInput] = useState('');
   const [attachment, setAttachment] = useState<{
@@ -150,24 +154,19 @@ export function AssistantChat({
     allowExternal: boolean;
   } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
-  const reader = useRef<FileReader | null>(null);
+  const chosen = useRef<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState<number | null>(null);
   const request = useRef<AbortController | null>(null);
-  const retry = useRef<{
-    question: string;
-    history: ChatTurn[];
-    attachment: typeof attachment;
-  } | null>(null);
   const thread = useRef<HTMLDivElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const follow = useRef(true);
   useEffect(
     () => () => {
       request.current?.abort();
-      reader.current?.abort();
+      chosen.current = null;
     },
     [],
   );
@@ -202,49 +201,57 @@ export function AssistantChat({
   function reset() {
     request.current?.abort();
     request.current = null;
-    retry.current = null;
     setTurns([]);
     clearContext();
     setInput('');
-    reader.current?.abort();
+    chosen.current = null;
     setAttachment(null);
     setBusy(false);
     setError('');
     setNotice('');
     textarea.current?.focus();
   }
-  function chooseImage(file?: File) {
+  async function chooseImage(file?: File) {
     if (busy) return;
-    reader.current?.abort();
+    chosen.current = file ?? null;
     setError('');
     if (!file) {
       setAttachment(null);
       return;
     }
-    if (
-      !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ||
-      file.size > 5 * 1024 * 1024
-    ) {
-      setError('Chọn ảnh JPG, PNG hoặc WebP, tối đa 5 MB.');
+    try {
+      const ready = await fitImage(file);
+      const url = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error('Không đọc được ảnh. Hãy chọn ảnh khác.'));
+        reader.readAsDataURL(ready);
+      });
+      if (chosen.current === file) setAttachment({ file: ready, url, allowExternal: false });
+    } catch (e) {
+      if (chosen.current === file) setError((e as Error).message);
+    }
+  }
+  /** Gửi lại câu hỏi ở vị trí index, bỏ phần sau nó. */
+  function resend(index: number) {
+    const { content, image } = turns[index];
+    if (image && !image.file) {
+      setNotice('Đính kèm lại ảnh để phân tích lại.');
       return;
     }
-    const next = new FileReader();
-    reader.current = next;
-    next.onload = () => {
-      if (reader.current === next)
-        setAttachment({ file, url: String(next.result), allowExternal: false });
-    };
-    next.onerror = () => {
-      if (reader.current === next) setError('Không đọc được ảnh. Hãy chọn ảnh khác.');
-    };
-    next.readAsDataURL(file);
+    void send(
+      content,
+      turns.slice(0, index),
+      image?.file
+        ? { file: image.file, url: image.url, allowExternal: Boolean(image.allowExternal) }
+        : null,
+    );
   }
   async function send(value = input, history = turns, image = attachment) {
     const question = value.trim() || (image ? 'Hãy mô tả ảnh này và những điểm cần lưu ý.' : '');
     if (request.current || !question || question.length > 4000) return;
     const controller = new AbortController();
     request.current = controller;
-    retry.current = { question, history, attachment: image };
     follow.current = true;
     setBusy(true);
     setError('');
@@ -300,7 +307,6 @@ export function AssistantChat({
           urgent: answer.urgent,
         },
       ]);
-      retry.current = null;
     } catch (e) {
       if (!controller.signal.aborted && request.current === controller)
         setError((e as Error).message);
@@ -320,331 +326,312 @@ export function AssistantChat({
     }
   }
   return (
-    <section
-      className={`assistant-studio ${turns.length ? 'has-conversation' : 'is-welcome'}`}
-      aria-label="Trò chuyện với trợ lý AI"
-    >
-      <header className="assistant-toolbar">
-        <div className="assistant-brand">
-          <div>
-            <strong>Trợ lý Derma</strong>
-            <small>Hỏi đáp sức khỏe có nguồn tham khảo</small>
-          </div>
-        </div>
-        <button className="assistant-new" onClick={reset} aria-label="Hội thoại mới">
-          <Plus size={17} />
-          <span>Hội thoại mới</span>
-        </button>
-      </header>
-      {context && (
-        <aside className="assistant-image-context">
-          <BookOpen size={18} />
-          <div>
-            <strong>Đang trao đổi về kết quả ảnh</strong>
-            <p>
-              {context.observations ||
-                context.explanation ||
-                'Bạn có thể hỏi thêm về các gợi ý trong kết quả.'}
-            </p>
-          </div>
-          <button onClick={clearContext} disabled={busy} aria-label="Bỏ ngữ cảnh ảnh">
-            <X size={17} />
-          </button>
-        </aside>
-      )}
-      <div
-        className="assistant-thread"
-        ref={thread}
-        role="log"
-        aria-label="Nội dung hội thoại"
-        aria-live="polite"
-        aria-relevant="additions text"
-        onScroll={() => {
-          const el = thread.current;
-          if (el) follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 90;
-        }}
+    <>
+      <section
+        className={`assistant-studio ${turns.length ? 'has-conversation' : 'is-welcome'}`}
+        aria-label="Trò chuyện với trợ lý AI"
       >
-        {!turns.length && (
-          <div className="assistant-welcome">
-            <h1>Bạn muốn tìm hiểu điều gì?</h1>
-            <p>Hỏi về bệnh lý, dấu hiệu hoặc cách chăm sóc sức khỏe.</p>
-            <div className="assistant-suggestions">
-              {(context
-                ? [
-                    ['Giải thích kết quả ảnh', 'Giải thích kết quả ảnh này giúp tôi'],
-                    ['Tìm hiểu bước tiếp theo', 'Tôi nên lưu ý điều gì sau kết quả ảnh này?'],
-                  ]
-                : [
-                    ['Tìm hiểu sức khỏe', 'Giải thích bệnh vảy nến bằng ngôn ngữ dễ hiểu'],
-                    ['Nhận biết dấu hiệu', 'Hen phế quản có những triệu chứng nào?'],
-                    ['Chủ động phòng ngừa', 'Phòng ngừa đái tháo đường típ 2 như thế nào?'],
-                  ]
-              ).map(([title, prompt]) => (
-                <button key={title} onClick={() => void send(prompt)}>
-                  <MessageCircle size={19} />
-                  <strong>{title}</strong>
-                  <span>{prompt}</span>
-                </button>
-              ))}
+        <header className="assistant-toolbar">
+          <div className="assistant-brand">
+            <div>
+              <strong>Cuộc trò chuyện</strong>
             </div>
           </div>
-        )}
-        {turns.map((turn, index) => (
-          <article
-            className={'assistant-turn ' + turn.role}
-            key={index}
-            aria-label={turn.role === 'user' ? 'Tin nhắn của bạn' : 'Câu trả lời của trợ lý Derma'}
-          >
-            <div className="assistant-turn-body">
-              {turn.role === 'user' ? (
-                <>
-                  {turn.image && (
-                    <img
-                      className="assistant-message-image"
-                      src={turn.image.url}
-                      alt={`Ảnh đính kèm: ${turn.image.name}`}
-                    />
-                  )}
-                  <p className="assistant-user-text">{turn.content}</p>
-                </>
-              ) : (
-                <>
-                  {turn.urgent && (
-                    <div className="assistant-urgent" role="alert">
-                      <AlertTriangle size={20} aria-hidden="true" />
-                      <div>
-                        <strong>{turn.urgent.title}</strong>
-                        <p>{turn.urgent.message}</p>
-                      </div>
-                    </div>
-                  )}
-                  <Reply text={turn.content} sources={turn.external_sources} />
-                  {turn.answer && (
-                    <button
-                      className="assistant-section-link"
-                      onClick={() => {
-                        if (turn.answer!.found) openAtSection(turn.answer!.section);
-                        open(turn.answer!.slug);
-                      }}
-                    >
-                      {turn.answer.found
-                        ? `Đọc phần "${turn.answer.label}" trong bài ${turn.answer.name}`
-                        : `Đọc bài đầy đủ: ${turn.answer.name}`}
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </button>
-                  )}
-                </>
-              )}
-              {!!turn.passages?.length && (
-                <div className="assistant-references">
-                  <span>
-                    <BookOpen size={14} /> Đọc thêm trong thư viện
-                  </span>
-                  <div>
-                    {turn.passages.map((p, i) => (
-                      <button key={p.document_id} onClick={() => open(p.disease_id)}>
-                        [{i + 1}] {p.disease_name}
-                      </button>
-                    ))}
-                  </div>
-                  <details>
-                    <summary>Nguồn tham khảo ({turn.passages.length})</summary>
-                    {turn.passages.map((p) => (
-                      <a key={p.document_id} href={p.source_url} target="_blank" rel="noreferrer">
-                        {publisherVi(p.publisher)} · {p.title}
-                      </a>
-                    ))}
-                  </details>
-                </div>
-              )}
-              {turn.role === 'assistant' && (
-                <WebSources
-                  sources={turn.external_sources}
-                  suggestions={turn.search_suggestions_html}
-                />
-              )}
-              {turn.role === 'assistant' && (
-                <div className="assistant-actions">
-                  <button onClick={() => void copy(turn, index)} aria-label="Sao chép câu trả lời">
-                    {copied === index ? <Check size={15} /> : <Copy size={15} />}
-                    {copied === index ? 'Đã sao chép' : 'Sao chép'}
-                  </button>
-                  {index === turns.length - 1 && index > 0 && turns[index - 1].role === 'user' && (
-                    <button
-                      disabled={busy}
-                      onClick={() => {
-                        const previousImage = turns[index - 1].image;
-                        if (previousImage && !previousImage.file) {
-                          setNotice('Đính kèm lại ảnh để phân tích lại.');
-                          return;
-                        }
-                        void send(
-                          turns[index - 1].content,
-                          turns.slice(0, index - 1),
-                          previousImage?.file
-                            ? {
-                                file: previousImage.file,
-                                url: previousImage.url,
-                                allowExternal: Boolean(previousImage.allowExternal),
-                              }
-                            : null,
-                        );
-                      }}
-                    >
-                      <RotateCcw size={15} /> Trả lời lại
-                    </button>
-                  )}
-                </div>
-              )}
+          <button className="assistant-new" onClick={reset} aria-label="Hội thoại mới">
+            <Plus size={17} />
+            <span>Hội thoại mới</span>
+          </button>
+        </header>
+        {context && (
+          <aside className="assistant-image-context">
+            <BookOpen size={18} />
+            <div>
+              <strong>Đang trao đổi về kết quả ảnh</strong>
+              <p>
+                {context.observations ||
+                  context.explanation ||
+                  'Bạn có thể hỏi thêm về các gợi ý trong kết quả.'}
+              </p>
             </div>
-          </article>
-        ))}
-        {busy && (
-          <div className="assistant-thinking" role="status">
-            <Sparkles size={18} />
-            <span>Đang soạn câu trả lời</span>
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
-        {error && (
-          <div className="assistant-error" role="alert">
-            <p>{error}</p>
-            <button
-              onClick={() => {
-                if (retry.current)
-                  void send(
-                    retry.current.question,
-                    retry.current.history,
-                    retry.current.attachment,
-                  );
-              }}
-            >
-              <RotateCcw size={15} /> Thử lại
+            <button onClick={clearContext} disabled={busy} aria-label="Bỏ ngữ cảnh ảnh">
+              <X size={17} />
             </button>
-          </div>
+          </aside>
         )}
-      </div>
-      <footer className="assistant-input-area">
-        <form
-          className="assistant-input-box"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void send();
+        <div
+          className="assistant-thread"
+          ref={thread}
+          role="log"
+          aria-label="Nội dung hội thoại"
+          aria-live="polite"
+          aria-relevant="additions text"
+          onScroll={() => {
+            const el = thread.current;
+            if (el) follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 90;
           }}
         >
-          <input
-            type="file"
-            ref={fileInput}
-            accept="image/jpeg,image/png,image/webp"
-            hidden
-            aria-label="Chọn ảnh để hỏi trợ lý"
-            onChange={(e) => {
-              chooseImage(e.target.files?.[0]);
-              e.target.value = '';
-            }}
-          />
-          {attachment && (
-            <div className="assistant-attachment">
-              <img src={attachment.url} alt="Ảnh sắp gửi" />
-              <div>
-                <strong>{attachment.file.name}</strong>
-                <small>{Math.ceil(attachment.file.size / 1024)} KB</small>
+          {!turns.length && (
+            <div className="assistant-welcome">
+              <h2>Bạn muốn tìm hiểu điều gì?</h2>
+              <p>Gõ câu hỏi ở ô bên dưới, hoặc bắt đầu bằng một câu gợi ý.</p>
+              <div className="assistant-suggestions">
+                {(context
+                  ? [
+                      ['Giải thích kết quả ảnh', 'Giải thích kết quả ảnh này giúp tôi'],
+                      ['Tìm hiểu bước tiếp theo', 'Tôi nên lưu ý điều gì sau kết quả ảnh này?'],
+                    ]
+                  : [
+                      ['Tìm hiểu sức khỏe', 'Giải thích bệnh vảy nến bằng ngôn ngữ dễ hiểu'],
+                      ['Nhận biết dấu hiệu', 'Hen phế quản có những triệu chứng nào?'],
+                      ['Chủ động phòng ngừa', 'Phòng ngừa đái tháo đường típ 2 như thế nào?'],
+                    ]
+                ).map(([title, prompt]) => (
+                  <button key={title} onClick={() => void send(prompt)}>
+                    <MessageCircle size={19} />
+                    <strong>{title}</strong>
+                    <span>{prompt}</span>
+                  </button>
+                ))}
               </div>
-              <button
-                type="button"
-                aria-label="Bỏ ảnh đính kèm"
-                disabled={busy}
-                onClick={() => chooseImage()}
-              >
-                <X size={17} />
-              </button>
             </div>
           )}
-          {attachment && (
-            <label className="assistant-consent">
-              <input
-                type="checkbox"
-                checked={attachment.allowExternal}
-                disabled={busy}
-                onChange={(e) => setAttachment({ ...attachment, allowExternal: e.target.checked })}
-              />
-              <span>
-                Cho phép gửi ảnh này tới Google Gemini để nhận xét thêm (không bắt buộc). Nếu Gemini
-                nêu được tên bệnh, một bản ảnh được chuyển cho quản trị viên duyệt và tự xóa sau 30
-                ngày nếu không được duyệt.
-              </span>
-            </label>
-          )}
-          <textarea
-            ref={textarea}
-            aria-label="Tin nhắn cho trợ lý"
-            placeholder="Hỏi về bệnh lý, dấu hiệu hoặc cách phòng ngừa…"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            maxLength={4000}
-            rows={1}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                if (!busy) void send();
+          {turns.map((turn, index) => (
+            <article
+              className={'assistant-turn ' + turn.role}
+              key={index}
+              aria-label={
+                turn.role === 'user' ? 'Tin nhắn của bạn' : 'Câu trả lời của trợ lý Derma'
               }
-            }}
-          />
-          <div className="assistant-input-bottom">
-            <div className="assistant-composer-tools">
-              <button
-                type="button"
-                className="assistant-attach"
-                aria-label="Đính kèm ảnh"
-                title="Thêm ảnh JPG, PNG, WebP (tối đa 5 MB)"
-                disabled={busy}
-                onClick={() => fileInput.current?.click()}
-              >
-                <Paperclip size={19} />
-              </button>
-              <span>
-                <small>{input.length}/4000</small>
-              </span>
+            >
+              <div className="assistant-turn-body">
+                {turn.role === 'user' ? (
+                  <>
+                    {turn.image && (
+                      <img
+                        className="assistant-message-image"
+                        src={turn.image.url}
+                        alt={`Ảnh đính kèm: ${turn.image.name}`}
+                      />
+                    )}
+                    <p className="assistant-user-text">{turn.content}</p>
+                  </>
+                ) : (
+                  <>
+                    {turn.urgent && (
+                      <div className="assistant-urgent" role="alert">
+                        <AlertTriangle size={20} aria-hidden="true" />
+                        <div>
+                          <strong>{turn.urgent.title}</strong>
+                          <p>{turn.urgent.message}</p>
+                        </div>
+                      </div>
+                    )}
+                    <Reply text={turn.content} sources={turn.external_sources} />
+                    {turn.answer && (
+                      <button
+                        className="assistant-section-link"
+                        onClick={() => {
+                          if (turn.answer!.found) openAtSection(turn.answer!.section);
+                          open(turn.answer!.slug);
+                        }}
+                      >
+                        {turn.answer.found
+                          ? `Đọc phần "${turn.answer.label}" trong bài ${turn.answer.name}`
+                          : `Đọc bài đầy đủ: ${turn.answer.name}`}
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </button>
+                    )}
+                  </>
+                )}
+                {!!turn.passages?.length && (
+                  <div className="assistant-references">
+                    <span>
+                      <BookOpen size={14} /> Đọc thêm trong thư viện
+                    </span>
+                    <div>
+                      {turn.passages.map((p, i) => (
+                        <button key={p.document_id} onClick={() => open(p.disease_id)}>
+                          [{i + 1}] {p.disease_name}
+                        </button>
+                      ))}
+                    </div>
+                    <details>
+                      <summary>Nguồn tham khảo ({turn.passages.length})</summary>
+                      {turn.passages.map((p) => (
+                        <a key={p.document_id} href={p.source_url} target="_blank" rel="noreferrer">
+                          {publisherVi(p.publisher)} · {p.title}
+                        </a>
+                      ))}
+                    </details>
+                  </div>
+                )}
+                {turn.role === 'assistant' && (
+                  <WebSources
+                    sources={turn.external_sources}
+                    suggestions={turn.search_suggestions_html}
+                  />
+                )}
+                {turn.role === 'assistant' && (
+                  <div className="assistant-actions">
+                    <button
+                      onClick={() => void copy(turn, index)}
+                      aria-label="Sao chép câu trả lời"
+                    >
+                      {copied === index ? <Check size={15} /> : <Copy size={15} />}
+                      {copied === index ? 'Đã sao chép' : 'Sao chép'}
+                    </button>
+                    {index === turns.length - 1 &&
+                      index > 0 &&
+                      turns[index - 1].role === 'user' && (
+                        <button disabled={busy} onClick={() => resend(index - 1)}>
+                          <RotateCcw size={15} /> Trả lời lại
+                        </button>
+                      )}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+          {busy && (
+            <div className="assistant-thinking" role="status">
+              <Sparkles size={18} />
+              <span>Đang soạn câu trả lời</span>
+              <i />
+              <i />
+              <i />
             </div>
-            {busy ? (
-              <button
-                type="button"
-                className="assistant-send"
-                onClick={stop}
-                aria-label="Dừng chờ phản hồi"
-              >
-                <Square size={17} fill="currentColor" />
-              </button>
-            ) : (
-              <button
-                type="submit"
-                className="assistant-send"
-                disabled={!input.trim() && !attachment}
-                aria-label="Gửi tin nhắn"
-              >
-                <ArrowUp size={21} />
-              </button>
-            )}
-          </div>
-        </form>
-        <div className="assistant-footnote">
-          <span>
-            AI có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng; thông tin sức khỏe không thay thế
-            việc khám bệnh.
-          </span>
-          <small className="assistant-upload-notice">
-            Ảnh chỉ gửi tới Gemini khi bạn cho phép. Câu hỏi và nội dung trò chuyện được gửi tới
-            Gemini khi thư viện chưa có câu trả lời.
-          </small>
+          )}
+          {/* Lỗi, bấm dừng, hoặc rời trang lúc đang chờ: câu hỏi cuối chưa có trả lời thì gửi lại được. */}
+          {!busy && (error || turns.at(-1)?.role === 'user') && (
+            <div className="assistant-error" role={error ? 'alert' : 'status'}>
+              <p>{error || 'Câu hỏi này chưa có câu trả lời.'}</p>
+              {turns.at(-1)?.role === 'user' && (
+                <button onClick={() => resend(turns.length - 1)}>
+                  <RotateCcw size={15} /> Gửi lại
+                </button>
+              )}
+            </div>
+          )}
         </div>
-        {notice && (
-          <p className="assistant-notice" role="status">
-            {notice}
-          </p>
-        )}
-      </footer>
-    </section>
+        <footer className="assistant-input-area">
+          <form
+            className="assistant-input-box"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void send();
+            }}
+          >
+            <input
+              type="file"
+              ref={fileInput}
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+              aria-label="Chọn ảnh để hỏi trợ lý"
+              onChange={(e) => {
+                void chooseImage(e.target.files?.[0]);
+                e.target.value = '';
+              }}
+            />
+            {attachment && (
+              <div className="assistant-attachment">
+                <img src={attachment.url} alt="Ảnh sắp gửi" />
+                <div>
+                  <strong>{attachment.file.name}</strong>
+                  <small>{Math.ceil(attachment.file.size / 1024)} KB</small>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Bỏ ảnh đính kèm"
+                  disabled={busy}
+                  onClick={() => void chooseImage()}
+                >
+                  <X size={17} />
+                </button>
+              </div>
+            )}
+            {attachment && (
+              <label className="assistant-consent">
+                <input
+                  type="checkbox"
+                  checked={attachment.allowExternal}
+                  disabled={busy}
+                  onChange={(e) =>
+                    setAttachment({ ...attachment, allowExternal: e.target.checked })
+                  }
+                />
+                <span>
+                  Cho phép gửi ảnh này tới Google Gemini để nhận xét thêm (không bắt buộc). Nếu
+                  Gemini nêu được tên bệnh, một bản ảnh được chuyển cho quản trị viên duyệt và tự
+                  xóa sau 30 ngày nếu không được duyệt.
+                </span>
+              </label>
+            )}
+            <textarea
+              ref={textarea}
+              aria-label="Tin nhắn cho trợ lý"
+              placeholder="Hỏi về bệnh lý, dấu hiệu hoặc cách phòng ngừa…"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              maxLength={4000}
+              rows={1}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  if (!busy) void send();
+                }
+              }}
+            />
+            <div className="assistant-input-bottom">
+              <div className="assistant-composer-tools">
+                <button
+                  type="button"
+                  className="assistant-attach"
+                  aria-label="Đính kèm ảnh"
+                  title="Thêm ảnh JPEG, PNG hoặc WebP"
+                  disabled={busy}
+                  onClick={() => fileInput.current?.click()}
+                >
+                  <Paperclip size={19} />
+                </button>
+                <span>
+                  <small>{input.length}/4000</small>
+                </span>
+              </div>
+              {busy ? (
+                <button
+                  type="button"
+                  className="assistant-send"
+                  onClick={stop}
+                  aria-label="Dừng chờ phản hồi"
+                >
+                  <Square size={17} fill="currentColor" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="assistant-send"
+                  disabled={!input.trim() && !attachment}
+                  aria-label="Gửi tin nhắn"
+                >
+                  <ArrowUp size={21} />
+                </button>
+              )}
+            </div>
+          </form>
+          <div className="assistant-footnote">
+            <span>
+              AI có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng; thông tin sức khỏe không thay
+              thế việc khám bệnh.
+            </span>
+          </div>
+          {notice && (
+            <p className="assistant-notice" role="status">
+              {notice}
+            </p>
+          )}
+        </footer>
+      </section>
+      {side?.((question) => void send(question), busy)}
+    </>
   );
 }

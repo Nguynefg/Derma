@@ -21,11 +21,11 @@ from app.database.connection import (
     DocumentVersion,
     LoginSession,
 )
-from app.modules.library.documents import serialize_document
+from app.modules.library.documents import serialize_document, serialize_documents
 from app.core.schemas import DiseaseEdit, DocumentEdit
 from app.modules.auth.dependencies import get_admin
 from app.modules.library.catalog import serialize_disease, preload_disease_relations
-from app.modules.library.search_index import cached_icd_links, cached_list
+from app.modules.library.search_index import cached_icd_links, cached_list, forget
 from app.modules.library.library_editorial import PREFIX, editorials, imported_form, save_editorial
 from app.modules.library.library_source import SOURCE_PREFIX, preload_sources
 from app.modules.library.library_order import alphabetical
@@ -83,14 +83,13 @@ def edit_account(
 @router.get("/api/v1/admin/diseases")
 def admin_diseases(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
     links = cached_icd_links(db)
-    return [
-        serialize_disease(d, db, links)
-        for d in db.scalars(
-            select(Disease)
-            .where(Disease.review_status != "icd_classification")
-            .order_by(*alphabetical(db, Disease.name), Disease.id)
-        )
-    ]
+    rows = db.scalars(
+        select(Disease)
+        .where(Disease.review_status != "icd_classification")
+        .order_by(*alphabetical(db, Disease.name), Disease.id)
+    ).all()
+    preload_disease_relations(db, rows)
+    return [serialize_disease(row, db, links) for row in rows]
 
 
 def admin_order(db, joined):
@@ -100,6 +99,11 @@ def admin_order(db, joined):
         select(Disease.id).outerjoin(MedicalDocument, joined).order_by(*alphabetical(db, title), Disease.id)
     )
     return {record_id: index for index, record_id in enumerate(ordered)}
+
+
+def admin_categories(db):
+    notes = select(MedicalDocument.usage_note).where(MedicalDocument.slug.startswith(PREFIX))
+    return sorted({*db.scalars(select(Disease.category).distinct()), *db.scalars(notes.distinct())})
 
 
 @router.get("/api/v1/admin/library")
@@ -131,7 +135,11 @@ def admin_library(
         query = query.where(visible_icd(), ~top_level_icd())
     elif visibility == "hidden":
         query = query.where(~visible_icd())
-    total_all = db.scalar(select(func.count()).select_from(query.subquery()))
+    total_all = cached_list(
+        db,
+        "admin-total-" + visibility,
+        lambda session, base=query: session.scalar(select(func.count()).select_from(base.subquery())),
+    )
     if status == "pending":
         query = query.where(or_(and_(imported, MedicalDocument.id.is_(None)),
                                 Disease.review_status == 'ai_proposed'))
@@ -198,14 +206,7 @@ def admin_library(
                 ]
             }
         )
-    categories = set(db.scalars(select(Disease.category).distinct()))
-    categories.update(
-        db.scalars(
-            select(MedicalDocument.usage_note)
-            .where(MedicalDocument.slug.startswith(PREFIX))
-            .distinct()
-        )
-    )
+    categories = cached_list(db, "admin-categories", admin_categories)
     return {
         "items": items,
         "total": total,
@@ -214,7 +215,7 @@ def admin_library(
         "page_size": page_size,
         "categories": [
             {"value": c, "label": group_name(c[7:]) if c.startswith("ICD-11 ") else c}
-            for c in sorted(categories)
+            for c in categories
         ],
     }
 
@@ -336,6 +337,9 @@ def apply_edit(row, body, db, admin, action):
         from app.modules.library.guides import apply_override
 
         apply_override(row.english_name, guide)
+        # commit ở trên đã xóa bộ nhớ đệm, nhưng một lượt đọc chen vào trước dòng trên có thể đã dựng
+        # lại danh sách với phần hướng dẫn cũ.
+        forget(db.get_bind())
     return serialize_disease(row, db)
 
 
@@ -392,14 +396,14 @@ def audits(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
 
 @router.get("/api/v1/admin/documents")
 def admin_documents(db: Session = Depends(get_db), admin: User = Depends(get_admin)):
-    return [
-        serialize_document(doc, db, True)
-        for doc in db.scalars(
+    return serialize_documents(
+        db.scalars(
             select(MedicalDocument)
             .where(~MedicalDocument.slug.startswith(PREFIX), ~MedicalDocument.slug.startswith(SOURCE_PREFIX))
             .order_by(MedicalDocument.title)
-        )
-    ]
+        ),
+        db,
+    )
 
 
 @router.get("/api/v1/admin/documents-page")
@@ -414,7 +418,7 @@ def admin_documents_page(
     documents = db.scalars(select(MedicalDocument).where(*visible)
                            .order_by(MedicalDocument.title, MedicalDocument.id)
                            .offset((page - 1) * page_size).limit(page_size))
-    return {"items": [serialize_document(doc, db, True) for doc in documents],
+    return {"items": serialize_documents(documents, db),
             "total": total, "page": page, "page_size": page_size}
 
 

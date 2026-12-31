@@ -33,6 +33,8 @@ def test_save_view_delete_image(client, user):
     record_id = data["image_record_id"]
     files = client.get(f"/api/v1/images/records/{record_id}/file")
     assert files.status_code == 200 and files.headers["content-type"] == "image/png"
+    # Ảnh da riêng tư: trình duyệt không được lưu lại, kể cả trên máy dùng chung.
+    assert files.headers["cache-control"] == "no-store"
     assert client.delete(f"/api/v1/images/records/{record_id}",
                          headers={"X-CSRF-Token": csrf}).status_code == 204
     assert client.get(f"/api/v1/images/records/{record_id}/file").status_code == 404

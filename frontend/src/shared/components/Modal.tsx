@@ -9,11 +9,16 @@ export function Modal({
   children,
   onClose,
   wide = false,
+  className = '',
+  aside,
 }: {
   title: string;
   children: React.ReactNode;
   onClose: () => void;
   wide?: boolean;
+  className?: string;
+  /** Cột trang trí bên trái khung. */
+  aside?: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -90,13 +95,14 @@ export function Modal({
       }}
     >
       <div
-        className={'modal ' + (wide ? 'wide' : '')}
+        className={['modal', wide && 'wide', className].filter(Boolean).join(' ')}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
         ref={ref}
       >
+        {aside}
         <div className="modal-heading">
           <div className="modal-title-block">
             <h2 id={titleId}>{title}</h2>

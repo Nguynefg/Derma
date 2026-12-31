@@ -28,7 +28,7 @@ export function HistoryPage({
   toast: (s: string) => void;
 }) {
   const [items, setItems] = useState<HistoryItem[]>([]),
-    [busy, setBusy] = useState(false),
+    [busy, setBusy] = useState(Boolean(user)),
     [error, setError] = useState(''),
     [confirm, setConfirm] = useState(false);
   const load = async () => {
@@ -77,7 +77,7 @@ export function HistoryPage({
           {error}
           <button onClick={load}>Thử lại</button>
         </div>
-      ) : busy ? (
+      ) : busy && !items.length ? (
         <div className="loading-state">
           <LoaderCircle className="spin" />
         </div>

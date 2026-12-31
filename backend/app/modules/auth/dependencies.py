@@ -10,6 +10,7 @@ from app.database.connection import get_db, now, User, LoginSession
 from app.database.models import GoogleIdentity
 from app.core.config import COOKIE, SECURE_COOKIE
 from app.core.security import digest
+from app.modules.profile.avatars import avatar_url
 
 
 def current_session(request: Request, db: Session):
@@ -50,7 +51,11 @@ def get_admin(user: User = Depends(get_user)):
 def public_user(user, db):
     # Tài khoản tạo bằng Google có mật khẩu ngẫu nhiên không ai biết: giao diện ẩn form đổi mật khẩu.
     google = db.scalar(select(GoogleIdentity.subject).where(GoogleIdentity.user_id == user.id)) is not None
-    return {"id": user.id, "name": user.name, "email": user.email, "role": user.role, "google": google}
+    return {
+        "id": user.id, "name": user.name, "email": user.email, "role": user.role, "google": google,
+        "avatar": avatar_url(user.id),
+        "created_at": user.created_at.isoformat() if user.created_at else None,
+    }
 
 
 def start_session(user, db, response, request):

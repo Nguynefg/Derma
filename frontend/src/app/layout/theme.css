@@ -1,6 +1,6 @@
-/* Đầu trang và chân trang. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+/* Đầu trang và chân trang. Giao diện 5.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
 .header-inner {
-  max-width: 1216px;
+  max-width: var(--page);
   padding: 0 32px;
   margin: 0 auto;
   box-sizing: content-box;
@@ -53,7 +53,6 @@
   box-shadow: none;
   backdrop-filter: none;
   color: var(--ink);
-  background: var(--canvas);
   border-bottom-color: var(--border);
 }
 .desktop-nav button {
@@ -65,10 +64,8 @@
   font-size: var(--fs-2);
   box-shadow: inset 0 0 0 transparent;
   color: var(--ink);
-  font-weight: 500;
 }
 .desktop-nav button.active {
-  color: var(--ink);
   background: none;
   font-weight: 700;
   box-shadow: inset 0 -3px 0 var(--purple);
@@ -79,17 +76,10 @@
 .site-header .theme-toggle {
   border-color: transparent;
 }
-.site-header .login-button {
-  background: none;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  color: var(--ink);
-}
 
 .foot {
-  padding: 28px max(32px, calc((100% - 1216px) / 2)) 26px;
+  padding: 28px max(32px, calc((100% - var(--page)) / 2)) 26px;
   background: var(--night);
-  color: #c4cecc;
   font-size: var(--fs-1);
 }
 .foot-row {
@@ -103,7 +93,6 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #eef2f1;
   font: inherit;
   font-weight: 500;
   text-align: left;
@@ -122,9 +111,6 @@
   font-weight: 700;
   color: #fff;
 }
-.foot :is(.foot-brand span, strong) {
-  color: #f7b79d;
-}
 .foot nav {
   display: flex;
   flex-wrap: wrap;
@@ -134,7 +120,7 @@
   align-items: flex-end;
   margin-top: 10px;
   padding-top: 16px;
-  border-top: 1px solid #33403e;
+  border-top: 1px solid #333840;
 }
 .foot p {
   max-width: 92ch;
@@ -144,6 +130,113 @@
 .foot small {
   flex: none;
   font-size: inherit;
+}
+
+.site-header {
+  background: var(--surface);
+}
+.desktop-nav button {
+  font-weight: 600;
+}
+.desktop-nav button.active {
+  color: var(--purple);
+}
+.site-header .login-button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.site-header .login-button:hover {
+  background: var(--fill-hover);
+}
+.foot {
+  color: var(--night-muted);
+}
+.foot button {
+  color: #fff;
+}
+.foot-note {
+  border-top-color: rgb(255 255 255 / 16%);
+}
+.foot :is(.foot-brand span, strong) {
+  color: #ffd166;
+}
+
+.site-header .profile-button {
+  gap: 10px;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: 10px;
+  font-size: var(--fs-2);
+  font-weight: 600;
+}
+.site-header .profile-button:is(:hover, [aria-expanded='true']) {
+  background: var(--surface-soft);
+}
+.site-header .profile-button > span {
+  width: 36px;
+  height: 36px;
+  background: var(--fill);
+  color: var(--on-accent);
+  font-size: var(--fs-2);
+  font-weight: 700;
+}
+.account-dropdown .account-logout {
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 9px 9px;
+}
+.account-menu {
+  position: relative;
+}
+.account-chevron {
+  flex: none;
+  margin-right: 4px;
+  color: var(--muted);
+  transition: rotate 0.15s;
+}
+[aria-expanded='true'] > .account-chevron {
+  rotate: 180deg;
+}
+.account-dropdown {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 14px 34px rgb(10 30 70 / 20%);
+}
+.account-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.account-dropdown button svg {
+  flex: none;
+  color: var(--purple);
+}
+.account-dropdown button:is(:hover, :focus-visible) {
+  background: var(--purple-soft);
+  color: var(--purple);
 }
 
 /* Màn hình nhỏ: để cuối file cho thắng các luật ở trên. */
@@ -165,5 +258,22 @@
   .foot small {
     display: block;
     margin-top: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  .profile-name {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .site-header .profile-button {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    padding: 0 2px;
+    font-size: 0;
+  }
+  .account-chevron {
+    display: none;
   }
 }

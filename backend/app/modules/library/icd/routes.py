@@ -10,12 +10,13 @@ from app.database.connection import get_db, Disease, MedicalDocument, DocumentVe
 from app.modules.library.icd.chapters import CHAPTER_TITLES_VI
 from app.modules.library.icd.terminology import medical_title
 from app.modules.library.icd.translation import packaged_title, translated_title
+from app.modules.library.icd.urls import official_url
 from app.modules.library.library_groups import specific_group, group_title
 from app.modules.library.library_editorial import editorials
 from app.modules.library.library_order import alphabetical
 from app.modules.library.library_pagination import article_page
 from app.modules.library.icd.visibility import (
-    HIDDEN_CHAPTERS, HIDE_NON_DISEASE, PARENT_PREFIX, children_of, is_marked, top_level_icd, visible_icd,
+    HIDDEN_CHAPTERS, HIDE_NON_DISEASE, PARENT_PREFIX, is_marked, top_level_icd, visible_icd,
 )
 
 router = APIRouter(prefix="/api/v1/icd", tags=["Thư viện sức khỏe"])
@@ -54,7 +55,7 @@ def item(row, edit=None):
         "chapter": data["chapter_no"],
         "uri": data["linearization_uri"],
         "parent_uri": data.get("parent_uri"),
-        "source_url": data["browser_url"],
+        "source_url": official_url(data["browser_url"]),
     }
     if 'article-columns:v1' in (row.aliases or []) or any(a.startswith('merged-id:') for a in (row.aliases or [])):
         result.update(title=medical_title(data['title'], next((a[3:] for a in row.aliases if a.startswith('vi:')), row.name)),
@@ -212,10 +213,12 @@ def full_article(db, row):
 
 def subtypes(db, row):
     """Các thể con trực tiếp, hiện trong trang bệnh gốc thay vì trong danh sách thư viện."""
-    code = source_data(row).get("code")
-    if not code:
+    from app.modules.library.search_index import child_ids
+
+    ids = child_ids(db, source_data(row).get("code"))
+    if not ids:
         return []
-    rows = db.scalars(base_query().where(children_of(code))).all()
+    rows = db.scalars(base_query().where(Disease.id.in_(ids))).all()
     preload_sources(db, rows)
     edits = editorials(db, [r.id for r in rows])
     values = [item(r, edits.get(r.id)) for r in rows]

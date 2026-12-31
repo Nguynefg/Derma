@@ -1,4 +1,5 @@
 """Bounded, per-engine keyword snapshots; never cache private user data."""
+import hashlib
 import json
 import logging
 import re
@@ -7,32 +8,43 @@ from bisect import bisect_left
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass
 from threading import RLock
-from time import monotonic
+from time import monotonic, sleep
 
+from fastapi import Response
+from fastapi.encoders import jsonable_encoder
 from sqlalchemy import Integer, cast, event, func, select, case
 from sqlalchemy.orm import Session
 
+from app.core.responses import PublicJSONResponse
 from app.database.models import (
     Disease, DiseaseSymptom, DocumentVersion, MedicalDocument, Reference, Symptom,
 )
 from app.data.article_guides import GUIDES
 from app.modules.library.catalog import normalize
 from app.modules.library.icd.links import article_icd_links
+from app.modules.library.icd.visibility import PARENT_PREFIX
 from app.modules.library.library_editorial import PREFIX
 from app.modules.library.library_source import SOURCE_PREFIX
 
 _cache = OrderedDict()
 _lists = {}  # (engine, key) -> (created, value): ready-made public lists such as all articles.
 _lock = RLock()
-MAX_AGE = 60  # Also bounds staleness of edits made outside this application.
+# Sửa trong ứng dụng thì bộ nhớ đệm bị xóa ngay; con số này chỉ là hạn cho dữ liệu sửa thẳng trong CSDL.
+MAX_AGE = 600
+# Số trang duyệt thư viện (bộ lọc + số trang) giữ sẵn, mỗi trang khoảng 30 KB.
+BROWSE_LIMIT = 200
 # Bản hết hạn vẫn được trả ngay trong lúc luồng nền dựng bản mới, để không request nào phải chờ
 # vài giây. Sửa trong ứng dụng (commit) xóa bộ nhớ đệm nên lần đọc sau luôn thấy dữ liệu mới.
 _generation = defaultdict(int)  # engine -> số lần bị xóa; bản dựng nền cũ hơn thì bỏ.
 _refreshing = set()
+# Luồng nền chờ một chút cho lượt tải vừa kích hoạt nó xong đã, rồi dựng lần lượt từng danh sách:
+# dựng ngay và song song từng làm một lượt tìm kiếm chậm tới hơn 1 giây.
+REFRESH_DELAY = 3
+_refresh_turn = threading.Lock()
 log = logging.getLogger(__name__)
 
 
-def _refresh_later(engine, slot, job):
+def _refresh_later(engine, slot, job, delay=None):
     """Chạy job(db) ở luồng nền, mỗi slot tối đa một luồng."""
     with _lock:
         if slot in _refreshing:
@@ -41,7 +53,8 @@ def _refresh_later(engine, slot, job):
 
     def run():
         try:
-            with Session(bind=engine) as db:
+            sleep(REFRESH_DELAY if delay is None else delay)
+            with _refresh_turn, Session(bind=engine) as db:
                 job(db)
         except Exception:  # noqa: BLE001 - luồng nền: giữ bản cũ, lần sau thử lại.
             log.exception("Library cache refresh failed: %s", slot[1] if isinstance(slot, tuple) else slot)
@@ -102,15 +115,34 @@ def _store_list(db, key, build):
     value = build(db)
     with _lock:
         if _generation[engine] == generation:
+            _lists.pop((engine, key), None)  # ghi lại ở cuối: bản cũ nhất luôn đứng đầu
             _lists[(engine, key)] = (monotonic(), value)
+            browsed = [slot for slot in _lists if isinstance(slot[1], tuple)]
+            for slot in browsed[:-BROWSE_LIMIT]:
+                _lists.pop(slot)
     return value
+
+
+def encoded(payload):
+    # Same bytes the default response class would send (numeric ids as strings).
+    body = PublicJSONResponse(None).render(jsonable_encoder(payload))
+    return body, '"' + hashlib.sha1(body).hexdigest()[:20] + '"'
+
+
+def cached_json(request, db, key, build):
+    """Trả danh sách công khai từ bản dựng sẵn, kèm ETag: trình duyệt hỏi lại mà dữ liệu chưa đổi
+    thì chỉ nhận mã 304. Khóa dạng tuple (các trang duyệt thư viện) bị giới hạn bởi BROWSE_LIMIT."""
+    body, etag = cached_list(db, key, lambda session: encoded(build(session)))
+    headers = {"ETag": etag}
+    if etag in request.headers.get("if-none-match", ""):
+        return Response(status_code=304, headers=headers)
+    return Response(body, media_type="application/json", headers=headers)
 
 
 def cached_icd_links(db):
     """Liên kết bài viết – ICD cho trang công khai. Dựng lại sau MAX_AGE hoặc khi thư viện thay đổi.
 
-    article_icd_links quét bảng ICD lớn (~0,6 s trên SQL Server), nên không chạy lại cho từng lượt
-    mở bài hay tìm kiếm. Giá trị dùng chung giữa các request: chỉ đọc, không sửa.
+    article_icd_links đọc tên của cả bảng ICD, nên không chạy lại cho từng lượt mở bài hay tìm kiếm. Giá trị dùng chung giữa các request: chỉ đọc, không sửa.
     """
     return cached_list(db, "icd-links", article_icd_links)
 
@@ -163,12 +195,14 @@ def _build_snapshot(db):
 def warm_up(engine):
     """Dựng sẵn chỉ mục tìm kiếm khi khởi động, để lượt tìm đầu tiên không phải chờ."""
     def build(db):
-        from app.modules.library.icd.routes import build_summary
+        from app.modules.library.routes import warm_up_browse
 
         _store_snapshot(db)
-        _store_list(db, "icd-summary", build_summary)
+        warm_up_browse(db)
+        _store_list(db, "icd-codes", _build_codes)
+        _store_list(db, "icd-children", _build_children)
 
-    _refresh_later(engine, (engine, "snapshot"), build)
+    _refresh_later(engine, (engine, "snapshot"), build, delay=0)
 
 
 def matching_ids(db, ids):
@@ -187,11 +221,9 @@ def matching_ids(db, ids):
     return Disease.id.in_(ids)
 
 
-def source_code_ids(db, query, links):
-    """ICD codes are exact metadata matches, never substring guesses in prose."""
-    value = query.strip().upper()
-    if not re.fullmatch(r'(?=.*[0-9])[A-Z0-9]{2}[A-Z0-9.]{1,10}', value):
-        return set()
+def _build_codes(db):
+    """Mã ICD viết hoa -> id các mục mang mã đó. Đọc mã trong JSON của cả bảng mất ~0,4 s trên SQL
+    Server, nên làm một lần cho mọi mã thay vì mỗi lượt tìm hay mở trang thể con lại quét."""
     def json_code(column, path):
         dialect = db.get_bind().dialect.name
         if dialect == 'mssql':
@@ -203,17 +235,56 @@ def source_code_ids(db, query, links):
                 result = result[key]
             return result.as_string()
         return func.json_extract(case((func.json_valid(column) == 1, column), else_='{}'), path)
-    documents = select(MedicalDocument.disease_id).join(
+    documents = select(
+        MedicalDocument.disease_id, json_code(DocumentVersion.content, '$.source.code')
+    ).join(
         DocumentVersion, DocumentVersion.document_id == MedicalDocument.id
     ).where(MedicalDocument.slug.startswith(SOURCE_PREFIX),
-            DocumentVersion.version == MedicalDocument.version,
-            func.upper(json_code(DocumentVersion.content, '$.source.code')) == value)
-    result = set(db.scalars(select(Disease.id).where(
-        Disease.review_status == 'icd_classification',
-        func.upper(json_code(Disease.details, '$.code')) == value)))
-    result.update(db.scalars(documents))
+            DocumentVersion.version == MedicalDocument.version)
+    entries = select(Disease.id, json_code(Disease.details, '$.code')).where(
+        Disease.review_status == 'icd_classification')
+    codes = defaultdict(set)
+    for statement in (documents, entries):
+        for identity, code in db.execute(statement):
+            if code:
+                codes[code.strip().upper()].add(identity)
+    return dict(codes)
+
+
+def _build_children(db):
+    children = defaultdict(list)
+    for identity, aliases in db.execute(
+        select(Disease.id, Disease.aliases).where(Disease.review_status == 'icd_classification')
+    ):
+        for alias in aliases or []:
+            if isinstance(alias, str) and alias.startswith(PARENT_PREFIX):
+                children[alias.removeprefix(PARENT_PREFIX)].append(identity)
+    return dict(children)
+
+
+def child_ids(db, code):
+    """Id các thể con trực tiếp của một mã, theo nhãn icd-parent:… trong aliases. Tìm bằng LIKE trên
+    cả bảng mất ~75 ms cho mỗi lần mở một mục, nên lập sẵn một lần."""
+    return cached_list(db, "icd-children", _build_children).get((code or "").strip().upper(), [])
+
+
+def source_code_ids(db, query, links):
+    """ICD codes are exact metadata matches, never substring guesses in prose."""
+    value = query.strip().upper()
+    if not re.fullmatch(r'(?=.*[0-9])[A-Z0-9]{2}[A-Z0-9.]{1,10}', value):
+        return set()
+    result = set(cached_list(db, "icd-codes", _build_codes).get(value, ()))
     result.update(aid for aid, link in links.items() if link.get('code') and link['code'].upper() == value)
     return result
+
+
+def forget(engine):
+    """Bỏ mọi bản dựng sẵn; lần đọc sau dựng lại từ CSDL."""
+    with _lock:
+        _generation[engine] += 1
+        _cache.pop(engine, None)
+        for slot in [slot for slot in _lists if slot[0] is engine]:
+            _lists.pop(slot, None)
 
 
 @event.listens_for(Session, 'before_flush')
@@ -226,12 +297,7 @@ def mark_library_changes(session, *_):
 @event.listens_for(Session, 'after_commit')
 def invalidate_library(session):
     if session.info.pop('_library_index_dirty', False):
-        with _lock:
-            engine = session.get_bind()
-            _generation[engine] += 1
-            _cache.pop(engine, None)
-            for slot in [slot for slot in _lists if slot[0] is engine]:
-                _lists.pop(slot, None)
+        forget(session.get_bind())
 
 
 @event.listens_for(Session, 'do_orm_execute')

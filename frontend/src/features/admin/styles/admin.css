@@ -131,7 +131,7 @@
   width: 17px;
   height: 17px;
   flex-shrink: 0;
-  accent-color: var(--purple);
+  accent-color: var(--fill);
   margin-top: 5px;
 }
 @media (max-width: 1000px) {
@@ -216,9 +216,9 @@
   font-size: var(--fs-1);
 }
 .pagination button.current {
-  background: var(--purple);
+  background: var(--fill);
   color: var(--surface);
-  border-color: var(--purple);
+  border-color: var(--fill);
 }
 .pagination button:hover:not(:disabled) {
   border-color: var(--purple);
@@ -271,7 +271,7 @@
   background: var(--surface);
 }
 .pagination button.active {
-  background: #50b8a8;
+  background: #507ab8;
   color: #fff;
 }
 .pagination {
@@ -501,10 +501,12 @@
   color: var(--action);
 }
 .admin-tabs button.active::after {
-  background: var(--action);
+  background: var(--fill);
 }
 /* Phần hướng dẫn trong form biên tập */
 .guide-fields {
+  /* fieldset mặc định rộng ít nhất bằng nội dung, làm khung biên tập tràn trên điện thoại. */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -529,14 +531,16 @@
 }
 .guide-contagion {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .guide-contagion input {
-  flex: 1;
+  flex: 1 1 160px;
+  min-width: 0;
 }
 .guide-confused-row {
   display: grid;
-  grid-template-columns: minmax(150px, 220px) 1fr auto;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
 }
@@ -545,7 +549,7 @@
 }
 @media (max-width: 760px) {
   .guide-confused-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .guide-confused-row input {
     grid-column: 1;

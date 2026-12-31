@@ -1,11 +1,10 @@
-/* Quản trị. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+/* Quản trị. Giao diện 5.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
 .page-admin h1 {
   font-family: var(--display-font);
   font-size: var(--fs-5);
   letter-spacing: -0.03em;
 }
 .page-admin .panel {
-  padding-inline: 0;
   border: 0;
   background: none;
   box-shadow: none;
@@ -16,7 +15,6 @@
 .stat-card {
   align-items: flex-start;
   gap: 6px;
-  padding: 18px 0;
   border: 0;
   border-top: 2px solid var(--ink);
   border-radius: 0;
@@ -24,20 +22,15 @@
   box-shadow: none;
   text-align: left;
 }
-.stat-card strong {
-  color: var(--ink);
-}
 /* Năm mục trên một hàng; màn hình hẹp thì vuốt ngang. */
 .admin-tabs {
   flex-wrap: nowrap;
-  gap: 28px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .admin-tabs button {
   flex: none;
   min-height: 44px;
-  padding: 10px 0 12px;
 }
 .admin-tabs button::after {
   right: 0;
@@ -58,4 +51,33 @@
   width: 20px;
   height: 20px;
   margin: 0;
+}
+
+.page-admin h1 {
+  padding-top: 12px;
+  font-weight: 800;
+}
+.stat-card {
+  padding: 18px 22px;
+}
+.stat-card strong {
+  color: var(--purple);
+}
+.page-admin .panel {
+  padding: 24px 26px;
+}
+.admin-tabs {
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.admin-tabs button {
+  padding: 10px 14px 12px;
+}
+.page-admin .table-wrap {
+  background: var(--surface);
+}
+@media (max-width: 820px) {
+  .page-admin .panel {
+    padding: 18px 16px;
+  }
 }

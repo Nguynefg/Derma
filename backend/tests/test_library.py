@@ -61,11 +61,31 @@ def test_icd_endpoints(client):
     assert {"items", "total"} <= set(data)
     assert client.get("/api/v1/icd/999999999").status_code == 404
 
+    # Người đọc được dẫn tới trang ICD-11 chính thức, không phải trang bản nháp của WHO.
+    from app.modules.library.icd.urls import official_url
+
+    draft = "https://icd.who.int/dev11/l-m/en#/http%3A%2F%2Fid.who.int%2Ficd%2Fentity%2F1208294714"
+    official = "https://icd.who.int/browse/latest-release/mms/en#1208294714"
+    assert official_url(draft) == official
+    assert official_url(draft + "%2Fmms%2Funspecified") == official + "/unspecified"
+    for other in ("", "https://icd.who.int/", official, "https://www.nhs.uk/conditions/psoriasis/"):
+        assert official_url(other) == other
+
 
 def test_public_documents_only_published(client):
     docs = client.get("/api/v1/documents").json()
     assert docs
     assert all(doc["source_url"].startswith("https://") for doc in docs if doc.get("source_url"))
+    # Cột nối tài liệu với phiên bản có chỉ mục; CSDL cũ còn thiếu thì được tạo khi khởi động.
+    from sqlalchemy import text
+
+    from app.database.connection import engine
+    from app.database.migrations.indexes import ensure_indexes
+
+    assert ensure_indexes(engine) == []
+    with engine.begin() as connection:
+        connection.execute(text("DROP INDEX ix_tbldocument_versions_document_id"))
+    assert ensure_indexes(engine) == ["ix_tbldocument_versions_document_id"]
 
 
 def test_symptoms_have_specialties(client):

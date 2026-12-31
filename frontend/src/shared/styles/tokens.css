@@ -1,80 +1,103 @@
-/* Biến giao diện 4.0: nền trắng, chữ đen, một màu xanh ngọc; cam đất chỉ dùng cho cảnh báo.
-   Vài tên biến giữ như cũ để không phải sửa mọi file: --purple là xanh ngọc (màu chính),
-   --coral và --amber là cam đất. Muốn chỉnh giao diện thì sửa ở đây trước. */
+/* Biến giao diện 5.0: nền xanh rất nhạt, thẻ trắng, xanh dương là màu chính, xanh đậm cho dải đầu trang;
+   cam đất chỉ dùng cho cảnh báo. Vài tên biến giữ như cũ để không phải sửa mọi file: --purple là màu
+   chính (xanh dương), --night là xanh đậm. Muốn chỉnh giao diện thì sửa ở đây trước. */
 :root {
+  /* Bề ngang nội dung của mọi trang; màn hình lớn được nới thêm (xem cuối file). */
+  --page: 1216px;
   /* Thang cỡ chữ: chỉ dùng các cỡ này. 0 = nhãn rất nhỏ, 1 = phụ, 2 = thường, 3 = đọc, 4-7 = tiêu đề. */
   --fs-0: 13px;
   --fs-1: 14px;
-  --fs-2: 16px;
-  --fs-3: 18px;
-  --fs-4: clamp(20px, 1.6vw, 22px);
-  --fs-5: clamp(24px, 2.2vw, 30px);
-  --fs-6: clamp(30px, 3.2vw, 44px);
-  --fs-7: clamp(34px, 4.1vw, 60px);
+  --fs-2: 15px;
+  --fs-3: 17px;
+  --fs-4: clamp(18px, 1.4vw, 20px);
+  --fs-5: clamp(21px, 1.8vw, 25px);
+  --fs-6: clamp(26px, 2.4vw, 34px);
+  --fs-7: clamp(30px, 3.2vw, 46px);
   --display-font: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --canvas: #ffffff;
+  --canvas: #f4f7fc;
   --surface: #ffffff;
-  --surface-soft: #f3f6f5;
-  --border: #d9dedc;
-  --purple-line: #c3cbc8;
-  --ink: #17201f;
-  --muted: #55605e;
-  --purple: #0f5f58;
-  --purple-hover: #0b4a45;
-  --purple-soft: #e6f0ee;
+  --surface-soft: #eef3fb;
+  --border: #dce5f2;
+  --purple-line: #c3d0e5;
+  --ink: #13233f;
+  --muted: #55647e;
+  --purple: #0b57d0;
+  --purple-hover: #0947ab;
+  --purple-soft: #e8f0fe;
   --on-accent: #ffffff;
-  --warn: #fbeee9;
-  --warn-ink: #9c2f14;
+  /* Nền của nút và mục đang chọn; tách khỏi --purple để chế độ tối vẫn có nút xanh đậm, chữ trắng. */
+  --fill: #0b57d0;
+  --fill-hover: #0947ab;
+  /* Ô tìm nằm trên dải đầu trang. */
+  --field: #ffffff;
+  --field-muted: #55647e;
+  --warn: #fff1ee;
+  --warn-ink: #8f2411;
   --coral: #b4502f;
   --coral-ink: #8a3a1d;
   --coral-soft: #fbeee9;
   --amber: #f7b79d;
   --amber-ink: #46190a;
-  --mint: #0f5f58;
-  --mint-ink: #0f5f58;
-  --night: #17201f;
-  --night-ink: #eef2f1;
-  --night-muted: #c4cecc;
-  --teal-bright: #5cc4b8;
-  --radius-card: 6px;
-  --radius-control: 6px;
-  --shadow: none;
-  --action: #0f5f58;
+  --mint: #0b57d0;
+  --mint-ink: #0b57d0;
+  --night: #0a2a5e;
+  --night-ink: #ffffff;
+  --night-muted: #d3dff5;
+  --teal-bright: #7fb0ff;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --shadow: 0 6px 22px rgb(27 58 116 / 8%);
+  --action: #0b57d0;
   --on-action: #ffffff;
   --danger-ink: #9c2f14;
   --danger-surface: #fbeee9;
-  --accent-lilac: #e6f0ee;
-  --scene: #f3f6f5;
-  --hero-wash: #f3f6f5;
-  --catalog-radius: 6px;
+  --accent-lilac: #e8f0fe;
+  --scene: #eef3fb;
+  --hero-wash: #eef3fb;
+  --catalog-radius: 12px;
 }
+/* Chế độ tối: nền xám than trung tính, xanh chỉ dành cho nút, liên kết và mục đang chọn. */
 :root[data-theme='dark'] {
-  --canvas: #0e1615;
-  --surface: #14201f;
-  --surface-soft: #182524;
-  --border: #2b3837;
-  --purple-line: #3a4a48;
-  --ink: #eef2f1;
-  --muted: #aab8b5;
-  --purple: #5cc4b8;
-  --purple-hover: #7dd3c9;
-  --purple-soft: #1a302e;
-  --on-accent: #0e1615;
-  --warn: #33201b;
-  --warn-ink: #f5b9a5;
+  --canvas: #111316;
+  --surface: #1b1e23;
+  --surface-soft: #25282f;
+  --border: #30343c;
+  --purple-line: #4a505b;
+  --ink: #e9ebee;
+  --muted: #a9afb9;
+  --purple: #8ab4f8;
+  --purple-hover: #aecbfa;
+  --purple-soft: #26303f;
+  --fill: #2a68d4;
+  --fill-hover: #336fda;
+  --field: #25282f;
+  --field-muted: #a9afb9;
+  --warn: #2e211d;
+  --warn-ink: #f3bba9;
   --coral: #f2a48c;
-  --coral-ink: #f5b9a5;
-  --coral-soft: #33201b;
-  --mint: #5cc4b8;
-  --mint-ink: #5cc4b8;
-  --action: #5cc4b8;
-  --on-action: #0e1615;
-  --danger-ink: #f5b9a5;
-  --danger-surface: #33201b;
-  --accent-lilac: #1a302e;
-  --scene: #182524;
-  --hero-wash: #182524;
-  --night: #0a1110;
+  --coral-ink: #f3bba9;
+  --coral-soft: #2e211d;
+  --mint: #8ab4f8;
+  --mint-ink: #8ab4f8;
+  --action: #8ab4f8;
+  --danger-ink: #f3bba9;
+  --danger-surface: #2e211d;
+  --accent-lilac: #26303f;
+  --scene: #25282f;
+  --hero-wash: #25282f;
+  --night: #16181c;
+  --night-muted: #b7bcc5;
   --shadow: none;
+}
+@media (min-width: 1600px) {
+  :root {
+    --page: 1440px;
+  }
+}
+/* Điện thoại: ô nhập dưới 16px làm iPhone tự phóng to trang khi chạm vào. */
+@media (max-width: 760px) {
+  :root {
+    --fs-2: 16px;
+  }
 }

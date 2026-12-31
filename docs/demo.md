@@ -16,7 +16,7 @@ Thời lượng khoảng 12 phút. Chạy trên máy đã cài theo `README.md`,
 
 | Bước | Thao tác | Điều cần chỉ ra |
 |---|---|---|
-| 1.1 | Mở Trang chủ | Ô tìm tên bệnh, bài nổi bật kèm các bệnh dễ nhầm (có lây / không lây), lối vào tra dấu hiệu và kiểm tra ảnh, danh sách chuyên khoa |
+| 1.1 | Mở Trang chủ | Ô tìm tên bệnh, bốn công cụ (dấu hiệu, ảnh da, trợ lý, thư viện), chín chuyên khoa, bài nên đọc |
 | 1.2 | Gõ `vay nen` (không dấu) rồi Tìm | Tìm không cần dấu, ra bài "Vảy nến" |
 | 1.3 | Mở bài Vảy nến | Ảnh lâm sàng che mờ, bấm mới xem, có ghi công Wikimedia; các mục Dấu hiệu, Khi nào cần đi khám, Có lây không, **Dễ nhầm với**, Nguồn tham khảo |
 | 1.4 | Bấm một bệnh trong "Dễ nhầm với" | Liên kết sang bài liên quan |

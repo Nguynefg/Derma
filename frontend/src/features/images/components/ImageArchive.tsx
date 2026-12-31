@@ -44,6 +44,7 @@ export function ImageArchive({
   const [confirmAll, setConfirmAll] = useState(false);
   const [drafts, setDrafts] = useState<{ [key: string]: string }>({});
   const [items, setItems] = useState<ImageRecord[]>([]),
+    [loading, setLoading] = useState(true),
     [error, setError] = useState(''),
     [busy, setBusy] = useState('');
   const visible = items.filter(
@@ -59,6 +60,8 @@ export function ImageArchive({
       setError('');
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setLoading(false);
     }
   };
   useEffect(() => {
@@ -145,12 +148,16 @@ export function ImageArchive({
   return (
     <section className="panel image-archive">
       <h2>
-        {admin ? 'Ảnh chờ duyệt' : 'Ảnh bạn đã lưu'}
-        {admin && <span className="state-badge draft">{pendingCount}</span>}
+        {!admin ? 'Ảnh bạn đã lưu' : statusFilter === 'approved' ? 'Ảnh mẫu' : 'Ảnh chờ duyệt'}
+        {admin && statusFilter === 'pending' && (
+          <span className="state-badge draft">{pendingCount}</span>
+        )}
       </h2>
       <p className="muted image-archive-intro">
         {admin
-          ? 'Duyệt nhãn để ảnh thành ảnh mẫu đối chiếu. Nhãn quản trị không phải chẩn đoán y khoa; ảnh hệ thống tự gửi mà chưa duyệt sẽ tự xóa sau 30 ngày.'
+          ? statusFilter === 'approved'
+            ? 'Có người gửi lại đúng ảnh ở đây thì web trả ngay tên bệnh đã gắn; đây là đối chiếu ảnh, không phải chẩn đoán. Ảnh không hiện công khai.'
+            : 'Duyệt xong, ảnh chuyển sang mục Ảnh mẫu. Ảnh hệ thống tự gửi mà không duyệt sẽ tự xóa sau 30 ngày.'
           : 'Ảnh chưa được gắn nhãn sẽ không tự trở thành ảnh mẫu. Bạn có thể xóa ảnh đã lưu.'}
       </p>
       {!admin && items.length > 0 && (
@@ -220,13 +227,15 @@ export function ImageArchive({
       )}
       {!visible.length ? (
         <p className="muted image-archive-empty">
-          {query
-            ? 'Không có ảnh khớp với từ khóa.'
-            : admin && statusFilter === 'pending'
-              ? 'Không có ảnh nào chờ duyệt.'
-              : admin && statusFilter === 'approved'
-                ? 'Chưa có ảnh mẫu nào.'
-                : 'Chưa có ảnh đã lưu.'}
+          {loading
+            ? 'Đang tải ảnh…'
+            : query
+              ? 'Không có ảnh khớp với từ khóa.'
+              : admin && statusFilter === 'pending'
+                ? 'Không có ảnh nào chờ duyệt.'
+                : admin && statusFilter === 'approved'
+                  ? 'Chưa có ảnh mẫu nào.'
+                  : 'Chưa có ảnh đã lưu.'}
         </p>
       ) : (
         <div className="image-archive-grid">
@@ -373,7 +382,7 @@ export function ImageArchive({
                             setPendingDelete(record);
                           }}
                         >
-                          Từ chối & xóa
+                          {record.is_reference ? 'Xóa ảnh' : 'Từ chối & xóa'}
                         </button>
                       ) : (
                         (isPending(record) || record.is_reference) && (

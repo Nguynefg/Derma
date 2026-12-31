@@ -9,9 +9,12 @@ import {
   LockKeyhole,
   UploadCloud,
   X,
+  EyeOff,
+  Sun,
 } from 'lucide-react';
 import { api } from '../../shared/api/api';
 import { PageHeading } from '../../shared/components/Decor';
+import { fitImage } from '../../shared/utils/resizeImage';
 import type { User } from '../../shared/types/index';
 import { ImageArchive } from './components/ImageArchive';
 import { defaultRegion, type Region, type Result } from './types';
@@ -36,15 +39,14 @@ export function ImagePage({
     [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [cropEnabled, setCropEnabled] = useState(false),
     [region, setRegion] = useState<Region>(defaultRegion);
-  // Ảnh da là dữ liệu nhạy cảm: chỉ gửi ra ngoài khi người dùng tự bật, hỏi lại với mỗi ảnh mới.
   const [busy, setBusy] = useState(false),
     [drag, setDrag] = useState(false),
     [error, setError] = useState(''),
     [result, setResult] = useState<Result | null>(null);
-  // Ảnh chỉ được lưu khi người dùng đã đăng nhập và tự bật; hỏi lại mỗi lần vào trang.
   // Người đã đăng nhập: ảnh luôn được lưu riêng tư vào tài khoản (xóa được ở cuối trang).
   const saveImage = Boolean(user);
   const input = useRef<HTMLInputElement>(null),
+    chosen = useRef<File | null>(null),
     request = useRef<AbortController | null>(null),
     mounted = useRef(true);
   useEffect(() => {
@@ -63,8 +65,9 @@ export function ImagePage({
     setPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
-  const choose = (next?: File) => {
+  const choose = async (next?: File) => {
     if (busy) return;
+    chosen.current = next ?? null;
     setResult(null);
     setError('');
     setFile(null);
@@ -73,15 +76,12 @@ export function ImagePage({
     setRegion(defaultRegion);
     if (input.current) input.current.value = '';
     if (!next) return;
-    if (next.size > 5 * 1024 * 1024) {
-      setError('Ảnh phải nhỏ hơn hoặc bằng 5 MB.');
-      return;
+    try {
+      const ready = await fitImage(next);
+      if (chosen.current === next && mounted.current) setFile(ready);
+    } catch (e) {
+      if (chosen.current === next && mounted.current) setError((e as Error).message);
     }
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(next.type)) {
-      setError('Vui lòng chọn ảnh JPEG, PNG hoặc WebP.');
-      return;
-    }
-    setFile(next);
   };
   // Dán ảnh (Ctrl+V / Cmd+V) ở bất kỳ đâu trên trang, trừ khi đang gõ trong ô nhập chữ.
   const chooseRef = useRef(choose);
@@ -93,7 +93,7 @@ export function ImagePage({
       const image = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
       if (!image) return;
       e.preventDefault();
-      chooseRef.current(image);
+      void chooseRef.current(image);
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
@@ -117,10 +117,9 @@ export function ImagePage({
     ? Math.round((dimensions.height * region.height) / 100)
     : dimensions.height;
   const tooSmall = Boolean(dimensions.width) && (selectedWidth < 224 || selectedHeight < 224);
-  const tooLarge = dimensions.width * dimensions.height > 12_000_000;
   /** `askGemini`: người dùng vừa bấm "Hỏi thêm Gemini" ở phần kết quả, tức là đồng ý gửi ảnh này một lần. */
   const analyze = async (askGemini = false) => {
-    if (!file || busy || tooSmall || tooLarge) return;
+    if (!file || busy || tooSmall) return;
     setBusy(true);
     setError('');
     const earlier = askGemini ? result : null;
@@ -200,7 +199,7 @@ export function ImagePage({
             accept="image/jpeg,image/png,image/webp"
             aria-label="Chọn ảnh"
             className="visually-hidden"
-            onChange={(e) => choose(e.target.files?.[0])}
+            onChange={(e) => void choose(e.target.files?.[0])}
           />
           {!file ? (
             <button
@@ -214,7 +213,7 @@ export function ImagePage({
               onDrop={(e) => {
                 e.preventDefault();
                 setDrag(false);
-                choose(e.dataTransfer.files[0]);
+                void choose(e.dataTransfer.files[0]);
               }}
             >
               <span className="upload-icon">
@@ -225,7 +224,7 @@ export function ImagePage({
               <p className="mouse-only">
                 hoặc <span>chọn từ thiết bị</span> · dán ảnh bằng <kbd>Ctrl</kbd>+<kbd>V</kbd>
               </p>
-              <small>JPEG, PNG, WebP · Tối đa 5 MB · Mỗi chiều từ 224 px</small>
+              <small>JPEG, PNG, WebP · Mỗi chiều từ 224 px</small>
             </button>
           ) : null}
           {file && (
@@ -297,7 +296,7 @@ export function ImagePage({
                   disabled={busy}
                   className="icon-button"
                   aria-label="Bỏ ảnh"
-                  onClick={() => choose()}
+                  onClick={() => void choose()}
                 >
                   <X size={18} />
                 </button>
@@ -340,11 +339,6 @@ export function ImagePage({
                   Ảnh hoặc vùng chọn quá nhỏ. Mỗi chiều cần ít nhất 224 px.
                 </p>
               )}
-              {tooLarge && (
-                <p className="inline-note amber">
-                  Ảnh vượt 12 triệu điểm ảnh. Hãy dùng ảnh có kích thước nhỏ hơn.
-                </p>
-              )}
             </>
           )}
           <button
@@ -352,7 +346,7 @@ export function ImagePage({
               'button primary full image-analyze-button image-analyze-motion ' +
               (busy ? 'is-analyzing' : '')
             }
-            disabled={!file || !dimensions.width || busy || tooSmall || tooLarge}
+            disabled={!file || !dimensions.width || busy || tooSmall}
             onClick={() => void analyze()}
           >
             {busy ? <LoaderCircle size={18} className="spin" /> : <Focus size={18} />}{' '}
@@ -372,6 +366,38 @@ export function ImagePage({
             </p>
           )}
         </section>
+        {!file && (
+          <aside className="image-tips">
+            <h2>Chụp thế nào cho rõ?</h2>
+            <ul>
+              <li>
+                <span>
+                  <Sun size={21} aria-hidden="true" />
+                </span>
+                Chụp nơi đủ sáng, tránh bóng đổ lên da.
+              </li>
+              <li>
+                <span>
+                  <Focus size={21} aria-hidden="true" />
+                </span>
+                Lấy nét vào vùng da, giữ chắc tay.
+              </li>
+              <li>
+                <span>
+                  <Crop size={21} aria-hidden="true" />
+                </span>
+                Để vùng da chiếm phần lớn ảnh, chừa ít da xung quanh.
+              </li>
+              <li>
+                <span>
+                  <EyeOff size={21} aria-hidden="true" />
+                </span>
+                Tránh để lộ khuôn mặt hoặc giấy tờ.
+              </li>
+            </ul>
+            <p>Kết quả là để đọc thêm, không phải chẩn đoán. Mô hình có thể nhầm hoặc bỏ sót.</p>
+          </aside>
+        )}
       </div>
       {result && (
         <ImageResult

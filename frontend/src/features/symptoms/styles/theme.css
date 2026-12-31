@@ -1,4 +1,4 @@
-/* Tra theo triệu chứng. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+/* Tra theo triệu chứng. Giao diện 5.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
 .symptom-studio-hero {
   display: block;
   min-height: 0;
@@ -24,34 +24,6 @@
   gap: 0;
   margin: 0;
 }
-.symptom-summary > * {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--on-accent);
-}
-.symptom-summary-masthead > span,
-.symptom-summary > .step-label,
-.symptom-result-note,
-.symptom-selection-heading > span {
-  display: none;
-}
-.symptom-selection-number {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-6);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--on-accent);
-}
-.symptom-selection-number small {
-  font-size: var(--fs-2);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--on-accent);
-}
 .symptom-selected-list {
   flex: 1;
   display: flex;
@@ -69,18 +41,16 @@
   width: auto;
   min-height: 48px;
   padding: 0 22px;
-  background: var(--purple);
+  background: var(--fill);
   color: var(--on-accent);
 }
 .symptom-summary .symptom-search-button:disabled {
-  background: var(--purple);
+  background: var(--fill);
   color: var(--on-accent);
   opacity: 0.45;
 }
 .symptom-picker {
   width: 100%;
-  margin-top: 44px;
-  padding: 0;
 }
 .symptom-filters {
   margin: 18px 0 8px;
@@ -115,7 +85,6 @@
   color: var(--muted);
 }
 .symptom-specialty-tabs button.active {
-  color: var(--ink);
   box-shadow: inset 0 -4px 0 var(--purple);
 }
 .symptom-specialty-tabs button span {
@@ -123,37 +92,24 @@
   background: none;
   color: inherit;
 }
-.symptom-list-heading {
-  margin: 24px 0 14px;
-}
 .symptom-option.checked strong {
   color: var(--on-accent);
 }
-.symptom-choice-copy small {
-  display: none;
-}
-.page-symptoms .results-section {
-  margin-top: 64px;
-}
 .page-symptoms .results-heading {
   padding-bottom: 14px;
-  border-bottom: 2px solid var(--ink);
 }
 .page-symptoms .results-heading h2 {
   font-size: var(--fs-5);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 .page-symptoms .disease-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 56px;
 }
 .page-symptoms .disease-card {
   position: relative;
   display: block;
   min-height: 0;
-  padding: 24px 0;
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
@@ -168,8 +124,6 @@
   margin: 0;
 }
 .page-symptoms .topic-name-button {
-  font-size: var(--fs-4);
-  font-weight: 600;
   letter-spacing: -0.03em;
   text-align: left;
 }
@@ -180,7 +134,6 @@
 }
 .page-symptoms .disease-card:hover .topic-name-button {
   color: var(--purple);
-  text-decoration: underline;
   text-underline-offset: 5px;
 }
 .page-symptoms .disease-card p {
@@ -195,44 +148,9 @@
   font-weight: 600;
   color: var(--purple);
 }
-.symptom-summary div:has(.symptom-selection-empty) {
-  background: none;
-}
-.symptom-summary > *:has(.symptom-selection-empty) {
-  flex: 1;
-}
-.symptom-selection-empty {
-  flex: 1;
-  display: block;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-}
-.symptom-selection-empty > :not(p) {
-  display: none;
-}
-.symptom-selection-empty p {
-  margin: 0;
-  font-size: var(--fs-2);
-  font-weight: 600;
-  text-align: left;
-  color: var(--on-accent);
-}
-:is(
-  .symptom-summary > *,
-  .symptom-selection-number,
-  .symptom-selection-number small,
-  .symptom-clear,
-  .symptom-selection-empty p
-) {
-  color: var(--ink);
-}
 .symptom-search-button {
-  background: var(--purple);
-  border-color: var(--purple);
+  background: var(--fill);
+  border-color: var(--fill);
   color: var(--on-accent);
 }
 :is(.page-banner, .symptom-studio-hero) {
@@ -242,7 +160,7 @@
 :is(.page-banner, .symptom-studio-hero) h1 {
   max-width: 17ch;
   font-size: var(--fs-7);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.14;
   letter-spacing: -0.03em;
 }
@@ -266,54 +184,24 @@
 .page-symptoms .topic-name-button {
   font-weight: 700;
 }
-.symptom-summary {
-  position: sticky;
-  top: 72px;
-  z-index: 5;
-  order: -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  width: 100%;
-  margin: 0;
-  padding: 18px 0;
-  clip-path: inset(0 -100vmax);
-  overflow: visible;
-  color: var(--on-accent);
-  background: var(--surface-soft);
-  box-shadow: 0 0 0 100vmax var(--surface-soft);
-}
 .symptom-selected-list button {
   min-height: 40px;
   padding: 0 14px;
   border: 0;
   font-size: var(--fs-2);
-  border-radius: 4px;
-  background: var(--canvas);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
   font-weight: 600;
 }
 .symptom-summary .symptom-search-button,
 .symptom-summary .symptom-search-button * {
   color: var(--on-accent);
 }
-.symptom-picker > .step-label {
-  letter-spacing: -0.03em;
-  font-size: var(--fs-5);
-  font-weight: 600;
-}
 .symptom-search-field {
   width: 100%;
   max-width: 560px;
   height: 56px;
   padding: 0 16px;
-  border: 2px solid var(--ink);
   background: var(--surface);
   box-shadow: none;
-  border-width: 1.5px;
-  border-radius: 6px;
 }
 .symptom-choices {
   flex-wrap: wrap;
@@ -322,9 +210,6 @@
   overflow: visible;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
 }
 .symptom-option {
   display: inline-flex;
@@ -333,49 +218,131 @@
   box-shadow: none;
   transform: none;
   min-height: 56px;
-  border: 0;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
   background: none;
 }
 .symptom-option:hover {
   border-color: var(--purple);
-  background: var(--surface-soft);
 }
 .symptom-option.checked {
-  border-color: var(--purple);
-  background: var(--purple);
+  border-color: var(--fill);
+  background: var(--fill);
 }
 .symptom-choice-copy strong {
   font-size: var(--fs-2);
   font-weight: 500;
 }
-@media (min-width: 1000px) {
-  .symptom-studio-hero {
-    display: grid;
-    align-content: center;
-    min-height: 380px;
-    padding: 0;
-  }
-  :is(.symptom-studio-hero h1, .symptom-studio-hero p, .banner-images h1, .banner-images p) {
-    max-width: 540px;
-  }
-  .symptom-studio-hero::after {
-    content: '';
-    display: block;
-    position: absolute;
-    inset: 0 0 0 55%;
-    width: auto;
-    height: auto;
-    max-width: none;
-    opacity: 1;
-    border: 0;
-    border-radius: 0;
-    transform: none;
-    animation: none;
-    background: url('/assets/photos/palm.webp') 50% 60% / cover;
-  }
+
+.symptom-selected-list button {
+  border-radius: 9px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  box-shadow: none;
+}
+.symptom-picker {
+  margin-top: 28px;
+  padding: 28px;
+}
+.symptom-search-field {
+  border: 1.5px solid var(--purple-line);
+  border-radius: 12px;
+}
+.symptom-search-field:focus-within {
+  border-color: var(--purple);
+}
+.symptom-specialty-tabs button.active {
+  color: var(--purple);
+}
+.symptom-choices {
+  gap: 10px;
+  border: 0;
+}
+.symptom-option {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.symptom-option:hover {
+  background: var(--purple-soft);
+}
+.symptom-option.checked:hover {
+  background: var(--fill-hover);
+}
+.page-symptoms .results-section {
+  margin-top: 40px;
+}
+.page-symptoms .results-heading {
+  border-bottom: 0;
+}
+.page-symptoms .disease-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.page-symptoms .disease-card {
+  padding: 20px 22px;
+}
+.page-symptoms .disease-card:hover {
+  border-color: var(--purple);
+}
+.page-symptoms .disease-card:hover .topic-name-button {
+  text-decoration: none;
+}
+.page-symptoms .topic-name-button {
+  font-size: var(--fs-3);
+}
+
+.symptom-picker {
+  padding: 24px 28px 28px;
+}
+.symptom-filters {
+  margin: 0;
+}
+.symptom-specialty-tabs {
+  margin-bottom: 18px;
+}
+.symptom-show-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--purple);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.symptom-show-all:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+/* Thanh đã chọn: nằm dưới danh sách và dính đáy màn hình, nên chọn thêm không làm trang nhảy. */
+.symptom-summary {
+  position: sticky;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px 24px;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 14px 16px 14px 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(10 30 70 / 14%);
+}
+.symptom-summary p {
+  margin: 0;
+  color: var(--muted);
+}
+.symptom-selected-list {
+  align-items: center;
+  margin: 0;
+}
+.symptom-selected-list .symptom-clear {
+  background: none;
+  color: var(--muted);
 }
 
 /* Màn hình nhỏ: để cuối file cho thắng các luật ở trên. */
@@ -388,7 +355,9 @@
   }
   .symptom-summary {
     position: static;
-    padding: 16px 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
   }
   .symptom-summary .symptom-search-button {
     width: 100%;
@@ -403,5 +372,19 @@
   }
   .page-symptoms .results-heading {
     align-items: flex-start;
+  }
+}
+@media (max-width: 820px) {
+  .symptom-picker {
+    padding: 20px 16px;
+  }
+}
+@media (max-width: 560px) {
+  .symptom-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .symptom-option {
+    padding: 0 12px;
   }
 }

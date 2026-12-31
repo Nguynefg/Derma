@@ -163,6 +163,7 @@ CREATE TABLE tblmedical_documents (
 
 ;
 
+CREATE INDEX ix_tblmedical_documents_disease_id ON tblmedical_documents (disease_id);
 
 CREATE TABLE tblmedical_references (
 	reference_id INTEGER NOT NULL IDENTITY, 
@@ -230,3 +231,5 @@ CREATE TABLE tbldocument_versions (
 )
 
 ;
+
+CREATE INDEX ix_tbldocument_versions_document_id ON tbldocument_versions (document_id);

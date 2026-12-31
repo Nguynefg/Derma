@@ -89,7 +89,7 @@
   border-color: var(--purple);
   box-shadow:
     0 0 0 1px var(--purple),
-    0 5px 16px #39c5b012;
+    0 5px 16px #3971c512;
 }
 .symptom-option > svg {
   padding: 3px;
@@ -288,7 +288,7 @@
   inset: 0;
   z-index: -1;
   opacity: 0.14;
-  background-image: radial-gradient(#cbfbf4 1px, transparent 1px);
+  background-image: radial-gradient(#cbdefb 1px, transparent 1px);
   background-size: 25px 25px;
   mask-image: linear-gradient(to right, transparent, #000);
 }
@@ -386,13 +386,13 @@
   padding: 13px;
   border-radius: var(--radius-card);
   border-color: var(--border);
-  box-shadow: 0 3px 8px #10443c03;
+  box-shadow: 0 3px 8px #10254403;
 }
 .symptom-workspace .symptom-option:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: #8fdfd3;
+  border-color: #8fafdf;
   background: var(--surface-soft);
-  box-shadow: 0 7px 18px #38c9b310;
+  box-shadow: 0 7px 18px #3872c910;
 }
 .symptom-choice-copy {
   flex: 1;
@@ -441,7 +441,7 @@
   font-size: var(--fs-1);
   font-weight: 400;
   letter-spacing: 0;
-  color: #b8dbd6;
+  color: #b8c6db;
   line-height: 1.7;
 }
 .symptom-summary .step-label {
@@ -464,7 +464,7 @@
   border-radius: var(--radius-card);
   min-height: 50px;
   font-size: var(--fs-1);
-  box-shadow: 0 6px 16px #38c9b31a;
+  box-shadow: 0 6px 16px #3872c91a;
 }
 @media (max-width: 960px) {
   .symptom-studio-hero {
@@ -618,7 +618,7 @@
 /* Symptoms */
 .symptom-summary-masthead .step-label,
 .symptom-selection-number small {
-  color: #d1efea;
+  color: #d1ddef;
 }
 .symptom-specialty-tabs {
   scrollbar-width: thin;
@@ -672,10 +672,10 @@
   min-height: 42px;
 }
 :where(.page-symptoms) .button.primary {
-  box-shadow: 0 4px 12px #50bdad20;
+  box-shadow: 0 4px 12px #507cbd20;
 }
 :where(.page-symptoms) .button.primary {
-  box-shadow: 0 4px 12px #50bdad20;
+  box-shadow: 0 4px 12px #507cbd20;
 }
 :where(.page-symptoms) .panel {
   border: 1px solid var(--border);
@@ -997,7 +997,7 @@
     border: 1px solid var(--purple-line);
     border-radius: var(--radius-card);
     background: var(--surface);
-    box-shadow: 0 18px 40px -18px #06181a80;
+    box-shadow: 0 18px 40px -18px #060e1a80;
     color: var(--ink);
     font-size: var(--fs-2);
   }

@@ -2,16 +2,6 @@
    Quy tắc mở đầu bằng :where(.page-…) / :where(.modal:has(…)) là bản chép khai báo của quy tắc dùng
    chung, chỉ áp dụng trong trang này, để giữ đúng thứ tự ưu tiên. :where() không làm tăng độ ưu tiên. */
 
-.google-signin > div:first-child {
-  display: flex;
-  justify-content: center;
-}
-.google-signin > small {
-  display: block;
-  text-align: center;
-  color: var(--muted);
-  margin-top: 8px;
-}
 .auth-divider {
   display: flex;
   align-items: center;
@@ -26,18 +16,6 @@
   flex: 1;
   height: 1px;
   background: var(--border);
-}
-.auth-guest {
-  margin-top: 12px;
-  min-height: 44px;
-}
-.auth-switch {
-  display: block;
-  margin: 23px auto 0;
-  font-size: var(--fs-1);
-  color: var(--purple);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 @media (max-width: 520px) {
   :where(.modal:has(.auth-form)) .button {
@@ -121,9 +99,6 @@
 .form-error-summary:focus {
   outline: 2px solid var(--danger-ink);
   outline-offset: 3px;
-}
-.auth-switch {
-  min-height: 44px;
 }
 :where(.modal:has(.auth-form)) :where(select):hover:not(:disabled) {
   border-color: var(--purple);

@@ -1,15 +1,18 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
-import { HeartPulse, LoaderCircle, Search, ShieldCheck, X } from 'lucide-react';
+import { ChevronDown, LoaderCircle, Search, X } from 'lucide-react';
 import { api } from '../../shared/api/api';
 import type { Disease, Symptom, User, SearchResult } from '../../shared/types/index';
 import { SaveButton } from '../profile/components/SaveButton';
 import { TopicCard } from '../library/components/TopicCard';
 
 const PAGE = 12;
+/** Số dấu hiệu hiện sẵn; phần còn lại nằm sau nút "Xem tất cả". */
+const COMMON = 18;
 
 export function SymptomPage({
   symptoms,
+  diseases,
   open,
   user,
   auth,
@@ -18,6 +21,7 @@ export function SymptomPage({
 }: {
   initialChosen?: string[];
   symptoms: Symptom[];
+  diseases: Disease[];
   open: (d: Disease) => void;
   user: User | null;
   auth: () => void;
@@ -41,10 +45,25 @@ export function SymptomPage({
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd');
-  const visibleSymptoms = symptoms.filter(
+  const matching = symptoms.filter(
     (s) =>
       (!specialty || s.specialties?.includes(specialty)) && norm(s.name).includes(norm(filter)),
   );
+  // Mặc định chỉ hiện các dấu hiệu được nhiều bài nhắc tới nhất (và những cái đã chọn).
+  const [showAll, setShowAll] = useState(false);
+  const mentions = new Map<string, number>();
+  for (const d of diseases)
+    for (const s of d.symptoms) mentions.set(s.id, (mentions.get(s.id) ?? 0) + 1);
+  const common = new Set(
+    [...symptoms]
+      .sort((a, b) => (mentions.get(b.id) ?? 0) - (mentions.get(a.id) ?? 0))
+      .slice(0, COMMON)
+      .map((s) => s.id),
+  );
+  const collapsed = !showAll && !specialty && !filter.trim() && matching.length > COMMON;
+  const visibleSymptoms = collapsed
+    ? matching.filter((s) => common.has(s.id) || chosen.includes(s.id))
+    : matching;
   const selectSpecialty = (value: string) => {
     setSpecialty(value);
     setItems(null);
@@ -120,15 +139,11 @@ export function SymptomPage({
       <section className="symptom-studio-hero">
         <div className="symptom-hero-copy">
           <h1>Bạn đang có dấu hiệu gì?</h1>
-          <p>Chọn một hoặc nhiều dấu hiệu bên dưới, Derma tìm các bài viết có nhắc tới chúng.</p>
+          <p>Chọn những dấu hiệu đang có, Derma tìm các bài viết nhắc tới chúng.</p>
         </div>
       </section>
       <div className="symptom-layout symptom-workspace">
         <section className="panel symptom-picker" id="symptom-explorer">
-          <div className="step-label">Chọn dấu hiệu</div>
-          <p className="muted">
-            Chọn một hoặc nhiều dấu hiệu. Bạn có thể thay đổi lựa chọn bất cứ lúc nào.
-          </p>
           <div className="symptom-filters">
             <label className="symptom-search-field">
               <Search size={20} aria-hidden="true" />
@@ -166,10 +181,6 @@ export function SymptomPage({
               </button>
             ))}
           </div>
-          <div className="symptom-list-heading">
-            <strong>{specialty || 'Tất cả dấu hiệu'}</strong>
-            <span>{visibleSymptoms.length} dấu hiệu</span>
-          </div>
           <div className="symptom-choices" role="group" aria-label="Chọn các triệu chứng đang có">
             {visibleSymptoms.map((s) => (
               <button
@@ -181,60 +192,51 @@ export function SymptomPage({
               >
                 <span className="symptom-choice-copy">
                   <strong>{s.name}</strong>
-                  <small>{s.specialties?.join(' · ') || 'Dấu hiệu sức khỏe'}</small>
                 </span>
               </button>
             ))}
           </div>
           {!visibleSymptoms.length && <p className="muted">Không có dấu hiệu phù hợp bộ lọc.</p>}
-          <p className="symptom-limit-note">
-            Chọn tối đa 30 dấu hiệu phù hợp với tình trạng của bạn.
-          </p>
+          {collapsed && (
+            <button className="symptom-show-all" onClick={() => setShowAll(true)}>
+              Xem tất cả {symptoms.length} dấu hiệu <ChevronDown size={18} aria-hidden="true" />
+            </button>
+          )}
+          {chosen.length >= 30 && <p className="muted">Bạn đã chọn tối đa 30 dấu hiệu.</p>}
         </section>
-        <aside className="symptom-summary panel">
-          <div className="symptom-summary-masthead">
-            <div className="symptom-selection-number">
-              {chosen.length}
-              <small>dấu hiệu đã chọn</small>
-            </div>
-          </div>
-          <div className="symptom-selection-heading">
-            <span aria-live="polite">{chosen.length}/30 dấu hiệu</span>
-            {!!chosen.length && (
-              <button
-                className="symptom-clear"
-                disabled={busy}
-                onClick={() => {
-                  setChosen([]);
-                  setItems(null);
-                  setError('');
-                }}
-              >
-                Bỏ chọn tất cả
-              </button>
-            )}
-          </div>
-          <div className="symptom-selected-list">
+        <aside className="symptom-summary panel" aria-label="Dấu hiệu đã chọn">
+          <div className="symptom-selected-list" aria-live="polite">
             {chosen.length ? (
-              symptoms
-                .filter((s) => chosen.includes(s.id))
-                .map((s) => (
+              <>
+                {symptoms
+                  .filter((s) => chosen.includes(s.id))
+                  .map((s) => (
+                    <button
+                      key={s.id}
+                      disabled={busy}
+                      onClick={() => toggle(s.id)}
+                      aria-label={'Bỏ chọn ' + s.name}
+                    >
+                      {s.name}
+                      <X size={15} aria-hidden="true" />
+                    </button>
+                  ))}
+                {chosen.length > 1 && (
                   <button
-                    key={s.id}
+                    className="symptom-clear"
                     disabled={busy}
-                    onClick={() => toggle(s.id)}
-                    aria-label={'Bỏ chọn ' + s.name}
+                    onClick={() => {
+                      setChosen([]);
+                      setItems(null);
+                      setError('');
+                    }}
                   >
-                    {s.name}
-                    <X size={15} aria-hidden="true" />
+                    Bỏ chọn tất cả
                   </button>
-                ))
+                )}
+              </>
             ) : (
-              <div className="symptom-selection-empty">
-                <HeartPulse size={30} aria-hidden="true" />
-                <strong>Bắt đầu từ một dấu hiệu</strong>
-                <p>Chọn trong danh sách để bắt đầu tìm các bài viết liên quan.</p>
-              </div>
+              <p>Chọn ít nhất một dấu hiệu.</p>
             )}
           </div>
           <button
@@ -251,12 +253,6 @@ export function SymptomPage({
               {error}
             </p>
           )}
-          <div className="symptom-result-note">
-            <ShieldCheck size={20} />
-            <p>
-              Kết quả là các bài viết có nhắc đến dấu hiệu đã chọn, không phải kết luận chẩn đoán.
-            </p>
-          </div>
         </aside>
       </div>
       {/* Điện thoại: danh sách dấu hiệu dài, nên số đã chọn và nút tìm luôn nằm sát đáy màn hình. */}
@@ -278,7 +274,12 @@ export function SymptomPage({
       {items && (
         <section className="results-section">
           <div className="results-heading">
-            <h2>{items.length} chủ đề liên quan</h2>
+            <div>
+              <h2>{items.length} chủ đề liên quan</h2>
+              <p className="muted">
+                Các bài có nhắc tới dấu hiệu bạn chọn, không phải kết luận chẩn đoán.
+              </p>
+            </div>
             <SaveButton
               user={user}
               auth={auth}

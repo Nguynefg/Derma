@@ -135,11 +135,11 @@ td .text-button {
 }
 [data-theme='dark'] .brand-icon,
 [data-theme='dark'] .login-button {
-  background: #46c5b2;
+  background: #4679c5;
   color: #fff;
 }
 [data-theme='dark'] .login-button:hover {
-  background: #58d6c3;
+  background: #588ad6;
 }
 @media (max-width: 1200px) {
   .header-inner {
@@ -158,9 +158,6 @@ td .text-button {
   }
   .header-actions {
     gap: 7px;
-  }
-  .admin-shortcut {
-    display: none;
   }
 }
 @media (max-width: 1000px) {
@@ -188,7 +185,7 @@ td .text-button {
     padding: 26px;
     background: var(--surface);
     border-left: 1px solid var(--border);
-    box-shadow: -15px 0 50px #072b2622;
+    box-shadow: -15px 0 50px #07152b22;
     overflow-y: auto;
     animation: content-in 0.25s ease both;
   }
@@ -231,7 +228,7 @@ td .text-button {
     position: fixed;
     inset: 0;
     z-index: 45;
-    background: #10302b75;
+    background: #101d3075;
     backdrop-filter: blur(3px);
   }
 }
@@ -356,12 +353,12 @@ main:not(.home-main) {
   min-height: 42px;
 }
 .login-button {
-  background: #50b8a8;
+  background: #507ab8;
   color: #fff;
   box-shadow: none;
 }
 .login-button:hover {
-  background: #3a9688;
+  background: #3a5f96;
 }
 .profile-button > span {
   background: var(--accent-lilac);
@@ -410,7 +407,7 @@ main:not(.home-main) {
   }
 }
 :root[data-theme='dark'] .login-button {
-  background: #50b8a8;
+  background: #507ab8;
   color: white;
 }
 .site-header {
@@ -632,7 +629,7 @@ main:not(.home-main) {
 }
 .brand-icon {
   border-radius: var(--radius-card);
-  background: var(--purple);
+  background: var(--fill);
   color: #fff;
   box-shadow: none;
 }
@@ -658,11 +655,11 @@ main:not(.home-main) {
   font-weight: 600;
 }
 :root[data-theme='dark'] .login-button {
-  background: var(--purple);
+  background: var(--fill);
   color: var(--on-accent);
 }
 .login-button:hover {
-  background: var(--purple);
+  background: var(--fill);
   color: #fff;
 }
 .header-actions .icon-button {
@@ -823,15 +820,15 @@ main:not(.home-main) {
 /* ---------- Derma 3.0: ghi đè các màu tím cố định còn sót trong CSS cũ ---------- */
 :root .brand-icon,
 :root[data-theme='dark'] .brand-icon {
-  background: var(--purple);
+  background: var(--fill);
   color: var(--on-accent);
 }
 :root[data-theme='dark'] .login-button {
-  background: var(--purple);
+  background: var(--fill);
   color: var(--on-accent);
 }
 :root[data-theme='dark'] .login-button:hover {
-  background: var(--purple-hover);
+  background: var(--fill-hover);
 }
 /* ---------- Derma 3.0: chân trang mới ----------
    Mọi khối dùng cùng một khung (--fw) nên đường kẻ và chữ thẳng mép trái phải. */

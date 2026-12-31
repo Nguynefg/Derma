@@ -1,4 +1,4 @@
-/* Trợ lý. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+/* Trợ lý. Giao diện 5.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
 .assistant-studio::before,
 .assistant-studio::after {
   display: none;
@@ -8,7 +8,7 @@
 }
 .assistant-brand strong {
   font-size: var(--fs-4);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 .assistant-new {
@@ -31,10 +31,8 @@
   text-align: left;
 }
 .assistant-suggestions {
-  display: block;
   width: 100%;
   margin: 30px 0 0;
-  border-top: 1px solid var(--border);
 }
 .assistant-suggestions button {
   position: relative;
@@ -42,11 +40,6 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 62px;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
   background: none;
   box-shadow: none;
   transform: none;
@@ -73,7 +66,6 @@
   box-shadow: none;
 }
 .assistant-turn.user {
-  justify-content: flex-start;
   margin: 20px 0 0;
 }
 .assistant-turn.assistant {
@@ -92,10 +84,7 @@
   margin-top: 14px;
   min-height: 46px;
   padding: 0 18px;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-card);
   background: none;
-  color: var(--ink);
   font-weight: 700;
 }
 .assistant-references {
@@ -112,9 +101,8 @@
   font-size: var(--fs-3);
 }
 .assistant-send {
-  background: var(--purple);
+  background: var(--fill);
   color: var(--on-accent);
-  border-radius: var(--radius-card);
   opacity: 1;
 }
 .assistant-attach {
@@ -130,14 +118,12 @@
   display: block;
   text-align: left;
 }
-.assistant-welcome h1 {
+.assistant-welcome h2 {
   letter-spacing: -0.03em;
   text-align: left;
-  font-size: var(--fs-7);
-  font-weight: 600;
   line-height: 1.14;
 }
-.assistant-welcome h1 span {
+.assistant-welcome h2 span {
   background: none;
   -webkit-text-fill-color: currentColor;
   display: inline;
@@ -151,9 +137,7 @@
 }
 .assistant-suggestions button span {
   color: var(--ink);
-  font-size: var(--fs-3);
   font-weight: 600;
-  text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
 }
@@ -161,14 +145,10 @@
   content: '→';
   font-size: var(--fs-4);
   color: var(--purple);
-  display: none;
 }
 .assistant-input-box {
-  border: 2.5px solid var(--ink);
   background: var(--surface);
   box-shadow: none;
-  border-width: 1.5px;
-  border-radius: 6px;
 }
 :is(.assistant-send, .assistant-section-link) {
   border-radius: 6px;
@@ -176,12 +156,7 @@
 .assistant-user-text {
   padding: 0;
   background: none;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
   text-align: left;
-  color: var(--ink);
-  font-size: var(--fs-5);
-  font-weight: 600;
 }
 .assistant-studio {
   height: auto;
@@ -193,7 +168,6 @@
   min-height: 0;
 }
 .assistant-page {
-  max-width: 860px;
   margin: 0 auto;
   padding: 0;
   padding-bottom: 72px;
@@ -202,7 +176,6 @@
   bottom: 0;
   padding: 12px 0 16px;
   border: 0;
-  background: var(--canvas);
   position: static;
 }
 .assistant-welcome {
@@ -213,34 +186,149 @@
   padding-top: 8px;
 }
 
-.assistant-about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 56px;
-  margin-top: 56px;
+.assistant-page {
+  max-width: 900px;
   padding-top: 28px;
-  border-top: 1px solid var(--border);
+}
+.assistant-studio {
+  padding: 4px 30px 18px;
+}
+.assistant-welcome h2 {
+  font-size: var(--fs-6);
+  font-weight: 800;
+}
+.assistant-suggestions {
+  display: grid;
+  gap: 10px;
+  border-top: 0;
+}
+.assistant-suggestions button {
+  min-height: 56px;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.assistant-suggestions button:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+.assistant-suggestions button span {
   font-size: var(--fs-2);
-  line-height: 1.6;
+  text-decoration: none;
 }
-.assistant-about h2 {
-  grid-column: 1 / -1;
-  margin: 0 0 4px;
-  font-family: var(--display-font);
-  font-size: var(--fs-4);
-  font-weight: 600;
-  line-height: 1.25;
+.assistant-suggestions button::after {
+  display: block;
 }
-.assistant-about p {
+.assistant-turn.user {
+  justify-content: flex-end;
+}
+.assistant-turn.user .assistant-turn-body {
+  width: auto;
+  max-width: 82%;
+  padding: 12px 18px;
+  border-radius: 16px 16px 4px;
+  background: var(--fill);
+}
+.assistant-user-text {
+  font-size: var(--fs-2);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--on-accent);
+}
+.assistant-section-link {
+  border: 1.5px solid var(--purple-line);
+  border-radius: 10px;
+  color: var(--purple);
+}
+.assistant-section-link:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+.assistant-input-area {
+  background: none;
+}
+.assistant-input-box {
+  border: 1.5px solid var(--purple-line);
+  border-radius: 14px;
+}
+.assistant-send {
+  border-radius: 10px;
+}
+
+/* Hai cột: khung chat và gợi ý. */
+.assistant-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+  max-width: none;
+  padding: 28px 0 0;
+}
+.assistant-welcome h2 {
   margin: 0;
-}
-.assistant-about strong {
+  font-size: var(--fs-5);
   font-weight: 700;
 }
-.assistant-about small {
-  display: block;
-  margin-top: 6px;
+.assistant-welcome > p {
+  margin-top: 8px;
   font-size: var(--fs-2);
+}
+.assistant-suggestions {
+  margin-top: 20px;
+}
+.assistant-toolbar {
+  padding: 14px 0;
+}
+.assistant-side {
+  display: grid;
+  gap: 18px;
+}
+.assistant-side section {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.assistant-side h2 {
+  margin: 0 0 10px;
+  font-size: var(--fs-3);
+  font-weight: 700;
+}
+.assistant-side button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.assistant-side button:hover:not(:disabled) {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.assistant-side button:disabled {
+  opacity: 0.55;
+}
+.assistant-side button svg {
+  flex: none;
+  color: var(--purple);
+}
+.assistant-side ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.55;
   color: var(--muted);
 }
 
@@ -251,8 +339,37 @@
   }
 }
 @media (max-width: 820px) {
-  .assistant-about {
-    grid-template-columns: 1fr;
-    margin-top: 32px;
+  .assistant-page {
+    padding-top: 16px;
+  }
+  .assistant-studio {
+    padding: 2px 16px 12px;
+  }
+}
+@media (max-width: 1080px) {
+  .assistant-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Đang trò chuyện thì ẩn gợi ý cho đỡ dài. */
+  .has-turns .assistant-side {
+    display: none;
+  }
+}
+/* Khung chat cao bằng cột gợi ý, ô nhập nằm sát đáy khung. */
+@media (min-width: 1081px) {
+  .assistant-page {
+    align-items: stretch;
+  }
+  .assistant-studio {
+    display: flex;
+    flex-direction: column;
+  }
+  .assistant-thread {
+    flex: 1 0 auto;
+  }
+  .assistant-side {
+    align-self: start;
+    position: sticky;
+    top: 92px;
   }
 }

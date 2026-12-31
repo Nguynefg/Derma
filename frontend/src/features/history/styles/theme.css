@@ -1,8 +1,13 @@
-/* Lịch sử. Giao diện 4.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
+/* Lịch sử. Giao diện 5.0; file cùng thư mục là lớp nền cũ, xem shared/styles/index.css. */
 .history-item {
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
   background: none;
   box-shadow: none;
+}
+
+.history-item {
+  margin-bottom: 12px;
+  padding: 18px 20px;
 }

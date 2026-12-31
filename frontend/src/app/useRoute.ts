@@ -23,7 +23,8 @@ export function useRoute({ canOpen }: { canOpen: (page: Page) => boolean }) {
     setPage(p);
     setArticle(null);
     setMobile(false);
-    window.scrollTo({ top: 0, behavior: smoothScroll() });
+    // Trang mới hiện ngay từ đầu; chỉ cuộn mượt khi bấm lại chính trang đang xem.
+    window.scrollTo({ top: 0, behavior: p === page && !article ? smoothScroll() : 'instant' });
   };
 
   // Mở bài từ danh sách thư viện: nhớ vị trí cuộn để "Quay lại thư viện" trở về đúng chỗ, giữ nguyên

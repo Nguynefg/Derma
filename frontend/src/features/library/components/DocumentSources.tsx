@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { api } from '../../../shared/api/api';
+import { cachedGet } from '../../../shared/api/cached';
 import { publisherVi } from '../../../shared/utils/publisher';
 import type { Doc } from '../../../shared/types/documents';
 
@@ -9,13 +9,13 @@ export function DocumentSources() {
     [error, setError] = useState(''),
     [busy, setBusy] = useState(true);
   useEffect(() => {
-    api<Doc[]>('/documents')
+    cachedGet<Doc[]>('/documents')
       .then(setDocs)
       .catch((e) => setError(e.message))
       .finally(() => setBusy(false));
   }, []);
   return (
-    <div className="source-list">
+    <div className="source-list" aria-busy={busy}>
       {busy ? (
         <p className="muted">Đang tải tài liệu…</p>
       ) : error ? (

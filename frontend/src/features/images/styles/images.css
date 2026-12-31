@@ -8,7 +8,7 @@
 }
 .dropzone {
   width: 100%;
-  border: 1px dashed #a5dfd6;
+  border: 1px dashed #a5bcdf;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,7 +25,7 @@
   place-items: center;
   border-radius: var(--radius-card);
   color: var(--purple);
-  background: #d8f5f1;
+  background: #d8e4f5;
   margin-bottom: 20px;
 }
 .dropzone h3 {
@@ -78,9 +78,9 @@
   white-space: nowrap;
 }
 [data-theme='dark'] :where(.page-images) .inline-note {
-  background: #253f3b;
-  border-color: #3a645e;
-  color: #a6d8d0;
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--muted);
 }
 [data-theme='dark'] .inline-note.amber {
   background: #403724;
@@ -88,12 +88,12 @@
   color: #dbc895;
 }
 [data-theme='dark'] .upload-icon {
-  background: #30524d;
+  background: #303e52;
 }
 .dropzone {
   position: relative;
   border-radius: var(--radius-card);
-  background: radial-gradient(ellipse at center, #91dbd010, transparent 65%), var(--surface-soft);
+  background: radial-gradient(ellipse at center, #91afdb10, transparent 65%), var(--surface-soft);
   min-height: 330px;
 }
 .upload-icon {
@@ -102,7 +102,7 @@
   height: 87px;
   box-shadow:
     0 0 0 1px var(--border),
-    0 12px 25px #34817514;
+    0 12px 25px #34538114;
   transform: rotate(-5deg);
 }
 .dropzone:hover .upload-icon {
@@ -170,7 +170,7 @@
 .crop-selection {
   position: absolute;
   border: 2px solid #ffe69b;
-  box-shadow: 0 0 0 1000px #10393367;
+  box-shadow: 0 0 0 1000px #10203967;
   cursor: move;
   touch-action: none;
   user-select: none;
@@ -250,7 +250,7 @@
   font-weight: 500;
 }
 .crop-toggle input {
-  accent-color: var(--purple);
+  accent-color: var(--fill);
   width: 17px;
   height: 17px;
 }
@@ -467,7 +467,7 @@
   position: absolute;
   inset: -100%;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 40%, #7ee5d622 50%, transparent 60%);
+  background: linear-gradient(110deg, transparent 40%, #7ea7e522 50%, transparent 60%);
   transform: translateX(-55%);
   transition: transform 0.8s ease;
   pointer-events: none;
@@ -480,7 +480,7 @@
 .image-upload-studio.drag {
   box-shadow:
     inset 0 0 0 1px var(--purple),
-    0 10px 35px #38c9b314;
+    0 10px 35px #3872c914;
 }
 .image-upload-studio .upload-icon {
   transition:
@@ -490,7 +490,7 @@
 .image-upload-studio:hover .upload-icon,
 .image-upload-studio.drag .upload-icon {
   transform: translateY(-5px) rotate(-5deg);
-  box-shadow: 0 12px 26px #38c9b326;
+  box-shadow: 0 12px 26px #3872c926;
 }
 .image-preview-motion {
   position: relative;
@@ -505,7 +505,7 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(180deg, #318c7e10, #12373120);
+  background: linear-gradient(180deg, #31558c10, #12213720);
 }
 .image-scan-line {
   position: absolute;
@@ -513,10 +513,10 @@
   left: 0;
   width: 100%;
   height: 2px;
-  background: #ccfbf4;
+  background: #ccdffb;
   box-shadow:
-    0 0 18px 5px #85f5e499,
-    0 -30px 60px #7cf4e250;
+    0 0 18px 5px #85b2f599,
+    0 -30px 60px #7cacf450;
   animation: image-scan-sweep 2.8s ease-in-out infinite alternate;
 }
 .image-scan-overlay > div {
@@ -530,7 +530,7 @@
   padding: 11px 17px;
   border: 1px solid #ffffff40;
   border-radius: 100px;
-  background: #163833d9;
+  background: #162438d9;
   color: #fff;
   backdrop-filter: blur(10px);
   font-size: var(--fs-1);
@@ -545,7 +545,7 @@
 }
 .image-analyze-motion:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 9px 24px #38c9b330;
+  box-shadow: 0 9px 24px #3872c930;
 }
 .image-analyze-motion:active:not(:disabled) {
   transform: translateY(0);
@@ -557,7 +557,7 @@
   left: -35%;
   width: 35%;
   height: 3px;
-  background: #ccfbf4;
+  background: #ccdffb;
   animation: image-button-progress 1.6s ease-in-out infinite;
 }
 @keyframes image-scan-sweep {
@@ -607,13 +607,13 @@
   border: 1px dashed var(--purple);
 }
 .image-upload-studio:hover {
-  background: var(--mint);
+  background: var(--fill);
 }
 :where(.page-images) .button.primary {
-  box-shadow: 0 4px 12px #50bdad20;
+  box-shadow: 0 4px 12px #507cbd20;
 }
 :where(.page-images) .button.primary {
-  box-shadow: 0 4px 12px #50bdad20;
+  box-shadow: 0 4px 12px #507cbd20;
 }
 .image-editor {
   padding: 24px;
@@ -638,7 +638,7 @@
 }
 /* Clearly explain abstentions without presenting an empty diagnosis result. */
 .image-inconclusive {
-  border-left: 4px solid #61bbad;
+  border-left: 4px solid #6185bb;
   padding: clamp(20px, 3vw, 30px);
 }
 .image-inconclusive-heading {
@@ -648,7 +648,7 @@
 }
 .image-inconclusive-heading > svg {
   flex-shrink: 0;
-  color: #50a89b;
+  color: #5073a8;
 }
 .image-inconclusive h3 {
   margin: 6px 0 0;
@@ -848,7 +848,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--purple);
+  background: var(--fill);
   opacity: 0.55;
   transition: width 0.6s var(--ease-out);
 }
@@ -988,7 +988,7 @@
   box-shadow: 0 1px 3px #0000001a;
 }
 .image-queue-filter button.active span {
-  background: var(--action);
+  background: var(--fill);
   color: var(--on-action);
 }
 .image-queue-filter button:focus-visible {
@@ -1067,8 +1067,8 @@
   color: #84611b;
 }
 .image-card-status.approved {
-  background: #d5f5efee;
-  color: #0f766e;
+  background: #d5e2f5ee;
+  color: #0f3876;
 }
 .image-card-body {
   padding: 12px 14px 0;
@@ -1157,8 +1157,8 @@
   color: #f0d9a8;
 }
 [data-theme='dark'] .image-card-status.approved {
-  background: #1f3d39ee;
-  color: #9aede1;
+  background: #24272dee;
+  color: #9abbed;
 }
 @media (max-width: 640px) {
   .image-queue-search {
@@ -1205,7 +1205,7 @@
   outline-offset: 2px;
 }
 [data-theme='dark'] .image-card-delete-icon {
-  background: #1d2b29e6;
+  background: #1d232be6;
 }
 .image-queue-tools {
   display: flex;

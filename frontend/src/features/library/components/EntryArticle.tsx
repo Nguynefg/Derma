@@ -3,15 +3,16 @@ import {
   BookOpen,
   ChevronRight,
   ExternalLink,
-  Info,
+  GitBranch,
+  Hash,
+  Layers,
   LoaderCircle,
   RefreshCw,
-  ShieldCheck,
 } from 'lucide-react';
-import { api } from '../../../shared/api/api';
-import { DiseaseCover } from '../../../shared/components/DiseaseCover';
+import { cachedGet, cachedValue } from '../../../shared/api/cached';
+import { DiseaseCover, hasDiseaseCover } from '../../../shared/components/DiseaseCover';
 import { hasLibraryContent, libraryScope } from '../../../shared/utils/libraryPresentation';
-import { ArticleShell, type ArticleSection } from './ArticleShell';
+import { ArticleShell, type ArticleSection, type Fact } from './ArticleShell';
 
 type Detail = {
   id: string;
@@ -50,23 +51,26 @@ export function EntryArticle({
   openEntry: (id: string) => void;
   openArticle: (slug: string) => void;
 }) {
-  const [detail, setDetail] = useState<Detail | null>(null),
+  const [detail, setDetail] = useState<Detail | null>(
+      () => cachedValue<Detail>('/icd/' + id) ?? null,
+    ),
     [error, setError] = useState(''),
     [retry, setRetry] = useState(0);
   useEffect(() => {
-    const c = new AbortController();
-    setDetail(null);
+    let active = true;
     setError('');
-    api<Detail>('/icd/' + id, { signal: c.signal })
+    cachedGet<Detail>('/icd/' + id)
       .then((r) => {
-        if (c.signal.aborted) return;
+        if (!active) return;
         setDetail(r);
         loaded(r.title);
       })
       .catch((e) => {
-        if (!c.signal.aborted) setError(e.message);
+        if (active) setError(e.message);
       });
-    return () => c.abort();
+    return () => {
+      active = false;
+    };
   }, [id, retry]);
 
   if (error || !detail)
@@ -113,11 +117,47 @@ export function EntryArticle({
     { id: 'sources', label: 'Nguồn tham khảo' },
   ].filter(Boolean) as ArticleSection[];
 
+  const facts = [
+    detail.parent && {
+      id: 'parent',
+      icon: GitBranch,
+      label: 'Một thể của',
+      value: (
+        <a
+          className="entry-parent"
+          href={'/thu-vien/muc/' + detail.parent.id}
+          onClick={follow(detail.parent.id)}
+        >
+          {detail.parent.title}
+        </a>
+      ),
+    },
+    { id: 'group', icon: Layers, label: 'Nhóm bệnh', value: groupName },
+    detail.code && { id: 'code', icon: Hash, label: 'Mã ICD-11', value: detail.code },
+  ].filter(Boolean) as Fact[];
+
   return (
     <ArticleShell
       back={back}
       title={detail.title}
       subtitle={detail.original_title}
+      summary={hasLibraryContent(content?.summary) ? content?.summary : scope.text}
+      meta={
+        <>
+          <span>Nguồn: Tổ chức Y tế Thế giới, ICD-11</span>
+          <span>Để tham khảo, không thay thế chẩn đoán của bác sĩ</span>
+        </>
+      }
+      facts={facts}
+      cover={
+        hasDiseaseCover(detail.original_title, detail.title, detail.id) && (
+          <DiseaseCover
+            name={detail.title}
+            englishName={detail.original_title}
+            diseaseId={detail.id}
+          />
+        )
+      }
       sections={sections.length > 1 ? sections : []}
       actions={
         <a className="button secondary" href={detail.source_url} target="_blank" rel="noreferrer">
@@ -126,7 +166,6 @@ export function EntryArticle({
         </a>
       }
     >
-      <DiseaseCover name={detail.title} englishName={detail.original_title} diseaseId={detail.id} />
       {detail.article && (
         <a
           className="entry-full-article"
@@ -149,38 +188,11 @@ export function EntryArticle({
           <ChevronRight size={18} aria-hidden="true" />
         </a>
       )}
-      {detail.parent && (
-        <p className="entry-parent">
-          Một thể của{' '}
-          <a href={'/thu-vien/muc/' + detail.parent.id} onClick={follow(detail.parent.id)}>
-            {detail.parent.title}
-          </a>
-        </p>
-      )}
-      <p className="article-summary">
-        {hasLibraryContent(content?.summary) ? content?.summary : scope.text}
-      </p>
-      <div className="inline-note">
-        <Info size={18} aria-hidden="true" />
-        Thông tin hỗ trợ tìm hiểu sức khỏe, không thay thế chẩn đoán của bác sĩ.
-      </div>
-      {hasLibraryContent(content?.details) ? (
+      {hasLibraryContent(content?.details) && (
         <section className="article-section" id="article-overview">
           <h2>Tổng quan</h2>
           <p>{content?.details}</p>
-          <dl className="icd-detail-facts">
-            <div>
-              <dt>Nhóm chủ đề</dt>
-              <dd>{groupName}</dd>
-            </div>
-            <div>
-              <dt>Ngôn ngữ nguồn</dt>
-              <dd>Tiếng Anh</dd>
-            </div>
-          </dl>
         </section>
-      ) : (
-        <p className="muted">Nhóm chủ đề: {groupName}</p>
       )}
       {hasLibraryContent(content?.risk_factors) && (
         <section className="article-section" id="article-risk">
@@ -211,13 +223,11 @@ export function EntryArticle({
         </section>
       )}
       <section className="article-section sources-box" id="article-sources">
-        <h2>
-          <ShieldCheck size={18} aria-hidden="true" /> Nguồn tham khảo
-        </h2>
+        <h2>Nguồn tham khảo</h2>
         <a href={detail.source_url} target="_blank" rel="noreferrer">
           <span>
             <strong>{detail.title}</strong>
-            <small>World Health Organization · Tài liệu nguồn</small>
+            <small>Tổ chức Y tế Thế giới · Mục trong danh mục ICD-11</small>
           </span>
           <ExternalLink size={17} aria-hidden="true" />
         </a>

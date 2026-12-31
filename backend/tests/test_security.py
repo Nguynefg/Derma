@@ -14,6 +14,7 @@ def test_foreign_origin_blocked(client):
         headers={"Origin": "https://evil.example"},
     )
     assert response.status_code == 403
+    assert response.headers["X-Frame-Options"] == "DENY"  # phản hồi từ chối cũng có tiêu đề bảo mật
 
 
 def test_oversized_body_rejected(client):
@@ -30,6 +31,7 @@ def test_security_headers(client):
     assert headers["X-Content-Type-Options"] == "nosniff"
     assert headers["X-Frame-Options"] == "DENY"
     assert headers["Cache-Control"] == "no-store"
+    assert "script-src 'self'" in client.get("/khong-co").headers["Content-Security-Policy"]
 
 
 def test_validation_errors_do_not_echo_input(client):

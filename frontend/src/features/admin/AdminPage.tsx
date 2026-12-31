@@ -1,5 +1,5 @@
 import { AccountManager } from './components/AccountManager';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, History, LockKeyhole, Pencil, Plus } from 'lucide-react';
 import { api } from '../../shared/api/api';
 import type { Disease, Symptom, User } from '../../shared/types/index';
@@ -124,10 +124,14 @@ export function AdminPage({
   useEffect(() => {
     setPage(1);
   }, [query, statusFilter, categoryFilter, visibility]);
+  // Đang gõ thì chờ ngừng tay mới tìm; đổi bộ lọc hay sang trang thì tải ngay.
+  const lastQuery = useRef(query);
   useEffect(() => {
     if (user?.role !== 'admin') return;
     const controller = new AbortController();
     setListBusy(true);
+    const delay = lastQuery.current === query ? 0 : 250;
+    lastQuery.current = query;
     const timer = window.setTimeout(() => {
       api<LibraryResults>(
         '/admin/library?' +
@@ -150,7 +154,7 @@ export function AdminPage({
         .finally(() => {
           if (!controller.signal.aborted) setListBusy(false);
         });
-    }, 250);
+    }, delay);
     return () => {
       window.clearTimeout(timer);
       controller.abort();
@@ -166,7 +170,6 @@ export function AdminPage({
       setItems(d);
       setStats(s);
       setLogs(l);
-      setRevision((n) => n + 1);
       setError('');
     } catch (e) {
       setError((e as Error).message);
@@ -222,6 +225,7 @@ export function AdminPage({
       });
       setEditing(null);
       await load();
+      setRevision((n) => n + 1);
       toast('Đã lưu nội dung và nhật ký thay đổi.');
       await refresh();
     } catch (e) {
@@ -432,41 +436,40 @@ export function AdminPage({
                       <th>Thao tác</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    {!listBusy &&
-                      content.items.map((d) => (
-                        <tr key={d.id}>
-                          <td>
-                            <strong>{d.name}</strong>
-                            <small>{d.code}</small>
-                            <small>{d.english_name}</small>
-                          </td>
-                          <td>{d.category}</td>
-                          <td>
-                            <span className={'state-badge ' + (!d.published ? 'draft' : '')}>
-                              {d.review_status === 'pending'
-                                ? 'Chưa biên soạn'
-                                : d.review_status === 'ai_proposed'
-                                  ? 'AI đề xuất · Chờ duyệt'
-                                  : d.published
-                                    ? 'Đã xuất bản'
-                                    : 'Bản nháp'}
-                            </span>
-                          </td>
-                          <td>v{d.version}</td>
-                          <td>
-                            <button
-                              className="text-button"
-                              disabled={editLoading !== null}
-                              onClick={() => void edit(d)}
-                            >
-                              <Pencil size={15} />
-                              {editLoading === d.id ? 'Đang mở…' : 'Sửa'}
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    {listBusy && (
+                  <tbody aria-busy={listBusy}>
+                    {content.items.map((d) => (
+                      <tr key={d.id}>
+                        <td>
+                          <strong>{d.name}</strong>
+                          <small>{d.code}</small>
+                          <small>{d.english_name}</small>
+                        </td>
+                        <td>{d.category}</td>
+                        <td>
+                          <span className={'state-badge ' + (!d.published ? 'draft' : '')}>
+                            {d.review_status === 'pending'
+                              ? 'Chưa biên soạn'
+                              : d.review_status === 'ai_proposed'
+                                ? 'AI đề xuất · Chờ duyệt'
+                                : d.published
+                                  ? 'Đã xuất bản'
+                                  : 'Bản nháp'}
+                          </span>
+                        </td>
+                        <td>v{d.version}</td>
+                        <td>
+                          <button
+                            className="text-button"
+                            disabled={editLoading !== null}
+                            onClick={() => void edit(d)}
+                          >
+                            <Pencil size={15} />
+                            {editLoading === d.id ? 'Đang mở…' : 'Sửa'}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                    {listBusy && !content.items.length && (
                       <tr>
                         <td colSpan={5}>Đang tải nội dung thư viện…</td>
                       </tr>

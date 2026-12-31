@@ -3,8 +3,8 @@
  *
  * Hai lớp:
  * - `nen`: CSS nền có từ các bản trước (bố cục, trạng thái, trang quản trị…).
- * - Không thuộc lớp nào: các file theme.css của giao diện 4.0. CSS ngoài lớp luôn thắng CSS trong
- *   lớp, nên theme.css không cần !important hay selector dài.
+ * - Không thuộc lớp nào: các file theme.css của giao diện 5.0. CSS ngoài lớp luôn thắng CSS trong
+ *   lớp, nên theme.css không cần !important hay selector dài. cards.css (dải đầu trang, thẻ) nạp cuối.
  *
  * Mỗi tính năng giữ CSS của mình trong features/<tính năng>/styles/ và chỉ dùng class của tính năng
  * đó; class dùng ở nhiều nơi đặt trong shared/styles/.
@@ -34,3 +34,4 @@
 @import '../../features/profile/styles/theme.css';
 @import '../../features/admin/styles/theme.css';
 @import '../../features/auth/styles/theme.css';
+@import './cards.css';
